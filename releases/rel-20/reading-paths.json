@@ -2521,6 +2521,42 @@
       "question": "MCData 在网用户档停用功能别名的提纲，右尖括号前的空格是第二个字段吗？",
       "start": "topics/identity/functional-alias-user-profile-location-criteria.md",
       "boundary": "TS 24.484 V20.1.0 MCData 在网用户配置档 §10.3.2.1 的停用小项原印 <LocationCriteriaForDeactivation >，右尖括号前有一个空格。§10.3.2.3 全局声明名和 §10.3.2.7 用途均写 LocationCriteriaForDeactivation，无该空格。不把提纲的空格当第二个元素、别名或输入办法，也不据此判 XML 接纳、拒绝或实际触发。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-server-info-group-entry-and-mode-shape",
+      "question": "MCVideo 和 MCData 在网、离网用户档，同一个组的服务器字段放在哪里，三项都必填吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-server-info.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo 在 OnNetwork 或 OffNetwork 的 MCVideoGroupInfo 中，组 ID 是 MCVideo-Group-ID，同组联系字段为 GMS-Serv-Id、IdMS-Token-Endpoint、GroupKMSURI。MCData 同两模式读 MCDataGroupInfo，组 ID 是 MCData-Group-ID，GMS 字段为 GMS-App-Serv-Id，其余两名相同。它们是组元素直接子项，不走 MCPTT 的 entry/anyExt/GroupServerInfo。两份 §.1 各模式零或一个，出现的模式列一或多个组；在网列三端点可含，离网每组都列三项。各自 §.3 的 OnNetworkType 与 OffNetworkType 都是 0..unbounded choice，两模式共用该业务组类型，ID 必需、三端点均 minOccurs=0。出现的组 ID 或联系字段用本业务 EntryType，有必需 uri-entry（xs:anyURI）和可选内容。各自 §.6 仍要求通用 Schema，未另列三端点空或缺项的具名 409。不用局部可选次数改写提纲或判断整档、空项及缺项是否接纳。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-server-info-gms-by-group",
+      "question": "MCVideo 或 MCData 在网、离网用户档，哪个字段给同组托管 GMS？空或缺项还有默认吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-server-info.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo 在网或离网用户档 §9.3.2.7 用 MCVideoGroupInfo/GMS-Serv-Id，MCData §10.3.2.7 用 MCDataGroupInfo/GMS-App-Serv-Id：各是本模式同一对应 Group-ID 所标组的托管 GMS URI。TS 24.483 [4] 按在网／离网分别指 MCVideo §13.2.47／§13.2.97、MCData §10.2.51／§10.2.107。四条 GMS 句未写 entry 空或参数缺失的后备；不借 IdMS、KMS 条件，也不据此排除系统其他途径或断定已连通、已路由或已入组。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-server-info-idms-empty-entry",
+      "question": "MCVideo 或 MCData 在网、离网同组 IdMS entry 空时，只读初始档的令牌端点吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-server-info.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo §9.3.2.7 和 MCData §10.3.2.7 的在网、离网组档均用精确 IdMS-Token-Endpoint 联系本模式同组的 IdMS 令牌端点。四条都说 entry element is empty 时用 MCS UE 初始配置文档的 idms-auth-endpoint 和 idms-token-endpoint，不省其中一项；§7.2.2.1 初始档 App-Server-Info 列两名。这四句未定义怎样识别空 entry，不从 uri-entry 空字串、整个参数缺失、格式错误、失败联系或片段未见推满足。不推认证或实际可达。TS 24.483 [4] 的在网／离网指向：MCVideo §13.2.50／§13.2.100，MCData §10.2.54／§10.2.110。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-server-info-mcvideo-kms-empty-entry",
+      "question": "MCVideo 在网、离网用户档同组 KMS：entry 空和整个 GroupKMSURI 缺失是同一后备条件吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-server-info.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo 用户档 §9.3.2.7 在 OnNetwork、OffNetwork 的 MCVideoGroupInfo/GroupKMSURI 给联系该 MCVideo-Group-ID 所关联 KMS 的 URI。两条原写 If the entry element is empty，此时用 MCS 初始配置文档中的 KMS URI。原句不点名初始档字段，也未定义空 entry 等于空 uri-entry、整个参数缺失、坏 URI 或未知；不用 Data 的 kms-sec 或其他业务的 kms 替原句。不证明实际联系或得到密钥。TS 24.483 [4] 在网 §13.2.50D、离网 §13.2.100C 仅定位。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-server-info-mcdata-kms-absent-parameter",
+      "question": "MCData 在网、离网同组 GroupKMSURI：空项会触发 §.7 的 kms-sec 后备吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-server-info.md",
+      "boundary": "TS 24.484 V20.1.0 MCData 用户档 §10.3.2.7 的 OnNetwork、OffNetwork MCDataGroupInfo/GroupKMSURI 给该 MCData group identity (MCData Group ID) 所属安全域的 KMS URI。两条原写 If this parameter is absent，指向 MCS UE 初始档 App-Server-Info/kms-sec（同版 §7.2.2.1）。已存在但空、坏值、联系失败或观察片段未见不等于参数缺失，不搬 MCVideo 的空 entry。该指向不证明存在已定义的同名初始档字段；本版初始档具名 kms，是否同值或可替代不由这些句决定。TS 24.483 [4] 在网 §10.2.54A、离网 §10.2.110A，仅定位。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-server-info-mcdata-kms-sec-editor-note",
+      "question": "MCData 同组缺 GroupKMSURI 指 App-Server-Info/kms-sec，本版已有 kms，能把它替进去吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-server-info.md",
+      "boundary": "TS 24.484 V20.1.0 MCData 在网、离网组参数缺失的 §10.3.2.7 后备字面是 App-Server-Info/kms-sec。同节编辑注称 kms-sec 还须补述，初始档 AppServerInfo 节点下的对应 KMSSEC 也须补；CR#0055、TS 23.280、S6-170728 仅定位，不把编辑注当成已定义或已实施。§7.2.2.1 提纲与 §7.2.2.3 的 App-Server-Info 局部 Schema 具名列的是 kms，非 kms-sec。不能据此认两名是别名、kms 可替代、外部扩展被接纳或能取得某个 KMS URI／密钥。"
     }
   ]
 }
