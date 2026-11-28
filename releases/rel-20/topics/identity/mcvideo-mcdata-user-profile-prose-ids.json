@@ -1,0 +1,297 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-prose-ids",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 或 MCData 用户档中的指定 ProSe 标识、局部结构、角色与值校验。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcvideo-local-shape",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "查 MCVideo 用户档 Common/PrivateCall 的普通离网名单与紧急接收方，分别读提纲和局部声明。"
+      ],
+      "conclusion": "MCVideo §9.3.2.1 的 Common/PrivateCall 下，普通离网名单是 PrivateCallList/PrivateCallOffNetwork/PrivateCallProSeUser，列 DiscoveryGroupID 和原写 UserInfoID；其 PrivateCallOffNetwork 在 §.1 可有零个或多个，§.3 也声明 minOccurs=0、maxOccurs=unbounded。紧急侧是 EmergencyCall/MCVideoPrivateRecipient/ProSeUserID-entry，同一接收方另有 entry。提纲对 ProSeUserID-entry 要有 DiscoveryGroupID、User-Info-ID 和 index。§9.3.2.3 两处指向 mcvideoup:ProSeUserEntryType，按序是可省的 DiscoveryGroupID 和必需的 User-Info-ID，均为 xs:hexBinary，无长度分面，IndexType 的 index 为 xs:token 且不写 use。提纲的 UserInfoID 不是另一种已证明接纳的 XML 名称；不据局部声明判整档、实际接纳或应急选择。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "8(d)(i)(B)(I), 8(d)(ii)(B), generic ProSeUserID-entry description"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "Common and local PrivateCall/recipient types, named ProSeUserEntryType sequence, IndexType"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcvideo-peer-and-discovery-roles",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "读 MCVideo 自己 §.7 四行；普通和紧急的角色、发现与对端、语义短写与声明分开。"
+      ],
+      "conclusion": "MCVideo §9.3.2.7 的 User-Info-ID 是普通私呼名单中获授权可向其发起私呼的另一 MCVideo 用户（TS 24.483 §13.2.38I7），或紧急私呼接收方（§13.2.38V）；两角色句无各自另写的离网条件，不是本机。DiscoveryGroupID 明说 UE 发起离网普通私呼（§13.2.38I6）或离网紧急私呼（§13.2.38U）所用发现组。普通用途句短写 PrivateCallList/PrivateCallProSeUser，未列 PrivateCallOffNetwork；紧急发现组短写 EmergencyCall/MCVideoPrivateRecipient，紧急 User-Info-ID 句才列 ProSeUserID-entry。短写不造声明路径，同节 UsePreConfigured 只对照紧急目的选择，不给四条共同前提。外引只定位，不证实际授权、发现、目标已选或呼叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "four distinct private-call role paragraphs; nearby entry-info destination selector comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "ordinary off-network and emergency structure, comparison with abbreviated usage"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "actual named local paths, no selector import"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcdata-common-prose-shape",
+      "clause": "10.3.2.3",
+      "conditions": [
+        "按 MCData §.1 的 Common 提纲和 §.3 局部类型分别核对数量、choice 和三种二进制字段。"
+      ],
+      "conclusion": "MCData §10.3.2.1 的 Common 可有 One-to-One-Communication，提纲列一或多 One-to-One-CommunicationListEntry，其中含 ProSeUserID-entry；其通用概要只要求 DiscoveryGroupID、User-Info-ID、index，未列 ApplicationLayerGroupID。§10.3.2.3 在 CommonType choice 声明容器，名单条目 0..unbounded，条目内 1..unbounded 是整组 choice 而非该 ProSeUserID-entry 自身次数。mcdataup:ProSeUserEntryType 按序声明可省的 DiscoveryGroupID、可省的 ApplicationLayerGroupID、必需的 User-Info-ID，均是 xs:hexBinary、无长度分面；IndexType 的 index 为 xs:token，没写 use。局部 Schema 不补至少一项、互斥、首选或整档接纳规则；§.7 的离网短语另查角色。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "Common item 8(j), generic ProSeUserID-entry summary"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "CommonType, 0..unbounded list rows, entry aggregate choice 1..unbounded, local ProSe sequence and index"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcdata-off-network-peer-roles",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "区分 MCData §.7 对三个对端条目字段的角色说明、打印路径与 §.1/.3 实际位置，不修订任一处。"
+      ],
+      "conclusion": "MCData §10.3.2.7 的 DiscoveryGroupID 与 ApplicationLayerGroupID 分别是 UE 发起离网一对一通信时的发现组和应用层组标识（TS 24.483 §10.2.16F、§10.2.16F1），两句都印 OffNetwork/One-To-One-Communication/One-To-One-CommunicationListEntry/ProSeUserID-entry。接收方 User-Info-ID 指向 §10.2.16G，该句印 Off-Network/One-To-One-Communication/One-to-One-CommunicationListEntry/ProSeUserID-entry，不是本机。§.1/.3 宣告在 Common，OffNetworkType 没有具名的一对一容器；不合成第二条声明路径或把字面判作别名。组标识分别指向 TS 23.303／TS 24.334 和 TS 23.304／TS 24.554，仅定位，不推首选、发现或实际通信。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "exact three printed peer paths, separate discovery/application/recipient roles and pointers"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "Common item 8(j), not a peer list under the OffNetwork outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "Common local declaration and no named one-to-one container in OffNetworkType"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcdata-off-network-own-ue-id",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "先区分 OffNetwork 直接子项与名单内 ProSeUserID-entry 的 User-Info-ID，另核结构段大小写。"
+      ],
+      "conclusion": "MCData §10.3.2.7 的 OffNetwork/User-Info-ID 直接指离网本机 MCData UE（TS 24.483 §10.2.112）；一对一名单的 User-Info-ID 是接收方（§10.2.16G），祖先是 ProSeUserID-entry，不能只看同名。§10.3.2.1 写 OffNetwork 可有 0 或 1 块，直接项写 User-Info-Id。§10.3.2.3 的 OffNetworkType 直接声明 User-Info-ID 为 xs:hexBinary，0..unbounded 是整组 choice 的次数，不是这个直接项单列的次数；§10.3.2.7 也用大写 ID。不把拼法视为已验证的别名，不把 MCData 本机槽搬给 MCVideo，本机项确知缺失或未知不据对端项填补，也不确定 UE 当前模式或实际报文使用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "OffNetwork item 10(c), literal User-Info-Id"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "own direct hexBinary child of OffNetworkType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "own UE versus recipient separate paragraphs and MO pointers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-incoming-emergency-type-comparison",
+      "clause": "9.3.2.3",
+      "conditions": [
+        "只对照本版 Schema 的命名、类型引用与结构；不从共享类型搬用语义句或许可。"
+      ],
+      "conclusion": "MCVideo §9.3.2.3 的 IncomingPrivateCallList 引用 PrivateCallListEntryType，该类型 choice 中可选 PrivateCallProSeUser（mcvideoup:ProSeUserEntryType）。MCData §10.3.2.3 全局 IncomingOne-to-OneCommunicationList 重用 Common 的 One-to-One-CommunicationType；已有的 MCDataPrivateRecipientEntryType 序列内 entry 与 ProSeUserID-entry 都是具名必需子项，后者用 mcdataup:ProSeUserEntryType。MCData §.1 普通一对一容器内的紧急接收方提纲只列 entry。Video §.1 的入向提纲只列 PrivateCallURI、PrivateCallKMSURI 的相关结构，未列 PrivateCallProSeUser；Data §.1 的入向名单提纲列 MCData-ID 与 MCData-ID-KMSURI，未列 ProSeUserID-entry；不从同类型继承普通发起、紧急、接收方的具体语义或许可，也不推新选择器、地址或实际用法。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "on-network incoming list outline, WordprocessingML paragraphs 4448–4452 (zero-based)"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "global IncomingPrivateCallList and PrivateCallListEntryType choice only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "on-network incoming list outline only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "global IncomingOne-to-OneCommunicationList and separate emergency MCDataPrivateRecipient reuse only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcvideo-six-octet-validation",
+      "clause": "9.3.2.6",
+      "conditions": [
+        "确认是 MCVideo 用户档相应取值，分局部类型、值的格式、其他 409 条件和实况证据。"
+      ],
+      "conclusion": "MCVideo §9.3.2.6 具名校验 User-Info-ID 是用十六进制表示的 6 个八位组，不是 6 个字符；值不合该条时，XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure，有 phrase 才建议 Invalid User Info ID。该节没有给 DiscoveryGroupID 同类的具名 3 八位组校验，不套 MCData 或 MCPTT，也不据此判任意值接纳。整档符合 Schema 的要求独立；缺项、片段未知、只有 409 或建议词不是已确认值不合格。不推诊断次序、实测返回、默认或解析器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "both local xs:hexBinary leaves with no length facets"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "generic whole-document schema plus exact six octets and mandatory response, conditional advice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-prose-ids-mcdata-three-three-six-validation",
+      "clause": "10.3.2.6",
+      "conditions": [
+        "先识别 MCData 字段和可核对的值，分三条独立条件、通用 Schema 要求及条件式建议诊断。"
+      ],
+      "conclusion": "MCData §10.3.2.6 分别要求十六进制表示的 DiscoveryGroupID 3 个、ApplicationLayerGroupID 3 个、User-Info-ID 6 个八位组，不是 3 或 6 个字符。对应值不合各条时 XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure；有 phrase 才分别建议 Invalid Discovery Group ID、Invalid Application Layer Group ID、Invalid User Info ID。三句只具名字段，不按模式或对端、本机分条。两个组字段同长不合并校验或用途；整档 Schema 要求独立。缺项、片段未见、只见共同 409 或建议词不能确认某条值不合格，不推多个错误次序、默认、实际接纳或回包。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "local discovery/application/user xs:hexBinary leaves without length facets"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "three independent 3/3/6 constraints; common mandatory XDMS envelope and three conditional suggested phrases"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "外引只定位。不验证实际授权、选址、发现、XML 接纳、XDMS 运行或通信；不将各处原写视作别名。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-prose-discovery-and-user-ids",
+    "r20-identity-mcptt-user-profile-private-emergency-destination",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation",
+    "r20-identity-mcvideo-service-off-network-priority-values",
+    "r20-identity-mcdata-service-off-network-priority-values"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
