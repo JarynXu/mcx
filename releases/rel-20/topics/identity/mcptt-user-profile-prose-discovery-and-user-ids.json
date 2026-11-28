@@ -1,0 +1,187 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-prose-discovery-and-user-ids",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCPTT 用户配置档的 ProSe DiscoveryGroupID、User-Info-ID 与各自位置、用途和局部值校验；不要求实际呼叫或发现记录才能查标准。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-prose-ids-discoverygroupid-off-network-call-uses",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "查 MCPTT 用户配置档中哪个私呼分支的 DiscoveryGroupID；静态条文不要求先观察到实际发现或呼叫。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 用 hexBinary DiscoveryGroupID 作 ProSe 发现组标识。普通 PrivateCallList/PrivateCallProSeUser 句写 UE 发起离网私呼所用发现组，指 TS 24.483 [4] §5.2.18 DiscoveryGroupID；紧急 EmergencyCall/MCPTTPrivateRecipient 句写发起离网紧急私呼所用发现组，指 §5.2.29C DiscoveryGroupID。紧急语义句只列收件人容器，.3 具名声明在其 ProSeUserID-entry 的类型中，不补另一个直接子项。它不是 User-Info-ID 或 MCPTT 归属组 ID。TS 23.303 [18]、TS 24.334 [19] 仅作发现来源指向，不凭字段证明发现、寻址、发起或实收。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "DiscoveryGroupID header and two off-network private call purpose rows; reference pointers only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "ordinary and emergency local shared ProSeUserEntryType"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-prose-ids-userinfoid-two-peers-vs-off-network-own-ue",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "确认 MCPTT 用户档的实际声明位置；只按 .7 的三句角色判身份，不从仅有名称或共享类型猜对象。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 的 User-Info-ID 是 ProSe User Info ID。PrivateCallList/PrivateCallProSeUser 的值指用户获准向其发起私呼的另一 MCPTT 用户（TS 24.483 [4] §5.2.19 UserInfoID）；EmergencyCall/MCPTTPrivateRecipient/ProSeUserID-entry 的值指紧急私呼收件人（§5.2.29D UserInfoID）；OffNetwork 的值指离网运行的本机 MCPTT UE（§5.2.58 UserInfoID）。两个对端句自身没写离网条件，不借 DiscoveryGroupID 补。TS 23.303 [18] 与 TS 24.334 [19] 只作定义指向。另有 entry-info 预配置目的角色条件，不能由这个字段的存在断实际选择、授权变化、发起或收讫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "User-Info-ID type and its three distinct subjects; formal reference identifiers only; separate entry-info comparison"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "exact ordinary and emergency ProSeUserEntryType versus mode-local declaration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-prose-ids-ordinary-vs-emergency-outline-and-schema",
+      "clause": "8.3.2.3",
+      "conditions": [
+        "分开 MCPTT 用户档 .1 提纲、.3 具名结构与 .6 值规则；不由字面拼写或扩展判断实际接受。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.1 普通 PrivateCallList/PrivateCallProSeUser 原写 DiscoveryGroupID or ApplicationLayerGroupID and UserInfoID，不选逻辑括号、不声明可替代路径。紧急私呼 MCPTTPrivateRecipient 另列 entry 和 ProSeUserID-entry；其 ProSeUserID-entry 提纲分别可含 DiscoveryGroupID、ApplicationLayerGroupID，另要求 User-Info-ID 和 index。§8.3.2.3 两个入口共用 ProSeUserEntryType，局部序列的 DiscoveryGroupID 可选、User-Info-ID 必需，均为 xs:hexBinary，无长度 facet、default 或 fixed；无具名 UserInfoID 或 ApplicationLayerGroupID 子项，不从 anyExt、通配或引用名称推替代。Schema 共用 IndexType 为 xs:token 未明写 use=required，和提纲的 index 要求分开读，不裁整档通过。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "ordinary PrivateCallProSeUser literal or/and and spelling; emergency private recipient and independent generic ProSeUserID-entry items"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "two named entry surfaces, shared ProSeUserEntryType/IndexType declarations"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.6"
+          ],
+          "items": [
+            "generic Schema and separately named value length checks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-prose-ids-offnetwork-own-id-and-shared-list-type",
+      "clause": "8.3.2.3",
+      "conditions": [
+        "对照 MCPTT 用户档的模式声明与局部类型，区分本机标识、外呼对端角色和纯结构共享。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.1 的 OffNetwork 提纲项未列 User-Info-ID；§8.3.2.3 在 OffNetworkType 的 0..unbounded choice 中把它声明为具名 xs:hexBinary 子项，无本项默认，不是每个离网档必出现的结论。§8.3.2.7 指离网运行的本机 MCPTT UE（TS 24.483 [4] §5.2.58 UserInfoID），不是私呼对端。入向 IncomingPrivateCallList 与普通名单共享 PrivateCallListEntryType，仅是结构；不把 PrivateCallList/PrivateCallProSeUser 外呼角色移成入向或广播权限，也不据局部声明判缺项、默认或实际接入。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "OffNetwork item 9 outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "OffNetworkType mode choice own User-Info-ID, and common PrivateCallListEntryType reference comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "OffNetwork own UE role and distinct authorized originating peer role"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-prose-ids-distinct-three-and-six-octet-conflicts",
+      "clause": "8.3.2.6",
+      "conditions": [
+        "规范可分别查两条。诊断本次先确认 MCPTT 用户档里实际字段和值，不能只凭状态码、错拼或片段猜原因。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.6 各有具名值条件：DiscoveryGroupID 须为十六进制表示的 3 个八位组，User-Info-ID 须为十六进制表示的 6 个八位组。任何一条的已确认值不符本行长度或格式，XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure；phrase 不必带，若带分别建议 Invalid Discovery Group ID 或 Invalid User Info ID。已知的 3 八位组十六进制值满足前者的这项条件，不满足后者的长度；计数单位不是字符。缺项、未知、错拼和别的同级字段不自动进这两条；不从一个值或错误文字推整档通过、具体失败、处理顺序或已收到响应。处理细节不借 RFC 4825 [14] 目标正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.6"
+          ],
+          "items": [
+            "distinct DiscoveryGroupID 3-octet and User-Info-ID 6-octet value checks; mandatory XDMS response and two respective optional phrases"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "common ProSeUserEntryType and separate off-network local hexBinary declarations"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "提纲与 Schema 的拼写、父层级保留。组与用户 ID 不互换，引用只定位。不由值、缺项或诊断推整档接纳、替代 XML、处理顺序或现场动作。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-private-call-any-peer",
+    "r20-identity-mcptt-user-profile-private-call-kms-uri",
+    "r20-identity-mcptt-user-profile-private-call-transfer",
+    "r20-identity-mcptt-user-profile-group-affiliation-lists",
+    "r20-identity-mcptt-user-profile-priorities",
+    "r20-identity-mcptt-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
