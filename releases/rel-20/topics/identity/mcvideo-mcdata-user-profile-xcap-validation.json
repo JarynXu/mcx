@@ -1,0 +1,430 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-xcap-validation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 或 MCData 用户档的 XCAP 用户、文件名与同目录预选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-xcap-validation-document-user-and-index",
+      "clause": "9.3.1A",
+      "conditions": [
+        "先确定本业务下已认证的 MCVideo ID 或 MCData ID 以及该档所在 XDM 用户目录；分清访问、结构、名称用途。"
+      ],
+      "conclusion": "MCVideo §9.3.1/.1A、MCData §10.3.1/.1A 用各自已认证用户的 MCVideo ID／MCData ID 标 XCAP 用户。模板分别是 CMSXCAPROOTURI/org.3gpp.mcvideo.user-profile/users/sip:MCVIDEOID/mcvideo-user-profile-INDEX.xml 和 CMSXCAPROOTURI/org.3gpp.mcdata.user-profile/users/sip:MCDATAID/mcdata-user-profile-INDEX.xml；各 §.2.2 的 AUID 是对应的 org.3gpp.mcvideo.user-profile／org.3gpp.mcdata.user-profile。INDEX、user-profile-index 指集合中该档的索引，ProfileName 是档名字段，不是索引或用户身份。根 XUI-URI、user-profile-index 必需，局部分别 xs:anyURI、xs:unsignedByte；§.1 写文档名匹配 ProfileName 值，§.2.1 仍可省该元素，§.2.7 写 token 档名。不从中推缺省档名、专用 409 或实际认证。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.1"
+          ],
+          "items": [
+            "MCVideo: already authenticated user and XDM collection; name matches ProfileName"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.1"
+          ],
+          "items": [
+            "MCData: already authenticated user and XDM collection; name matches ProfileName"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.1A"
+          ],
+          "items": [
+            "MCVideo: exact access template and index"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.1A"
+          ],
+          "items": [
+            "MCData: exact access template and index"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "MCVideo: required root and optional name"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "MCData: required root and optional name"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.2"
+          ],
+          "items": [
+            "MCVideo: AUID"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.2"
+          ],
+          "items": [
+            "MCData: AUID"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo: root data types"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MCData: root data types"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo: root index and profile name semantics"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData: root index and profile name semantics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-xcap-validation-root-xui-mismatch",
+      "clause": "10.3.2.6",
+      "conditions": [
+        "只比同一业务同一目标档的两个可确认值，不以观察到 409 或其他字段代替它们。"
+      ],
+      "conclusion": "MCVideo §9.3.2.6 比 mcvideo-user-profile 根的 XUI-URI 值与该 Document URI 的 XUI 值；MCData §10.3.2.6 同样比 mcdata-user-profile 根与其目标 URI 的 XUI。不是整条 URI、档索引、展示名或另一份档。不等时 XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure；有 phrase 才建议 Wrong User Profile URI。两个值不明或只有 409 不足以确认这个分支，本句未给 URI 规范化算法，也不判实际响应或多个错误的顺序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: explicit root XUI equals XUI value of Document URI; required response vs optional suggested phrase"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: explicit root XUI equals XUI value of Document URI; required response vs optional suggested phrase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-xcap-validation-filename-literal-variants",
+      "clause": "9.3.2.6",
+      "conditions": [
+        "对读同业务的命名句、诊断、访问模板和索引示例，不以任一处修正其他地方。"
+      ],
+      "conclusion": "MCVideo §9.3.2.6、MCData §10.3.2.6 命名句原印 mcvideouserprofile<profileindex>.xml、mcdatauserprofile<profileindex>.xml；有 phrase 时建议诊断中的格式却分别为 mcvideo-user-profile-<profile-index>.xml、mcdata-user-profile-<profile-index>.xml。§.1A 访问模板末段为 mcvideo-user-profile-INDEX.xml、mcdata-user-profile-INDEX.xml；§.2.8 索引 9 示例印 mcvideo-user-profile-9.xml、mcdata-user-profile-9.xml。命名条件不满足时 XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure，诊断只在 phrase 存在时建议。不把四处改成同义别名，不推某串必被实际接纳、拒绝或先查命名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: nonhyphenated normative naming literal versus hyphenated diagnostic and response"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: nonhyphenated normative naming literal versus hyphenated diagnostic and response"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.1A"
+          ],
+          "items": [
+            "MCVideo: hyphenated access template ending"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.1A"
+          ],
+          "items": [
+            "MCData: hyphenated access template ending"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.8"
+          ],
+          "items": [
+            "MCVideo: naming convention and separate index-9 example"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.8"
+          ],
+          "items": [
+            "MCData: naming convention and separate index-9 example"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-xcap-validation-preselection-empty-marker",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "分别核各自用户档根的元素、局部 Schema 类型与用途，不拿启用、索引或别业务的规则代答。"
+      ],
+      "conclusion": "MCVideo §9.3.2、MCData §10.3.2 的 Pre-selected-indication 是 §.1 写在根的可选元素。§.3 根的 1..unbounded choice 是整组选项次数，不是该标记单独声明的范围。§.3 分别具名 mcvideoup:emptyType、mcdataup:emptyType，空的复杂类型；MCData §.7 原印 mcdataup:empty Type，不造第二类型。各 §.7 看元素是否出现：出现表示该档被指定预选，不是布尔 true／false，不等于 Status 启用，也不证明实际选用。这些局部声明不证明完整 XML 或其他内容接纳；同目录份数与省略另查对应条款。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "MCVideo: optional top-level marker"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "MCData: optional top-level marker"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo: both actual empty type declarations"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MCData: both actual empty type declarations"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo: presence-only semantics and literal Data empty Type spacing"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData: presence-only semantics and literal Data empty Type spacing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-xcap-validation-unique-profile-default",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "只知一条记录与已完整确认同一业务同一用户 XDM 目录只有一份档不同。"
+      ],
+      "conclusion": "MCVideo §9.3.2.6/.7 和 MCData §10.3.2.6/.7：同一业务同一用户的 XDM 目录已知只有一份档时，可省 Pre-selected-indication，确认已省时该唯一档默认预选。即使目录确定只有一份，片段未见标记或标记状态未知不等于已确认省略。多份时 §.6 原写只有一份档应含标记，§.7 没带标记的档不是被指定的预选，不因仅看到一份文件或名字、索引而按唯一档分支解读。不从目录多份都未见标记推出选第一档、已选用或专用错误。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: single known profile may omit; multiple profiles only one shall contain"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: single known profile may omit; multiple profiles only one shall contain"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo: single omission default; unmarked not designated in other collection case"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData: single omission default; unmarked not designated in other collection case"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-xcap-validation-duplicate-preselection-conflict",
+      "clause": "10.3.2.6",
+      "conditions": [
+        "在相同业务的相同用户 XDM 目录中，对照已存在的带标档和所讨论的另一份带标档；不开运行推断。"
+      ],
+      "conclusion": "MCVideo §9.3.2.6、MCData §10.3.2.6 中，同一业务同一用户 XDM 目录已有一份带标记档，所讨论的另一份档也带标记，这个跨档冲突要求 XDMS 返回 HTTP 409 Conflict 并含 XCAP constraint-failure。如果有 phrase，建议 Pre-selected User Profile Indication already exists in: 加已有带标记档的档名内容，不用新档或索引。诊断原印 <Profile-Name>，结构、Schema、用途写 <ProfileName>；不由此添加字段、默认或回显策略。一份已有标记、另一份不带标、不同目录或同一档重复观察，不证明这一跨档重复、已经写入、实际拒绝、切换或并发结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: same-user same-collection duplicate and conditional phrase appends existing marked profile name"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: same-user same-collection duplicate and conditional phrase appends existing marked profile name"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "MCVideo: locally spelled ProfileName, comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "MCData: locally spelled ProfileName, comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo: locally spelled ProfileName, comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MCData: locally spelled ProfileName, comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo: own name semantics, not runtime; no imported body"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData: own name semantics, not runtime; no imported body"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "不验证 parser、HTTP 运行、真实鉴权、终端选档或并发操作。外引只定位，不移植其他业务。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-xcap-validation",
+    "r20-identity-initial-ue-config-xcap",
+    "r20-identity-mcvideo-mcdata-service-config-validation",
+    "r20-identity-mcvideo-mcdata-ue-server-config-formats",
+    "r20-identity-mcvideo-mcdata-user-profile-group-server-info"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
