@@ -1,0 +1,231 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-group-affiliation-lists",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCPTT 用户档的在网 ImplicitAffiliations 和 MCPTTGroupInfo，离网组条目只作对照；规范查询不要求现场运行记录。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-affiliation-lists-on-network-list-roles-and-group-id",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "先确认是 MCPTT 用户档 OnNetwork 中哪份名单、哪个条目；查配置含义不要求实际归属或入组事件。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 的 uri-entry 段中，OnNetwork/ImplicitAffiliations/entry/uri-entry 标识用户隐式归属的 MCPTT 组；OnNetwork/MCPTTGroupInfo/entry/uri-entry 标识用户在网时获准归属的 MCPTT 组。分别指 TS 24.483 [4] §5.2.48C4 与 §5.2.48B4 的 MCPTTGroupID。两份名单并列，获准条目不因此成为隐式条目，所列组也不证明这次订阅、获准加入、实际归属或实收媒体；名单没看到不等于实际没有。与指用户 ID 的 RemoteGroupSelectionURIList 和同组端点 URI 分开。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "uri-entry semantics for implicitly affiliated group and authorized on-network affiliation; raw MO pointers §5.2.48C4/§5.2.48B4; remote-user ID and server address only as contrast"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "OnNetwork items 10(b/d)"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "OnNetworkType and common EntryType uri-entry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-lists-display-name-versus-group-id",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "分开 MCPTT 用户档 .7 数据语义的主语与 .3 的局部 Schema；按字段和名单归属定位，不凭显示字符串确定组 ID。"
+      ],
+      "conclusion": "MCPTT 用户配置档在网名单的 entry/uri-entry 是组 ID，§8.3.2.3 的 EntryType 声明必需 xs:anyURI。entry/display-name 为可选人读名称，类型 DisplayNameElementType 扩展 xs:string，不能替代 ID 或服务器地址。§8.3.2.7 在网 MCPTTGroupInfo 名称句指 TS 24.483 [4] §5.2.48B5 DisplayName；隐式名单名称句以 ImplicitAffiliations 名单为主语，原印 name of of，指 §5.2.48C5 DisplayName。两条 ID 句另指 B4/C4 并点名 entry。不把名称句的字面层级写成另一个可用的名单直子，名称相同不等于同组或当前映射。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "display-name readable-string heading and both separate data-semantics rows; ImplicitAffiliations printed subject and doubled of; exact B5/C5 pointers"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "generic entry has uri-entry, optional display-name"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "required xs:anyURI and optional local display-name; DisplayNameElementType xs:string simple-content extension"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-lists-outline-versus-schema-entry-cardinality",
+      "clause": "8.3.2.3",
+      "conditions": [
+        "分开 .1 提纲和 .3 Schema，确认所读的是父模式块、名单还是名单里的 entry；不以是否实际接受作规范查询前提。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.1 在网 OnNetwork、离网 OffNetwork 各零或一块。在网出现时提纲列一个 MCPTTGroupInfo，含零个或多个 entry；可另有一个 ImplicitAffiliations，名单出现时含一个或多个 entry。离网出现时的 MCPTTGroupInfo 另为一个名单、一个或多个条目。§8.3.2.3 三名单共用 ListEntryType 的 0..unbounded choice；模式类型各自还有与名单内部独立的 0..unbounded choice。EntryType 各自必须有 uri-entry，display-name 可选；.1 通用条目写 index 必需，.3 IndexType 是 xs:token、未写 use=required。局部形状不改写提纲，不判整档接受、重复或默认；模式块缺失、所明知的空名单与截断证据有别，不从中断定实际没有归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "mode items 9(b), 10(b/d), and generic entry outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "independent mode choices, shared list choice and EntryType/IndexType declarations"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.6"
+          ],
+          "items": [
+            "generic Schema conformity separate from named priority constraints"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-lists-off-network-name-join-and-group-id",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "只将离网组条目作为在网名单的对照；分别读名称句和联系端点的组 ID 关联，不套在网的角色或过程。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 的 OffNetwork/MCPTTGroupInfo/entry/display-name 表示用户离网时获准加入的离网组名称，指 TS 24.483 [4] §5.2.53A DisplayName。组 ID 是 OffNetwork/MCPTTGroupInfo/entry/uri-entry，在 GroupServerInfo 三个端点的关联句中被明确提及；服务器联系 URI 另在同条目扩展里。不要用获准加入的名称句造一条平行的离网 uri-entry 授权句，不将名称当 ID，不套在网 ImplicitAffiliations、affiliate 或实际入组/送达。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "OffNetwork named display-name for authorized-to-join group and §5.2.53A pointer; separate three association clauses for group-ID uri-entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "OffNetwork outline item 9(b)"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "OffNetworkType ListEntryType and common EntryType"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-lists-sample-overlap-not-subset-or-n2",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "分别核 MCPTT 用户档在网名单、组标识和示例取值；实际诊断要另有同一请求及完整响应的证据。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 分别描述在网隐式归属组和获准归属组。附录 A 表 A.2.1-1、A.2.2-14 都在 MCPTTGroupInfo 列 A–D、ImplicitAffiliations 列 A/B，另明填 N2=3。两例有重叠，不是必须子集或等同、合并去重或怎样计入 N2 的规则，也不能推出实际归属、批准、超限、同步或拒绝。§8.3.2.6 的通用 Schema 要求仍在；在网和离网两个 MCPTTGroupInfo 具名 409 条件只说条目 RelativePresentationPriority 数值越界，不是名单、ID、名称的专用 409。确定缺项和片段未见都不能代替实际证据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "distinct two on-network list meanings and separate N2 count sentence comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.6"
+          ],
+          "items": [
+            "generic Schema and exact on/off named priority constraints separate"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "A.2.1"
+          ],
+          "items": [
+            "informative example overlap and explicit N2, not a list rule"
+          ],
+          "tables": [
+            "A.2.1-1"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "A.2.2"
+          ],
+          "items": [
+            "informative example overlap and explicit N2, not a list rule"
+          ],
+          "tables": [
+            "A.2.2-14"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "不由字段、名单相交、示例或缺项推实际归属、发送、接受、子集、合并、计数或排序；TS 24.483 [4] 只定位。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-count-limits",
+    "r20-identity-mcptt-user-profile-group-server-info",
+    "r20-identity-mcptt-user-profile-priorities",
+    "r20-identity-mcptt-user-profile-xcap-validation",
+    "r20-identity-mcptt-user-profile-private-call-any-peer",
+    "r20-identity-mcptt-user-profile-private-call-kms-uri",
+    "r20-calls-group-multi-talker-control",
+    "r20-identity-mcptt-on-network-service-authorization-forwarding-caps"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
