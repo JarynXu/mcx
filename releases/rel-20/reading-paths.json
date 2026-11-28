@@ -2593,6 +2593,36 @@
       "question": "MCVideo、MCData 同用户两份档重复预选，409 建议的 phrase 用哪一份档名？",
       "start": "topics/identity/mcvideo-mcdata-user-profile-xcap-validation.md",
       "boundary": "TS 24.484 V20.1.0 MCVideo §9.3.2.6、MCData §10.3.2.6 中，同一业务同一用户 XDM 目录已有一份带标记档，所讨论的另一份档也带标记，这个跨档冲突要求 XDMS 返回 HTTP 409 Conflict 并含 XCAP constraint-failure。如果有 phrase，建议 Pre-selected User Profile Indication already exists in: 加已有带标记档的档名内容，不用新档或索引。诊断原印 <Profile-Name>，结构、Schema、用途写 <ProfileName>；不由此添加字段、默认或回显策略。一份已有标记、另一份不带标、不同目录或同一档重复观察，不证明这一跨档重复、已经写入、实际拒绝、切换或并发结果。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-group-leaf-shape",
+      "question": "MCVideo、MCData 的用户档中，组 RelativePresentationPriority 在哪里？在网与离网都可省吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-presentation-priority.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo 用 OnNetwork 或 OffNetwork 下的 MCVideoGroupInfo/RelativePresentationPriority，MCData 用对应模式下的 MCDataGroupInfo/RelativePresentationPriority。它是组的直接子元素，与组 ID 和 GMS、IdMS、KMS 地址同级，不在 entry 或 anyExt 内。各 §.1 两种模式各列 0 或 1 块，出现时列一或多组；在网可含该字段，离网的子项 iv) 原列 one。各 §.3 两模式的 choice 都是 0..unbounded，都能引用同一个本业务组类型；具名字段在该组类型内 minOccurs=0，不声明 default 或 fixed。组字段局部可选不改写离网 one，不给缺项赋值，也不判完整档接纳。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-local-schema-value-range",
+      "question": "MCVideo 和 MCData 用户档的组 RelativePresentationPriority 填 256，Schema 局部类型都拒绝吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-presentation-priority.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo §9.3.2.3 用 mcvideoup:PriorityType，限制 xs:nonNegativeInteger 且 minInclusive=0、maxInclusive=255。MCData §10.3.2.3 对同名组字段直接声明 xs:nonNegativeInteger，不另列局部上界。整数 256 不满足 Video 的局部类型；它满足 Data 的局部数值类型，但不满足 §10.3.2.6 的 0～255。两业务的 0 和 255 均在该区间内，负数不满足非负整数类型。没有据此证明整档接纳、默认值或实际 XDMS 响应。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-xdms-out-of-range",
+      "question": "MCVideo 或 MCData 用户档组呈现优先级超范围时，哪一条规定 409 与 phrase？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-presentation-priority.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo §9.3.2.6 规定 MCVideoGroupInfo/RelativePresentationPriority 值须在 0～255，MCData §10.3.2.6 对 MCDataGroupInfo/RelativePresentationPriority 另列相同范围。各原句均未按在网、离网分条；整档符合各自 Schema 的要求仍在。组字段值超范围时，XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure；若含 phrase，建议 Priority value out of range。已知缺项、坏格式、片段未见该值、只有 409 或建议词，不足以确认超范围分支；两业务不沿用 MCPTT 的模式及用户字段分条。该段不给多个问题的检查顺序，也不据此断定实际拒绝或返回。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-same-mode-presentation",
+      "question": "MCVideo、MCData 用户档的组 RelativePresentationPriority 比的是哪些组和哪些用户？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-presentation-priority.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo §9.3.2.7、MCData §10.3.2.7 都写 0～255 的整数。在网组相对于其他在网组和在网用户，离网组相对于其他离网组和离网用户。TS 24.483 的 RelativePresentationPriority 指向仅定位：MCVideo 在网 §13.2.51、离网 §13.2.101；MCData 在网 §10.2.55、离网 §10.2.111。不从这些句子推出跨模式、跨业务排序、用户另有同名字段、数值方向、排序规则或实际呈现／抢占。"
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-group-call-priority-comparison",
+      "question": "MCVideo、MCData 用户档的组呼 Priority 与组 RelativePresentationPriority 能共用 409 或语义吗？",
+      "start": "topics/identity/mcvideo-mcdata-user-profile-group-presentation-priority.md",
+      "boundary": "TS 24.484 V20.1.0 MCVideo §9.3.2.3 的 Common/MCVideo-group-call/Priority 也用 mcvideoup:PriorityType；MCData §10.3.2.3 全局声明的 MCData-group-call 所用类型中，Priority 为 xs:unsignedShort。两处的组呼 Priority 都是另一个字段；§.6 的这条具名 409 及 §.7 相对呈现说的是各自组的 RelativePresentationPriority，不因同名片段或 Video 共用类型移用。不移植 MCPTT 用户呼叫字段的用途、Resource-Priority 填头、实际话权或抢占。"
     }
   ]
 }

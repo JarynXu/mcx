@@ -1,0 +1,239 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-group-presentation-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 或 MCData 用户档同模式组的 RelativePresentationPriority；组呼 Priority 仅用于结构对照。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-group-leaf-shape",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "只查同业务同模式用户档内的组；区分 §.1 结构提纲、§.3 模式类型的 choice 和组字段自身的局部出现次数。"
+      ],
+      "conclusion": "MCVideo 用 OnNetwork 或 OffNetwork 下的 MCVideoGroupInfo/RelativePresentationPriority，MCData 用对应模式下的 MCDataGroupInfo/RelativePresentationPriority。它是组的直接子元素，与组 ID 和 GMS、IdMS、KMS 地址同级，不在 entry 或 anyExt 内。各 §.1 两种模式各列 0 或 1 块，出现时列一或多组；在网可含该字段，离网的子项 iv) 原列 one。各 §.3 两模式的 choice 都是 0..unbounded，都能引用同一个本业务组类型；具名字段在该组类型内 minOccurs=0，不声明 default 或 fixed。组字段局部可选不改写离网 one，不给缺项赋值，也不判完整档接纳。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "MCVideo: on/off group entry outline and one versus may at item 9(b)(iv) and 10(b)(iv)"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "MCData: on/off group entry outline and one versus may at item 9(b)(iv) and 10(b)(iv)"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo: mode-local choices with the same local group type; named direct group child with minOccurs=0"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MCData: mode-local choices with the same local group type; named direct group child with minOccurs=0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-local-schema-value-range",
+      "clause": "10.3.2.3",
+      "conditions": [
+        "比较两份 Schema 对具名组子元素的局部声明和同业务 §.6 组字段的范围，不以局部数值条件代替整档校验。"
+      ],
+      "conclusion": "MCVideo §9.3.2.3 用 mcvideoup:PriorityType，限制 xs:nonNegativeInteger 且 minInclusive=0、maxInclusive=255。MCData §10.3.2.3 对同名组字段直接声明 xs:nonNegativeInteger，不另列局部上界。整数 256 不满足 Video 的局部类型；它满足 Data 的局部数值类型，但不满足 §10.3.2.6 的 0～255。两业务的 0 和 255 均在该区间内，负数不满足非负整数类型。没有据此证明整档接纳、默认值或实际 XDMS 响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo: Video restricted xs:nonNegativeInteger versus Data direct xs:nonNegativeInteger without the local 255 facet"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MCData: Video restricted xs:nonNegativeInteger versus Data direct xs:nonNegativeInteger without the local 255 facet"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: separate group value constraint 0 through 255"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: separate group value constraint 0 through 255"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-xdms-out-of-range",
+      "clause": "9.3.2.6",
+      "conditions": [
+        "核对所属业务的校验对象确是组的 RelativePresentationPriority 和可确认数值；把给定范围的条件及规范响应与证据不足的实况判定分开。"
+      ],
+      "conclusion": "MCVideo §9.3.2.6 规定 MCVideoGroupInfo/RelativePresentationPriority 值须在 0～255，MCData §10.3.2.6 对 MCDataGroupInfo/RelativePresentationPriority 另列相同范围。各原句均未按在网、离网分条；整档符合各自 Schema 的要求仍在。组字段值超范围时，XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure；若含 phrase，建议 Priority value out of range。已知缺项、坏格式、片段未见该值、只有 409 或建议词，不足以确认超范围分支；两业务不沿用 MCPTT 的模式及用户字段分条。该段不给多个问题的检查顺序，也不据此断定实际拒绝或返回。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: generic schema plus one group range clause per business, mandatory XDMS response, conditional phrase and separate other conditions"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: generic schema plus one group range clause per business, mandatory XDMS response, conditional phrase and separate other conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-same-mode-presentation",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "按对应业务和组所在模式读自己的 §.7，分别核对在网和离网原句及其中自带的指向。"
+      ],
+      "conclusion": "MCVideo §9.3.2.7、MCData §10.3.2.7 都写 0～255 的整数。在网组相对于其他在网组和在网用户，离网组相对于其他离网组和离网用户。TS 24.483 的 RelativePresentationPriority 指向仅定位：MCVideo 在网 §13.2.51、离网 §13.2.101；MCData 在网 §10.2.55、离网 §10.2.111。不从这些句子推出跨模式、跨业务排序、用户另有同名字段、数值方向、排序规则或实际呈现／抢占。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo: on/off local group presentation relative to other same-mode groups and users; four TS 24.483 pins only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData: on/off local group presentation relative to other same-mode groups and users; four TS 24.483 pins only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-presentation-priority-group-call-priority-comparison",
+      "clause": "9.3.2.3",
+      "conditions": [
+        "只对照同版的组呼类型声明。组呼的另一字段不继承本主题组呈现字段的 409、用途或实际行为。"
+      ],
+      "conclusion": "MCVideo §9.3.2.3 的 Common/MCVideo-group-call/Priority 也用 mcvideoup:PriorityType；MCData §10.3.2.3 全局声明的 MCData-group-call 所用类型中，Priority 为 xs:unsignedShort。两处的组呼 Priority 都是另一个字段；§.6 的这条具名 409 及 §.7 相对呈现说的是各自组的 RelativePresentationPriority，不因同名片段或 Video 共用类型移用。不移植 MCPTT 用户呼叫字段的用途、Resource-Priority 填头、实际话权或抢占。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo: distinct group-call Priority declarations; local type comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MCData: distinct group-call Priority declarations; local type comparison only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "MCVideo: named RelativePresentationPriority group error only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "MCData: named RelativePresentationPriority group error only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo: relative presentation group semantics only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData: relative presentation group semantics only"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "不核对外引规范正文，不给完整 XML 接纳、缺项值、排序、话权、报头或实际 XDMS／终端行为结论。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-priorities",
+    "r20-identity-mcvideo-mcdata-user-profile-group-server-info",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation",
+    "r20-identity-mcvideo-mcdata-resource-priority-config"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
