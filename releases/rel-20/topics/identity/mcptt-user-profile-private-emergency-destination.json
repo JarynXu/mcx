@@ -1,0 +1,213 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-private-emergency-destination",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCPTT 用户配置档中紧急私呼与在网私紧急告警的目的配置。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-private-emergency-destination-emergency-private-call-local-user",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "确认是 MCPTT 紧急私呼 Common/PrivateCall/EmergencyCall/MCPTTPrivateRecipient 的 entry-info；静态查规则不要求已有呼叫。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 对 Common/PrivateCall/EmergencyCall/MCPTTPrivateRecipient/entry 的 entry-info 指向 TS 24.483 [4] §5.2.29F Usage。a) LocallyDetermined 取该 MCPTT 用户所选 MCPTT 用户的 MCPTT ID，不是当前选组、显示名或 ProSe ID。父句和 a) 都没另写在网或离网条件，不据省写证明某模式已适用。这里没写 LocallyDetermined 且没有当前选中用户时取 URI；不能把在网私紧急告警 b)(ii)、组条目或未取得选中用户的记录套入。用意不证明实际选了哪个人、授权、已发或实收。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "Emergency private call Usage pointer and a) selected MCPTT user ID; both configured mode clauses and private alert only for comparison"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "PrivateCall emergency recipient outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "two sibling leaves in the selected MCPTTPrivateRecipient type"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-emergency-destination-emergency-private-call-configured-mode",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "确认同一紧急私呼配置项的 entry-info 是 UsePreConfigured。判某次来源要知道实际运行模式，不以某个字段存在替代模式。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 的紧急私呼条目对应 TS 24.483 [4] §5.2.29F Usage（仅指向）。UsePreConfigured 的 b) 明写在网紧急私呼，取 MCPTTPrivateRecipient/entry/uri-entry；c) 明写离网紧急私呼，取同一 MCPTTPrivateRecipient/ProSeUserID-entry/User-Info-ID，指收件人而非本机 UE。entry 与 ProSeUserID-entry 是兄弟；属性仍在 entry 上，不随取值移到 ProSe 条目。未知模式、缺值、读不到值或没有选中用户都不自动改变 selector 或模式，不据短语认定目的值已取得、已用或接纳。User-Info-ID 本身的值校验另有条文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "UsePreConfigured b) on-network entry URI, c) off-network recipient ProSe user ID; adjacent printed ProSe roles only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "MCPTTPrivateRecipientEntryType and ProSeUserEntryType, separate fields"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.6"
+          ],
+          "items": [
+            "User-Info-ID value diagnostic comparison only; not an entry-info diagnostic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-emergency-destination-on-network-private-emergency-alert-destination",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "确认是同次在网 PrivateEmergencyAlert 的 entry-info。判断 LocallyDetermined 的 URI 回退要知道没有当前选中的用户；缺日志、读不到 ID 或失败不能代替。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 的 PrivateEmergencyAlert/entry 句整体明写在网私紧急告警，对应 TS 24.483 [4] §5.2.48J6 Usage。a) LocallyDetermined 指所选 MCPTT 用户的 MCPTT ID；b) 指同条目 uri-entry，i) UsePreConfigured 不以有没有当前选用户为条件，或 ii) LocallyDetermined 且没有当前选中的 MCPTT 用户。a) 末尾保留 and，b) 内是 or，不意味着属性同时两值或同时使用两地址。未知选用户、记录不全、取不到用户 ID 或失败不等于已知无当前选中用户；满足 b) 但没读到 URI 值也不能声称已有实际目的。不要搬给紧急私呼、组告警或离网，也不证明已发或实收。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "PrivateEmergencyAlert on-network paragraph: a) selected user and b) configured URI or locally determined with no currently selected user, exact Usage pointer only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "Direct EntryType within the named PrivateEmergencyAlert type selection"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-emergency-destination-private-alert-uri-and-display-name-printed-paths",
+      "clause": "8.3.2.3",
+      "conditions": [
+        "分别看 MCPTT 用户档私紧急告警 .7 的 URI、显示名、属性语义句和 .1/.3 结构；不从相似名称或类型造路径。"
+      ],
+      "conclusion": "MCPTT 用户配置档 §8.3.2.7 的 uri-entry 与 display-name 两句从内向外列 entry、EmergencyAlert、PrivateEmergencyAlert，按路径写即 PrivateEmergencyAlert/EmergencyAlert/entry；两句分别指在网私紧急告警的收件人 MCPTT 用户和该用户的名称，指 TS 24.483 [4] §5.2.48J4 ID 与 §5.2.48J5 DisplayName。显示名不等于目的 ID。entry-info 的 Usage 句只印 PrivateEmergencyAlert/entry。§8.3.2.1 的 OnNetwork（零或一个）提纲列一个直子 PrivateEmergencyAlert，含 entry，与 anyExt 并列；§8.3.2.3 的 OnNetworkType 是 0..unbounded choice，具名 PrivateEmergencyAlert 使用 EmergencyAlertType，其序列直接声明 entry。保留原印差异；EmergencyAlertType 不是 XML 的额外父元素，不由这两个 .7 语义句另定可用路径、重复接纳或实际选择。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "OnNetworkType choice, named PrivateEmergencyAlert, and EmergencyAlertType direct entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "Optional OnNetwork, one named private alert child with entry; peer anyExt"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "Separate printed private-alert URI recipient/name chains with added EmergencyAlert and distinct direct Usage chain; J4/J5/J6 pointers only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-emergency-destination-shared-entry-type-and-selector-enumeration",
+      "clause": "8.3.2.3",
+      "conditions": [
+        "区分 MCPTT 用户档 §8.3.2.1 提纲、§8.3.2.3 局部 Schema、§8.3.2.7 业务用途和整档接纳。无需实际呼叫或告警确认局部声明。"
+      ],
+      "conclusion": "MCPTT 用户配置档紧急私呼提纲的 EmergencyCall 为零或一个；.3 的 MCPTTPrivateCallType 把 EmergencyCall 声明为可选；其类型的 choice 可选私呼收件人、组发起或扩展。在实际选择 MCPTTPrivateRecipient 时，MCPTTPrivateRecipientEntryType 序列有两个必需的兄弟 entry 和 ProSeUserID-entry，不强加给其他选项。两类私业务的实际 EntryType 都须有 xs:anyURI uri-entry，display-name 可选。选中本地用户或离网 ProSe ID 不免 URI 的局部结构。entry-info 提纲可选，Schema 属性未写 use/default/fixed；.7 称 string，.3 EntryInfoTypeList 基于 xs:normalizedString，列 UseCurrentlySelectedGroup、DedicatedGroup、UsePreConfigured、LocallyDetermined。这两个私业务只说明后两个，不把组值移入，也不从缺属性推默认或回退。§8.3.2.6 保留通用 Schema，未列此属性具名 409；不由局部类型或值判断整档通过、实际行为或结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "Shared named EntryType, required URI and optional display-name, no selector default, normalized-string four enum values, selected private recipient sequence"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "Private Call outline and general entry children and optional entry-info"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "Private call and on-network private alert uses only two of four values; group references comparison"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.6"
+          ],
+          "items": [
+            "Generic XML Schema requirement; no dedicated entry-info diagnosis"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "两类私业务和已有组业务分开；选择条件、字段结构、整档接纳、实际使用和送达不互推。TS 24.483 的条号只作引用定位。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-group-destination",
+    "r20-identity-mcptt-user-profile-prose-discovery-and-user-ids",
+    "r20-calls-emergency-private-call-state",
+    "r20-identity-mcptt-user-profile-private-call-any-peer",
+    "r20-identity-mcptt-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
