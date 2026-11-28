@@ -2359,6 +2359,36 @@
       "question": "MCPTT 用户档 DiscoveryGroupID 和 User-Info-ID 各是多少十六进制八位组？值不符时哪条 409 和 phrase？",
       "start": "topics/identity/mcptt-user-profile-prose-discovery-and-user-ids.md",
       "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档 §8.3.2.6 各有具名值条件：DiscoveryGroupID 须为十六进制表示的 3 个八位组，User-Info-ID 须为十六进制表示的 6 个八位组。任何一条的已确认值不符本行长度或格式，XDMS 须返回 HTTP 409 Conflict 并含 XCAP constraint-failure；phrase 不必带，若带分别建议 Invalid Discovery Group ID 或 Invalid User Info ID。已知的 3 八位组十六进制值满足前者的这项条件，不满足后者的长度；计数单位不是字符。缺项、未知、错拼和别的同级字段不自动进这两条；不从一个值或错误文字推整档通过、具体失败、处理顺序或已收到响应。处理细节不借 RFC 4825 [14] 目标正文。"
+    },
+    {
+      "id": "mcptt-user-profile-group-destination-emergency-group-call",
+      "question": "MCPTT 用户档紧急组呼的 entry-info 何时取当前选组，何时取条目 URI？",
+      "start": "topics/identity/mcptt-user-profile-group-destination.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档 §8.3.2.7 的 Common/MCPTT-group-call/EmergencyCall/MCPTTGroupInitiation/entry 对应 TS 24.483 [4] §5.2.34D Usage（仅指向）。紧急组呼的条目在 MCPTTGroupInitiation 内，不是 PrivateCall/EmergencyCall 下的 MCPTTPrivateRecipient。 a) UseCurrentlySelectedGroup 指当前选中的 MCPTT 组，该小项没另写在网限定。b) 对在网紧急组呼，DedicatedGroup 直接取同一 entry 的 uri-entry，不依赖有无当前选组；或 UseCurrentlySelectedGroup 且用户没有当前选组，才取该 uri-entry。未观察到选组不等于已知无当前选组。只见 URI，或 entry-info 缺失或未知，不能据此判定进入 b)，不由 a) 的省写推离网 URI 后备；不据配置断言已选择、已发或实收。"
+    },
+    {
+      "id": "mcptt-user-profile-group-destination-imminent-peril-group-call",
+      "question": "MCPTT 用户档紧迫险情组呼的 entry-info 何时取当前选组，何时取条目 URI？",
+      "start": "topics/identity/mcptt-user-profile-group-destination.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档 §8.3.2.7 的 Common/MCPTT-group-call/ImminentPerilCall/MCPTTGroupInitiation/entry 对应 TS 24.483 [4] §5.2.39D Usage（仅指向）。沿 ImminentPerilCall 的 MCPTTGroupInitiation 查条目，不借 EmergencyCall 或告警条目的 Usage。 a) UseCurrentlySelectedGroup 指当前选中的 MCPTT 组，该小项没另写在网限定。b) 对在网紧迫险情组呼，DedicatedGroup 直接取同一 entry 的 uri-entry，不依赖有无当前选组；或 UseCurrentlySelectedGroup 且用户没有当前选组，才取该 uri-entry。未观察到选组不等于已知无当前选组。只见 URI，或 entry-info 缺失或未知，不能据此判定进入 b)，不由 a) 的省写推离网 URI 后备；不据配置断言已选择、已发或实收。"
+    },
+    {
+      "id": "mcptt-user-profile-group-destination-group-emergency-alert",
+      "question": "MCPTT 用户档组紧急告警的 entry-info 何时取当前选组，何时取条目 URI？",
+      "start": "topics/identity/mcptt-user-profile-group-destination.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档 §8.3.2.7 的 Common/MCPTT-group-call/EmergencyAlert/entry 对应 TS 24.483 [4] §5.2.43E Usage（仅指向）。这条直接在 EmergencyAlert 的 entry，不经 MCPTTGroupInitiation，不是 PrivateEmergencyAlert。 a) UseCurrentlySelectedGroup 指当前选中的 MCPTT 组，该小项没另写在网限定。b) 对在网组紧急告警，DedicatedGroup 直接取同一 entry 的 uri-entry，不依赖有无当前选组；或 UseCurrentlySelectedGroup 且用户没有当前选组，才取该 uri-entry。未观察到选组不等于已知无当前选组。只见 URI，或 entry-info 缺失或未知，不能据此判定进入 b)，不由 a) 的省写推离网 URI 后备；不据配置断言已选择、已发或实收。"
+    },
+    {
+      "id": "mcptt-user-profile-group-destination-selection-evidence-and-mode",
+      "question": "MCPTT 用户档组业务只见 URI 或日志没选组，能认为在网回退吗？缺 entry-info 或离网呢？",
+      "start": "topics/identity/mcptt-user-profile-group-destination.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档三种组条文的 a) 用 UseCurrentlySelectedGroup 指当前选中组，没另写在网限制；b) 的 uri-entry 分支明写在网，条件是 DedicatedGroup，或 UseCurrentlySelectedGroup 且没有当前选组。在网 DedicatedGroup 分支不以当前选组有无为条件。只见 URI、片段没显示组、entry-info 缺失或未知不等于进入 b)；字段缺项无声明默认，未知选组不是确认无选组。不能用 a) 没写模式来证明离网的 URI 回退，也不从私呼或私告警搬 LocallyDetermined/UsePreConfigured 的主体或后备。条文说明目的来源，不证明本次状态、发送、接纳或送达。"
+    },
+    {
+      "id": "mcptt-user-profile-group-destination-outline-schema-and-enumeration",
+      "question": "MCPTT 用户档这三类组条目在提纲和 Schema 怎么放？entry-info 四值都有组用途吗？",
+      "start": "topics/identity/mcptt-user-profile-group-destination.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档 §8.3.2.1 在 Common/MCPTT-group-call 下各列零或一项 EmergencyCall、ImminentPerilCall、EmergencyAlert，前两者经 MCPTTGroupInitiation 到 entry，告警直接 entry。.3 的 MCPTTGroupCallType 是 0..unbounded choice；EmergencyCallType 序列内的 choice 另有 MCPTTPrivateRecipient 和扩展；ImminentPerilCallType 序列声明 MCPTTGroupInitiation，两者共用的 MCPTTGroupInitiationEntryType 为允许扩展的 choice，不能让 entry 在所有选项必有；EmergencyAlertType 序列直接声明 entry。在实际 EntryType 里 uri-entry 是必需 xs:anyURI，走当前组也不免它；entry-info 提纲可选，Schema 属性无 use/default/fixed。提纲要求 index，Schema 的 IndexType 为 xs:token 而未写 use=required。.7 称 entry-info 是 string；.3 的 EntryInfoTypeList 基于 xs:normalizedString，枚举 UseCurrentlySelectedGroup、DedicatedGroup、UsePreConfigured、LocallyDetermined，三个组语义只写前两个，另两个或缺项不推取值规则。.6 通用 Schema 仍适用，未列此属性的具名 409；不从局部声明判整档或重复项接纳。"
     }
   ]
 }
