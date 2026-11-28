@@ -2419,6 +2419,36 @@
       "question": "MCPTT 用户档这两类私业务的 entry-info 能省吗？四个枚举值都有私用语义，或者选本地就不用 URI 吗？",
       "start": "topics/identity/mcptt-user-profile-private-emergency-destination.md",
       "boundary": "TS 24.484 V20.1.0 MCPTT 用户配置档紧急私呼提纲的 EmergencyCall 为零或一个；.3 的 MCPTTPrivateCallType 把 EmergencyCall 声明为可选；其类型的 choice 可选私呼收件人、组发起或扩展。在实际选择 MCPTTPrivateRecipient 时，MCPTTPrivateRecipientEntryType 序列有两个必需的兄弟 entry 和 ProSeUserID-entry，不强加给其他选项。两类私业务的实际 EntryType 都须有 xs:anyURI uri-entry，display-name 可选。选中本地用户或离网 ProSe ID 不免 URI 的局部结构。entry-info 提纲可选，Schema 属性未写 use/default/fixed；.7 称 string，.3 EntryInfoTypeList 基于 xs:normalizedString，列 UseCurrentlySelectedGroup、DedicatedGroup、UsePreConfigured、LocallyDetermined。这两个私业务只说明后两个，不把组值移入，也不从缺属性推默认或回退。§8.3.2.6 保留通用 Schema，未列此属性具名 409；不由局部类型或值判断整档通过、实际行为或结果。"
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-rules-changes-trigger-evaluation",
+      "question": "MCPTT 在网用户档的自动归属或取消归属，要位置和别名都变化才启动评估吗？",
+      "start": "topics/identity/mcptt-user-profile-affiliation-rules.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 在网用户配置档 §8.3.2.7 的 OnNetwork/MCPTTGroupInfo/entry/anyExt 下，RulesForAffiliation 和 RulesForDeaffiliation 各自以地理区域变化或功能别名激活状态变化触发客户端评估；一项变化就够开始评估，别名文字列激活或停用。不要求两个变化同时发生，不把评估等同于已满足规则、已触发或已归属。分别指 TS 24.483 [4] §5.2.48B4A 和 §5.2.48B4B，只有引用定位。"
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-rules-same-rule-two-categories",
+      "question": "MCPTT 在网同组的不同规则各满足一个类别，能拼成自动归属或取消归属吗？",
+      "start": "topics/identity/mcptt-user-profile-affiliation-rules.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 在网用户档 §8.3.2.7：当同一条规则中至少一个位置条件满足且至少一个功能别名条件满足，客户端按相应 RulesForAffiliation 触发组归属，或按 RulesForDeaffiliation 触发组取消归属。不能跨规则凑合，也不是要求类别内每项都满足。位置或别名的变化属于启动评估条件，不是天然已满足另一类别。本句不规定其他触发途径。未见某条件、列表不存在或空、状态未知，不能为本句补一个恒真或恒假规则。不凭此判两动作同时满足时的优先、实际执行、授权、完成或通话参与。"
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-rules-affiliation-vs-deaffiliation-shape",
+      "question": "MCPTT 在网归属和取消归属规则的两个列表，是同样的必填和出现次数吗？",
+      "start": "topics/identity/mcptt-user-profile-affiliation-rules.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 在网用户档 §8.3.2.1 的 entry/anyExt 列两类规则。归属提纲列一个 ListOfLocationCriteria，取消归属提纲列零或一个；位置名单均列进入与退出项分别一或多个；两个 ListOfActiveFunctionalAliasCriteria 都列零或一个、出现则含一或多个 entry。§8.3.2.7 两边均称位置列表可选，说明别名列表有一或多个 entry。§8.3.2.3 两个全局声明共用 RulesForAffiliationManagementType 的 0..unbounded choice，内列位置、别名和扩展；GeographicalAreaChangeType 的进入和退出各 0..unbounded，ListEntryType 的 choice 也 0..unbounded。不从局部次数决定完整档或空名单接纳，也不从字段可选改变同一规则需两类条件的原句。§8.3.2.6 通用 Schema 仍适用，未列此三项具名 409。"
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-rules-manual-deaffiliation-conditional",
+      "question": "MCPTT 在网哪种情况下不许手动取消组归属？只见 true，或取消归属规则已满足，够吗？",
+      "start": "topics/identity/mcptt-user-profile-affiliation-rules.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 在网用户档 §8.3.2.7：该组 manual-deaffiliation-not-allowed-if-affiliation-rules-are-met 为 true 且归属规则满足，才由此条说用户不允许手动取消该组归属。只见 true、只有取消归属规则满足、状态未知、false 或缺项，不能由本条推实际拒绝、允许或默认；不会替代自动取消规则。该句外到内印 OnNetwork/anyExt/MCPTTGroupInfo/anyExt，无 entry，.1 从可选 entry/anyExt 列标志，两个自动规则的 .7 父链也不同；原印不补成第二条可用路径。.3 全局 xs:boolean 无 default/fixed，TS 24.483 [4] §5.2.48B6 只作指向。"
+    },
+    {
+      "id": "mcptt-user-profile-affiliation-rules-criteria-and-evidence-boundaries",
+      "question": "MCPTT 在网只知道位置或别名 ID，能判已开启归属规则或已完成归属吗？",
+      "start": "topics/identity/mcptt-user-profile-affiliation-rules.md",
+      "boundary": "TS 24.484 V20.1.0 MCPTT 在网用户档 §8.3.2.7 中，归属规则的 EnterSpecificArea 和 ExitSpecificArea 各指进入或退出指定区域时触发评估，位置不只是坐标或所在区域。进入项列多边形、椭圆弧（TS 23.032 [31] §5.2/§5.7 指针）及可选的 Speed、Heading 扩展，最小和最大字段原写 unsignedShort；退出项指相同子项。取消归属段只写自己的位置名单为可选，不补一套未写的几何、速度或航向算法。两类规则的别名名单均列所指功能别名的激活或停用触发评估，ID 存在不等于状态变化或条件满足。不由一条位置、别名或配置证明实际完成、手动许可或参加组呼。"
     }
   ]
 }
