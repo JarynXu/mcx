@@ -1,0 +1,120 @@
+{
+  "topic_id": "r19-calls-ongoing-group-controller-invite",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼。",
+    "组成组已有正在进行的预安排组呼，收到控制 MCPTT 功能发给组非控制功能的专用 SIP INVITE。后续只对实际到达的分支和事件适用。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "ongoing-constituent-controller-invite",
+      "clause": "10.1.1.5.2.3 opening and NOTE 1; 10.1.1.5.2.1 (entry); 10.1.1.5.5 NOTE 1 (sender comparison)",
+      "conditions": [
+        "区分由控制功能发往组成组的专用 INVITE 和参与功能发来的另一种专用 INVITE。"
+      ],
+      "conclusion": "控制功能发来的这一种在 Contact 带 isfocus。已有预安排组呼时，§10.1.1.5.2.1 允许原控制功能切到非控制模式；进入 §10.1.1.5.2.3 后执行本条检查。不能用 isfocus 代替组呼状态、判断任意 INVITE 的来源或证明已经切换。",
+      "printed_pages": [
+        310,
+        313,
+        315
+      ]
+    },
+    {
+      "id": "media-and-required-features",
+      "clause": "10.1.1.5.2.3 INVITE steps 1–2",
+      "conditions": [
+        "接收侧先检查 SDP offer，再按第 2 步检查 Accept-Contact。"
+      ],
+      "conclusion": "媒体参数不可接受或 offer 未提供 MCPTT 语音编解码器时须回 488。Accept-Contact 缺 g.3gpp.mcptt，或缺带 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref，须回 403 并停止后续步骤。",
+      "printed_pages": [
+        313
+      ]
+    },
+    {
+      "id": "emergency-state-warning-166",
+      "clause": "10.1.1.5.2.3 INVITE step 2A and NOTE 2",
+      "conditions": [
+        "组成组的 MCPTT 紧急组呼状态为 MEGC 2（emergency-call-requested）或 MEGC 3（emergency-call-granted）。"
+      ],
+      "conclusion": "须回 403，在 Warning 首部放对应 166 的警告文字，并停止后续步骤。NOTE 2 所说本地策略可能允许紧急组成组参加重组，不等于本条允许传递该紧急状态或跳过第 2A 步；紧急状态转移不受本文档支持。",
+      "printed_pages": [
+        313
+      ]
+    },
+    {
+      "id": "mutual-aid-warning-128",
+      "clause": "10.1.1.5.2.3 INVITE step 3",
+      "conditions": [
+        "伙伴 MCPTT 系统与 P-Asserted-Identity 标识的主 MCPTT 系统没有合并这通已有预安排组呼的互助关系。"
+      ],
+      "conclusion": "须回 403，在 Warning 首部放 128 isfocus already assigned 的警告文字，并停止后续步骤。告警文字不是一条独立的 isfocus 冲突检测规则，主系统的标识来自 P-Asserted-Identity。",
+      "printed_pages": [
+        313
+      ]
+    },
+    {
+      "id": "conditional-invite-cache-and-priority",
+      "clause": "10.1.1.5.2.3 INVITE steps 4–5",
+      "conditions": [
+        "通过前述检查后，区分 INVITE 内容缓存与 Resource-Priority 优先处理。"
+      ],
+      "conclusion": "第 4 步要求在其条件满足时缓存来话 INVITE 的内容：保留 if received in the Contact header field 和相应特征标签受支持两项限定；前者所指不明确，不自定应当缓存的 Contact 值。第 5 步须检查来话是否含 Resource-Priority；若有可按所引 TS 24.229 优先处理。",
+      "printed_pages": [
+        313
+      ]
+    },
+    {
+      "id": "prepare-response-initialize-then-send",
+      "clause": "10.1.1.5.2.3 INVITE steps 6–10 and NOTE 3",
+      "conditions": [
+        "准入检查通过，进入构造 200、初始化媒体切换和应答控制功能的路径。"
+      ],
+      "conclusion": "按 §6.3.4.2.2.2 先生成 200，按 §6.3.4.2.1 纳入针对来话 offer 的 SDP answer；指示媒体面初始化切换到非控制模式。NOTE 3 说明该次处理完成后才进入下一步；媒体面指示话权状态，floor-taken 时还指示当前发言者。若媒体面提供当前发言者信息则缓存该信息，随后向控制功能发送 200。生成不等于发送；发送不等于完成切换。",
+      "printed_pages": [
+        313,
+        314
+      ]
+    },
+    {
+      "id": "ack-speaker-info-and-finalize",
+      "clause": "10.1.1.5.2.3 on ACK steps 1–2",
+      "conditions": [
+        "已收到本流程 SIP ACK；检查是否缓存当前发言者信息。"
+      ],
+      "conclusion": "若有该缓存，按 §6.3.4.1.3 生成 INFO 并按所引 TS 24.229 向控制功能发送。随后须指示媒体面完成切换到非控制模式；第 2 步不以存在发言者缓存为条件。这里只到指示媒体面，不断言实际媒体结果。",
+      "printed_pages": [
+        314
+      ]
+    },
+    {
+      "id": "ack-existing-conference-subscriber",
+      "clause": "10.1.1.5.2.3 on ACK step 3",
+      "conditions": [
+        "已收到本流程 SIP ACK，预安排组会话中至少一位 MCPTT 客户端已订阅 conference 事件包。"
+      ],
+      "conclusion": "接收侧须按 §10.1.3.5.3 向控制功能订阅该事件包。门槛看会话中的现有订阅者，不是看是否缓存发言者或有多少人接听；该动作是向上游订阅，不是向组成员发送 NOTIFY。",
+      "printed_pages": [
+        314
+      ]
+    }
+  ],
+  "limitations": [
+    "本版第 4 步 Contact 条件的所指不清，不据此修正原文、指定额外标签或规定缓存格式。",
+    "媒体切换仅到 TS 24.379 中的两次指示与 NOTE 3 的中间完成时序；不展开 TS 24.380 媒体处理或用 200/ACK 证明实际语音已通。",
+    "不从警告文字反推独立冲突算法；不推断 SIP 传输、逐跳路由或客户端已加入。"
+  ],
+  "related": [
+    "temporary-group-session-initiation.md",
+    "../groups/noncontrolling-call-entry.md",
+    "prearranged-group-split.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
