@@ -15,4 +15,6 @@
 
 这里讨论的是把用户组成一次通信，不是[合并多通 ad hoc 组通信](ad-hoc-group-call-merge.md)。参与者如何回应也不能与[组紧急告警的通知和确认](ad-hoc-group-emergency-alert-notification.md)合读：那是另一对象的通知要求，不为这里规定确认或别名可用的条件。
 
+通知与确认是否要带别名，另见[组通信的通知和确认](ad-hoc-group-communication-notification.md)，和本页接收侧参与者的回应不是同一要求。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-communication-participant-identities.json)
