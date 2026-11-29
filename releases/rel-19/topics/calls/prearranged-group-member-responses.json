@@ -1,0 +1,83 @@
+{
+  "topic_id": "r19-calls-prearranged-group-member-responses",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼。",
+    "观察点是组的非控制功能，处理发给各受邀 MCPTT 客户端的成员 INVITE；此处不处理非控制功能如何回答控制功能发来的原 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "member-invite-offer",
+      "clause": "10.1.1.5.1 opening and invitation steps 1–3",
+      "conditions": [
+        "非控制功能按本程序邀请成员；就 offer 来源而言，已从控制功能收到含 SDP offer 的 INVITE。"
+      ],
+      "conclusion": "须按 §6.3.4.1.2 邀请终端，给每个成员 INVITE 放入以上游 offer 为依据的 SDP offer（§6.3.4.1.1），并按所引 TS 24.229 发往终接网络。",
+      "printed_pages": [
+        310
+      ]
+    },
+    {
+      "id": "cache-each-183-prack-on-100rel",
+      "clause": "10.1.1.5.1 183 paragraph, items 1–2",
+      "conditions": [
+        "收到对发给某个客户端的 INVITE 的 SIP 183；逐份判定。"
+      ],
+      "conclusion": "每份 183 都须缓存。若该份 183 含 100rel 选项标签，还须按所引 TS 24.229 向该客户端发 PRACK；缓存不依赖该标签。",
+      "printed_pages": [
+        310
+      ]
+    },
+    {
+      "id": "ack-cache-timer-on-each-200",
+      "clause": "10.1.1.5.1 200 paragraph, items 1–3",
+      "conditions": [
+        "收到对发给某个客户端的 INVITE 的 SIP 200 OK；逐份处理。"
+      ],
+      "conclusion": "须按所引 TS 24.229 向该客户端发 ACK、缓存这个 200，并按所引 RFC 4028 启动 SIP 会话定时器。",
+      "printed_pages": [
+        310
+      ]
+    },
+    {
+      "id": "notify-subscribers-on-each-200",
+      "clause": "10.1.1.5.1 200 paragraph, item 4",
+      "conditions": [
+        "收到成员 INVITE 的每个 200 时，若至少一名参与者已订阅 conference 事件包。"
+      ],
+      "conclusion": "须按 §10.1.3.5.2 向全部订阅该事件包的参与者发 NOTIFY；收件人按订阅关系确定，不按谁回了这次 200 确定。",
+      "printed_pages": [
+        310
+      ]
+    },
+    {
+      "id": "ack-and-remove-that-clients-provisional",
+      "clause": "10.1.1.5.1 3xx/4xx/5xx/6xx paragraph, items 1–2",
+      "conditions": [
+        "被邀请的客户端回 3xx、4xx、5xx 或 6xx。"
+      ],
+      "conclusion": "须按所引 TS 24.229 向该客户端发 ACK；若存有来自该客户端的临时响应，须移除。是否另存当前最终响应，要看上游专用 INVITE 的入口条件（见相关主题的 client-reject-cache-guard），不由清理动作决定。",
+      "printed_pages": [
+        310
+      ]
+    }
+  ],
+  "limitations": [
+    "§10.1.1.5.1 首段列 §10.1.1.5.2、§10.1.1.5.5；§10.1.1.5.3.2 另明确引用该程序。迟入通知本身不证明此刻收到控制侧 INVITE 或 SDP offer。",
+    "§10.1.1.5.1 最后一段第 3 项的专用上游 INVITE 缓存条件，由 ../groups/noncontrolling-call-entry.json 中的 client-reject-cache-guard 维护。上游原 INVITE 的应答时机另见相邻主题。",
+    "TS 24.229 和 RFC 4028 在本条中作为引用，不据此指定逐跳路由、定时器数值或实际送达。"
+  ],
+  "related": [
+    "../groups/noncontrolling-call-entry.md",
+    "prearranged-group-upstream-response.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
