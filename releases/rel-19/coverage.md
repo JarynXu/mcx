@@ -1241,6 +1241,16 @@
 
 所列入口的来源：3GPP TS24.379 V19.4.0。
 
+### MCPTT SIP 非紧急 5G MBSFSA 变化触发
+
+- **能回答：**查任意变化和指定进出分别放在哪一层、怎样增加指定项，以及区域值和 TriggerId 的写法。
+- **只到条件或接口：**只看非紧急 MCPTT SIP 的 5G MBSFSA 触发配置。
+- **尚未建立的结论：**不把额外配置项看成新的区域事件，不推设备接收限制、实际报告或 HTTP／紧急字段。
+
+入口：[MCPTT SIP 非紧急位置上报：5G MBSFSA 变化](topics/location/mcptt-sip-5g-mbsfsa-change.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT SIP 非紧急跟踪区和 PLMN 变化触发
 
 - **能回答：**查跟踪区、PLMN、5G 跟踪区三类任意变化与指定进出；区别直接容器、5G 扩展、身份内容与 TriggerId。

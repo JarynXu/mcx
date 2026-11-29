@@ -1,0 +1,81 @@
+{
+  "topic_id": "r19-location-mcptt-sip-5g-mbsfsa-change",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。只查非紧急 MCPTT SIP Configuration/TriggeringCriteria 的 NR5GMbsfsaAreaChange 与 F.3.3 Configuration 3(k)；不含紧急、HTTP 或其他位置字段。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sip-5g-mbsfsa-outer-extension-and-any-marker",
+      "clause": "F.3.2 TriggeringCriteriaType extension, tEmptyTypeAttribute, t5GMbsfsaAreaChangeType and anyExtType; F.3.3 Configuration 3(k) opening and (I)",
+      "printed_pages": [
+        749,
+        750,
+        752,
+        756,
+        759,
+        760
+      ],
+      "conditions": [
+        "核对非紧急规则的外层位置，或该容器的任意变化标记。"
+      ],
+      "conclusion": "NR5GMbsfsaAreaChange 是非紧急 TriggeringCriteria 的 anyExt 下可选扩展，用 t5GMbsfsaAreaChangeType。Any5GMbsfsaAreaChange 是该容器自己的 anyExt 下可选标记，对应全局 tEmptyTypeAttribute 声明，没有直接命名序列项；配置存在时任意 5G MBSFSA 变化是触发。第 3(k) 开头印 5G MBSFA，续页各项印 5G MBSFSA 或 5G MBSFSAs；不因此推不同元素或事件。"
+    },
+    {
+      "id": "normal-sip-5g-mbsfsa-direct-entry-and-exit",
+      "clause": "F.3.2 t5GMbsfsaAreaChangeType local sequence; F.3.3 Configuration 3(k)(II–III)",
+      "printed_pages": [
+        752,
+        760
+      ],
+      "conditions": [
+        "选择 NR5GMbsfsaAreaChange 的直接指定区域元素。"
+      ],
+      "conclusion": "EnterSpecific5GMbsfsaArea 和 ExitSpecific5GMbsfsaArea 是直接子元素；各 minOccurs=0、未声明 maxOccurs，分别为 0..1。各用 t5GMbsfsaAreaIdentity，在进入或退出相应指定的 5G MBSFSA 时触发。"
+    },
+    {
+      "id": "normal-sip-5g-mbsfsa-extra-entry-and-exit-in-anyext",
+      "clause": "F.3.2 t5GMbsfsaAreaChangeType/global elements and anyExtType; F.3.3 Configuration 3(k)(IV–V)",
+      "printed_pages": [
+        752,
+        756,
+        760
+      ],
+      "conditions": [
+        "需要在该配置中列额外的指定进入或退出元素。"
+      ],
+      "conclusion": "正文允许在 NR5GMbsfsaAreaChange 自己的 anyExt 中添加同名的 EnterSpecific5GMbsfsaArea 或 ExitSpecific5GMbsfsaArea 元素，与 p752 的全局声明对应，各仍用 t5GMbsfsaAreaIdentity。额外项仍是指定区域进入或退出；不是名为区域添加或丢失的另一种事件。不把直接元素的 0..1 当这些扩展的命名上限，不由通配条目推出设备可接收数量。"
+    },
+    {
+      "id": "normal-sip-5g-mbsfsa-identity-vs-trigger-id",
+      "clause": "F.3.2 tEmptyTypeAttribute, t5GMbsfsaAreaIdentityFormat and t5GMbsfsaAreaIdentity; F.3.3 Configuration 3(k)(I–V)",
+      "printed_pages": [
+        750,
+        752,
+        760
+      ],
+      "conditions": [
+        "检查任意变化标记或任一直接／扩展指定区域项的内容和属性。"
+      ],
+      "conclusion": "标记用空内容属性类型；指定进出用 t5GMbsfsaAreaIdentity 的身份值，印刷模式为 ^[A-Fa-f0-9]{6}$。对各采用的项，两种类型均声明必填 xs:string TriggerId 属性，正文要求其为唯一字符串。区域身份不是 TriggerId，不从模式推实际设备校验。"
+    }
+  ],
+  "limitations": [
+    "只查非紧急的配置项和触发条件，不补区域变化判定算法、同时触发或设备可收项数，不判实际报告是否发送或到达。",
+    "紧急分支、跟踪区及 LMS HTTP 分别按对应接口读。"
+  ],
+  "related": [
+    "mcptt-target-location-request-and-report-trigger.md",
+    "mcptt-sip-tracking-area-and-plmn-change.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
