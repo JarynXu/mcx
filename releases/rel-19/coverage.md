@@ -1251,6 +1251,16 @@
 
 所列入口的来源：3GPP TS24.379 V19.4.0。
 
+### MCPTT 客户端构造位置上报配置修改请求
+
+- **能回答：**查客户端的 P-Preferred-Service、Accept-Contact、可选首选身份、请求者服务方 PSI、目标名单及 Configuration。
+- **只到条件或接口：**获准的 MC 用户要求替换或修改一个或多个目标配置时，由其客户端构造并发送。名单和配置为两种 MIME 正文；目的地址与名单里的目标 ID 分开。
+- **尚未建立的结论：**客户端发出请求不证明业务授权、参与功能已经验权或目标收到新配置。
+
+入口：[MCPTT 客户端怎样发 SIP 位置配置修改请求？](topics/location/mcptt-client-send-location-configuration-change.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### 通过 SIP 请求替换或修改 MCPTT 位置上报配置
 
 - **能回答：**查客户端 403/194、缺失 TriggerId 的分配、转发给配置管理方时怎样填写单目标名单和原请求者身份。

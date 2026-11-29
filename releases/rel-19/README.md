@@ -42,6 +42,7 @@
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
 - **MCPTT 位置配置是在 IMS 注册还是业务授权后发？** 查[发送的触发和客户端收件条件](topics/location/mcptt-location-configuration-trigger-and-reception.md)。
 - **参与功能向 MCPTT 客户端发位置配置，地址写谁，TriggerId 能沿用吗？** 查[出站配置的字段、发送和保存](topics/location/mcptt-location-reporting-configuration-to-client.md)。
+- **MCPTT 客户端发位置配置修改请求，目的地址和目标名单怎么填？** 查[这条 MESSAGE 的头字段和两种正文](topics/location/mcptt-client-send-location-configuration-change.md)。
 - **用 SIP 请求改位置上报配置，谁验权，200 后会怎么转发？** 查[配置请求的 194、目标名单与两种授权](topics/location/mcptt-location-reporting-configuration-change.md)。
 - **参与功能向目标客户端索要位置，SIP MESSAGE 怎么填？** 查[客户端地址、业务头域和两个正文](topics/location/mcptt-location-request-to-client.md)。
 - **客户端按别名查位置为什么会被拒，回 200 后查询或报告发给谁？** 查[请求者准入、目标选择和逐目标处理](topics/location/mcptt-client-location-request.md)。
