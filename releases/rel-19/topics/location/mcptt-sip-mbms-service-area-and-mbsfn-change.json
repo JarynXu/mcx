@@ -1,0 +1,83 @@
+{
+  "topic_id": "r19-location-mcptt-sip-mbms-service-area-and-mbsfn-change",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。非紧急 MCPTT SIP 位置配置 Configuration/TriggeringCriteria，F.3.3 第 3(d)/(e) 的 MBMS 服务区及 MBSFN 区域触发。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sip-mbms-and-mbsfn-any-change-placement",
+      "clause": "F.3.2 TriggeringCriteriaType, tMbmsSaChangeType and tMbsfnAreaChangeType; F.3.3 Configuration 3 opening and 3(d)(I), 3(e)(I)",
+      "printed_pages": [
+        749,
+        751,
+        752,
+        757,
+        758
+      ],
+      "conditions": [
+        "配置任意 MBMS 服务区变化或任意 MBSFN 区域变化。"
+      ],
+      "conclusion": "两个容器 MbmsSaChange 和 MbsfnAreaChange 均为 TriggeringCriteria 的可选直接子元素。AnyMbmsSaChange 是 MbmsSaChange 的可选直接标记；AnyMbsfnAreaChange 通过全局声明放在 MbsfnAreaChange 自己的 anyExt 中，不在其命名直接序列中。相应标记存在时，对应区域的任意变化是触发条件。"
+    },
+    {
+      "id": "normal-sip-mbms-and-mbsfn-direct-directional-triggers",
+      "clause": "F.3.2 tMbmsSaChangeType and tMbsfnAreaChangeType local sequences; F.3.3 Configuration 3(d)(II–III), 3(e)(II–III)",
+      "printed_pages": [
+        751,
+        752,
+        758
+      ],
+      "conditions": [
+        "指定进入或退出某个 MBMS 服务区或 MBSFN 区域。"
+      ],
+      "conclusion": "MbmsSaChange 的直接子元素为 EnterSpecificMbmsSa 和 ExitSpecificMbmsSa；MbsfnAreaChange 的对应直接子元素为 EnterSpecificMbsfnArea 和 ExitSpecificMbsfnArea。四个局部声明各为 minOccurs=0 且无显式 maxOccurs，即各自 0..1；进入／退出所配区域触发相应条件。"
+    },
+    {
+      "id": "normal-sip-mbms-and-mbsfn-additional-directions-in-anyext",
+      "clause": "F.3.2 tMbmsSaChangeType and tMbsfnAreaChangeType/global elements, anyExtType; F.3.3 Configuration 3(d)(IV–V), 3(e)(IV–V)",
+      "printed_pages": [
+        751,
+        752,
+        756,
+        758
+      ],
+      "conditions": [
+        "需要为任一容器增列同方向的区域触发项。"
+      ],
+      "conclusion": "在该容器自己的 anyExt 内可以添加更多同名进入或退出元素；MBMS 服务区用 EnterSpecificMbmsSa／ExitSpecificMbmsSa，MBSFN 区域用 EnterSpecificMbsfnArea／ExitSpecificMbsfnArea，均有各自的全局声明。增加的是配置项，匹配条件仍是进入或退出指定区域。直接项的 0..1 不是扩展中额外项的命名上限，也不能据扩展通配符推出终端支持数量。"
+    },
+    {
+      "id": "normal-sip-mbms-and-mbsfn-identity-value-vs-trigger-id",
+      "clause": "F.3.2 tEmptyTypeAttribute, tMbmsSaIdentity(Format) and tMbsfnAreaIdentity(Format); F.3.3 Configuration 3(d)(I–V), 3(e)(I–V)",
+      "printed_pages": [
+        750,
+        751,
+        752,
+        758
+      ],
+      "conditions": [
+        "检查任意变化标记，或直接／扩展指定进出项的区域值与属性。"
+      ],
+      "conclusion": "任意变化标记采用 tEmptyTypeAttribute，无区域值。指定 MBMS 服务区项内容为 xs:integer 范围 0..65535，指定 MBSFN 区域项为 xs:integer 范围 0..255，端点均包含。两种标记与四种指定进出元素的类型都要求 xs:string 属性 TriggerId；正文对每个采用的触发项要求唯一字符串。TriggerId 不是区域编号。"
+    }
+  ],
+  "limitations": [
+    "不从扩展通配符或区域值域推断设备接收数量、区域实际存在、报告已发或已经送达。",
+    "非紧急 SIP 配置与紧急触发、LMS HTTP 字段、5G MBSFSA 配置分别处理。"
+  ],
+  "related": [
+    "mcptt-target-location-request-and-report-trigger.md",
+    "mcptt-sip-5g-mbsfsa-change.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

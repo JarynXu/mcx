@@ -41,6 +41,7 @@
 - **加入已有预安排组呼时，紧急与迫近危险指示怎样改变组状态？** 查[缓存、TNG2 和发给成员的消息](topics/groups/ongoing-group-priority-state.md)。
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
 - **MCPTT SIP 的小区进出和跨 RAT 变化怎么触发上报？** 查[ECGI／NCGI、扩展位置与 TriggerId](topics/location/mcptt-sip-cell-and-rat-change.md)。
+- **任意 MBMS 服务区变化与任意 MBSFN 区域变化的标记放在同一层吗？** 查[两种区域的 SIP 配置对照](topics/location/mcptt-sip-mbms-service-area-and-mbsfn-change.md)。
 - **MCPTT SIP 的 5G MBSFSA 进入和退出项可以多配吗？** 查[直接元素和内层扩展](topics/location/mcptt-sip-5g-mbsfsa-change.md)。
 - **MCPTT SIP 跟踪区或 PLMN 变化，怎么分别配置进入和退出？** 查[三组触发、5G 扩展与身份字段](topics/location/mcptt-sip-tracking-area-and-plmn-change.md)。
 - **MCPTT SIP 的非紧急地理区域什么时候算进入或退出？** 查[区域触发、印刷 XSD 和内外宽度](topics/location/mcptt-sip-geographical-area-change.md)。

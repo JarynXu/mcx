@@ -1241,6 +1241,16 @@
 
 所列入口的来源：3GPP TS24.379 V19.4.0。
 
+### MCPTT SIP 非紧急 MBMS 服务区与 MBSFN 区域变化触发
+
+- **能回答：**查两个任意变化标记的层级、指定进出与追加区域的写法，以及各自的区域编号范围和 TriggerId。
+- **只到条件或接口：**只查非紧急 MCPTT SIP 的两种区域触发配置。
+- **尚未建立的结论：**不由区域值或配置推断终端收了几项、报告已发或已到达；不当作 5G MBSFSA 或 HTTP 字段。
+
+入口：[MCPTT SIP 非紧急位置上报：MBMS 服务区与 MBSFN 区域变化](topics/location/mcptt-sip-mbms-service-area-and-mbsfn-change.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT SIP 非紧急 5G MBSFSA 变化触发
 
 - **能回答：**查任意变化和指定进出分别放在哪一层、怎样增加指定项，以及区域值和 TriggerId 的写法。
