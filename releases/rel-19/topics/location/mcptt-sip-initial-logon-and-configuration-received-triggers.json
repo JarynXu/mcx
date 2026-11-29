@@ -1,0 +1,63 @@
+{
+  "topic_id": "r19-location-mcptt-sip-initial-logon-and-configuration-received-triggers",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。只查非紧急 SIP 位置配置的 McpttSignallingEvent 下的 InitialLogOn 与 LocationConfigurationReceived；不是紧急配置或 HTTP LMS。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "optional-sip-event-wrapper-and-empty-attribute-children",
+      "clause": "F.3.2 TriggeringCriteriaType, tEmptyType/tEmptyTypeAttribute and tSignallingEventType",
+      "printed_pages": [
+        749,
+        750,
+        753
+      ],
+      "conditions": [
+        "检查非紧急位置配置中的这两项 SIP 信令触发的 XML 结构。"
+      ],
+      "conclusion": "McpttSignallingEvent 外层可选；InitialLogOn 和 LocationConfigurationReceived 各是 tSignallingEventType 序列的可选命名子元素，minOccurs=0，未声明 maxOccurs，各为 0..1。它们用 tEmptyTypeAttribute，扩展空 tEmptyType，声明必填字符串属性 TriggerId。不是布尔内容，也不是必须配齐的一对。"
+    },
+    {
+      "id": "initial-logon-trigger-only-when-applicable-event",
+      "clause": "F.3.3 Configuration 3(h) opening and (I)",
+      "printed_pages": [
+        758
+      ],
+      "conditions": [
+        "适用的非紧急位置配置采用 InitialLogOn，且发生相符的初次登录。"
+      ],
+      "conclusion": "这是触发位置报告的条件，采用该项时须有设为唯一字符串的 TriggerId。条文没有指定初次登录对应某个普通 IMS REGISTER/200、MCPTT 业务授权、LMS HTTP POST/201，或它们的固定先后；不能由观察到其中单独一笔推相符事件或报告已发。"
+    },
+    {
+      "id": "configuration-received-trigger-not-configuration-delivery-schedule",
+      "clause": "F.3.3 Configuration 3(h)(IV)",
+      "printed_pages": [
+        759
+      ],
+      "conditions": [
+        "适用的非紧急位置配置采用 LocationConfigurationReceived，且 MCPTT 客户端实际收到相符的位置配置。"
+      ],
+      "conclusion": "这是触发位置报告的条件，采用该项时须有设为唯一字符串的 TriggerId。配置已由参与功能发出不证明客户端已收，收到配置也不证明立即或实际发送报告。条文未说明收到的这份配置所新加触发项是否已对这次收件生效；发送和计时器另查。"
+    }
+  ],
+  "limitations": [
+    "本主题不定义初次登录的信令映射、重复登录去重、刚收配置的新触发时序、计时器空闲行为或实际报告。",
+    "其它通话、别名、紧急触发与 LMS HTTP 不在本主题范围；配置发送、接收处理与报告发送各有入口。"
+  ],
+  "related": [
+    "mcptt-location-configuration-trigger-and-reception.md",
+    "mcptt-sip-location-configscope.md",
+    "mcptt-target-location-request-and-report-trigger.md",
+    "lms-registration-configuration.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

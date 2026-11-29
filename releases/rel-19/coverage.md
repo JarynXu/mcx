@@ -1251,6 +1251,16 @@
 
 所列入口的来源：3GPP TS24.379 V19.4.0。
 
+### MCPTT SIP 初次登录和收到配置的上报触发
+
+- **能回答：**查两个可选信令事件、必填 TriggerId，分别判初次登录、实际收配置和报告发送。
+- **只到条件或接口：**这里只看非紧急 SIP 位置配置的 InitialLogOn 和 LocationConfigurationReceived；采用相符规则且事件发生才判这项触发。
+- **尚未建立的结论：**不从 REGISTER/200、业务授权或 LMS 注册推出初次登录，不从配置发出或收到推出即时或实际报告。
+
+入口：[MCPTT SIP 的两个上报触发：初次登录与收到位置配置](topics/location/mcptt-sip-initial-logon-and-configuration-received-triggers.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT 位置配置的业务授权触发和 SIP 收件
 
 - **能回答：**查何时发位置配置，怎样区别 IMS 注册与 MCPTT 业务授权，客户端收到哪些字段才按 ConfigScope 处理并启动计时器。
