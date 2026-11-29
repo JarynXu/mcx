@@ -10,4 +10,6 @@
 
 第 6 章限定在网（印刷页 31）。本版规范性表 A.1（MCPTT，页 76）、B.1（MCVideo，页 87）和 C.1（MCData，页 98）均列本条。若查 [TS 22.179 V20.0.0 的 MCPTT 在网组呼确认与到期](group-call-setup-acknowledgement.md)，按该规范自己的条件读，不把它的人数、超时或到期动作移入本条。
 
+已到终止阶段时，另查[组通信处理、终止及临时组不再保留](ad-hoc-group-communication-processing-and-termination.md)，不以本页的确认作为拆话条件。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-communication-selected-setup-acknowledgement.json)
