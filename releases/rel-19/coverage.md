@@ -1103,6 +1103,14 @@
 
 入口：[LMS 注册与位置配置回调：201 和 204 各确认什么？](topics/location/lms-registration-configuration.md)。
 
+### LMS 两类 API：HTTP 版本、JSON 正文与自定义头
+
+- **能回答：**可查 LMS_Reporting 与 LMS_Information 的共同 HTTP/2 要求、规定正文的 JSON 内容类型及必选／可选自定义头的支持区别。
+- **只到条件或接口：**限 TS 24.283 V19.3.0 §§7.1.2、7.2.2。v1 是 API 版本，HTTP-1/2/3 是参考点名；JSON 仅针对本规范定义的 HTTP 正文，按具体操作判是否有正文。
+- **尚未建立的结论：**不要求无正文消息补 JSON 或头，不把必选头的支持解释为每条消息必发送，也不补引用规范的字段清单、外部错误类型、兼容回退或实况协议。
+
+入口：[LMS 两类 API：HTTP 版本、JSON 正文与自定义头](topics/location/lms-registration-configuration.md#lms-两类-api-用哪个-http-版本)。
+
 ### LMS 两类 API：特性协商与通用 HTTP 错误
 
 - **能回答：**查 TS 24.283 V19.3.0 Stage 3：LMS_Reporting、LMS_Information 都没有本版特性号或值，空本地应用错误表不免通用 HTTP 错误。查规则无需抓包。

@@ -56,6 +56,14 @@ LMS **可以**在成功创建注册资源的分支发起配置通知，也可在
 
 查规范无需抓包。现场不要把配置收件、采用配置、匹配事件和发报告算成一步。原文没规定同一回调刚启用的收件触发应如何评估、一次性事件怎样保持到计时器到期、配置拒绝后怎样重试，或收到这份配置到发包的固定时限。查实际事件发布，另看[上报及最短间隔](lms-location-report-publish.md)；问 A 请求 LMS 改 B 的配置，另看[跨用户请求与目标回调](lms-target-configuration-change.md)。
 
+## LMS 两类 API 用哪个 HTTP 版本？
+
+**两套都要求使用 HTTP/2。** TS 24.283 V19.3.0 对 `LMS_Reporting` 和 `LMS_Information` 分别作了规定，HTTP/2 的用法与传输另指 TS 29.500 §5 和 §5.3。路径 `lms-reporting/v1`、`lms-information/v1` 中的 `v1` 是 API 版本，不是 HTTP/1.1；[架构里的 HTTP-1、HTTP-2、HTTP-3](lms-functional-architecture.md#lms-与谁交互)是参考点名，也不能拿来判线上用的 HTTP 版本。[§§7.1.1、7.1.2.1，印刷页 32–33](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=33)；[§§7.2.1、7.2.2.1，印刷页 61](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=62)。
+
+**正文用 JSON，前提是这笔消息有本规范规定的正文。** 用 `Content-Type: application/json` 标明 JSON。内容类型不决定必带哪些字段，也不会给原本无正文的消息添正文或添这个头。例如，配置通知的无正文 204 不需要因这条规则补一个 `{}`。公共错误的媒体类型由相应错误定义决定，不用这一句覆盖。[§7.1.2.2.2，印刷页 33](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=34)；[§7.2.2.2.2，印刷页 61](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=62)。
+
+**须支持某个头，不等于每条消息都须发送它。** 这里要求支持 TS 29.500 §5.2.3.2 的必选自定义头，§5.2.3.3 的可选自定义头可以支持。标准 HTTP 头的用法另指 §5.2.2；一笔消息要带哪些头，按头的使用条件和具体操作判断。本页不从这些引用补头字段清单、触发条件或错误码。查规范不需要抓包；要判断一段实际通信使用了什么协议，核所查接口上的真实消息，别用 URL 或参考点名代替。[§§7.1.2.2.1、7.1.2.3，印刷页 33](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=34)；[§§7.2.2.2.1、7.2.2.3，印刷页 61](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=62)。
+
 ## LMS 特性协商与空错误表
 
 **这版没有可用来协商的 LMS 特性值。空的本地错误表不免除通用 HTTP 错误要求。** 这里读 TS 24.283 V19.3.0 的两套 Stage 3 API：`LMS_Reporting`（`lms-reporting/v1`）和 `LMS_Information`（`lms-information/v1`）。先分清接口、操作和 HTTP 方法。查规则不需要抓包。回调地址按操作判：例如 Reporting 向 LMC 索要报告，用注册中的 `locationRequestUri`；Information 发位置通知，用查询或订阅的 `locationNotificationUri`。不要求回调 URI 含这两个服务前缀。
