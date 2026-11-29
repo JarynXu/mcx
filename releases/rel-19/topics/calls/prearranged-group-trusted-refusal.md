@@ -22,4 +22,6 @@
 
 [两种专用 INVITE 的发起角色对照，§10.1.1.5.5 NOTE 1，页 315](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=316)。
 
+若在控制侧看到这份 403，查[改邀成员需要的收包条件](prearranged-group-controller-invite-fallback.md)。此页说明非控制功能如何构造 403。
+
 不同入口：[已有预安排组呼，控制功能发来专用 INVITE](ongoing-group-controller-invite.md)；[没有进行中的预安排组会话，参与功能发来另一种专用 INVITE](temporary-group-session-initiation.md)。

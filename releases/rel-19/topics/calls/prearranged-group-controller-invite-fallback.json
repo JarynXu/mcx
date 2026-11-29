@@ -1,0 +1,116 @@
+{
+  "topic_id": "r19-calls-prearranged-group-controller-invite-fallback",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼。",
+    "观察点是控制 MCPTT 功能发往为伙伴 MCPTT 系统拥有的目标组服务的非控制功能的专用 SIP INVITE，或针对这笔请求返回的 SIP 403。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "invite-service-and-asserted-identities",
+      "clause": "10.1.1.4.1.2 steps 1–3 and NOTES 1–4",
+      "conditions": [
+        "控制功能正构造发往伙伴系统目标组非控制功能的这笔 SIP INVITE。"
+      ],
+      "conclusion": "须按 §6.3.3.1.2 生成 SIP INVITE，以服务伙伴 MCPTT 系统拥有的目标组 ID 的非控制功能 PSI 为 Request-URI；P-Asserted-Identity 为本方控制功能 PSI。若非控制功能位于不同信任域，伙伴入口网关可以由该 Request-URI 中的 PSI 标识，主系统也可以经本方出口网关路由请求。PSI 获取和经本方出口转发的方法不在本规范范围。",
+      "printed_pages": [
+        292
+      ]
+    },
+    {
+      "id": "invite-partner-group-and-calling-group",
+      "clause": "10.1.1.4.1.2 step 4(a)–(b)",
+      "conditions": [
+        "控制功能正构造发往伙伴系统目标组非控制功能的这笔 SIP INVITE。"
+      ],
+      "conclusion": "在 application/vnd.3gpp.mcptt-info+xml MIME 正文中，<mcptt-request-uri> 填伙伴系统非控制功能承载的 MCPTT 组 ID，<mcptt-calling-group-id> 填本方控制功能服务的组 ID；两者皆为组标识。",
+      "printed_pages": [
+        292
+      ]
+    },
+    {
+      "id": "invite-recv-info-offer-and-send",
+      "clause": "10.1.1.4.1.2 steps 5 and 7–8",
+      "conditions": [
+        "控制功能正构造发往伙伴系统目标组非控制功能的这笔 SIP INVITE。"
+      ],
+      "conclusion": "Recv-Info 须为 g.3gpp.mcptt-floor-request；须按 §6.3.3.1.1 放入以上游发起侧 INVITE 中 SDP offer 为依据的出站 offer，并按所引 TS 24.229 向伙伴系统发送。",
+      "printed_pages": [
+        292
+      ]
+    },
+    {
+      "id": "forbidden-guard-for-user-invitations",
+      "clause": "10.1.1.4.1.2 403 opening, conditions 1–2, NOTE 5 and action 2",
+      "conditions": [
+        "对这笔 SIP INVITE 实际收到 SIP 403，本地策略允许，响应同时含带 MCPTT 告警码 128 的 Warning 首部、P-Refused-URI-List 首部及所引 RFC 5318 的 application/resource-lists+xml MIME 正文。"
+      ],
+      "conclusion": "控制功能须先按 action 1 检查组成员数上限，再按本条用 URI-List 中的 MCPTT ID 邀请用户。NOTE 5 说明名单正文中的 ID 标识用所引查询法重组时需要邀请的伙伴系统用户。单有 403、Warning 128 或名单头都不能代替全部条件。",
+      "printed_pages": [
+        292
+      ]
+    },
+    {
+      "id": "forbidden-member-count-cap-and-policy",
+      "clause": "10.1.1.4.1.2 403 actions 1–2 and NOTE 6",
+      "conditions": [
+        "对这笔 SIP INVITE 实际收到 SIP 403，本地策略允许，响应同时含带 MCPTT 告警码 128 的 Warning 首部、P-Refused-URI-List 首部及所引 RFC 5318 的 application/resource-lists+xml MIME 正文。"
+      ],
+      "conclusion": "控制功能须比较组的成员数与组文档的 <on-network-max-participant-count>；若超过，须从 application/resource-lists+xml 正文中只邀请该上限数量的成员。运营商策略决定邀请正文中的哪些人。本条比较的是组成员数，不是名单条目数。",
+      "printed_pages": [
+        292
+      ]
+    },
+    {
+      "id": "no-fallback-gate-from-return-branch-alone",
+      "clause": "10.1.1.4.1.2 403 conditions; comparison with 10.1.1.5.2.2 steps 4–5",
+      "conditions": [
+        "比较同版中回 403 和收 403 的两端；回包端限于 §10.1.1.5.2.2 已进入第 4 或 5 步的专用 INVITE。"
+      ],
+      "conclusion": "回包分支的字段要求见 prearranged-group-trusted-refusal；仅凭分支名称或按其明文添加的 Warning 或名单首部，不能认定控制端同时满足所有实收条件及本地策略。也不能因此断言其他字段必无或两端不互通。",
+      "printed_pages": [
+        292,
+        311
+      ],
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "10.1.1.4.1.2 403 conditions"
+          ],
+          "printed_pages": [
+            292
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "10.1.1.5.2.2 steps 4–5 (sender branch comparison only)"
+          ],
+          "printed_pages": [
+            311
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "不从 NOTE 1–4 补出 PSI 发现、出口网关逐跳路由或消息实际送达。",
+    "RFC 5318、TS 23.379 §10.6.2.4.2 与 TS 24.481 仅是本条引用；不展开重组、名单编码、去重、排序、空名单、成员不足或互通策略。",
+    "不将其他来源的成员优先规则移植到此分支；不处理相邻页的 200、ACK 或 INFO。"
+  ],
+  "related": [
+    "prearranged-group-trusted-refusal.md",
+    "ongoing-group-controller-invite.md",
+    "prearranged-group-upstream-response.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
