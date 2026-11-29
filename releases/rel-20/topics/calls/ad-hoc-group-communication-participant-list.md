@@ -13,4 +13,6 @@
 
 第 6 章限定**在网**（印刷页 31）。本版规范性表 A.1（MCPTT，印刷页 76）、B.1（MCVideo，页 87）、C.1（MCData，页 98）均列这四项。它们是 Stage 1 的能力及行为要求，不规定 SIP 消息、名单更新算法或某次加入和名单应用的实际结果。
 
+如果问谁有参与资格、人数上限怎样配置，查[组通信的管理配置](ad-hoc-group-communication-administration.md)。该配置不等于本次通信的参与者名单。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-communication-participant-list.json)
