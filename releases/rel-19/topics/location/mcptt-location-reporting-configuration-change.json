@@ -1,0 +1,131 @@
+{
+  "topic_id": "r19-location-mcptt-location-reporting-configuration-change",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。参与 MCPTT 功能按 §13.2.2A 处理客户端的 SIP 位置上报配置替换或修改请求，或按 §13.2.2B 处理来自另一 MCPTT 服务器的 SIP 位置上报配置请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "optional-resource-refusal",
+      "clause": "13.2.2A step 1; 13.2.2B step 1",
+      "printed_pages": [
+        573,
+        574
+      ],
+      "conditions": [
+        "参与功能因资源不足无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "两种入口均可回 SIP 500 (Server Internal Error) 拒绝，且可按 RFC 3261 在这个 500 中附 Retry-After；选择拒绝后须停止其余步骤。"
+    },
+    {
+      "id": "client-identity-and-admission",
+      "clause": "13.2.2A steps 2–5 and NOTES 1–2",
+      "printed_pages": [
+        573
+      ],
+      "conditions": [
+        "该 SIP MESSAGE 来自 MCPTT 客户端，使用 §13.2.2A 入口。",
+        "未在资源或拥塞分支拒绝。"
+      ],
+      "conclusion": "须用入站 P-Asserted-Identity 内的公共用户标识确定请求者 A 的 MCPTT ID；两种标识在业务授权时绑定（§7.3）。无绑定或绑定过期须回 404 Not Found / Warning “141 user unknown to the participating function”。之后若缺 application/resource-lists+xml MIME 正文须回 403 Forbidden / Warning “192 invalid location request target client list”；若请求者无权发配置请求须回 403 Forbidden / Warning “194 user not authorized to request location configuration changes”。任一拒绝都停止，Warning 按 §4.4。怎样确定 A 的发起权限未规定。"
+    },
+    {
+      "id": "early-response-before-target-processing",
+      "clause": "13.2.2A steps 6–7; 13.2.2B steps 3–4",
+      "printed_pages": [
+        573,
+        574
+      ],
+      "conditions": [
+        "客户端入口通过 §13.2.2A 第 1–5 步而继续，或服务器入口未按 §13.2.2B 第 1 步拒绝且第 2 步已取得请求者 ID。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 生成并发送对原 MESSAGE 的 SIP 200 OK。之后按 application/resource-lists+xml 正文上 resource-lists/list/entry 的 uri 属性逐个处理目标。200 OK 不表示目标授权、配置修改或送达。"
+    },
+    {
+      "id": "assign-trigger-id-by-criterion",
+      "clause": "13.2.2A step 7(a)",
+      "printed_pages": [
+        573
+      ],
+      "conditions": [
+        "该 SIP MESSAGE 来自 MCPTT 客户端，使用 §13.2.2A 入口。",
+        "未在资源或拥塞分支拒绝。请求者 A 的绑定有效，有目标名单 MIME 正文，且 A 获准发送配置请求；已发步骤 6 的 200 OK。",
+        "当前目标 B 来自名单 MIME 正文的 entry.uri。",
+        "所请求的配置有触发条件未分配相应 TriggerId。"
+      ],
+      "conclusion": "同一个缺值触发条件在所有目标 MCPTT 客户端上分配同一个 TriggerId，逐个不同的触发条件用不同值。该项不规定生成算法或跨请求的唯一性，不把这一缺值条件扩到已有值。"
+    },
+    {
+      "id": "forward-to-configuration-owner",
+      "clause": "13.2.2A step 7(b)(i–iv) and NOTE 3",
+      "printed_pages": [
+        573,
+        574
+      ],
+      "conditions": [
+        "该 SIP MESSAGE 来自 MCPTT 客户端，使用 §13.2.2A 入口。",
+        "未在资源或拥塞分支拒绝。请求者 A 的绑定有效，有目标名单 MIME 正文，且 A 获准发送配置请求；已发步骤 6 的 200 OK。",
+        "当前目标 B 来自名单 MIME 正文的 entry.uri。",
+        "目标 B 的位置上报配置不由当前参与功能管理。"
+      ],
+      "conclusion": "须确定管理 B 上报配置的参与 MCPTT 功能的公共业务标识（PSI）；其确定方法未规定。复制入站 SIP MESSAGE，Request-URI 写该 PSI，application/resource-lists+xml 名单只列 B，application/vnd.3gpp.mcptt-info+xml 正文的 mcpttinfo/mcptt-Params/mcptt-calling-user-id 写第 2 步得到的请求者 A 的 MCPTT ID。按 TS 24.229 发送。"
+    },
+    {
+      "id": "client-local-target-sharing-authorization",
+      "clause": "13.2.2A step 7(c)(i–ii) and NOTE 4",
+      "printed_pages": [
+        574
+      ],
+      "conditions": [
+        "该 SIP MESSAGE 来自 MCPTT 客户端，使用 §13.2.2A 入口。",
+        "未在资源或拥塞分支拒绝。请求者 A 的绑定有效，有目标名单 MIME 正文，且 A 获准发送配置请求；已发步骤 6 的 200 OK。",
+        "当前目标 B 来自名单 MIME 正文的 entry.uri。",
+        "B 的位置上报配置由当前参与 MCPTT 功能管理。"
+      ],
+      "conclusion": "核验 B 是否授权把 B 的位置提供给 A。授权未通过则静默忽略，仅不再执行针对 B 的剩余步骤；通过才按 §13.2.2 为 B 继续。注 4 不规定 B 如何授权共享；本项没有写成 B 授权 A 改配置。"
+    },
+    {
+      "id": "peer-requester-from-forwarded-user-id",
+      "clause": "13.2.2B step 2",
+      "printed_pages": [
+        574
+      ],
+      "conditions": [
+        "该 SIP MESSAGE 来自另一 MCPTT 服务器，使用 §13.2.2B 入口。",
+        "未在资源或拥塞分支拒绝。"
+      ],
+      "conclusion": "须用入站 application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-calling-user-id 所载 MCPTT ID 确定原请求者。该步骤不沿用 §13.2.2A 第 2 步的 PAI 绑定查找。"
+    },
+    {
+      "id": "peer-target-configuration-change-authorization",
+      "clause": "13.2.2B step 4(i–ii) and NOTE",
+      "printed_pages": [
+        574
+      ],
+      "conditions": [
+        "该 SIP MESSAGE 来自另一 MCPTT 服务器，使用 §13.2.2B 入口。",
+        "未在资源或拥塞分支拒绝，已从正文确定原请求者 A 的 MCPTT ID 并回 200 OK。",
+        "当前目标 B 来自名单 MIME 正文的 entry.uri。"
+      ],
+      "conclusion": "核验 B 是否授权 A 替换或修改 B 的位置上报配置。未获准则静默忽略、停止该目标在本条的余下步骤；获准才按 §13.2.2 为 B 继续。注不规定 B 怎样授权改配置；不能换成 §13.2.2A 第 7(c) 项的位置共享检查。"
+    }
+  ],
+  "limitations": [
+    "仅覆盖两个入站 SIP 入口、上报配置管理方的转送和逐目标条件。§13.2.2 为继续处理的指针；不能据 200 OK 或副本发出推出目标已使用配置。",
+    "不从客户端入口移植 404/141、403/192、403/194 到另一服务器的入口；也不把查询位置的 403/193 当作配置修改的权限错误。",
+    "不是 TS 24.283 的 HTTP LMS 配置接口；未用该接口的默认规则补本条。"
+  ],
+  "related": [
+    "mcptt-client-location-request.md",
+    "lms-target-configuration-change.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
