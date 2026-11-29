@@ -30,4 +30,21 @@
 
 CSC-22 的对端是**另一逻辑 LMS**。§7.1.10 和 §7.2.10 的 HTTP 重定向说的是**同一 LMS 内**换到另一服务实例。若核实按这两节发生重定向，换实例并不构成 CSC-22。只看到 307/308 或目标主机名变化，不能据此判当前与目标是同一或不同逻辑 LMS，也不能判重定向完成或得到了位置。要查一次性位置查询为何向负责目标的另一 LMS 另发请求，按[一次性位置请求的目标选择](lms-one-time-location-request.md#我问了哪些人哪些位置可以给我)读该程序，别套用重定向。[§5.4.4，印刷页 15](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=16)；[§7.1.10，印刷页 60](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=61)；[§7.2.10，印刷页 72](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=73)。
 
+### 回调的 307 和 308 会改写原地址吗？
+
+**不能凭一次重定向认定原回调地址被改写。** §7.1.10 和 §7.2.10 把业务请求、通知和回调都纳入上面的同一 LMS 实例规则。如果 HTTP 服务器将本次请求重定向到同一 LMS 的另一服务实例，307（临时）或 308（永久）的 `Location` 头必须给出**这次的目标 LMS 服务实例 URI**。这两个小节没有规定写回注册、请求或订阅保存的回调地址；不因 308 的名称就永久改地址。原回调的接收方按具体过程是 LMC 或其他请求客户端。这两节没有说明这样的接收端怎样对应所写的 LMS 实例。[§7.1.10，印刷页 60](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=61)；[§7.2.10，印刷页 72](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=73)。
+
+这版 OpenAPI 的四个回调 **POST** 都列了 307 和 308，分别引用 `TS29571_CommonData.yaml` 的同号应答。两种重定向与下表另列的成功应答不是同一件事。
+
+| 查哪笔回调 | 附录用哪个字段找原地址 | 同一回调在该附录另列的成功应答 |
+| --- | --- | --- |
+| [A.2 配置通知 `locationConfiguration`，印刷页 74](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=75) | `locationConfigUri` | 204，无正文 |
+| [A.2 索要报告 `locationRequest`，印刷页 74–75](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=75) | `locationRequestUri` | 200，正文是 `MCUELocation`；不套用其他回调的 204 |
+| [A.3 一次性查询通知 `locationRequestResponse`，印刷页 90](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=91) | `locationNotificationUri` | 204，无正文；请求体是 `LocationNotification`，204 文案仍称配置收件 |
+| [A.3 订阅通知 `subscriptionNotification`，印刷页 91](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=92) | 此处字面为 `subscriptionResponseUri`；§7.2.5.2.2 用 `locationNotificationUri` | 204，无正文；不借重定向消除回调地址的写法差别 |
+
+例如，配置通知原本按注册中的 `locationConfigUri` 发出。匹配的 307 或 308 即使给了 `Location`，也不确认目标 LMC 已收到配置，更不证明配置已生效。注册创建的 201 中，`Location` 则表示**新注册资源 URI**。确认这次发往哪里、目标是否收到以及是否有后续应答，要对上实际回调与对应端点；单独的重定向码或截取不到头，不能补出目标或认定送达失败。两条重定向规定将其他细节指向 TS 29.500；这里不补自动跟随、重发、凭据转交或不同写法互认的规则。
+
+要核具体收件码、回调地址或内容差异，分开读[配置通知](lms-registration-configuration.md)、[索要报告](lms-location-report-request.md)、[一次性通知](lms-one-time-location-request.md)和[订阅通知](lms-subscription-notification.md)。
+
 [结构化条件](lms-functional-architecture.json) · [来源清单](../../sources.json)
