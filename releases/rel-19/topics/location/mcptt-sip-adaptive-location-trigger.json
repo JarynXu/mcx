@@ -1,0 +1,89 @@
+{
+  "topic_id": "r19-location-mcptt-sip-adaptive-location-trigger",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。只查非紧急 MCPTT SIP 位置配置的自适应时间与距离触发 F.3.2 与 F.3.3 Configuration 3(m)，不含独立 PeriodicReport/TravelledDistance、紧急或 LMS HTTP。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sip-adaptive-xml-spellings-and-outer-nested-ids",
+      "clause": "F.3.2 TriggeringCriteriaType extension and tAdaptiveTriggerType/tIntegerAttributeType; F.3.3 Configuration 3(m) opening and (VII)",
+      "printed_pages": [
+        749,
+        750,
+        752,
+        753,
+        760,
+        761
+      ],
+      "conditions": [
+        "核对外层扩展、八个直接参数和已采用参数的两层属性。"
+      ],
+      "conclusion": "F.3.3 的 AdaptiveTrigger 是普通 TriggeringCriteria 的 anyExt 下可选扩展；F.3.2 印成 AddaptiveTrigger，且把 RRC_INACTIVE_PersistencePeriod 的 XSD name 印为有单个前导空格的 \" RRC_INACTIVE_PersistencePeriod\"。八个具名参数逐个写 minOccurs=0，没有写 maxOccurs、default 或 fixed。触发外层声明必填字符串 TriggerId，正文要求为唯一字符串；MinPeriod、PersistencePeriod 和四个 RRC_INACTIVE 参数均引用以 xs:integer 为内容并要求嵌套字符串 TriggerId 的 tIntegerAttributeType。普通 MinDistance 与 AdditionalTime 则直接用 xs:positiveInteger。正文未另定内外层 ID 关系，不从印法判断全量校验、线上拼写兼容或设备行为。"
+    },
+    {
+      "id": "normal-sip-adaptive-prose-parameters-units-and-defaults",
+      "clause": "F.3.3 Configuration 3(m)(I–IV)",
+      "printed_pages": [
+        760
+      ],
+      "conditions": [
+        "选择自适应普通参数，决定单位、数值范围和缺省语义。"
+      ],
+      "conclusion": "MinPeriod 是连续报告最短等待，非负整数秒，默认 0；MinDistance 是距上次发报告位置的门槛，正整数米，默认无穷；PersistencePeriod 是初次超过后等到复查的非负整数秒，默认 0；AdditionalTime 是距离分支未发送时加到按时发送条件上的正整数秒，默认 1。四项均可选。缺省值来自正文，不是 XSD default，也不将无穷当成要填的 XML 数值。"
+    },
+    {
+      "id": "normal-sip-adaptive-distance-strict-detect-inclusive-recheck",
+      "clause": "F.3.3 Configuration 3(m)(II–III)",
+      "printed_pages": [
+        760
+      ],
+      "conditions": [
+        "客户端以最近一次发出位置报告时所在的位置为参考，检查距离分支。"
+      ],
+      "conclusion": "第一次检测必须超过 MinDistance；从检测到超出时等 PersistencePeriod，再以更新后的当前位置和同一上次报告发送位置比较。复查距离至少为 MinDistance 才满足此距离条件。不能把两次比较写成同一不等式或改用累计路程、最后采样或报告到达作基准。"
+    },
+    {
+      "id": "normal-sip-adaptive-earliest-branch-and-new-send-origin",
+      "clause": "F.3.3 Configuration 3(m)(I)/(IV) and NOTE 1",
+      "printed_pages": [
+        760,
+        761
+      ],
+      "conditions": [
+        "已发出过位置报告，按本自适应规则选择满足条件的距离报告或计时报告。"
+      ],
+      "conclusion": "以上一次报告发出的时刻为时间起点。NOTE 1 描述距离分支至少经过 MinPeriod + PersistencePeriod 秒才可能发；若距离分支未发，定时分支用 MinPeriod + PersistencePeriod + AdditionalTime 秒。两条描述由先到的分支触发；发新报告后复位，下一轮从该次发送算起。不是通用 minimumReportInterval 的启停或等待对方应答，也不能证明某次报告实际收到。"
+    },
+    {
+      "id": "normal-sip-adaptive-rrc-inactive-with-receiving-mbs",
+      "clause": "F.3.3 Configuration 3(m)(V–VIII)",
+      "printed_pages": [
+        761
+      ],
+      "conditions": [
+        "UE 正在接收 MBS 流量且处于 RRC_INACTIVE 状态。"
+      ],
+      "conclusion": "RRC_INACTIVE_MinPeriod、RRC_INACTIVE_MinDistance、RRC_INACTIVE_PersistencePeriod 与 RRC_INACTIVE_AdditionalTime 是四个可选对应参数，正文说明含义、行为各同对应普通参数。条文不另写缺项是否沿用已配置的普通值或状态切换时怎样迁移计时；不能只凭状态或只凭接收 MBS 就套用这组条件。"
+    }
+  ],
+  "limitations": [
+    "不补首次无报告的起点、采样算法、两分支同刻仲裁、状态切换计时迁移、RRC 字段缺项复制规则、跨触发流程调度或实际报告交付。",
+    "保留印刷 XSD 与正文的名称、约束和属性差异，不声称整份 XSD 或设备行为已验。"
+  ],
+  "related": [
+    "mcptt-sip-periodic-report-and-travelled-distance.md",
+    "mcptt-target-location-request-and-report-trigger.md",
+    "mcptt-client-send-location-report.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
