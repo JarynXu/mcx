@@ -1,0 +1,138 @@
+{
+  "topic_id": "r19-groups-ongoing-group-priority-state",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼。",
+    "组控制 MCPTT 功能处理发给组控制功能的 SIP INVITE；该组呼已在进行，前序步骤未终止请求，执行 §10.1.1.4.2 第 15(f)/(g) 步。",
+    "§10.1.1.4.2 开头：来话 MCPTT 用户及组身份分别取自 application/vnd.3gpp.mcptt-info+xml 正文的 <mcptt-calling-user-id>、<mcptt-request-uri>。不规定缓存键。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "request-user-emergency-call-cache",
+      "clause": "10.1.1.4.2 step 15(f)(i)",
+      "conditions": [
+        "来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中，<emergency-ind> 为 true。"
+      ],
+      "conclusion": "组控制功能须缓存该 MCPTT 用户已发起紧急呼叫的事实。不是已经缓存紧急告警，也不是该组状态已置 true。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "request-user-emergency-alert-cache",
+      "clause": "10.1.1.4.2 step 15(f)(ii)",
+      "conditions": [
+        "来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中，<emergency-ind> 为 true。",
+        "同一来话 SIP INVITE 的 alert 指示为 true；且本笔 MCPTT 紧急告警请求经 §6.3.3.1.13.1 判定获准。"
+      ],
+      "conclusion": "组控制功能须另行缓存该 MCPTT 用户已发起紧急告警的事实。仅有 true 指示、或紧急组呼本身已获准，都不能替代告警授权。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "group-emergency-false-transition",
+      "clause": "10.1.1.4.2 step 15(f)(iii)(A–D)",
+      "conditions": [
+        "来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中，<emergency-ind> 为 true。",
+        "15(f)(iii) 所查的该组进行中紧急状态为 false。"
+      ],
+      "conclusion": "组控制功能须将该组的进行中紧急状态置 true，启动 TNG2 并按 §6.3.3.1.16 处理到期；按 §6.3.3.1.6 生成紧急组呼 SIP re-INVITE，发向同组的其他通话参与者。没有从 15(f)(iv) 推出重启 TNG2。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "group-emergency-true-affiliated-notification",
+      "clause": "10.1.1.4.2 step 15(f)(iv)(A–B)",
+      "conditions": [
+        "来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中，<emergency-ind> 为 true。",
+        "15(f)(iv) 所查的该组进行中紧急状态为 true。"
+      ],
+      "conclusion": "组控制功能须按 §6.3.3.1.11 为该组的每个其他已归属成员生成 SIP MESSAGE，通知该用户的紧急指示（application/vnd.3gpp.mcptt-info+xml 正文 <emergency-ind> 为 true），按 TS 24.229 发送。该行未限定成员须未参与本通话；出站发送不证明收到。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "emergency-outbound-reinvite-ok-media",
+      "clause": "10.1.1.4.2 step 15(f)(v)",
+      "conditions": [
+        "来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中，<emergency-ind> 为 true。",
+        "组控制功能收到对相应出站 SIP re-INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "组控制功能须按 TS 24.380 与媒体面交互。该 200 是收到的 re-INVITE 应答，不是 15(h–n) 向原邀请方发出的 200；该动作不以紧急告警获准或全体成员响应为本步明文条件。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "request-user-imminent-peril-call-cache",
+      "clause": "10.1.1.4.2 step 15(g)(i)",
+      "conditions": [
+        "该组的进行中紧急状态为 false，来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中 <imminentperil-ind> 为 true。"
+      ],
+      "conclusion": "组控制功能须缓存该 MCPTT 用户已发起迫近危险呼叫的事实。不能用用户状态或该组的进行中迫近危险状态替代 (g) 外层的组紧急状态检查。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "group-imminent-peril-false-transition",
+      "clause": "10.1.1.4.2 step 15(g)(ii)(A–C)",
+      "conditions": [
+        "该组的进行中紧急状态为 false，来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中 <imminentperil-ind> 为 true。",
+        "15(g)(ii) 所查的该组进行中迫近危险状态为 false。"
+      ],
+      "conclusion": "组控制功能须将该组的进行中迫近危险状态置 true，按 §6.3.3.1.15 生成迫近危险组呼 SIP re-INVITE，发向同组的其他通话参与者。此处未指定启动 TNG2，不从 (f) 移来。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "imminent-peril-outbound-reinvite-ok-media",
+      "clause": "10.1.1.4.2 step 15(g)(ii)(D)",
+      "conditions": [
+        "该组的进行中紧急状态为 false，来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中 <imminentperil-ind> 为 true。",
+        "15(g)(ii) 所查的该组进行中迫近危险状态为 false。",
+        "组控制功能收到对相应出站 SIP re-INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "组控制功能须按 TS 24.380 与媒体面交互。这是对该行发出的 re-INVITE 的应答事件，不是原来话 INVITE 的 200；不从本步推定媒体切换成功。",
+      "printed_pages": [
+        298
+      ]
+    },
+    {
+      "id": "group-imminent-peril-true-affiliated-notification",
+      "clause": "10.1.1.4.2 step 15(g)(iii)(A–B)",
+      "conditions": [
+        "该组的进行中紧急状态为 false，来话 SIP INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文中 <imminentperil-ind> 为 true。",
+        "15(g)(iii) 所查的该组进行中迫近危险状态为 true。"
+      ],
+      "conclusion": "组控制功能须按 §6.3.3.1.11 为该组的每个其他已归属成员生成 SIP MESSAGE，通知该用户的迫近危险指示（application/vnd.3gpp.mcptt-info+xml 正文 <imminentperil-ind> 为 true），按 TS 24.229 发送。没有另加未参加本次通话的限制，不证明送达。",
+      "printed_pages": [
+        298
+      ]
+    }
+  ],
+  "limitations": [
+    "15(f)(iii)/(iv) 和 15(g)(ii)/(iii) 各写独立的 false/true 检查；本版未确定后项用置位前还是置位后的状态。不改写为互斥分支，不据此要求每次都发两类消息，不规定快照或原子顺序。",
+    "只覆盖来话 SIP INVITE 的 15(f)/(g)，不导入 §10.1.1.4.7/.8 的会话内处理或相邻 15(k)/(l) 的 re-INVITE 字面来改变本页入口。",
+    "消息构造、告警授权、计时器到期与媒体依赖只列引用，不从控制功能收到或发出一笔 SIP 200 推定全体应答或媒体已建立。"
+  ],
+  "related": [
+    "ongoing-group-response-warnings.md",
+    "prearranged-priority-invite-rejection.md",
+    "../emergency/group-inprogress-upgrade.md",
+    "../emergency/group-imminent-request-feedback.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}

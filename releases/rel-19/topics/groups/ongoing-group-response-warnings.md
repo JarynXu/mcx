@@ -20,4 +20,6 @@
 
 **依据：**3GPP TS 24.379 V19.4.0（Rel‑19，Stage 3），[§10.1.1.4.2 的 INVITE 入口，印刷页 293](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=294)、[第 15 步的已有组呼条件，页 297](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=298)、[15(h–i)，页 298](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=299)、[15(j–r) 及注 8、9，页 299](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=300)。§6.3.3.1.18 等被引程序只列入口；不能从这里判断后续 INFO 的正文、实际收件或处理结果。
 
+若在核控制功能怎样缓存请求、启动 TNG2 或给成员发更新，先读[第 15(f)/(g) 的两种优先状态](ongoing-group-priority-state.md)。这里继续读给原邀请方的 200。
+
 其他问题：[普通组呼的归属、准入与人数上限](active-call-entry.md)；[控制侧拒绝未经授权的紧急组呼请求](prearranged-priority-invite-rejection.md)；[在既有对话用 re-INVITE 请求升级或取消](../emergency/group-imminent-request-feedback.md)。

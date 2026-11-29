@@ -37,6 +37,7 @@
 - **预安排组呼尚未进行，为什么可信互助也可能回 403？** 查[控制侧 INVITE 的拒绝与归属名单](topics/calls/prearranged-group-trusted-refusal.md)。同一条 Warning 128 对应两种原因。
 - **终端还没回 200，非控制功能能先回 183 或 200 吗？** 查[预安排组呼发起时的上行应答](topics/calls/prearranged-group-upstream-response.md)：组文档、首个 18x、媒体缓冲和必需成员各起什么作用。
 - **预安排组呼的 INVITE 涉及重组，为什么回 403/148 或 404/163？** 查[控制侧的三种重组相关拒绝](topics/groups/prearranged-regroup-invite-rejection.md)，包括缺组成组标识和何时发送通知副本。
+- **加入已有预安排组呼时，紧急与迫近危险指示怎样改变组状态？** 查[缓存、TNG2 和发给成员的消息](topics/groups/ongoing-group-priority-state.md)。
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
 - **预安排组呼写了紧急优先级，什么情况下仍须回 403？** 查[控制侧的授权拒绝和 Resource-Priority 检查](topics/groups/prearranged-priority-invite-rejection.md)，分清来话中缺指示与响应中明确写 `false`。
 - **终端回了 183、200 或 486，要给谁发确认？** 查[逐成员应答、缓存与订阅者通知](topics/calls/prearranged-group-member-responses.md)。
