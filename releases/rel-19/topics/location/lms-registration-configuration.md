@@ -56,6 +56,14 @@ LMS **可以**在成功创建注册资源的分支发起配置通知，也可在
 
 查规范无需抓包。现场不要把配置收件、采用配置、匹配事件和发报告算成一步。原文没规定同一回调刚启用的收件触发应如何评估、一次性事件怎样保持到计时器到期、配置拒绝后怎样重试，或收到这份配置到发包的固定时限。查实际事件发布，另看[上报及最短间隔](lms-location-report-publish.md)；问 A 请求 LMS 改 B 的配置，另看[跨用户请求与目标回调](lms-target-configuration-change.md)。
 
+## 位置配置能传 FULL、UPDATE 之外的值吗？
+
+**本版的 `ConfigScope` 只定义两种动作。** `FULL` 用整份配置替换原配置；`UPDATE` 是在原配置上追加。删掉已有配置项要用 `FULL`。例如一份 `UPDATE` 没有旧触发项 A，这个省略本身不表示删除 A。[§7.1.6.3.3、印刷表 7.2.6.3.3-1，印刷页 58–59](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=59)。
+
+**能通过这个字段的类型校验，不等于有这项配置动作。** A.2 的 `ConfigScope` 用 `anyOf`：一支列出大小写固定的 `FULL`、`UPDATE`，另一支接受普通字符串，用于未来扩展，不编码本 API 版本已定义的内容。`anyOf` 只要求至少匹配一支，`FULL` 和 `UPDATE` 同时匹配两支也可以。例如，`PATCH`、小写 `full` 和空字符串能匹配第二支，但在本版都没有相应动作；小写 `full` 不能直接当 `FULL`。这只判断字段的类型，不能据此认定整份配置合格。表将 `configScope` 列为可选，A.2 的 `LocationConfiguration` 未要求该字段，也没指定默认值。省略不等于 `FULL` 或 `UPDATE`；`null` 不是省略，也不匹配这两个字符串分支。本版这些条款没规定收到未定义值时要回固定错误码、忽略配置或切到某个动作。[表 7.1.6.2.3-1，印刷页 43](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=44)；[A.2，印刷页 78](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=79)、[印刷页 86](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=87)。
+
+**触发 ID 的复用规则不决定怎样合并。** 配置通知中，若某类触发子项定义了 `triggerId`，已有且有效的值要复用，否则给该子项分配新的唯一值。同一 `triggerId` 或同名字段再次出现在 `UPDATE` 里，所引条款未给覆盖、逐层合并或去重规则。要判某台 LMC 最后采用了哪份配置，核该客户端实际生效的配置；收到通知的 204 或 ID 没变都不能替代这项证据。[§6.2.2.5.2，印刷页 20](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=21)。
+
 ## LMS 两类 API 用哪个 HTTP 版本？
 
 **两套都要求使用 HTTP/2。** TS 24.283 V19.3.0 对 `LMS_Reporting` 和 `LMS_Information` 分别作了规定，HTTP/2 的用法与传输另指 TS 29.500 §5 和 §5.3。路径 `lms-reporting/v1`、`lms-information/v1` 中的 `v1` 是 API 版本，不是 HTTP/1.1；[架构里的 HTTP-1、HTTP-2、HTTP-3](lms-functional-architecture.md#lms-与谁交互)是参考点名，也不能拿来判线上用的 HTTP 版本。[§§7.1.1、7.1.2.1，印刷页 32–33](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=33)；[§§7.2.1、7.2.2.1，印刷页 61](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=62)。

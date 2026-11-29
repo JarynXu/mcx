@@ -1520,6 +1520,66 @@
         "independent_source_review": false,
         "independent_usage_acceptance": false
       }
+    },
+    {
+      "id": "configscope-future-string-versus-current-update-semantics",
+      "conditions": [
+        "查 TS 24.283 V19.3.0 的 LocationConfiguration.configScope，特别是 LMS 发给 LMC 的 ConfigurationNotify。单查规范无需抓包；语法、动作和实际采用分别判断。"
+      ],
+      "conclusion": "§7.1.6.3.3 与原印表 7.2.6.3.3-1：FULL 用完整配置替换旧配置，UPDATE 是在旧配置上追加；删除旧项需 FULL。表 7.1.6.2.3-1 标 configScope 可选。A.2 的 LocationConfiguration 通过属性引用 ConfigScope，不将它标为必填，也不指定默认值；ConfigScope 是 anyOf，一支是字符串枚举 FULL、UPDATE，另一支是普通字符串，用于未来扩展而不编码现版已定义内容。局部类型要求匹配至少一支，不要求互斥；FULL 和 UPDATE 也同时匹配普通字符串分支。PATCH、小写 full、空字符串能匹配第二支，但不是本版规定的配置动作；null 不匹配这两个字符串分支，也不是省略。§6.2.2.5.2 的触发子项定义 triggerId 时，已有且有效要复用，否则要给该子项分配新唯一值；这不规定 UPDATE 中同名属性或同 triggerId 怎样合并。",
+      "limitations": [
+        "通过该局部类型不证明完整消息符合本版语义或要求，不把任意字符串当新增动作、大小写兼容、默认 FULL/UPDATE、删除命令、固定错误码或必须忽略。",
+        "不从 UPDATE 的“追加”或触发 ID 复用补字段冲突的优先、覆盖、逐层合并、去重或空配置。204 确认收件，不确认实际保存、采用、触发、删除或生效；查实际采用另核同一 LMC 的有效配置。"
+      ],
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "7.1.6.3.3 and printed Table 7.2.6.3.3-1 (FULL and UPDATE are the defined actions)"
+          ],
+          "printed_pages": [
+            58,
+            59
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "7.1.6.2.3 Table 7.1.6.2.3-1 (optional configScope)"
+          ],
+          "printed_pages": [
+            43
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "Annex A.2 LocationConfiguration.configScope ref without required/default and ConfigScope anyOf branches"
+          ],
+          "printed_pages": [
+            78,
+            86
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "6.2.2.5.2 (ConfigurationNotify processing and assigned valid triggerId reuse; not a collision algorithm)"
+          ],
+          "printed_pages": [
+            20
+          ],
+          "usage": "comparison-only"
+        }
+      ],
+      "verification": {
+        "original_clauses_checked": true,
+        "independent_source_review": false,
+        "independent_usage_acceptance": false
+      }
     }
   ],
   "limitations": [

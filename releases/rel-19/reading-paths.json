@@ -5864,6 +5864,26 @@
           "read": "topics/location/history-recovery.md"
         }
       ]
+    },
+    {
+      "id": "lms-configscope-defined-actions-versus-schema-extension",
+      "question": "位置配置的 configScope 能用 PATCH、full 或空值吗？UPDATE 遇到同名字段或同一个 triggerId 怎样处理？",
+      "start": "topics/location/lms-registration-configuration.md#位置配置能传-fullupdate-之外的值吗",
+      "boundary": "TS 24.283 V19.3.0 §7.1.6.3.3 和表 7.2.6.3.3-1（印刷 p58–59）：FULL 替换，要删旧项需 FULL；UPDATE 追加，省略旧项不表示删除。表 7.1.6.2.3-1 p43 将 configScope 标为可选；A.2 p78/86 通过属性引用 ConfigScope，无必填或默认。anyOf 要求匹配至少一支，不要求互斥；普通字符串分支为未来扩展。PATCH、full、空字符串可匹配本地类型，无本版动作；省略与 null 分开，不能据此选 FULL/UPDATE 或规定固定拒绝、忽略或回退。§6.2.2.5.2 对定义了 triggerId 的触发子项，已有且有效的值须复用，与覆盖、逐层合并、去重或实际采用分开。查规则不用抓包，实际采用核同一 LMC 的有效配置。",
+      "next_if": [
+        {
+          "condition": "已确定具体信令触发项，要查旧触发 ID 复用、删项或实际报告归因。",
+          "read": "topics/location/lms-registration-configuration.md#初次登录和收到配置怎样区分这两种上报触发"
+        },
+        {
+          "condition": "问题是 LMC 拉取已有位置配置，查 GET 的实际结果，不给它自动套推送处理步骤。",
+          "read": "topics/location/lms-own-configuration-request.md"
+        },
+        {
+          "condition": "问题是请求改别人的位置配置，请按两个角色及目标回调查，而非仅凭枚举值。",
+          "read": "topics/location/lms-target-configuration-change.md"
+        }
+      ]
     }
   ]
 }
