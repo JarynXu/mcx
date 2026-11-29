@@ -1,0 +1,89 @@
+{
+  "topic_id": "r19-location-mcptt-report-reception",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网 MCPTT 位置报告；接收程序指 §13.2.4，通用报告类型和字段含义见同版附录 F.3。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "client-report-authorization-and-use",
+      "clause": "13.2.4.1 opening, body items 1–2 and action 1",
+      "printed_pages": [
+        578
+      ],
+      "conditions": [
+        "参与 MCPTT 功能收到 MCPTT 客户端的 SIP 请求；Content-Type 头为 application/vnd.3gpp.mcptt-location-info+xml，对应 MIME 正文的 <location-info> 根中含 <Report>。"
+      ],
+      "conclusion": "参与功能须按收到的 MCPTT ID 核准用户是否有权发送位置报告；用户有权时，须按需使用位置信息。本条未指定从哪个 SIP 头取得这个 ID，也未规定每份报告都要保存或转发。"
+    },
+    {
+      "id": "authorized-report-two-area-transitions",
+      "clause": "13.2.4.1 actions 2–3 and NOTE",
+      "printed_pages": [
+        578
+      ],
+      "conditions": [
+        "参与 MCPTT 功能收到 MCPTT 客户端的 SIP 请求；Content-Type 头为 application/vnd.3gpp.mcptt-location-info+xml，对应 MIME 正文的 <location-info> 根中含 <Report>。",
+        "MCPTT 用户已获准发送位置报告。"
+      ],
+      "conclusion": "客户端进入或离开紧急告警区域时，参与功能须按 §6.3.2.4.1 处理；进入或离开组地理区域时，须按 §6.3.2.4.2 处理。两项各看自己的区域事件。NOTE 说明 UE 报告含触发报告的事件标识，可以含位置信息；单凭收到 Report 不能认定发生了哪一种越界。"
+    },
+    {
+      "id": "peer-report-requesting-client-route",
+      "clause": "13.2.4.2 body items 1–2, action and NOTE; 13.2.3.3 step 4(v)(D) for identity of reporting URI in the referenced sender procedure",
+      "printed_pages": [
+        578
+      ],
+      "conditions": [
+        "参与 MCPTT 功能收到另一 MCPTT 服务器的位置报告；Content-Type 头为 application/vnd.3gpp.mcptt-location-info+xml，对应 MIME 正文的 <location-info> 根下有 <Report>。",
+        "<Report> 同时有 ReportID 属性和 <mcptt-reporting-uri> 子元素。"
+      ],
+      "conclusion": "参与功能须更新 SIP Request-URI，将报告转给请求位置的 MCPTT 客户端。NOTE 回指 §13.2.3.3 的另一参与功能：该发送步骤把被查询客户端的 MCPTT ID 放在 <mcptt-reporting-uri>。此元素标的是谁的位置，不是 §13.2.4.2 指定的转发目的地；按要求转发不证明请求端已收到。"
+    },
+    {
+      "id": "generic-shape-vs-procedural-fields",
+      "clause": "F.3.2 tReportType; F.3.3 Request and Report semantics, subelement 2; 13.2.4.2 item 2",
+      "printed_pages": [
+        578,
+        749,
+        764
+      ],
+      "conditions": [
+        "区分 Report 通用 XML 类型、元素语义和另一服务器报告的接收条件。"
+      ],
+      "conclusion": "XSD 中 ReportID 是可选 xs:string 属性，<mcptt-reporting-uri> 是可选 xs:anyURI 子元素。§F.3.3 说明一次请求触发针对不同被查客户端的多个位置响应时，须带该 URI。§13.2.4.2 的接收判据仍同时检查两项，不能用通过 XSD 校验来代替。§F.3.3 用 ReportId 描述报告与请求的关联；§13.2.4.2 和 XSD 写 ReportID。保留大小写差异，不推定实现可任选一种。"
+    },
+    {
+      "id": "trigger-and-current-location-not-a-coordinate",
+      "clause": "13.2.4.1 NOTE; F.3.2 tReportType and tCurrentLocationType; F.3.3 Report subelements 1 and 3(e)",
+      "printed_pages": [
+        578,
+        749,
+        753,
+        764
+      ],
+      "conditions": [
+        "要判断一份 MCPTT Report 的触发标识、CurrentLocation 或坐标是否实际出现。"
+      ],
+      "conclusion": "通用 XSD 的 <TriggerId> 可出现零到多次；它标明哪个触发条件已发生，不是把报告与请求对应起来的 ReportID。<CurrentLocation> 容器必需，其中的 <CurrentCoordinate> 可选；有 Report 或有该容器都不能证明报告带了经纬度。§13.2.4.1 的 NOTE 描述的是 UE 报告，不把通用类型改成每份报告都有 TriggerId 或坐标。"
+    }
+  ],
+  "limitations": [
+    "§13.2.4.1 的验权是用户发送报告的权限；不据此判定其他人取得位置的权限。§13.2.4.2 未重述同一验权步骤，也不等于其他程序不验权。",
+    "任一接收判据未满足，不能只凭该条推出拒绝码、丢弃或改走另一分支；没有从这两条推出转发算法、存储期限或实际收件。"
+  ],
+  "related": [
+    "../calls/noncontrolling-floor-info-body.md",
+    "../groups/invite-location-report.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

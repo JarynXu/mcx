@@ -40,6 +40,7 @@
 - **预安排组呼的 INVITE 涉及重组，为什么回 403/148 或 404/163？** 查[控制侧的三种重组相关拒绝](topics/groups/prearranged-regroup-invite-rejection.md)，包括缺组成组标识和何时发送通知副本。
 - **加入已有预安排组呼时，紧急与迫近危险指示怎样改变组状态？** 查[缓存、TNG2 和发给成员的消息](topics/groups/ongoing-group-priority-state.md)。
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
+- **参与功能收到 SIP 位置报告，是验权还是转发？** 先看[报告来自客户端还是另一服务器](topics/location/mcptt-report-reception.md)。
 - **组呼邀请从哪取位置？** 看[发起参与功能收到 INVITE 或 REFER 后怎样复制或补入报告](topics/groups/originating-location-forwarding.md)。
 - **组呼 INVITE 里有位置报告，是否必须存？** 查[客户端带报告与控制端记下位置的区别](topics/groups/invite-location-report.md)；向 LMS 上报是另一笔事务。
 - **预安排组呼写了紧急优先级，什么情况下仍须回 403？** 查[控制侧的授权拒绝和 Resource-Priority 检查](topics/groups/prearranged-priority-invite-rejection.md)，分清来话中缺指示与响应中明确写 `false`。
