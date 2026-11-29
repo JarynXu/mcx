@@ -42,6 +42,7 @@
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
 - **MCPTT SIP 的非紧急地理区域什么时候算进入或退出？** 查[区域触发、印刷 XSD 和内外宽度](topics/location/mcptt-sip-geographical-area-change.md)。
 - **MCPTT SIP 位置配置要删旧项，ConfigScope 填 Full 还是 Update？** 查[XML 结构和取值语义](topics/location/mcptt-sip-location-configscope.md)。
+- **MCPTT SIP 位置上报的周期和距离怎么配？** 查[秒、米和 TriggerId 的 XML 声明](topics/location/mcptt-sip-periodic-report-and-travelled-distance.md)。
 - **初次登录和收到位置配置，何时是 MCPTT SIP 上报的触发？** 查[两个信令事件和 TriggerId](topics/location/mcptt-sip-initial-logon-and-configuration-received-triggers.md)。
 - **MCPTT 位置配置是在 IMS 注册还是业务授权后发？** 查[发送的触发和客户端收件条件](topics/location/mcptt-location-configuration-trigger-and-reception.md)。
 - **参与功能向 MCPTT 客户端发位置配置，地址写谁，TriggerId 能沿用吗？** 查[出站配置的字段、发送和保存](topics/location/mcptt-location-reporting-configuration-to-client.md)。
