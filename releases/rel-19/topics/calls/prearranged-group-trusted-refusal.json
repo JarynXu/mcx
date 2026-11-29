@@ -1,0 +1,94 @@
+{
+  "topic_id": "r19-calls-prearranged-group-trusted-refusal",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网 MCPTT。",
+    "接收侧没有正在进行的预安排组呼；非控制功能收到控制功能发来的专用 SIP INVITE，Contact 带 isfocus。已走到 §10.1.1.5.2.2 第 4 步。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "missing-mutual-aid-warning-128",
+      "clause": "10.1.1.5.2.2 step 4",
+      "conditions": [
+        "伙伴 MCPTT 系统与 P-Asserted-Identity 标识的主 MCPTT 系统没有互助关系。"
+      ],
+      "conclusion": "须拒绝这笔专用 INVITE，回 SIP 403；Warning 首部按 §4.4 使用 128 isfocus already assigned；不处理后续步骤。P-Asserted-Identity 在此标识用于检查关系的主系统，不是存在互助关系的证明。",
+      "printed_pages": [
+        311
+      ]
+    },
+    {
+      "id": "trusted-and-supported-group-retrieval",
+      "clause": "10.1.1.5.2.2 steps 5(a)–(b)",
+      "conditions": [
+        "伙伴和主 MCPTT 系统之间存在可信互助关系，且支持 TS 23.379 §10.6.2.4.2 的程序。"
+      ],
+      "conclusion": "非控制功能须按所引 TS 24.229 生成 SIP 403，再按 §6.3.5.2 取预安排组的成员。组由原 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <mcptt-request-uri> 元素标识，不从 SIP 请求行的 Request-URI 或 P-Asserted-Identity 取组 ID。",
+      "printed_pages": [
+        311
+      ]
+    },
+    {
+      "id": "successful-retrieval-populates-affiliated-uris",
+      "clause": "10.1.1.5.2.2 steps 5(b)–(c)",
+      "conditions": [
+        "已进入第 5 步（有可信互助且支持所引程序），第 5(b) 步成功取得组成员。"
+      ],
+      "conclusion": "须按所引 RFC 5318 在 SIP 403 中加 P-Refused-URI-List，填该预安排组中已归属的成员。成功取得组成员是本项条件，不以全体配置成员、required 成员或成员逐条应答代替归属名单。",
+      "printed_pages": [
+        311
+      ]
+    },
+    {
+      "id": "failed-group-retrieval-warning-128",
+      "clause": "10.1.1.5.2.2 steps 5(b) and 5(d)",
+      "conditions": [
+        "已进入第 5 步（有可信互助且支持所引程序），第 5(b) 步未能取得组成员。"
+      ],
+      "conclusion": "须在 SIP 403 的 Warning 首部按 §4.4 放 128 isfocus already assigned。不能仅用这个警告区分本项与第 4 步，也不能从失败转入第 6 步。",
+      "printed_pages": [
+        311
+      ]
+    },
+    {
+      "id": "trusted-refusal-send-and-stop",
+      "clause": "10.1.1.5.2.2 steps 5(e)–(f)",
+      "conditions": [
+        "已进入第 5 步（有可信互助且支持所引程序），按第 5(c) 或 5(d) 步设置 SIP 403。"
+      ],
+      "conclusion": "无论取成员成功还是失败，均须按所引 TS 24.229 向控制 MCPTT 功能发 SIP 403，不处理剩余步骤。发出不证明控制功能收到；名单也不证明名单中的成员分别收到或拒绝了请求。",
+      "printed_pages": [
+        311
+      ]
+    },
+    {
+      "id": "continue-only-to-initial-group-document-checks",
+      "clause": "10.1.1.5.2.2 steps 4–6",
+      "conditions": [
+        "存在互助关系，第 4 步未拒绝，但不满足第 5 步“可信互助关系且支持所引程序”的合取条件。"
+      ],
+      "conclusion": "按第 6 步从 GMS 取 <mcptt-request-uri> 指定的 MCPTT 组的组文档，按 §6.3.5.2 作初始处理，仅检查通过才继续。条件不支持把“未进入第 5 步”和“进入第 5 步后取成员失败”合并为一个后续流程。",
+      "printed_pages": [
+        311
+      ]
+    }
+  ],
+  "limitations": [
+    "只覆盖 §10.1.1.5.2.2 的互助拒绝分支和第 6 步的继续条件；不覆盖后续 183、200 或被邀成员应答。",
+    "TS 23.379 §10.6.2.4.2 在本条只是第 5 步守卫，不展开该程序或推定跨系统授权。TS 24.229、RFC 5318 仅列原文引用，不补线上传输、名单格式或空名单行为。",
+    "相同警告文字不是独立 isfocus 冲突规则；与有正在进行的组呼时的 Warning 128 按各自条件读取。"
+  ],
+  "related": [
+    "ongoing-group-controller-invite.md",
+    "temporary-group-session-initiation.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
