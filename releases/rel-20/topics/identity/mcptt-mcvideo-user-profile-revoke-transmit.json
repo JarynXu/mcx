@@ -1,0 +1,164 @@
+{
+  "topic_id": "r20-identity-mcptt-mcvideo-user-profile-revoke-transmit",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "采用 3GPP TS 24.484 V20.1.0（Release 20，Stage 3）；按 MCPTT 或 MCVideo 用户配置档分别读取，不跨业务借用用户授权。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-mcvideo-user-profile-revoke-transmit-authorization",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "读取对应业务中适用于该用户的规则，且该规则给出 allow-revoke-transmit 的值。"
+      ],
+      "conclusion": "true 告知为该用户执行本业务参与功能的服务器：该用户有权撤销另一名参与者的发送权限；false 表示该用户无此授权。两表都只写参与功能，未细分始发或终接。被撤销的是对方的发送权限，不是本人停止发送；true 不是撤权已经发生的记录。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "MCPTT 用户、为其执行参与 MCPTT 功能的服务器、撤销对象及两行授权值。"
+          ],
+          "tables": [
+            "8.3.2.7-35"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo 用户、为其执行参与 MCVideo 功能的服务器、撤销对象及两行授权值。"
+          ],
+          "tables": [
+            "9.3.2.7-30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-mcvideo-user-profile-revoke-transmit-xml-and-omission",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "检查字段的 XML 位置，或在适用规则中确认未写该字段。"
+      ],
+      "conclusion": "两种用户档都把 allow-revoke-transmit 列为 ruleset/rule/actions 可含的直接子元素，而非 anyExt 下的项。两份 Schema 的全局声明均为 xs:boolean，未指定 default 或 fixed；两张取值表也没有给缺项设默认值。不能仅凭缺项读出明确允许或禁止。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "第 11(b)(xxxv) 项：MCPTT 的规则动作可直接包含该元素。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "第 11(b)(xxxi) 项：MCVideo 的规则动作可直接包含该元素。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "MCPTT 用户档 Schema 的全局 xs:boolean 声明，无 default 或 fixed。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo 用户档 Schema 的全局 xs:boolean 声明，无 default 或 fixed。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "MCPTT 两个显式值，无缺项默认。"
+          ],
+          "tables": [
+            "8.3.2.7-35"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo 两个显式值，无缺项默认。"
+          ],
+          "tables": [
+            "9.3.2.7-30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-mcvideo-user-profile-revoke-transmit-managed-object",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "对照用户配置档 XML 字段与表前引用的本业务用户配置档管理对象。"
+      ],
+      "conclusion": "两表前文分别明说，该元素不出现在 TS 24.483 [4] 指定的 MCPTT 或 MCVideo 用户配置档管理对象中。这说明所指管理对象没有该元素，并不取消用户档 XML 的定义，也不等于规定离网使用时一律禁止该动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "表前句写明该元素不在 TS 24.483 [4] 指定的 MCPTT 用户配置档管理对象中。"
+          ],
+          "tables": [
+            "8.3.2.7-35"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "表前句对 MCVideo 用户配置档管理对象作同样说明。"
+          ],
+          "tables": [
+            "9.3.2.7-30"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "两表没有给出撤权消息、执行结果或其他角色的权限清单；不把为该用户服务的参与功能解释成系统唯一有权执行撤权的角色。",
+    "管理对象说明核自本版 TS 24.484 表前文字，未据外引规范补写适用模式或协议过程。"
+  ],
+  "related": [
+    "r20-identity-mcptt-on-network-floor-message-retries",
+    "r20-identity-mcvideo-on-network-r14-transmission-retries"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
