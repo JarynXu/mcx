@@ -1,0 +1,135 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-private-call-callback-permissions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3；查 MCPTT 用户配置档中请求和撤回私呼回叫的许可。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-private-call-callback-permissions-request",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "查该 MCPTT 用户适用规则中显式配置的 allow-request-private-call-call-back。"
+      ],
+      "conclusion": "表 38 的 true 表示该用户获准请求私呼回叫，false 表示该用户未获这项请求许可。它没有给撤回请求授权，也不证明对方收到请求或已经回叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "表题及两行显式取值，主体为 MCPTT 用户。"
+          ],
+          "tables": [
+            "8.3.2.7-38"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-call-callback-permissions-cancel",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "查该 MCPTT 用户适用规则中显式配置的 allow-cancel-private-call-call-back；所撤回的是回叫请求。"
+      ],
+      "conclusion": "表 39 的 false 行说该用户未获准取消私呼回叫；true 行原写 cancel a private call call-back cancel。按该字段、表题及相对的 false 行，true 对应准许撤回回叫请求。这是对原句的上下文解读，不另立“取消撤回”动作，也不是取消建呼或挂断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "表 39 的表题和对应字段为取消私呼回叫；true 行结尾多出一个 cancel，false 行无此重复。"
+          ],
+          "tables": [
+            "8.3.2.7-39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-call-callback-permissions-fields",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "定位规则动作中的字段，或核实其中一项未配置。"
+      ],
+      "conclusion": "§8.3.2.1 第 11(b)(xxxviii) 项允许在 ruleset/rule/actions/anyExt 的 A、B 项分别放入 allow-request-private-call-call-back 和 allow-cancel-private-call-call-back。§8.3.2.3 的两个全局 xs:boolean 声明都没有 default 或 fixed。表 38、39 只解释显式布尔值；不能用其中一项的值补另一项，也不能据这些条文判定缺项即准许或拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1",
+            "8.3.2.3"
+          ],
+          "items": [
+            "11(b)(xxxviii)(A)、(B) 与用户档 Schema 的两个同名全局元素声明。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "两表均只有 true 和 false 行。"
+          ],
+          "tables": [
+            "8.3.2.7-38",
+            "8.3.2.7-39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-private-call-callback-permissions-pointers",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "需要查管理对象、解析表前写法或寻找实际呼叫程序。"
+      ],
+      "conclusion": "表 38 把请求字段对应到 TS 24.483 [4] §5.2.48P 的 AllowedCallBackRequest；表 39 对应 §5.2.48Q 的 AllowedCallBackCancelRequest。表 39 前作 <allow-cancel-private-call-call-back >，而其表题、结构和 XSD 的名称末尾没有空格。两表均引 TS 24.379 [9] 的程序；表内未指定哪一服务器功能处理，也未给出消息或拒绝码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "两表表前的 MO 名称和条款、表题及各取值行的程序指向。"
+          ],
+          "tables": [
+            "8.3.2.7-38",
+            "8.3.2.7-39"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1",
+            "8.3.2.3"
+          ],
+          "items": [
+            "B 项及全局元素声明核对取消字段名称，无尾空格。"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "两项配置都不是动作已经执行的凭据。未据外部程序引用判定谁可撤回他人的请求、哪个服务器实施、用哪条消息或如何响应。表 39 的字面差异没有作为新字段、新动作或正式勘误。"
+  ],
+  "related": [
+    "r20-calls-private-call-callback-request",
+    "r20-calls-private-call-user-termination"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

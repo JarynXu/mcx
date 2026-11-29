@@ -22,4 +22,6 @@ R-6.7.6-004 要求服务给 **MCPTT 用户**提供取消回叫请求的机制。
 
 **同编号先看规范。**TS 22.179 本版 §6.7.6 的 001–005 是在网回叫请求条款。资料性附录 A1 给本节列的是 NA；前一节 §6.7.5 的两个 Void 编号映射到 **TS 22.280** 的 R-6.7.6-001 和 -002。这里只核编号分流，不用别规范的同号替换本节，也未核映射目标正文。（印刷页 47、69、77）
 
+查某位 MCPTT 用户获准请求回叫还是获准撤回，见 [Stage 3 用户档的两项许可](../identity/mcptt-user-profile-private-call-callback-permissions.md)。
+
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/22_series/22.179/22179-k00.zip) · [来源与版本](../../sources.json) · [结构化记录](private-call-callback-request.json)
