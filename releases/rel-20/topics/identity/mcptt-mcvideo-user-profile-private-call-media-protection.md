@@ -25,4 +25,6 @@ MCVideo 的上下文像是指同一个字段，但本版文字没有把两个拼
 
 本版都将字段对应到所引 TS 24.483 [4] 的 `AllowedMediaProtection`：MCPTT §5.2.24、MCVideo §13.2.38N。这里只定位外引，不核 MO 正文、算法或密钥流程。[MCPTT 信令保护](mcptt-on-network-signalling-protection-config.md)和[MCVideo 信令保护](mcvideo-mcdata-signalling-protection-config.md)是业务配置的另一层；[对端 KMS URI](mcvideo-mcdata-user-profile-peer-kms-uri.md)另查密钥服务定位。[MCVideo 私呼发起与受邀参与](mcvideo-user-profile-private-call-origin-and-participation.md)另查是否有权发起或参与呼叫。
 
+查 MCPTT 私呼的话权控制信令，请看[用户的话权信令保护许可](mcptt-user-profile-private-call-floor-control-protection.md)；媒体项的默认值不适用于该项。
+
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](mcptt-mcvideo-user-profile-private-call-media-protection.json)
