@@ -1231,6 +1231,16 @@
 
 [查看本域全部主题](topics-location.json)
 
+### MCPTT 位置配置的业务授权触发和 SIP 收件
+
+- **能回答：**查何时发位置配置，怎样区别 IMS 注册与 MCPTT 业务授权，客户端收到哪些字段才按 ConfigScope 处理并启动计时器。
+- **只到条件或接口：**参与功能需要位置且业务授权成功时，才有 §13.1 这条触发；收件看 Accept-Contact、Content-Type 和 Configuration 正文三项。
+- **尚未建立的结论：**不从 IMS REGISTER/200 或 LMS HTTP 201 推 SIP 配置已发，不从计时器启动推实际报告；不补默认、合并或 ACK。
+
+入口：[MCPTT 业务授权后何时发位置配置，客户端收到配置后做什么？](topics/location/mcptt-location-configuration-trigger-and-reception.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### 参与 MCPTT 功能向目标客户端发位置上报配置
 
 - **能回答：**查 SIP MESSAGE 中目标 PUI、发送方 PSI、接收者 MCPTT ID、可选请求者身份、两个服务头域和两个正文，以及 TriggerId 的复用与发送后保存。

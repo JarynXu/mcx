@@ -1,0 +1,73 @@
+{
+  "topic_id": "r19-location-mcptt-location-configuration-trigger-and-reception",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。本页只讨论 §13.1 参与 MCPTT 功能基于成功业务授权的有条件配置，以及 §13.3.2.1 的 MCPTT 客户端 SIP 配置收件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "configuration-on-successful-mcptt-authorisation",
+      "clause": "13.1 first paragraph",
+      "printed_pages": [
+        572
+      ],
+      "conditions": [
+        "参与 MCPTT 功能需要取得位置信息。",
+        "MCPTT 业务授权成功。"
+      ],
+      "conclusion": "参与 MCPTT 功能在业务授权成功后配置 MCPTT 客户端。该配置让客户端设置何时报告位置的筛选条件。这个触发绑定的是有位置需求且业务授权成功，不是每次 IMS 注册成功或 LMS HTTP 注册都下发。条文未指定须等待哪一条 SIP 应答。"
+    },
+    {
+      "id": "sip-configuration-reception-guards",
+      "clause": "13.3.2.1 opening items 1–3",
+      "printed_pages": [
+        579
+      ],
+      "conditions": [
+        "MCPTT 客户端收到 SIP MESSAGE。"
+      ],
+      "conclusion": "该收件条的入口同时要求 Accept-Contact 的媒体特征标签 g.3gpp.icsi-ref 等于 urn:urn-7:3gpp-service.ims.icsi.mcptt，Content-Type 头字段等于 application/vnd.3gpp.mcptt-location-info+xml，且同类型 MIME 正文在 location-info 内有 Configuration。保留头字段与正文两个条件；不自行补 multipart 布局或从其他条款带来本小条未列出的收件条件。"
+    },
+    {
+      "id": "apply-configscope-and-save",
+      "clause": "13.3.2.1 client step 1 and NOTE",
+      "printed_pages": [
+        579
+      ],
+      "conditions": [
+        "目标 MCPTT 客户端实际收到符合 §13.3.2.1 开头三项检查的 SIP MESSAGE。"
+      ],
+      "conclusion": "客户端须按 ConfigScope 的值替换或修改已存的 Configuration 内容，再保存位置配置。注说只需保存最近收到的位置上报配置。本小条未规定 ConfigScope 缺项时的默认处理或逐项合并算法。"
+    },
+    {
+      "id": "set-triggers-and-start-minimum-timer",
+      "clause": "13.3.2.1 client steps 2–3",
+      "printed_pages": [
+        579
+      ],
+      "conditions": [
+        "目标 MCPTT 客户端实际收到符合 §13.3.2.1 开头三项检查的 SIP MESSAGE。",
+        "已按该小条第 1 步处理配置。"
+      ],
+      "conclusion": "客户端须据配置设置上报触发条件并启动 minimumReportInterval。该小条不定义额外 ACK，也不能从计时器已启动推得已发送位置报告。"
+    }
+  ],
+  "limitations": [
+    "§7.3.2/.3 仅为业务授权入口指针；§13.1 不指定 SIP 应答与配置 MESSAGE 的固定时序。",
+    "不补 §13.3.2.1 的 multipart 布局、ConfigScope 缺项默认值、逐项合并、响应或 ACK，也不把另版或 HTTP LMS 的规则接入。"
+  ],
+  "related": [
+    "mcptt-location-reporting-configuration-to-client.md",
+    "../identity/mcptt-publish-service-authorization.md",
+    "lms-registration-configuration.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
