@@ -19,4 +19,6 @@
 
 这几项是业务要求。它们不规定 SIP、谁触发下一步、会话怎样迁移、告警与呼叫合并的先后算法，或现场是否已完成任一合并。
 
+[另查告警参与者名单](ad-hoc-group-emergency-alert-participant-list.md)：发起者的名单请求、系统按条件确定名单及监测重试，与本页的合并机制分开。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-emergency-alert-merge.json)
