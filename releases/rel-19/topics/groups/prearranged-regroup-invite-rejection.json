@@ -1,0 +1,83 @@
+{
+  "topic_id": "r19-groups-prearranged-regroup-invite-rejection",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼的终接处理。",
+    "观察控制 MCPTT 功能收到发给组控制功能的专用 SIP INVITE；各步按各自适用条件读取，不把正文中的请求组标识、发起用户 MCPTT ID 与组成组标识混用。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "invite-target-group-and-originating-user",
+      "clause": "10.1.1.4.2 opening definitions 1–2",
+      "conditions": [
+        "需要取来话的请求组标识或发起用户 MCPTT ID。"
+      ],
+      "conclusion": "两者均从同一来话 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文取：<mcptt-request-uri> 是请求组标识，<mcptt-calling-user-id> 是发起用户的 MCPTT ID。第一个不是 SIP 请求行的 Request-URI。",
+      "printed_pages": [
+        293
+      ]
+    },
+    {
+      "id": "gms-managed-group-already-regrouped",
+      "clause": "10.1.1.4.2 step 5(b)(i,ii,iv)",
+      "conditions": [
+        "处理到第 5(b) 步；请求组标识对应由 GMS 维护的组文档，且该组已被重组。"
+      ],
+      "conclusion": "控制功能须停止处理 INVITE，回 SIP 403 (Forbidden) 并带 Warning 148（group is regrouped），跳过其余步骤。",
+      "printed_pages": [
+        294
+      ]
+    },
+    {
+      "id": "copy-prior-regroup-notification-to-inviting-users-pf",
+      "clause": "10.1.1.4.2 step 5(b)(iii)",
+      "conditions": [
+        "处理到第 5(b) 步；请求组标识对应由 GMS 维护的组文档，且该组已被重组。 该组是基于预配置组被重组。"
+      ],
+      "conclusion": "控制功能在第 5(b) 步还须将此前按 §16.2.4.1 已生成并发送的通知 SIP MESSAGE 发一份副本给服务本次发起用户 MCPTT ID 的参与功能。副本不替代 403，不是重新发起重组，也不证明参与功能或用户已收到。",
+      "printed_pages": [
+        294
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-stored-information-missing",
+      "clause": "10.1.1.4.2 steps 6(a), 6(b)(i) and NOTE 3",
+      "conditions": [
+        "处理到第 6 步；请求组标识关联一项基于预配置组的用户重组或组重组。"
+      ],
+      "conclusion": "控制功能须按该组标识取已保存的信息。没有保存的信息时须回 SIP 404 (Not Found) 且带 Warning 163（the group identity indicated in the request does not exist），并不再继续。NOTE 3 仅举重组刚移除、客户端发呼叫时尚未收到移除通知的可能情况。",
+      "printed_pages": [
+        294
+      ]
+    },
+    {
+      "id": "missing-constituent-group-in-tgi-or-preconfigured-group-regroup",
+      "clause": "10.1.1.4.2 step 6a and NOTE 4",
+      "conditions": [
+        "处理到第 6a 步；请求组标识对应 TGI 或基于预配置组的组重组标识，且收到的 INVITE 在 application/vnd.3gpp.mcptt-info+xml 正文中缺少 <mcptt-calling-group-id>。"
+      ],
+      "conclusion": "控制功能须对该 INVITE 回 SIP 403 (Forbidden)；第 6a 步未指定 Warning 码。NOTE 4 说明缺的是发起客户端须提供的组成组标识，该场景中参与功能将 INVITE 直接转给控制功能。这不是新增的收件校验。不能把元素缺失扩大为取值校验或发起获准条件。",
+      "printed_pages": [
+        294
+      ]
+    }
+  ],
+  "limitations": [
+    "第 5(b) 与 6(b) 明写停止；第 6a 只按本段读其 403，不增补 Warning 或后续动作。未规定这些条件重叠时的额外优先级。",
+    "§4.4 与 §16.2.4.1 在本主题仅定位引用；不补 SIP 路由、报文构造与发收确认，不从 404 反推实际删除，不从未触发 403 推出已获准建呼。"
+  ],
+  "related": [
+    "prearranged-admission.md",
+    "preconfigured-regroup-creation.md",
+    "preconfigured-regroup-removal.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}

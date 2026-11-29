@@ -109,3 +109,5 @@ chat加入建议及重定向呼叫目标都不是完整INVITE建立过程。客�
 [临时组文档生命周期](temporary-group-lifecycle.md)处理GMS文档；[互通预配置重组](../interworking/preconfigured-regroup.md)与[重组安全前提](../security/group-call-media-boundaries.md)分别有自己的范围，均不能替代本页原生创建责任。
 
 来源：[TS24.379 V19.4.0 官方原文](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)。
+
+若当前收到的是**组呼 INVITE**，不是创建重组的 MESSAGE，另查[控制功能的重组相关拒绝及何时复制此前通知](prearranged-regroup-invite-rejection.md)。

@@ -83,3 +83,5 @@
 - [本客户端如何请求及刷新归属](explicit-affiliation-publish.md)
 
 - [implicit-affiliation-eligibility](implicit-affiliation-eligibility.md)
+
+如果核到请求组已被重组，或请求使用重组标识，另查[控制功能的 403/148、404/163 和缺组成组分支](prearranged-regroup-invite-rejection.md)。
