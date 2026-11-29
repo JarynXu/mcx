@@ -1,0 +1,119 @@
+{
+  "topic_id": "r19-calls-temporary-group-session-initiation",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3；这是在网预安排 MCPTT 组呼下的临时组会话发起。",
+    "启动前预安排组会话未在进行，收件方是该 MCPTT 组的非控制功能，来话 SIP INVITE 由参与 MCPTT 功能发出。后续两类 INVITE 按对端及各自响应分别判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "which-invite-enters",
+      "clause": "10.1.1.5.5 opening and NOTE 1",
+      "conditions": [
+        "比较不能互换的两种发给非控制功能的 SIP INVITE。"
+      ],
+      "conclusion": "本入口的 INVITE 来自参与 MCPTT 功能，要求预安排组会话未在进行。NOTE 1 在所列两种 INVITE 之间指出：控制 MCPTT 功能发来的另一种，在 Contact 中带 isfocus。此对照不能作为识别任意 SIP INVITE 的唯一规则。",
+      "printed_pages": [
+        315
+      ]
+    },
+    {
+      "id": "request-checks-and-group-source",
+      "clause": "10.1.1.5.5 opening steps 1–6 and NOTE 2",
+      "conditions": [
+        "非控制功能处理该参与功能发来的 INVITE，尚未向控制侧发请求。"
+      ],
+      "conclusion": "资源不足或有拥塞风险时可回 500，可附 Retry-After；媒体参数不接受或未提供 MCPTT 语音编解码器时须回 488。Accept-Contact 缺所需 MCPTT 或 ICSI 特征时，须回 403 并停止。从 mcptt-info 正文的 associated-group-id 取组 ID，向 GMS 读取组文档并按 §6.3.5.2 初始检查；检查失败的回复已由该过程处理。接下来缓存本笔 INVITE 的内容；这不是缓存被邀成员的响应。须检查来话是否含 Resource-Priority，若有可按 TS 24.229 优先处理；这不替代发起许可或归属检查。",
+      "printed_pages": [
+        315
+      ]
+    },
+    {
+      "id": "authorization-affiliation-and-forward",
+      "clause": "10.1.1.5.5 opening steps 7–10",
+      "conditions": [
+        "从 mcptt-info 读取 mcptt-calling-user-id 并检查发起许可与归属；按规定达到第 9 步时才构造控制侧请求。"
+      ],
+      "conclusion": "第 7 步按 §6.3.5.4 查该用户是否有权发起预安排组会话；无权回 403，Warning 119。第 8 步另列归属、紧急或迫近危险指示及隐式归属资格的条件，命中时回 403，Warning 120，跳过后续。原文 a) 后仅分号，b) 后是 or：不将条目改写为确定的布尔表达式，也不补写第 7 步停止用语。到达第 9–10 步，按 §6.3.4.1.4 构造面向控制功能的 INVITE 并按 TS 24.229 发出。",
+      "printed_pages": [
+        315,
+        316
+      ]
+    },
+    {
+      "id": "controlling-side-2xx-build-200",
+      "clause": "10.1.1.5.5 received 2xx, steps 1–2",
+      "conditions": [
+        "控制功能对非控制功能发出的该 INVITE 回复 SIP 2xx。"
+      ],
+      "conclusion": "非控制功能须向控制功能发 SIP ACK 请求，并构造 SIP 200 (OK)：按 §6.3.4.2.1 基于本步写明的 SIP 200 (OK) 响应里的 SDP answer 生成答复中的 answer，P-Asserted-Identity 用非控制功能的公有业务标识符，Warning 148。2xx 是分支入口，不能据此把 SDP 取值描述推广到任意 2xx。第 2 项将生成的 200 关联到标签含 for controlling MCPTT function 的 INVITE，2d 按 TS 24.229 发送时却写 SIP 200 (OK) request。按该版原字样保留，不能由此确定完整回送腿或把 200 当请求方法。",
+      "printed_pages": [
+        316
+      ]
+    },
+    {
+      "id": "controlling-side-2xx-stays-noncontrolling",
+      "clause": "10.1.1.5.5 received 2xx, steps 3–5",
+      "conditions": [
+        "收到控制侧该 INVITE 的 SIP 2xx，按成功分支继续启动。"
+      ],
+      "conclusion": "该功能开始作为非控制功能运行，按 TS 24.380 §6.5 与媒体面交互；按 §6.3.5.5 选预安排组呼的被邀成员，再按 §10.1.1.5.1 邀请所选成员。控制侧 2xx 不证明这些成员已收到邀请、应答或媒体已建立。",
+      "printed_pages": [
+        316
+      ]
+    },
+    {
+      "id": "other-controlling-side-final-acts-controlling",
+      "clause": "10.1.1.5.5 other final SIP responses, steps 1–2",
+      "conditions": [
+        "控制功能对同一笔 INVITE 返回 2xx 以外的最终 SIP 响应；不含临时响应、超时或无回包。"
+      ],
+      "conclusion": "原文要求向控制功能发送 ACK，第 1 项字样为 SIP ACK response（区别于 2xx 分支的 SIP ACK request）。随后该功能须按 §10.1.1.4 作为控制功能运行，并按 §6.3.4.1.2 邀请成员。不要把措辞疑点换成另一组报文，也不要把此入口当成已有组呼拆分。",
+      "printed_pages": [
+        316
+      ]
+    },
+    {
+      "id": "invite-audience-on-both-branches",
+      "clause": "10.1.1.5.5 NOTE 4",
+      "conditions": [
+        "该控制侧 INVITE 被接纳或拒绝，继续本条的预安排组会话发起。"
+      ],
+      "conclusion": "本流程邀请的成员只限由该组非控制功能托管（homed on）的本组成员。这个范围限制不等于全部本地成员都被选中；也不说明其他组的整体会话、远端成员状态或送达结果。",
+      "printed_pages": [
+        316
+      ]
+    },
+    {
+      "id": "separate-member-invite-responses",
+      "clause": "10.1.1.5.5 final two paragraphs",
+      "conditions": [
+        "收到被邀成员对成员邀请 INVITE 的 SIP 响应，而非收到控制侧对另一笔 INVITE 的响应。"
+      ],
+      "conclusion": "成员回复 2xx 时须发 SIP ACK 请求并与媒体面交互；其他成员响应按 TS 24.229 处理。不要以这笔回包替代控制侧回包来判定本流程采取哪个角色，也不能从规定的媒体调用推出实际收音。",
+      "printed_pages": [
+        316
+      ]
+    }
+  ],
+  "limitations": [
+    "第 8 项保留本版条目、末尾 Warning 120 与停止动作；不重构 a/b/c 的逻辑分组。",
+    "TS 24.229、TS 24.380 及本版跨条款的构造、选人和媒体调用只作为本条程序的引用；不补全线上报文、IMS 路由、超时分支或媒体内部动作。",
+    "不以 200、Warning 148 或收到成员 2xx 证明所有组员接听、组文档已建立或实际媒体可用。"
+  ],
+  "related": [
+    "prearranged-group-split.md",
+    "../groups/noncontrolling-call-entry.md",
+    "../groups/temporary-group-lifecycle.md",
+    "../groups/prearranged-admission.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
