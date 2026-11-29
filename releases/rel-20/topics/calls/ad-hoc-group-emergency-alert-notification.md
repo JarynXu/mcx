@@ -13,4 +13,6 @@
 
 这两条没有把告警合并设为通知的前提。[告警合并](ad-hoc-group-emergency-alert-merge.md)、[按预设条件确定告警参与者名单](ad-hoc-group-emergency-alert-participant-list.md)和[用户档中接收参与者信息的许可](../identity/mcptt-mcvideo-user-profile-adhoc-group-emergency-alert-permissions.md)分别有自己的条件，不能用它们替代通知受众或别名规则。
 
+若要查告警本身须带的七类信息及其功能别名，见[告警内容与临时组何时不再保留](ad-hoc-group-emergency-alert-initiation-and-termination.md)，不要把本页的可用条件套给告警本体。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-emergency-alert-notification.json)
