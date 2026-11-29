@@ -2,7 +2,7 @@
 
 **IWF 支持一种媒体，不等于这次呼叫已经接通。** TS 23.283 V19.5.0 §10.15.3.1 分三步看：IWF 先回应 MCPTT server（步骤 4），server 再回发起客户端（5）；结果成功，客户端才往与 IWF 建立媒体面的步骤 6 走。
 
-这里只读 **Rel‑19 Stage 2，MCPTT 用户发起，经 IWF 到 LMR 用户**。前提是主叫选了 first-to-answer、客户端已注册 MCPTT 服务、server 已向本 MC 系统的功能别名控制服务器订阅激活/去激活更新。就算本次用直接 ID，前提也没有变。查规范不需要抓包；判某次通信须先对上主叫、尝试与消息方向。[§10.15.1，印刷页 176（PDF 第 177 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=177)；[§10.15.3.1 前提与图 10.15.3.1-1，印刷页 178（PDF 第 179 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=179)。
+本页的建呼过程限 **Rel‑19 Stage 2，MCPTT 用户发起，经 IWF 到 LMR 用户**；[通用取消表](#通用表里的取消不等于这条过程发了取消)不受这一发起方向的限制。该建呼过程的前提是主叫选了 first-to-answer、客户端已注册 MCPTT 服务、server 已向本 MC 系统的功能别名控制服务器订阅激活/去激活更新。就算本次用直接 ID，前提也没有变。查规范不需要抓包；判某次通信须先对上主叫、尝试与消息方向。[§10.15.1，印刷页 176（PDF 第 177 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=177)；[§10.15.3.1 前提与图 10.15.3.1-1，印刷页 178（PDF 第 179 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=179)。
 
 **先分发起方。** 若实际是 LMR 用户发起、第一笔 IWF 请求由 **IWF → MCPTT server**，去核 [§10.15.3.2 的 LMR 发起过程](first-to-answer-lmr-origin.md)，不是本页 server→IWF 的步骤 3。相邻段的开场和图注写成 MCPTT 发起，但前提 1 写 LMR，图上第 1 箭头与步骤 1 都是 IWF→server。按实际角色和方向分流，不拿开场或图注换掉方向。[§10.15.3.2 开场、前提与图，印刷页 179（PDF 第 180 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=180)；[相邻分支步骤 1，印刷页 180（PDF 第 181 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=181)。
 
@@ -28,6 +28,19 @@
 
 ## 通用表里的取消，不等于这条过程发了取消
 
-§10.15.2.3/.4 的请求与应答是通用信息腿；取消请求列主叫与被叫 ID，取消应答表只列被叫 ID（该表标题写 MCPTT first-to-answer call cancel response）。§10.15.3.1 的图和步骤 1–6 未列取消步骤。不能从定义反推出本次已取消其他候选，更不能补 SIP CANCEL、BYE、ACK、状态码或先后顺序。[取消表，印刷页 177–178（PDF 第 178–179 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=178)。
+**只查已辨认的互通取消请求或应答，不用先知道最初谁起呼。** TS 23.283 V19.5.0 §10.15.2.3/.4 的两条导语分别写明，**请求和应答各自**可由 MCPTT server 发给 IWF，也可反向。消息发送方向不是原主叫方向。先确认这条信息流的类型，再按表读身份。
+
+| 已辨认的类型 | 本表要求的 MCPTT ID |
+| --- | --- |
+| **IWF first-to-answer call cancel request**（.3） | 主叫方的 ID 与被叫方的 ID，**两项都是 M**。建呼请求 .1 表注的被叫别名选项和候选 ID 集合说明不套到取消表。 |
+| **IWF first-to-answer call cancel response**（.4） | **被叫方的 ID 为 M**，表不列主叫 ID、SDP answer 或 Result。节标题和导语写 IWF，表题写 **MCPTT first-to-answer call cancel response**；是同一张 .4 表，不另造一种消息。 |
+
+例如完整且已辨认的 .3 只有主叫 ID 和被叫别名，仍缺表要求的被叫 ID。若只截到部分消息，只记曾实际看到的项，不能判其他必带项没带齐。看到 .4 被叫 ID 不代表它是网元发送者的身份，也不代表这个人已经接听。表里没有主叫字段，不是说这通呼叫没有主叫。
+
+**一个 ID 和同一方向不够辨认消息。** 普通私呼的 [IWF call end response](private-call-ringing-and-end-elements.md) 也可以只有一个必带的 MCPTT ID，但那里指**应答方**，这里指**被叫方**。First-to-answer 的普通建呼应答 .2 列双方 ID 和 SDP answer 为 M，也不是这张取消应答表。已辨认的一条 .4 可独立读其字段。要认作某次 .3 的回包，再核相同取消操作、呼叫尝试、双方角色、端点和对应上下文；同一个被叫 ID 不够配对。看到应答发出，不等于请求方实际收到了应答。
+
+本页 §10.15.3.1 和 [LMR 发起 §10.15.3.2](first-to-answer-lmr-origin.md) 的图文步骤 1–6 都未列取消步骤。这不否定其他适用流程可能取消，也不说明这次因失败或某人接听必发取消。Stage 2 两张表未给出取消时机、如何选中接听者、其余候选是否已清理，或 SIP CANCEL、BYE、ACK、最终响应码和次序。
+
+[§10.15.2.1–.4 表及表注，印刷页 177–178（PDF 第 178–179 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=178)；[§10.4.1.6 应答方字段对照，印刷页 92（PDF 第 93 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=93)；[§10.15.3.1/.2 图及步骤，印刷页 178–180（PDF 第 179–181 页）](https://www.etsi.org/deliver/etsi_ts/123200_123299/123283/19.05.00_60/ts_123283v190500p.pdf#page=179)。
 
 若未涉及 IWF，而要查 MCPTT 原生的应答选择与 SIP 分支清理，读 [Stage 3 first-to-answer](../calls/first-to-answer-selection.md)；若不是 first-to-answer，另查[互通自动私呼](private-automatic.md)或[互通手动私呼](private-manual.md)。
