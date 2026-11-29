@@ -25,7 +25,7 @@
 
 ## 几类容易选错的入口
 
-- **同样是 re-INVITE，发起侧该用哪份 SDP？** 普通预安排组呼中，先分按需和预建立，查[既有会话更新](topics/calls/prearranged-group-session-update.md)。这是原客户端发来的更新，不是成员重新加入。
+- **同样是 re-INVITE，发起侧该用哪份 SDP？** 普通预安排组呼中，先分按需和预建立，查[既有会话更新](topics/calls/prearranged-group-session-update.md)。这是原客户端发来的更新，不是成员重新加入。同类预安排组呼中，若非控制功能处理客户端重入或主动邀请迟入，查[邀请方向与两侧会话身份](topics/groups/noncontrolling-call-entry.md)。
 
 - **已入会，为什么还不能发送？**MCPTT 先看[话权状态所有者](topics/calls/floor-state-ownership.md)；MCVideo 看[会话与媒体许可](topics/mcvideo/session-media-permission-boundary.md)。在网双话权、多发言者和离网仲裁不是同一状态机，分别查[双话权](topics/calls/dual-floor-entry-and-media.md)、[多发言者](topics/calls/multi-talker-admission-and-media.md)和[离网话权入口](topics/calls/offnetwork-floor-entry.md)。
 - **收到成功响应，数据真的送到了吗？**已辨认是 TS 23.283 V19.5.0 Stage 2 IWF-2 的组媒体应答或处置通知，先查[组媒体应答与原事务回执](topics/interworking/sds-addressing.md)，不要拿 SDP answer 或 SIP 状态码判送达。IWF 代 LMR 发组 SDS 的目标、接收 IWF 归属与路由责任另见[同页的发起与转发](topics/interworking/sds-addressing.md)。普通在网的原生 Stage 3 SDS 先查[响应、送达与已读](topics/mcdata/sds-disposition-timing.md)；FD先确认HTTP还是媒体面，再按响应所在事务段和角色选页：HTTP查[信令与实际取得文件](topics/mcdata/fd-http-file-and-signalling-evidence.md)，接收决定与已请求的完成更新查[下载与通知](topics/mcdata/fd-download-decision-and-completion.md)；媒体面先分[发送端结果](topics/mcdata/fd-msrp-start-and-originator-result.md)、[逐跳确认与PF暂存](topics/mcdata/fd-msrp-hop-ack-and-storage.md)和[有条件完成报告](topics/mcdata/fd-media-reception-and-signalling-report.md)。需要判断哪些目标完成时，按报告关联、目标及聚合条件读取，不能由CF 202或计时放行推出全员完成；HTTP共享文件何时能删另查[目标集合与可用期守卫](topics/mcdata/fd-file-availability-and-expiry.md)。媒体面SDS仍查[MSRP响应与终端交付](topics/mcdata/sds-msrp-response-boundary.md)。不要把服务器响应、下载、阅读或应用完成合成一个结果。

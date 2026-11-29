@@ -63,3 +63,4 @@ TS24.379 V19.4.0，普通在网预安排组呼；限定非重组，非远程发�
 - [先分清归属通知与加入通话](explicit-affiliation-observation.md)
 
 - [conference-state](conference-state.md)
+- [邀请方是非控制功能时，查迟入邀请与客户端重入的区别](noncontrolling-call-entry.md)

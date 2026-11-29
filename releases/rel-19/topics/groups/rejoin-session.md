@@ -71,3 +71,4 @@ TS24.379 V19.4.0 Stage3，在网普通预安排组呼的rejoin；不展开紧急
 - [组ID入口及服务器邀请](active-call-entry.md)
 
 - [conference-state](conference-state.md)
+- [非控制功能处理同类重入时，200 的 Contact 用哪个会话身份？](noncontrolling-call-entry.md)

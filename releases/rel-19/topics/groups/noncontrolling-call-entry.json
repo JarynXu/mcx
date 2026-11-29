@@ -1,0 +1,103 @@
+{
+  "topic_id": "r19-groups-noncontrolling-call-entry",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3；在网预安排 MCPTT 组呼已在进行（§10.1.1）。",
+    "主体是 MCPTT 组的非控制功能。按各条的消息方向区分重入、主动迟入和订阅寻址。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "incoming-session-invite",
+      "clause": "10.1.1.5.3.1 opening; 10.1.1.4.5.1",
+      "printed_pages": [
+        303,
+        304,
+        314
+      ],
+      "conditions": [
+        "非控制 MCPTT 功能收到 SIP INVITE，其 Request-URI 含一个进行中的 MCPTT 会话的身份。"
+      ],
+      "conclusion": "该功能面向 MCPTT 客户端按控制功能处理，执行 §10.1.1.4.5.1 的重入步骤，并采用 §10.1.1.5.3.1 的两项特别规定。此角色只描述对客户端的这条腿；收到 INVITE 不证明准入成功，也不说明整个组呼更换了控制功能。"
+    },
+    {
+      "id": "client-facing-contact",
+      "clause": "10.1.1.5.3.1 clarification 1; 10.1.1.4.5.1 steps 11–14",
+      "printed_pages": [
+        303,
+        304,
+        314
+      ],
+      "conditions": [
+        "从客户端侧发起的重入走到成功分支，非控制功能向邀请方发 SIP 200 (OK)。"
+      ],
+      "conclusion": "该响应 Contact 中的 MCPTT session identity 必须由非控制功能生成。这里指定身份的生成方；不表示每次重入都新建身份，也不能据此还原后续 ACK、BYE 的逐跳路由。"
+    },
+    {
+      "id": "conference-notification",
+      "clause": "10.1.1.5.3.1 clarification 2; 10.1.1.4.5.1 steps 14–16; 10.1.3.5.2",
+      "printed_pages": [
+        304,
+        314,
+        362
+      ],
+      "conditions": [
+        "重入成功后，非控制功能要发送 conference 事件包的加入通知。"
+      ],
+      "conclusion": "须用非控制功能的 §10.1.3.5.2 生成并发送 SIP NOTIFY，收件人是所有已订阅该事件包的参与者。组成员或已归属本组本身不等于已订阅。"
+    },
+    {
+      "id": "temporary-id-on-upstream-subscription",
+      "clause": "10.1.3.5.3 opening, steps 1–2 and NOTE after step 2",
+      "printed_pages": [
+        362
+      ],
+      "conditions": [
+        "非控制功能收到来自 MCPTT 客户端的第一份 conference 事件包订阅，并向控制侧发起订阅。"
+      ],
+      "conclusion": "在新 SIP 对话中，SUBSCRIBE 的 Request-URI 取临时 MCPTT session identity：该 URI 来自发给非控制功能的专用 INVITE 的 Contact。面向客户端使用本地生成的会话身份。两条腿的身份来源不同，本条不要求按某种算法改写 URI。这是本主题用到的订阅例子，不把 §10.1.3.5.3 的适用范围限定为预安排组呼。"
+    },
+    {
+      "id": "noncontrolling-invites-client",
+      "clause": "10.1.1.5.3.2 and NOTE; 10.1.1.5.1 originating procedure reference",
+      "printed_pages": [
+        310,
+        314
+      ],
+      "conditions": [
+        "组呼正在进行，非控制功能接到通知：某 MCPTT 客户端新归属，或从覆盖外返回。"
+      ],
+      "conclusion": "非控制功能须按 §10.1.1.5.1 主动邀请该客户端加入这场组呼；不以先收到客户端重入 INVITE 为条件。该功能如何得知客户端回到覆盖不在本规范范围内。邀请义务不是客户端已应答或加入的证据。"
+    },
+    {
+      "id": "client-reject-cache-guard",
+      "clause": "10.1.1.5.1 final paragraph, step 3; 10.1.1.5.3.2",
+      "printed_pages": [
+        310,
+        314
+      ],
+      "conditions": [
+        "沿 §10.1.1.5.1 处理被邀客户端对邀请返回的 3xx、4xx、5xx 或 6xx 响应，并判断是否必须缓存这份最终响应。"
+      ],
+      "conclusion": "§10.1.1.5.1 最后一段第 3 项只在本程序由收到 §10.1.1.5.2 所指的上游专用 INVITE 启动时要求缓存。仅凭新归属或恢复覆盖触发迟入，不能推出该项必做；没有命中这一义务也不等于规范禁止缓存。"
+    }
+  ],
+  "limitations": [
+    "对客户端采用控制侧重入程序，不等于接管全呼或切换媒体面控制模式。",
+    "仅核实所列重入/迟入、通知与订阅身份条款，不据此构造 IMS 路径、会话粘性、ACK/BYE 逐跳路由或恢复覆盖检测算法。"
+  ],
+  "related": [
+    "rejoin-session.md",
+    "active-call-entry.md",
+    "conference-state.md",
+    "../calls/prearranged-group-split.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
