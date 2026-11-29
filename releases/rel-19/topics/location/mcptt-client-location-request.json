@@ -86,10 +86,77 @@
         "已执行步骤 6。"
       ],
       "conclusion": "7a 按 application/resource-lists+xml 正文中每个 list/entry 的 uri 属性确定各目标；该小项将上层元素印作单数 <resource-list>。或 7b 按 application/vnd.3gpp.mcptt-info+xml 中 mcpttinfo/mcptt-Params/anyExt/location-of-functional-alias-URI 指定的功能别名，使用别名所属 MCPTT 服务器的激活状态确定程序（§9A.2.2.2.7），将激活该别名的各客户端作为目标。进入 7b 也须先通过第 4 步。本段不规定两种选择同时出现时的优先级或合并规则。"
+    },
+    {
+      "id": "forward-to-target-location-function",
+      "clause": "13.2.3.2 step 7A(a)(i–iv) and NOTE 3",
+      "printed_pages": [
+        575,
+        576
+      ],
+      "conditions": [
+        "第 1–6 步已允许请求继续并已发送 200 OK；第 7 步确定的目标中包括 B，请求者为 A。",
+        "B 的位置不由当前参与 MCPTT 功能管理。"
+      ],
+      "conclusion": "须确定管理 B 位置的参与功能的公共业务标识（PSI）。复制入站 SIP MESSAGE，将 Request-URI 改为该 PSI，将 application/resource-lists+xml 正文改为只列当前目标 B，再按 TS 24.229 发出。第 (iv) 项写跳过本过程剩余步骤；未说明其他名单项的处理。怎样确定该 PSI 不在本规范范围内。"
+    },
+    {
+      "id": "permission-to-share-with-requester",
+      "clause": "13.2.3.2 step 7A(b)(i) and NOTE 4",
+      "printed_pages": [
+        576
+      ],
+      "conditions": [
+        "第 1–6 步已允许请求继续并已发送 200 OK；第 7 步确定的目标中包括 B，请求者为 A。",
+        "B 的位置信息由当前参与 MCPTT 功能管理。"
+      ],
+      "conclusion": "须判断 B 是否授权向 A 提供 B 的位置。未获准则静默忽略，不再执行本条针对 B 的剩余步骤；不把它当成第 5 步拒绝 A 查询的 403。B 如何授权不在本规范范围内。"
+    },
+    {
+      "id": "request-current-target-update",
+      "clause": "13.2.3.2 step 7A(b)(ii–iii)",
+      "printed_pages": [
+        576
+      ],
+      "conditions": [
+        "第 1–6 步已允许请求继续并已发送 200 OK；第 7 步确定的目标中包括 B，请求者为 A。",
+        "B 的位置信息由当前参与 MCPTT 功能管理。",
+        "B 已准许向 A 提供自己的位置。"
+      ],
+      "conclusion": "第 (ii) 项的条件是没有 B 的已存位置，或入站 application/vnd.3gpp.mcptt-location-info+xml 正文中 Request 的 refresh 属性为 true；第 (iii) 项另查已有位置是否老于实现设定的阈值。各项命中时须按 §13.2.3.1 向 B 请求即时更新，等待一段由实现决定的时间，收到报告时保存或更新上报的位置。未规定重叠命中时的发包次数、固定等待时间或超时回退。"
+    },
+    {
+      "id": "skip-on-target-area-mismatch",
+      "clause": "13.2.3.2 step 7A(b)(iv)(A–B)",
+      "printed_pages": [
+        576
+      ],
+      "conditions": [
+        "第 1–6 步已允许请求继续并已发送 200 OK；第 7 步确定的目标中包括 B，请求者为 A。",
+        "B 的位置信息由当前参与 MCPTT 功能管理。",
+        "B 已准许向 A 提供自己的位置。",
+        "已处理适用的更新条件；入站位置正文的 Request 含该项所说的 LocationFilter（location-info 的 anyExt）。"
+      ],
+      "conclusion": "处置以 LocationFilter 中 AreaIdentifier 的 TriggerId 内容标识的区域为准。AreaIn=true 而 B 在区外，或 AreaIn=false 而 B 在区内，均跳过本过程的剩余步骤，不在 (v) 项生成 B 的报告。本项不如共享被拒那一项明说只对 B；未由此规定后续其他目标的去留。"
+    },
+    {
+      "id": "send-local-report-to-requester-pui",
+      "clause": "13.2.3.2 step 7A(b)(v)(A–E) and NOTE 5",
+      "printed_pages": [
+        576,
+        577
+      ],
+      "conditions": [
+        "第 1–6 步已允许请求继续并已发送 200 OK；第 7 步确定的目标中包括 B，请求者为 A。",
+        "B 的位置信息由当前参与 MCPTT 功能管理。",
+        "B 已准许向 A 提供自己的位置。",
+        "已处理适用的更新条件，未因区域过滤跳过后续步骤，执行第 (v) 项。"
+      ],
+      "conclusion": "按 TS 24.229 和 RFC 3428 生成新的 SIP MESSAGE，Request-URI 是绑定到请求者 A 的 MCPTT ID 的公共用户标识（PUI）。在 application/vnd.3gpp.mcptt-location-info+xml 正文的 location-info/Report 中，ReportID 属性取入站 RequestID，CurrentLocation 写 B 的当前位置，mcptt-reporting-uri 写 B 的 MCPTT ID。按 TS 24.229 发出。位置表现形式由配置和实现决定；消息发送不表示 A 已收到，也不是入站查询的 200 OK。"
     }
   ],
   "limitations": [
-    "本页仅覆盖 §13.2.3.2 第 1–7 步及注 1、2，不把第 7 步之后的逐目标处理或位置报告当成 200 的结果。",
+    "第 7A 步逐目标处理。转发后和区域不符时写跳过本过程剩余步骤；共享被拒则明说跳过针对该客户端的剩余步骤。不从前两处推断其他名单项必然继续或一律停止。",
     "另一服务器发起的查询见 §13.2.3.3，收到位置报告见 §13.2.4；不将这两种入口的条件加到客户端查询上。"
   ],
   "related": [
