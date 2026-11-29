@@ -1,0 +1,115 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-non-acknowledged-users-information",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Release 20，TS 24.484 V20.1.0，Stage 3；只解释拟接收信息的 MCPTT 用户在其用户配置档适用规则里的 allow-to-receive-non-acknowledged-users-information。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-non-acknowledged-users-information-recipient-and-permission",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "适用规则显式赋值；所问信息属于同时满足下列三项的受邀用户：没有确认组呼邀请、已归属、且在该组文档标有 on-network-required。"
+      ],
+      "conclusion": "两行都指示为档案所属用户执行控制 MCPTT 功能的服务器。true：档案所属用户获准接收所有符合三项条件的受邀用户的信息；false：档案所属用户不获准接收这类受邀用户的信息。控制功能是被指示的一方；获准接收的是档案所属用户。不能由此断定他就是组呼发起者，也不能把许可读成已发送或已送达。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-49"
+          ],
+          "items": [
+            "true 行的 all the users 与 false 行的 the users；同一个档案所属 MCPTT 用户既是控制功能所服务的用户，也是许可的接收方。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-non-acknowledged-users-information-qualifying-invitees",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "要判断某名受邀用户是否属于这张表限定的信息对象。"
+      ],
+      "conclusion": "三个条件同时满足才属于该范围：该用户没有确认组呼邀请、已经归属、且该组文档将该用户标为 on-network-required。组文档标记不是实际归属的证据。任一条件不满足，不能用本表判断档案所属用户能否接收他的信息。条文也没有给出确认的报文、判断时点或成员信息的字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-49"
+          ],
+          "items": [
+            "两行都把 did not acknowledge、were affiliated 和 marked with <on-network-required> 并列在信息对象上。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-non-acknowledged-users-information-placement-and-omission",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "需要定位字段，或适用规则中确认未列该字段。"
+      ],
+      "conclusion": "§8.3.2.1 第 11(b)(xxxviii)(L) 将字段列为 ruleset/rule/actions 可含的 anyExt 内可选项，不是 actions 的直接子项。§8.3.2.3 的全局 xs:boolean 声明没有 default 或 fixed；表 8.3.2.7-49 只解释显式 true、false。这几处没有指定缺项值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1",
+            "8.3.2.3",
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-49"
+          ],
+          "items": [
+            "第 11(b)(xxxviii)(L) 项、全局元素声明及显式取值表。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-non-acknowledged-users-information-management-object",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "要从用户档字段定位所对应的管理对象。"
+      ],
+      "conclusion": "表前说明指到 TS 24.483 [4] §5.2.48Z 的 AuthorisedReceiveNonAcknowledged。这里只核 TS 24.484 的对应关系，没核管理对象正文，也没有把它当成 MCPTT 消息程序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-49"
+          ],
+          "items": [
+            "表前的 Boolean 说明和管理对象指向。"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "只核此 MCPTT 用户配置许可，不补组呼要等哪些确认、怎样通知、何时报超时、会发哪些数据、发送或接收结果、TS 24.379 程序正文或其他业务的配置。",
+    "TS 24.483 [4] 的管理对象只核引用。"
+  ],
+  "related": [
+    "r20-calls-group-call-setup-acknowledgement"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
