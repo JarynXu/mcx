@@ -1,0 +1,83 @@
+{
+  "topic_id": "r19-location-mcptt-sip-tracking-area-and-plmn-change",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。只查非紧急 MCPTT SIP 位置 Configuration/TriggeringCriteria 的 TrackingAreaChange、PlmnChange 与 NR5GTrackingAreaChange；不含紧急或 LMS HTTP。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sip-tracking-area-change-direction",
+      "clause": "F.3.2 TriggeringCriteriaType and tTrackingAreaChangeType; F.3.3 Configuration 3(b)",
+      "printed_pages": [
+        749,
+        750,
+        757
+      ],
+      "conditions": [
+        "配置选择直接子元素 TrackingAreaChange。"
+      ],
+      "conclusion": "外层 0..1。AnyTrackingAreaChange 可省略且至多一项，存在时表示任意跟踪区变化是触发。EnterSpecificTrackingArea 和 ExitSpecificTrackingArea 允许分别列 0..unbounded 项；其元素内容用 tTrackingAreaIdentity，分别在进入或退出相应指定对象时触发。"
+    },
+    {
+      "id": "normal-sip-plmn-change-direction",
+      "clause": "F.3.2 TriggeringCriteriaType and tPlmnChangeType; F.3.3 Configuration 3(c)",
+      "printed_pages": [
+        749,
+        751,
+        758
+      ],
+      "conditions": [
+        "配置选择直接子元素 PlmnChange。"
+      ],
+      "conclusion": "外层 0..1。AnyPlmnChange 可省略且至多一项，存在时表示任意 PLMN 变化是触发。EnterSpecificPlmn 和 ExitSpecificPlmn 允许分别列 0..unbounded 项；其内容用 tPlmnIdentity，分别在进入或退出相应指定 PLMN 时触发。"
+    },
+    {
+      "id": "normal-sip-nr5g-tracking-area-extension-direction",
+      "clause": "F.3.2 TriggeringCriteriaType, t5GTrackingAreaChangeType and anyExtType; F.3.3 Configuration 3(l)",
+      "printed_pages": [
+        749,
+        750,
+        751,
+        756,
+        760
+      ],
+      "conditions": [
+        "按非紧急 TriggeringCriteria 选择 NR5GTrackingAreaChange。"
+      ],
+      "conclusion": "F.3.2 单独声明 NR5GTrackingAreaChange，F.3.3 指定为该 TriggeringCriteria 的 anyExt 下可选扩展，不是 TrackingAreaChange 的子元素。Any5GTrackingAreaChange 是 0..1，存在时表示任意 5G 跟踪区变化为触发；EnterSpecific5GTrackingArea 和 ExitSpecific5GTrackingArea 各为 0..unbounded，内容用 t5GTrackingAreaIdentity，按对应指定对象的进入或退出触发。子元素次数不用于断言扩展容器出现的上限。"
+    },
+    {
+      "id": "normal-sip-trigger-id-vs-identity-patterns",
+      "clause": "F.3.2 tEmptyTypeAttribute and the three identity types; F.3.3 Configuration 3(b)/(c)/(l)",
+      "printed_pages": [
+        750,
+        751,
+        757,
+        758,
+        760
+      ],
+      "conditions": [
+        "检查上述三组任意、指定进入或指定退出的触发元素。"
+      ],
+      "conclusion": "Any 类使用 tEmptyTypeAttribute，内容为空；具体进出使用各自的 tTrackingAreaIdentity、tPlmnIdentity 或 t5GTrackingAreaIdentity，内容模式分别为 \\d{3}\\d{3}[0-1]{16}、\\d{3}\\d{3}、(^[A-Fa-f0-9]{4}$)|(^[A-Fa-f0-9]{6}$)。每项的 TriggerId 是本元素必填的字符串属性；采用时正文要求将其设为唯一字符串，不把区域身份当 TriggerId。"
+    }
+  ],
+  "limitations": [
+    "本主题给出可核对的 XML 类型、模式与方向，不推断现网标识位宽、跨制式换算、设备校验、事件优先规则或报告已发。",
+    "紧急触发、地理围栏和 LMS HTTP 是其他入口。"
+  ],
+  "related": [
+    "mcptt-target-location-request-and-report-trigger.md",
+    "mcptt-sip-geographical-area-change.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -1231,6 +1231,16 @@
 
 [查看本域全部主题](topics-location.json)
 
+### MCPTT SIP 非紧急跟踪区和 PLMN 变化触发
+
+- **能回答：**查跟踪区、PLMN、5G 跟踪区三类任意变化与指定进出；区别直接容器、5G 扩展、身份内容与 TriggerId。
+- **只到条件或接口：**只看非紧急 MCPTT SIP XML 的这三个配置分支。
+- **尚未建立的结论：**不从印刷 XSD 推现网标识位宽、设备校验或报告发送，不套用紧急或 HTTP 字段。
+
+入口：[MCPTT SIP 非紧急位置上报：跟踪区和 PLMN 变化](topics/location/mcptt-sip-tracking-area-and-plmn-change.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT SIP 非紧急地理区域变化触发
 
 - **能回答：**查任意区域变化、进入和退出的结构，配置区域在哪里定义，非零内外宽度使哪条线生效。
