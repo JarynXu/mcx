@@ -1,0 +1,176 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-override-permissions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "采用 3GPP TS 24.484 V20.1.0（Release 20，Stage 3）的 MCPTT 用户配置档。读取该用户所适用的规则；操作和模式以各条为准。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-override-permissions-private-call",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "读取已显式填写的 allow-override-of-transmission。"
+      ],
+      "conclusion": "两行均指示为该用户执行参与 MCPTT 功能的 MCPTT 服务器：true 为该用户获准抢占私呼中的发话，false 为未获准。表未指定始发或终接功能、私呼阶段或在网／离网模式，也不为组呼或已发生的抢占提供结论。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "私呼抢占发话、参与 MCPTT 功能、true 和 false 两行。"
+          ],
+          "tables": [
+            "8.3.2.7-30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-override-permissions-off-network-listen",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "在离网运行的抢占情形中，读取已显式填写的 allow-listen-both-overriding-and-overridden。"
+      ],
+      "conclusion": "true 表示用户可以听抢占方和被抢占方的发话，false 表示无听两路的许可，不指定应听哪路，也不表示两路均禁止。这里未点名服务器功能，未规定接收、呈现或混音结果。说明文字在两行均原印 overriden，XML 字段写 overridden。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "两值均指离网听抢占方与被抢占方的发话；说明文字与字段名的拼写差别。"
+          ],
+          "tables": [
+            "8.3.2.7-32"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-override-permissions-off-network-transmit",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "在离网运行的抢占情形中，读取已显式填写的 allow-transmit-during-override。"
+      ],
+      "conclusion": "true 表示用户在该抢占情形中获准发话，false 表示未获准；括注列抢占方和／或被抢占方。表未点名服务器功能。两行原印 ).during，仍保留离网限定。不能推出现场同时发话、私呼抢占资格或离网期间一律禁止发话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "两值均出现 overriding and/or overridden 及离网运行条件。"
+          ],
+          "tables": [
+            "8.3.2.7-33"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-override-permissions-xml-and-omission",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "定位这三个 XML 字段，或已确认适用的规则缺少其中一项。"
+      ],
+      "conclusion": "三项字段分别是 ruleset/rule/actions 可直接包含的子元素，不经 anyExt。§8.3.2.3 分别全局声明为 xs:boolean，无 default 或 fixed，三个取值表没有规定缺项行为。两张附录表恰好都显式写三项 false；不是缺项默认，也不是三项联动规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1",
+            "8.3.2.3"
+          ],
+          "items": [
+            "第 11(b)(xxx)、(xxxii)、(xxxiii) 项和各自全局布尔声明。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "三张取值表只说明显式值。"
+          ],
+          "tables": [
+            "8.3.2.7-30",
+            "8.3.2.7-32",
+            "8.3.2.7-33"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "A.2.1"
+          ],
+          "items": [
+            "HTTP PUT 的用户档示例显式填三个 false。"
+          ],
+          "tables": [
+            "A.2.1-1"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "A.2.2"
+          ],
+          "items": [
+            "HTTP 200 (OK) 响应的用户档示例显式填三个 false。"
+          ],
+          "tables": [
+            "A.2.2-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-override-permissions-mo-and-manual-switch",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "按表前的 TS 24.483 [4] 引用比对同名管理对象项，或区分手动转离网的许可。"
+      ],
+      "conclusion": "表 -30 前指向 §5.2.48H AllowedTransmission，表 -33 前指向 §5.2.55 同名项，表 -32 前指向 §5.2.54 AllowedListen；所指条款不同，不合并 TS 24.484 的字段。表 -31 独立说明用户是否获准在网时手动切换到离网，指向 §5.2.48I AllowedManualSwitch，不替代抢占中的收听或发话许可。只核所引条号和名称，不由外部管理对象或流程补充行为。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "三个表前引用及相邻表 -31 的字段和作用。"
+          ],
+          "tables": [
+            "8.3.2.7-30",
+            "8.3.2.7-31",
+            "8.3.2.7-32",
+            "8.3.2.7-33"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "三项许可不规定优先级算法、抢占成功、话权撤销、实际听到或发了几路。表 -30 未限定私呼的在网／离网模式，不从表 -32 或 -33 补入，也不自动宣称适用于两种模式。",
+    "TS 24.483 只核 TS 24.484 的名称和条号指向。表 -31 的程序引文不在本页范围。Stage 1 横向入口不是当前用户档字段的证据。"
+  ],
+  "related": [
+    "r20-calls-private-call-active-ptt-override",
+    "r20-calls-off-network-floor-override",
+    "r20-identity-mcptt-mcvideo-user-profile-revoke-transmit"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

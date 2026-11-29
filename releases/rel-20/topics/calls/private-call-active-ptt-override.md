@@ -13,4 +13,6 @@
 
 [非 3GPP 互通私呼](interworking-private-call-override.md)要查实际对端的条件；[离网的话权抢占](off-network-floor-override.md)另查第 7 章。[为新呼结束另一通呼叫](on-network-call-access-priority-and-preemption.md)涉及应用层优先级，不是抢占同一私呼内的发话。
 
+若要核对配置档字段、参与功能和缺项，另查 [Stage 3 用户档许可](../identity/mcptt-user-profile-override-permissions.md)。
+
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/22_series/22.179/22179-k00.zip) · [来源与版本](../../sources.json) · [结构化记录](private-call-active-ptt-override.json)

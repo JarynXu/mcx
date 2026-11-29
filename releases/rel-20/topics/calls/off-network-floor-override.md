@@ -23,4 +23,6 @@
 
 在网[组内插话](group-audio-cut-in.md)和[多发话者组](group-multi-talker-control.md)有各自的触发条件。不要把“最新请求拿唯一话权”或“超过同时发话人数才抢占”套到离网 §7.3.3。若问何时收掉整通离网呼叫，查[离网呼叫不活动终止](off-network-inactivity-call-termination.md)。这些是业务要求，不指定话权报文、混音方式、分布式仲裁算法或设备实测结论。
 
+若要查离网时「能听两路」与「抢占时能发话」的用户配置字段，另读 [Stage 3 用户档许可](../identity/mcptt-user-profile-override-permissions.md)。
+
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/22_series/22.179/22179-k00.zip) · [来源与版本](../../sources.json) · [结构化记录](off-network-floor-override.json)
