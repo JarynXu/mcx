@@ -21,4 +21,6 @@ TS 22.179 V20.0.0，Release 20，Stage 1，在网私呼的首应答（first-to-a
 
 这是业务要求，不决定并列应答的裁决、候选者的振铃顺序、无人应答的超时、SIP 应答/撤销或媒体交付。也不从第 6 章推定离网的首应答流程。
 
+要查某个 MCPTT 用户是否获准提出首应答呼叫请求，看 [Stage 3 的请求权限配置](../identity/mcptt-user-profile-first-to-answer-request.md)。该配置不决定谁先应答。
+
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/22_series/22.179/22179-k00.zip) · [来源与版本](../../sources.json) · [结构化记录](private-call-first-to-answer.json)
