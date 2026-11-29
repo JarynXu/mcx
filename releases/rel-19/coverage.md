@@ -1239,6 +1239,14 @@
 
 入口：[LMS 两类 API：特性协商与通用 HTTP 错误](topics/location/lms-registration-configuration.md#lms-特性协商与空错误表)。
 
+### LMS 两类 API：TLS、认证身份与服务器 PSI 名单
+
+- **能回答：**查两套 LMS API 的 LMC 发送要求、LMS 如何确定认证身份、认证和授权所引规范，以及获准的 MC 业务服务器名单记录什么。
+- **只到条件或接口：**TS 24.283 V19.3.0 §§7.1.9、7.2.9。TLS 一句的主语是 LMC；LMS 处理请求时确定发送者，授权时用这一认证身份。
+- **尚未建立的结论：**TLS 已建、名称已知或 PSI 在名单里均不能证明这笔请求获准。两条安全小节没给名单匹配或失败应答，也没确定 IWF 和另一 LMS 是否在同一名单中。
+
+入口：[LMS 两类 API：TLS、认证身份与服务器 PSI 名单](topics/location/lms-registration-configuration.md#lms-怎样识别-http-请求的发送者)。
+
 ### LMS_Information 订阅创建与通知收件
 
 - **能回答：**查 TS 24.283 V19.3.0 Stage 3 的 LMS_Information 订阅创建、发通知和收件。查规范无需已有抓包。 创建授权还可分别查 401、两种 403 Warning 与 201；先核是集合 POST，不因相同 Warning 路由到个别订阅 PUT。
