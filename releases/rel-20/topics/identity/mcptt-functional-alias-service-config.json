@@ -3,7 +3,7 @@
   "release": 20,
   "state": "clause-checked",
   "common_conditions": [
-    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。主结论只核 MCPTT 在网业务配置中的功能别名条目；同版用户配置和其他计数均作对照。"
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。逐别名字段属于组织在网业务配置；逐用户查询、接管动作属于 MCPTT 用户配置档。每条结论限于所指文档和字段。"
   ],
   "condition_rule": "Inherit common_conditions and add claim conditions.",
   "source_catalog": "../../sources.json",
@@ -107,9 +107,9 @@
       "id": "mcptt-functional-alias-allow-takeover-not-per-user-profile-or-result",
       "clause": "8.4.2.7",
       "conditions": [
-        "查在网业务配置项 42 的逐别名开关；其描述的动作是另一位 MCPTT 用户接管这个当前已激活的别名。"
+        "核组织在网业务档项 42 的逐别名开关，或核某位 MCPTT 用户的用户档表 8.3.2.7-46 明确写出的接管权限；两者分别解读。"
       ],
-      "conclusion": "allow-takeover 是布尔值，表示另一个 MCPTT 用户能否接管同一条的当前已激活别名，不是激活许可名单、并发激活容量或实际接管。§8.3.2.7 表 8.3.2.7-46 是另一份用户配置的 allow-takeover-functional-alias-other-user，面向为该用户执行参与功能的 MCPTT 服务器，表示该用户是否获准接管别人先前激活的别名。两项不能替代，也不从本条推组合算法、缺项默认、对未激活别名的裁决或接管成功。",
+      "conclusion": "业务档项 42 的 allow-takeover 表示另一名 MCPTT 用户能否接管当前已激活的这个别名，不是激活名单或并发容量。用户档表 8.3.2.7-46 的 allow-takeover-functional-alias-other-user 指示为该用户执行参与 MCPTT 功能的服务器：true 表示该用户获准接管另一名 MCPTT 用户先前激活的一个或多个功能别名，false 表示该用户未获准这么做。它不是查询权限；不从这两份配置推导组合裁决或实际接管。",
       "source_references": [
         {
           "source_id": "3gpp-ts-24.484-v20.1.0",
@@ -135,7 +135,7 @@
             "8.3.2.7"
           ],
           "items": [
-            "allow-takeover-functional-alias-other-user in the user profile as comparison only; not a combined decision"
+            "Explicit true and false address the MCPTT server performing the participating MCPTT function for the profile user. The action is taking over functional alias(es) previously activated by another MCPTT user; TS 24.379 [9] is a procedure pointer only."
           ],
           "tables": [
             "8.3.2.7-46"
@@ -176,6 +176,69 @@
           ],
           "items": [
             "functional-alias-priority global xs:positiveInteger and the alias entry type optional anyExt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-functional-alias-query-another-users-activated-alias-permission",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "核 MCPTT 用户配置档。allow-query-functional-alias-other-user 明确为 true 或 false，所问是该用户能否查询另一名 MCPTT 用户激活的功能别名。"
+      ],
+      "conclusion": "表 8.3.2.7-45 指示为该用户执行参与 MCPTT 功能的服务器：true 表示该用户获准查询另一名 MCPTT 用户激活的一个或多个功能别名，false 表示未获准作此查询。授权对象不是激活别名的另一名用户；查询对象不是所有已配置别名。查询许可既不是接管许可，也不证明有查询结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "Both explicit values: querying functional alias(es) activated by another MCPTT user. The server serves the querying profile user in its participating MCPTT role. Reference [9] points to the TS 24.379 procedures."
+          ],
+          "tables": [
+            "8.3.2.7-45"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-functional-alias-query-takeover-optional-actions-and-mo-pointers",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "核 MCPTT 用户配置档中两项规则动作的位置、字段未出现时这两张表能否给出结果，或核这两项所指的管理对象。"
+      ],
+      "conclusion": "§8.3.2.1 第 11(b)(xxxviii) 项在 ruleset/rule/actions/anyExt 中以 H 列查询、I 列接管，两项均可省略。§8.3.2.3 各以全局 xs:boolean 声明，无 default 或 fixed；表 8.3.2.7-45、-46 只解释显式 true 和 false，不规定未配置时按哪行处理。两表导语分别对应 TS 24.483 §5.2.48W8 AllowedQueryFunctionalAliasOtherUser、§5.2.48W9 AllowedTakeoverFunctionalAliasOtherUser；取值行所指 TS 24.379 的程序与此处的配置含义分开。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "User profile item 11(b)(xxxviii) H and I: each field may occur under the actions extension of a rule."
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "Two separate global elements allow-query-functional-alias-other-user and allow-takeover-functional-alias-other-user, each xs:boolean with no default or fixed attribute."
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "Table introductions (TS 24.483 [4] MO pointers to 5.2.48W8/W9, respectively); each table has explicit true/false only; TS 24.379 [9] is referenced, not verified as an independent source."
+          ],
+          "tables": [
+            "8.3.2.7-45",
+            "8.3.2.7-46"
           ]
         }
       ]
