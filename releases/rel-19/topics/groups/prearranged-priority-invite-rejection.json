@@ -1,0 +1,88 @@
+{
+  "topic_id": "r19-groups-prearranged-priority-invite-rejection",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼。",
+    "控制 MCPTT 功能收到发给组控制功能的 SIP INVITE；按本次到达的步骤分别判断，不把通话中的 re-INVITE 套入本页。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "incoming-indication-elements",
+      "clause": "10.1.1.4.2 opening definitions 5–6",
+      "conditions": [
+        "识别来话 SIP INVITE 的紧急或迫近危险指示。"
+      ],
+      "conclusion": "该 INVITE 的 application/vnd.3gpp.mcptt-info+xml MIME 正文内，<emergency-ind> 是紧急指示；<imminentperil-ind> 是迫近危险指示。第 12 步所查的来话指示与第 11 步要求写入拒绝响应的指示方向不同。",
+      "printed_pages": [
+        293,
+        295
+      ]
+    },
+    {
+      "id": "unauthorised-emergency-request",
+      "clause": "10.1.1.4.2 step 10(a–b)",
+      "conditions": [
+        "进入第 10 步；按所引 §6.3.3.1.13.2 判定，该 INVITE 含未经授权的 MCPTT 紧急组呼请求。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.14 以 SIP 403 (Forbidden) 拒绝该 INVITE，按 TS 24.229 发送该 403，跳过余下步骤。",
+      "printed_pages": [
+        295
+      ]
+    },
+    {
+      "id": "unauthorised-imminent-peril-request",
+      "clause": "10.1.1.4.2 step 11(a–b)",
+      "conditions": [
+        "进入第 11 步；按所引 §6.3.3.1.13.5 判定，该 INVITE 含未经授权的 MCPTT 迫近危险组呼请求。"
+      ],
+      "conclusion": "控制功能须以 SIP 403 (Forbidden) 拒绝；在响应中带 §F.1 的 application/vnd.3gpp.mcptt-info+xml MIME 正文，<mcpttinfo> 包含 <mcptt-Params>，其中的 <imminentperil-ind> 须置为 false。按 TS 24.229 发送该响应，跳过余下步骤。",
+      "printed_pages": [
+        295
+      ]
+    },
+    {
+      "id": "emergency-resource-priority-without-indication-or-active-state",
+      "clause": "10.1.1.4.2 step 12(a)",
+      "conditions": [
+        "进入第 12 步；INVITE 含 Resource-Priority 且其值是为紧急呼叫指定的值。",
+        "同一 INVITE 没有紧急指示。",
+        "该组的进行中紧急状态为 false。"
+      ],
+      "conclusion": "三项同时成立时，控制功能须以 SIP 403 (Forbidden) 拒绝该 INVITE 并跳过余下步骤。请求元素缺失不同于存在且写 false；该组状态不能用用户状态或迫近危险状态代替。",
+      "printed_pages": [
+        295
+      ]
+    },
+    {
+      "id": "imminent-peril-resource-priority-without-indication-or-active-state",
+      "clause": "10.1.1.4.2 step 12(b)",
+      "conditions": [
+        "进入第 12 步；INVITE 含 Resource-Priority 且其值是为迫近危险呼叫指定的值。",
+        "同一 INVITE 没有迫近危险指示。",
+        "该组的进行中迫近危险状态为 false。"
+      ],
+      "conclusion": "三项同时成立时，控制功能须以 SIP 403 (Forbidden) 拒绝该 INVITE 并跳过余下步骤。请求元素缺失不同于存在且写 false；紧急状态不能代替迫近危险状态。",
+      "printed_pages": [
+        295
+      ]
+    }
+  ],
+  "limitations": [
+    "只见 SIP 403 不能确定拒绝原因；第 12 步的三个条件须属于同一分支，任一条件未证实，不能认定该分支命中。未命中也不等于准入。",
+    "§6.3.3.1.13.2、§6.3.3.1.13.5、§6.3.3.1.14、§F.1 和 TS 24.229 是此段的被引条款，不在本页展开。"
+  ],
+  "related": [
+    "prearranged-admission.md",
+    "prearranged-regroup-invite-rejection.md",
+    "../emergency/group-imminent-request-feedback.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
