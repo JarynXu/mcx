@@ -1231,6 +1231,16 @@
 
 [查看本域全部主题](topics-location.json)
 
+### MCPTT SIP 位置配置的 XML 结构与 Full/Update
+
+- **能回答：**查 location-info 的命名分支、配置必有的 TriggeringCriteria、ConfigScope 的大小写、替换、追加与删除边界。
+- **只到条件或接口：**仅 TS 24.379 V19.4.0 的 SIP 位置 XML；ConfigScope 可省略但未写入 XSD 默认，规则动作按显式取值读。
+- **尚未建立的结论：**不补缺省动作、同键合并或覆盖，不将 LMS HTTP 的 FULL/UPDATE 带入这里。
+
+入口：[MCPTT SIP 位置配置：Full 和 Update 分别怎么处理？](topics/location/mcptt-sip-location-configscope.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT 位置配置的业务授权触发和 SIP 收件
 
 - **能回答：**查何时发位置配置，怎样区别 IMS 注册与 MCPTT 业务授权，客户端收到哪些字段才按 ConfigScope 处理并启动计时器。

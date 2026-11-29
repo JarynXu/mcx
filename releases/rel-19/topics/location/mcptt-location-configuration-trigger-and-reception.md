@@ -18,6 +18,6 @@
 
 条文把第二项头字段和第三项正文分别列出；只看到 XML 片段不等于这三个条件都齐备。这里保留该收件条的 `Content-Type` 字面，不以发送端的两种 MIME 正文推定 multipart 的具体布局或改变收件条件。
 
-满足入口后，客户端须按 `<ConfigScope>` 的值替换或修改已存的 `<Configuration>` 内容，然后保存位置配置；注说明只需保存最近收到的位置上报配置。接下来须设置相应的上报触发条件，并启动 `minimumReportInterval` 计时器。[§13.3.2.1 开头、第 1–3 步和注，印刷页 579](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=580)。
+满足入口后，客户端须按 [`<ConfigScope>` 的值](mcptt-sip-location-configscope.md)替换或修改已存的 `<Configuration>` 内容，然后保存位置配置；注说明只需保存最近收到的位置上报配置。接下来须设置相应的上报触发条件，并启动 `minimumReportInterval` 计时器。[§13.3.2.1 开头、第 1–3 步和注，印刷页 579](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=580)。
 
 本小条没有给出 `ConfigScope` 的缺省处理、逐项合并算法或额外 ACK；启动计时器也不证明已发第一份报告。

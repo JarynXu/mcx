@@ -1,0 +1,72 @@
+{
+  "topic_id": "r19-location-mcptt-sip-location-configscope",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。仅核 Annex F.3.2 和 F.3.3 的 MCPTT 位置 XML 根元素、配置类型和 ConfigScope 语义。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "location-info-named-branches-are-mutually-exclusive",
+      "clause": "F.3.2 location-info root; F.3.3 opening",
+      "printed_pages": [
+        748,
+        756
+      ],
+      "conditions": [
+        "正在判断一个 location-info XML 文档的正文分支。"
+      ],
+      "conclusion": "location-info 是根；Configuration、Request、Report 是同层 xs:choice 的选项，这三种已命名分支不同时出现。XSD 另列外命名空间及 anyExt 的扩展选项，不推出所有可校验文档必有其中一个已命名分支，也不把扩展当成配置过程接收的条件。"
+    },
+    {
+      "id": "configuration-triggering-criteria-required",
+      "clause": "F.3.2 tConfigurationType sequence",
+      "printed_pages": [
+        748
+      ],
+      "conditions": [
+        "location-info 选 Configuration 分支。"
+      ],
+      "conclusion": "tConfigurationType 用序列列出可选的 NonEmergencyLocationInformation、可选的 EmergencyLocationInformation，再列出必有的 TriggeringCriteria；前两项省略不取消第三项。"
+    },
+    {
+      "id": "xml-configscope-values-and-no-explicit-default",
+      "clause": "F.3.2 tConfigurationType ConfigScope attribute",
+      "printed_pages": [
+        748
+      ],
+      "conditions": [
+        "检查 Configuration 的 ConfigScope 属性。"
+      ],
+      "conclusion": "ConfigScope 是 XML 属性，字符串枚举为 Full 或 Update，大小写固定。属性声明省略 use，按 XSD 规则为可选；未声明 default 或 fixed。语法可省略不等于省略后选某个动作，不用 LMS HTTP 的 FULL/UPDATE 替代。"
+    },
+    {
+      "id": "full-replaces-update-adds-and-removal-needs-full",
+      "clause": "F.3.3 Configuration/ConfigScope semantics",
+      "printed_pages": [
+        756
+      ],
+      "conditions": [
+        "配置有 F.3.3 定义的 ConfigScope 值。"
+      ],
+      "conclusion": "Full 表示该 Configuration 是完整位置配置并替换先前配置；Update 表示在先前配置上追加。删除配置元素需要 Full。本段未规定缺项时的动作，也未规定 Update 的同键、同触发 ID 合并、覆盖或去重。"
+    }
+  ],
+  "limitations": [
+    "仅覆盖 F.3.2/F.3.3 所列结构和动作，不定义完整配置文档、同键合并、缺省或运行时接受。",
+    "§13.3.2.1 的收件检查、保存、触发和计时器由原收件主题负责；不借 TS 24.283 的 HTTP 取值、本版未核的扩展或其他 MC 业务补足。"
+  ],
+  "related": [
+    "mcptt-location-configuration-trigger-and-reception.md",
+    "mcptt-location-reporting-configuration-to-client.md",
+    "lms-registration-configuration.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

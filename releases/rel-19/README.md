@@ -40,6 +40,7 @@
 - **预安排组呼的 INVITE 涉及重组，为什么回 403/148 或 404/163？** 查[控制侧的三种重组相关拒绝](topics/groups/prearranged-regroup-invite-rejection.md)，包括缺组成组标识和何时发送通知副本。
 - **加入已有预安排组呼时，紧急与迫近危险指示怎样改变组状态？** 查[缓存、TNG2 和发给成员的消息](topics/groups/ongoing-group-priority-state.md)。
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
+- **MCPTT SIP 位置配置要删旧项，ConfigScope 填 Full 还是 Update？** 查[XML 结构和取值语义](topics/location/mcptt-sip-location-configscope.md)。
 - **MCPTT 位置配置是在 IMS 注册还是业务授权后发？** 查[发送的触发和客户端收件条件](topics/location/mcptt-location-configuration-trigger-and-reception.md)。
 - **参与功能向 MCPTT 客户端发位置配置，地址写谁，TriggerId 能沿用吗？** 查[出站配置的字段、发送和保存](topics/location/mcptt-location-reporting-configuration-to-client.md)。
 - **MCPTT 客户端发位置配置修改请求，目的地址和目标名单怎么填？** 查[这条 MESSAGE 的头字段和两种正文](topics/location/mcptt-client-send-location-configuration-change.md)。
