@@ -1,0 +1,94 @@
+{
+  "topic_id": "r19-location-mcptt-location-reporting-configuration-to-client",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。参与 MCPTT 功能向目标 MCPTT 客户端发送位置上报配置的 §13.2.2 SIP 流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "configure-by-message-and-route-identities",
+      "clause": "13.2.2 opening and steps 1, 6",
+      "printed_pages": [
+        572
+      ],
+      "conditions": [],
+      "conclusion": "参与 MCPTT 功能可按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE 来设置客户端的位置上报。采用此做法时，Request-URI 须写与目标客户端身份对应的公共用户标识（PUI）；P-Asserted-Identity 须带参与 MCPTT 功能自身的公共业务标识（PSI）。本条未指定注册或业务授权是触发条件。"
+    },
+    {
+      "id": "service-headers",
+      "clause": "13.2.2 steps 2 and 7",
+      "printed_pages": [
+        572
+      ],
+      "conditions": [
+        "参与功能采用 §13.2.2 的 SIP MESSAGE 配置目标客户端。"
+      ],
+      "conclusion": "Accept-Contact 须把媒体特征标签 g.3gpp.icsi-ref 设为 urn:urn-7:3gpp-service.ims.icsi.mcptt，按 RFC 3841 带 require、explicit 两个参数；P-Asserted-Service 也须带，其值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。两个参数属 Accept-Contact。"
+    },
+    {
+      "id": "required-recipient-id-and-configuration-mime",
+      "clause": "13.2.2 steps 3–4",
+      "printed_pages": [
+        572
+      ],
+      "conditions": [
+        "参与功能采用 §13.2.2 的 SIP MESSAGE 配置目标客户端。"
+      ],
+      "conclusion": "须带 application/vnd.3gpp.mcptt-info+xml 正文，在 mcptt-request-uri 填接收配置的 MCPTT 用户的 MCPTT ID；须带 application/vnd.3gpp.mcptt-location-info+xml 正文，在 location-info 根下的 Configuration 装要发给目标的配置。MCPTT ID 与请求行 PUI 作用不同；Configuration 不等同索要位置报告的 Request。"
+    },
+    {
+      "id": "reuse-valid-or-generate-trigger-id",
+      "clause": "13.2.2 step 5",
+      "printed_pages": [
+        572
+      ],
+      "conditions": [
+        "参与功能采用 §13.2.2 的 SIP MESSAGE 配置目标客户端。",
+        "触发条件子元素定义了 TriggerId 属性。"
+      ],
+      "conclusion": "须带 TriggerId。已有分配值且该值有效时须复用；不存在或无效时生成新的唯一值。本项不要求为未定义该属性的子元素引入 TriggerId，不规定有效性判据或唯一范围。"
+    },
+    {
+      "id": "optional-requesting-user-and-alias-lookup",
+      "clause": "13.2.2 step 8 and NOTE",
+      "printed_pages": [
+        572,
+        573
+      ],
+      "conditions": [
+        "参与功能采用 §13.2.2 的 SIP MESSAGE 配置目标客户端。"
+      ],
+      "conclusion": "可用 application/vnd.3gpp.mcptt-info+xml 正文在 mcpttinfo/mcptt-Params/mcptt-calling-user-id 带提出配置请求者的身份；原文未进一步指定身份变体，不替代第 3 步必带的接收者 MCPTT ID，也不确立额外必带 MIME part。注描述可先找出激活某功能别名的用户，可按 §9A.2.2.2.8 获知某 MCPTT ID 所激活的别名；不要求先查或在消息中带别名。"
+    },
+    {
+      "id": "send-and-store-configuration",
+      "clause": "13.2.2 steps 9–10",
+      "printed_pages": [
+        572,
+        573
+      ],
+      "conditions": [
+        "参与功能采用 §13.2.2 的 SIP MESSAGE 配置目标客户端。"
+      ],
+      "conclusion": "参与 MCPTT 功能须按 TS 24.229 发送该 SIP MESSAGE，并须为目标客户端保存该位置上报配置。第 10 步列在发送之后，未指定须等某个应答或客户端确认后才保存；不从发送或保存推出配置已送达、已应用或已触发上报。"
+    }
+  ],
+  "limitations": [
+    "这是 §13.2.2 出站配置的构造、发送和保存；不定义何时发起配置更新、客户端成功条件、保存失败重试或完整事务。",
+    "与 §13.2.2A/B 的来话权限检查和缺值分配、§13.2.3.1 的报告请求、TS 24.283 的 HTTP LMS 配置入口分开。"
+  ],
+  "related": [
+    "mcptt-location-reporting-configuration-change.md",
+    "mcptt-location-request-to-client.md",
+    "lms-registration-configuration.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -1231,6 +1231,16 @@
 
 [查看本域全部主题](topics-location.json)
 
+### 参与 MCPTT 功能向目标客户端发位置上报配置
+
+- **能回答：**查 SIP MESSAGE 中目标 PUI、发送方 PSI、接收者 MCPTT ID、可选请求者身份、两个服务头域和两个正文，以及 TriggerId 的复用与发送后保存。
+- **只到条件或接口：**参与功能可用此方法配置；采用时按所列必填和可选字段构造，触发条件子元素定义 TriggerId 时才在此处处理该属性。
+- **尚未建立的结论：**不从 §13.2.2 推定注册触发、TriggerId 的唯一范围、保存须等成功应答或设备已应用。
+
+入口：[参与功能向 MCPTT 客户端发位置上报配置：四处身份、TriggerId 与保存](topics/location/mcptt-location-reporting-configuration-to-client.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### 通过 SIP 请求替换或修改 MCPTT 位置上报配置
 
 - **能回答：**查客户端 403/194、缺失 TriggerId 的分配、转发给配置管理方时怎样填写单目标名单和原请求者身份。

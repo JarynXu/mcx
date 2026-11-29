@@ -19,7 +19,7 @@ A 用 MCPTT 客户端请求替换或修改 B 的位置上报配置。参与功�
 随后按目标的**上报配置由哪个参与功能管理**分支：
 
 - **由另一个参与功能管理。** 复制入站 SIP MESSAGE。把 `Request-URI` 改成管理 B 上报配置的参与功能的公共业务标识（PSI），把 `application/resource-lists+xml` 正文改成只列 B。在 `application/vnd.3gpp.mcptt-info+xml` 正文的 `mcpttinfo/mcptt-Params/mcptt-calling-user-id` 写步骤 2 识别出的 **A 的 MCPTT ID**。按 TS 24.229 发副本。注 3 不规定怎样找到这个 PSI。
-- **由当前参与功能管理。** 检查 B 是否准许把自己的位置给 A。授权未通过就静默忽略，对 B 不再执行该条余下步骤；通过才按 §13.2.2 为 B 继续处理。B 如何授权共享不在该条范围内（注 4）。
+- **由当前参与功能管理。** 检查 B 是否准许把自己的位置给 A。授权未通过就静默忽略，对 B 不再执行该条余下步骤；通过才按 [§13.2.2 的出站配置流程](mcptt-location-reporting-configuration-to-client.md)为 B 继续处理。B 如何授权共享不在该条范围内（注 4）。
 
 依据：[TS 24.379 V19.4.0 §13.2.2A 第 1–6、7(a)、7(b)(i)–(ii) 项与注 1–3，印刷页 573](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=574)；[第 7(b)(iii)–(iv)、7(c) 和注 4，印刷页 574](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=575)。
 
@@ -27,6 +27,6 @@ A 用 MCPTT 客户端请求替换或修改 B 的位置上报配置。参与功�
 
 接收方也可按资源不足或拥塞风险分支回 500 拒绝并停止，`Retry-After` 可带。继续时，**从入站 MCPTT 信息正文的 `mcptt-calling-user-id` 读取 A 的 MCPTT ID**，按 TS 24.229 发出 200 OK，再从名单正文的各个 `entry.uri` 处理目标。不要套用客户端入口的 PAI 绑定步骤和 Warning 194。
 
-处理 B 时，本条检查的是 **B 是否授权 A 替换或修改 B 的位置上报配置**。未获准就静默忽略，仅停止该目标在本条的剩余步骤；获准才按 §13.2.2 为 B 继续。如何授予这项权限未在本条定义。[第 1–4 步和注，印刷页 574](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=575)。
+处理 B 时，本条检查的是 **B 是否授权 A 替换或修改 B 的位置上报配置**。未获准就静默忽略，仅停止该目标在本条的剩余步骤；获准才按 [§13.2.2 的出站配置流程](mcptt-location-reporting-configuration-to-client.md)为 B 继续。如何授予这项权限未在本条定义。[第 1–4 步和注，印刷页 574](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=575)。
 
 这两条只说明 SIP 修改请求的入口、转送和继续处理条件。不能用收到 200 OK 或发出副本判断目标实际使用了新配置。若记录里是向 LMS 的 HTTP 请求，查 [LMS 修改目标配置](lms-target-configuration-change.md)。
