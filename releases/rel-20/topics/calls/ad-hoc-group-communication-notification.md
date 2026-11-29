@@ -16,4 +16,6 @@
 
 如果问发起者可指定哪些用户必须确认建呼请求、媒体才继续，另查[媒体前建呼确认](ad-hoc-group-communication-selected-setup-acknowledgement.md)；这是媒体的前置条件，不等同于本页的通知和确认机制。
 
+如果问谁能修改名单、何时由系统定名单并确保名单应用，查[组通信参与者名单](ad-hoc-group-communication-participant-list.md)。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-communication-notification.json)
