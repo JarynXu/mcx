@@ -9,4 +9,6 @@ TS 22.179 V20.0.0，Release 20，Stage 1，在网需求。按本条的业务事�
 
 本主题不定义 SIP 转发状态码、目标选择算法、组成员关系变化、转发链路，也不把私呼或普通预安排组呼的行为套进 ad hoc 组呼。
 
+如果要把多通 ad hoc 组呼合为一通，查[在网 ad hoc 组呼合并](ad-hoc-group-call-merge.md)中的授权、通知对象和权限保留；不是来电转发。
+
 [3GPP 原文与来源定位](../../sources.json) · [结构化记录](ad-hoc-group-call-forwarding.json)
