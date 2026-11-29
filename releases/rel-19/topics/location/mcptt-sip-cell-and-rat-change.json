@@ -1,0 +1,68 @@
+{
+  "topic_id": "r19-location-mcptt-sip-cell-and-rat-change",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。限非紧急 MCPTT SIP 位置 Configuration/TriggeringCriteria 的 CellChange 与 RatTypeChange；InterRatType 只作同版 XML 语法对照。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sip-direct-ecgi-cell-change",
+      "clause": "F.3.2 TriggeringCriteriaType/tCellChange/tEcgi/tSpecificCellType/tEmptyTypeAttribute; F.3.3 Configuration 3(a)(I–III)",
+      "printed_pages": [
+        749,
+        750,
+        757
+      ],
+      "conditions": [
+        "选用非紧急直接子元素 CellChange。"
+      ],
+      "conclusion": "CellChange 的命名声明是 0..1。AnyCellChange 是 0..1 的空内容标记，存在时设置任意小区变化触发。EnterSpecificCell 与 ExitSpecificCell 是直接子元素，各为 0..unbounded；内容用 tSpecificCellType 扩展 tEcgi，印刷模式 \\d{3}\\d{3}[0-1]{28}，分别在进入和退出指定 ECGI 时触发。三项采用时各须有唯一字符串 TriggerId 属性。"
+    },
+    {
+      "id": "normal-sip-ncgi-cell-change-anyext",
+      "clause": "F.3.2 tCellChange/EnterSpecificNRCell/ExitSpecificNRCell/tNcgi/tSpecificNRCellType/anyExtType; F.3.3 Configuration 3(a)(IV–V)",
+      "printed_pages": [
+        750,
+        756,
+        757
+      ],
+      "conditions": [
+        "选用 CellChange 的指定 NR 小区进出。"
+      ],
+      "conclusion": "EnterSpecificNRCell 和 ExitSpecificNRCell 分别以 NCGI 表示进入或退出目标，是 CellChange 的 anyExt 下可选扩展元素，不是两项 ECGI 直接声明。各用 tSpecificNRCellType 扩展 tNcgi，印刷模式 \\d{3}\\d{3}[0-1]{36}；采用时须有唯一字符串 TriggerId 属性。不能把 ECGI 命名序列的次数套给 NR 扩展子元素。"
+    },
+    {
+      "id": "normal-sip-rat-change-empty-marker-not-report-value",
+      "clause": "F.3.2 TriggeringCriteriaType extension, tRatTypeChange/tEmptyTypeAttribute/anyExtType and separate InterRatType declaration; F.3.3 Configuration 3(j)(I)",
+      "printed_pages": [
+        749,
+        750,
+        754,
+        756,
+        759
+      ],
+      "conditions": [
+        "选择非紧急 SIP 跨 RAT 触发；区分配置标记与报告内容语法。"
+      ],
+      "conclusion": "RatTypeChange 在 F.3.2 中作为 TriggeringCriteria 的 anyExt 扩展声明，F.3.3 第 3(j) 将其列为可选而未重述 anyExt。其直接子元素 AnyRatTypeChange 是 0..1 的空内容标记，采用时须有唯一字符串 TriggerId 属性；相符的系统间 RAT 变化是触发。F.3.2 另声明报告位置内容的 InterRatType 及枚举 5G-MBS-to-LTE-MBMS, 5G-MBS-to-LTE-unicast, LTE-MBMS-to-5G-MBS, LTE-MBMS-to-5G-unicast，它不是该标记的值，也不约束触发只限这四项。"
+    }
+  ],
+  "limitations": [
+    "不推运行时设备校验、NR 或 RAT 扩展容器的命名次数、切换算法、方向优先、报告实际发送或必带方向。",
+    "不展开紧急配置、跟踪区与 PLMN 或 LMS HTTP 的字段。"
+  ],
+  "related": [
+    "mcptt-target-location-request-and-report-trigger.md",
+    "mcptt-sip-tracking-area-and-plmn-change.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

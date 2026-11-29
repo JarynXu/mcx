@@ -40,6 +40,7 @@
 - **预安排组呼的 INVITE 涉及重组，为什么回 403/148 或 404/163？** 查[控制侧的三种重组相关拒绝](topics/groups/prearranged-regroup-invite-rejection.md)，包括缺组成组标识和何时发送通知副本。
 - **加入已有预安排组呼时，紧急与迫近危险指示怎样改变组状态？** 查[缓存、TNG2 和发给成员的消息](topics/groups/ongoing-group-priority-state.md)。
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
+- **MCPTT SIP 的小区进出和跨 RAT 变化怎么触发上报？** 查[ECGI／NCGI、扩展位置与 TriggerId](topics/location/mcptt-sip-cell-and-rat-change.md)。
 - **MCPTT SIP 跟踪区或 PLMN 变化，怎么分别配置进入和退出？** 查[三组触发、5G 扩展与身份字段](topics/location/mcptt-sip-tracking-area-and-plmn-change.md)。
 - **MCPTT SIP 的非紧急地理区域什么时候算进入或退出？** 查[区域触发、印刷 XSD 和内外宽度](topics/location/mcptt-sip-geographical-area-change.md)。
 - **MCPTT SIP 位置配置要删旧项，ConfigScope 填 Full 还是 Update？** 查[XML 结构和取值语义](topics/location/mcptt-sip-location-configscope.md)。
