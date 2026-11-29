@@ -5884,6 +5884,26 @@
           "read": "topics/location/lms-target-configuration-change.md"
         }
       ]
+    },
+    {
+      "id": "lms-report-request-serving-neighbour-selector-versus-result",
+      "question": "LMS 向已注册目标 LMC 索要 LTE 或 NR 服务小区、邻区时，请求和报告字段分别怎么写？false 或 null 还算索要吗？",
+      "start": "topics/location/lms-location-report-request.md#索要服务小区和邻区用哪些字段",
+      "boundary": "TS 24.283 V19.3.0 表 7.1.6.2.33-1 p50、A.2 p85：LocationRequest.requestedLocationInfo 的 servingEcgi／neigbouringEcgi 分别选 LTE 服务、邻区，servingNcgi／neigbouringNcgi 分别选 NR 服务、邻区；四个可空布尔按键出现，false/null 仍选，缺键不是排除。看 LMS 实收本笔目标回调的 200 + MCUELocation，locationData 的 ecgi、ncgi 为各自服务小区，neighbouringEcgi、neighbouringNcgi 为检测到的邻区列表（程序 p22–23、报告表 p57、A.2 p75/87）。邻区请求名少 h，报告名有 h，不按同名或别名处理。请求、空数组、204、单独 201 或他笔报告不确认目标小区值，邻区不当服务小区。查条文不用抓包；不从这一个样本推小区切换、刷新、许可或能力。",
+      "next_if": [
+        {
+          "condition": "问题是报告了小区能否证明指定进入／退出，或哪项变化触发发布。",
+          "read": "topics/location/lms-location-report-publish.md#报告列了某个小区能认定触发了进入或退出吗"
+        },
+        {
+          "condition": "问题是收到的是 200 带目标报告、204 收件确认、还是另一笔发布。",
+          "read": "topics/location/lms-location-report-request.md#哪个结果证明什么"
+        },
+        {
+          "condition": "实际问请求端查询者是否已收到某位置，不是 LMS 收到了目标报告。",
+          "read": "topics/location/lms-one-time-location-request.md#怎么看这一份结果"
+        }
+      ]
     }
   ]
 }

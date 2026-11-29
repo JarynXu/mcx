@@ -60,6 +60,21 @@ LMS **可以自行决定**向已注册的 LMC 要一份报告，先前不必有L
 
 查规范不用抓包。要判断某次通信，还要对上实际请求、响应方向和目标实例；另一笔发布 POST 的 201 或上游查询通知不能代替本次收到的报告。请求字段和报告类型都不说明谁获准索要或分享位置。
 
+## 索要服务小区和邻区，用哪些字段？
+
+**请求填选择键，报告里才是小区标识。** 这里是 LMS 向已注册目标 LMC 发出的 `LocationReportRequest`。表 7.1.6.2.33-1 和 A.2 的 `RequestedLocationInfo` 把服务小区和邻区分开。要判断实际取到了哪一项，查看 LMS 实收的匹配 200 里 `MCUELocation.locationData` 的对应内容。
+
+| 要哪类小区 | 请求 `requestedLocationInfo` 下的键 | 报告 `locationData` 下核对的字段 |
+| --- | --- | --- |
+| LTE（E-UTRAN）服务小区 | `servingEcgi` | `ecgi`，一个服务小区标识 |
+| LTE（E-UTRAN）邻区 | `neigbouringEcgi` | `neighbouringEcgi`，终端检测到的邻区标识列表 |
+| NR 服务小区 | `servingNcgi` | `ncgi`，一个服务小区标识 |
+| NR 邻区 | `neigbouringNcgi` | `neighbouringNcgi`，终端检测到的邻区标识列表 |
+
+**邻区的请求键少一个 `h`。** 表和 A.2 都写 `neigbouring`；报告则是 `neighbouring`。不能用报告键代替请求键，也不据此规定实现必须接受两种写法。这四个选择键在 A.2 都是可空布尔，按**键是否出现**表达索取：有这个键，即使写 `false` 或 `null`，仍然是选择该项。没给某个键，只是没用这个选择项索要，不等于禁止报告该项。服务小区键不代邻区键，LTE 键也不代 NR 键。[§6.2.2.7.2，印刷页 21](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=22)；[表 7.1.6.2.33-1，印刷页 50](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=51)；[A.2 请求选择项，印刷页 85](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=86)。
+
+例如，`servingNcgi: null` 索要 NR 服务小区。如果这笔对应报告只含 `neighbouringNcgi`，就不能从邻区列表读出那台终端的服务小区。请求键、空列表、无正文的 204 或别笔发布的 201，都不能替代这份实际报告的有效值。缺值不说明终端不支持、请求没获准或必然没有这样的邻区；也不能据一个样本证明刚测或发生小区切换。若问进出哪个小区才触发一次发布，另读[小区变化与上报](lms-location-report-publish.md#报告列了某个小区能认定触发了进入或退出吗)。[§§6.2.2.7.2、6.2.2.8.2，印刷页 22–23](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=23)；[表 7.1.6.2.50-1，印刷页 57](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=58)；[A.2 的回调 200，印刷页 74–75](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=75)和 [LocationInfo，印刷页 87](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=88)。
+
 ## 坐标已经返回，能确认精度是多少吗？
 
 **先分清索要和返回。** 这里仍是 LMS 向已注册目标 LMC 发的 `LocationReportRequest`。用 `requestedLocationInfo.coordinate` 选坐标，对应的是可空布尔，不是 10 米这样的精度值。表 7.1.6.2.33-1 与 A.2 的 `RequestedLocationInfo` 没有定义水平或垂直精度的选择键，也没有定义米数门槛。`minimumIntervalLength` 的数值是报告间最少等几秒，不是精度。不要把报告中的 `horizontalaccuracy` 和 `verticalaccuracy` 填回这一请求当成标准参数。[请求程序 §6.2.2.7.2，印刷页 21–22（PDF 第 22–23 页）](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=22)；[字段表，印刷页 50（PDF 第 51 页）](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=51)；[A.2 请求字段，印刷页 84–85（PDF 第 85–86 页）](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=85)。
