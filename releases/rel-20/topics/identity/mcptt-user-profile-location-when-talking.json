@@ -1,0 +1,138 @@
+{
+  "topic_id": "r20-identity-mcptt-user-profile-location-when-talking",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Release 20，TS 24.484 V20.1.0，Stage 3；只解释 MCPTT 用户配置档里适用规则的 allow-location-info-when-talking。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-user-profile-location-when-talking-floor-request",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "该 MCPTT 用户用信令申请一次呼叫的话权，其适用规则对该字段显式赋值。"
+      ],
+      "conclusion": "true：该用户获准在这份话权申请信令上发送自己的位置信息；false：该用户没有这项许可。true 不是每次申请都必须随附位置；本行也不决定能否获授话权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-47"
+          ],
+          "items": [
+            "显式 true 与 false 的第一项：MCPTT 用户、自己的位置、用于申请话权的信令。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-location-when-talking-participating-to-controlling",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "适用规则对该字段显式赋值；读表方为执行该用户参与功能的 MCPTT 服务器。"
+      ],
+      "conclusion": "true：该用户的位置获准发往执行本次呼叫控制功能的 MCPTT 服务器；false：该用户的位置不获准发往该服务器。这一项没有把参与功能限定为始发或终结，也没把“用户正在发话”写成条件。许可不证明某次转发或接收。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-47"
+          ],
+          "items": [
+            "显式 true 与 false 的第二项：为该用户的参与功能、该用户的位置、为本次呼叫的控制功能。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-location-when-talking-talker-to-other-users",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "适用规则对该字段显式赋值；读表方为执行本次呼叫控制功能的 MCPTT 服务器，且该用户正在发话。"
+      ],
+      "conclusion": "true：该服务器获准把该用户的位置发送给其他 MCPTT 用户；false：该服务器不获准把该用户的位置发送给本次呼叫中的其他 MCPTT 用户。只有 false 在接收方后写了 on the call；不能据此推出 true 允许发给呼叫外的人。两行说的是发送许可，不是接收端已拿到位置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-47"
+          ],
+          "items": [
+            "显式 true 与 false 的第三项：发话时、控制功能、其他 MCPTT 用户；false 的接收方另带 on the call。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-location-when-talking-structure-and-omission",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "需要确定字段在 MCPTT 用户档的位置，或在适用规则中确认该字段未出现。"
+      ],
+      "conclusion": "§8.3.2.1 的 11(b)(xxxviii)(J) 把字段列在 ruleset/rule/actions 可含的 anyExt 内，anyExt 也只是可含此字段。§8.3.2.3 的全局 xs:boolean 元素声明没有 default 或 fixed；表 47 只讲显式的 true、false。这几处没有替缺项指定许可结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1",
+            "8.3.2.3",
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-47"
+          ],
+          "items": [
+            "11(b)(xxxviii)(J) 及其上层 actions、anyExt；全局元素声明；表 47 两行。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-user-profile-location-when-talking-management-object",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "要从用户档的字段定位相应管理对象。"
+      ],
+      "conclusion": "表前说明把该字段对应到 TS 24.483 [4] §5.2.48W10 的 AllowedLocationInfoWhenTalking。这里核到的是 TS 24.484 的引用，不是管理对象正文或设备取值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "tables": [
+            "8.3.2.7-47"
+          ],
+          "items": [
+            "表 8.3.2.7-47 前的布尔类型与管理对象对应说明。"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "这张值表解释发送位置的许可，没有据此核定位置怎样取得、服务器是否保存、实际发送了哪个报文或谁已经收到。它不是为 MCVideo 或 MCData 用户档核定的权限。",
+    "TS 24.483 [4] §5.2.48W10 只核到引用位置，没有核该管理对象正文。"
+  ],
+  "related": [
+    "r20-identity-location-user-config-xcap",
+    "r20-calls-imminent-peril-location-update"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
