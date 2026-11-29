@@ -33,6 +33,7 @@
 - **预安排组会话尚未进行，非控制功能怎么发起临时组会话？** 查[控制侧回包与本侧角色](topics/calls/temporary-group-session-initiation.md)；这不是通过 GMS 创建临时组文档，也不是重入已有呼叫。
 - **已有预安排组呼，控制功能发来 INVITE 后何时可以发 200？** 查[两种 403 警告、媒体初始化与 ACK 后续](topics/calls/ongoing-group-controller-invite.md)。发出 200 不代表切换已完成。
 - **控制功能怎样向伙伴组发 INVITE？收到 403 就改邀成员吗？** 查[出站寻址和控制侧的改邀条件](topics/calls/prearranged-group-controller-invite-fallback.md)。
+- **伙伴回了 200，何时等话权 INFO？收到 INFO 又回哪个 200？** 查[控制侧的两个收包入口](topics/calls/partner-group-invite-ok-and-floor-info.md)。
 - **预安排组呼尚未进行，为什么可信互助也可能回 403？** 查[控制侧 INVITE 的拒绝与归属名单](topics/calls/prearranged-group-trusted-refusal.md)。同一条 Warning 128 对应两种原因。
 - **终端还没回 200，非控制功能能先回 183 或 200 吗？** 查[预安排组呼发起时的上行应答](topics/calls/prearranged-group-upstream-response.md)：组文档、首个 18x、媒体缓冲和必需成员各起什么作用。
 - **终端回了 183、200 或 486，要给谁发确认？** 查[逐成员应答、缓存与订阅者通知](topics/calls/prearranged-group-member-responses.md)。

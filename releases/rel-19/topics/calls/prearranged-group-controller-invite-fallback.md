@@ -31,3 +31,5 @@
 **两端分别核。** [非控制侧构造 403 的规则](prearranged-group-trusted-refusal.md)另有适用条件：伙伴侧尚无进行中的预安排组呼。该条第 4 步和第 5 步取成员失败的分支明文加 Warning 128；第 5 步取到成员的分支明文加名单头。只核对接收端走了哪条回包分支，不能判定控制侧实收的同一份 403 已满足上表，更不能判定本地策略允许。也不能据此断言两端无法互通。
 
 **原文：**3GPP TS 24.379 V19.4.0（Stage 3），[§10.1.1.4.1.2 寻址与 403 分支，印刷页 292](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=293)；[§10.1.1.5.2.2 第 4、5 步，页 311](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=312)。本页不展开所引 RFC 5318、TS 23.379 或 TS 24.481。伙伴侧[已有预安排组呼](ongoing-group-controller-invite.md)，或新呼叫继续走到[上行 183/200](prearranged-group-upstream-response.md)，各查对应分支。
+
+若伙伴回的是 200 而非 403，见[控制侧收到伙伴 200 后的媒体、订阅与等待条件](partner-group-invite-ok-and-floor-info.md)。

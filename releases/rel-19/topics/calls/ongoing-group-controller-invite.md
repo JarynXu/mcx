@@ -26,3 +26,5 @@ NOTE 2 区分两件事：本地策略可能允许紧急状态的组成组参加�
 **依据：**3GPP TS 24.379 V19.4.0，Stage 3。[§10.1.1.5.2.1，按是否有进行中的组呼分流，印刷页 310](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=311)；[§10.1.1.5.2.3，INVITE 检查至切换初始化，页 313](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=314)；[发出 200 及 ACK 后续，页 314](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=315)。控制功能与参与功能发来的两种专用 INVITE，见[§10.1.1.5.5 NOTE 1，页 315](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=316)。本条在两次媒体调用处引用 TS 24.380，在消息处理处引用 TS 24.229；不展开受引规范的实现。
 
 换一个入口：[原组会话不存在，参与功能发来 INVITE](temporary-group-session-initiation.md)；[客户端重入或非控制功能邀请迟到成员](../groups/noncontrolling-call-entry.md)；[控制功能发来 BYE 或最终拒绝后，组成组是否保留](prearranged-group-split.md)。
+
+若要核对控制侧是否实收 INFO、如何用会话和组标识决定应答，见[伙伴 INVITE 的 200 与话权 INFO 的控制侧入口](partner-group-invite-ok-and-floor-info.md)。
