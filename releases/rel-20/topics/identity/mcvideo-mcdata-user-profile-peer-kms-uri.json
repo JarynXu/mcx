@@ -1,0 +1,315 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-peer-kms-uri",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 或 MCData 用户档指定场景的对端 KMS URI。",
+    "按业务、方向、同一身份及同一条目核对。原文写的空 entry、空 uri-entry 和参数未提供分别取证；未知不能当成已满足。",
+    "各 §.6 要求符合 Schema，不为这几处 KMS URI 单列专门 409。查标准可不先有运行证据；不能从档案字段认定实际获准、联系 KMS 或业务动作。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcvideo-outgoing-on-network",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "同一 Common/PrivateCall/PrivateCallList/PrivateCallOnNetwork 的去话对端及其本地 KMS 条目。"
+      ],
+      "conclusion": "MCVideo 在网私呼去话，§9.3.2.7 按同一 Common/PrivateCall/PrivateCallList/PrivateCallOnNetwork 的 PrivateCallURI 所带 MCVideo ID 联系相应 KMS，不用本机、组或另一个对端的 ID。本句的 PrivateCallKMSURI/entry 确知为空，才用 MCS 初始配置文档中的 KMS URI。空值只指该句的 entry；缺项、未知、片段不全或解析失败不算确知为空。§9.3.2.1 两类条目各 0..unbounded、原写 KMS 下 entry；§9.3.2.3 各类仍是 0..unbounded，KMS 包装和其内同名 PrivateCallKMSURI 具名必需，内项 EntryType 才声明 uri-entry。不把两种文本合成第二条声明路径。TS 24.483 §13.2.38I9（PrivateCallKMSURI）只定位。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "Common private-call outline with PrivateCallOnNetwork and PrivateCallKMSURI/entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "mode-local 0+ and double PrivateCallKMSURI wrapper with EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "outgoing on-network associated MCVideo ID and empty-entry initial fallback; TS 24.483 pointer only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcvideo-outgoing-off-network",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "同一 Common/PrivateCall/PrivateCallList/PrivateCallOffNetwork 的去话对端及其本地 KMS 条目。"
+      ],
+      "conclusion": "MCVideo 离网私呼去话，§9.3.2.7 按同一 Common/PrivateCall/PrivateCallList/PrivateCallOffNetwork 的 PrivateCallProSeUser 所带 User-Info-ID 联系相应 KMS，不用 DiscoveryGroupID 或在网 PrivateCallURI。本句的 PrivateCallKMSURI/entry 确知为空，才用 MCS 初始配置文档中的 KMS URI。空值只指该句的 entry；缺项、未知、片段不全或解析失败不算确知为空。§9.3.2.1 两类条目各 0..unbounded、原写 KMS 下 entry；§9.3.2.3 各类仍是 0..unbounded，KMS 包装和其内同名 PrivateCallKMSURI 具名必需，内项 EntryType 才声明 uri-entry。不把两种文本合成第二条声明路径。TS 24.483 §13.2.38I9（PrivateCallKMSURI）只定位。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "Common private-call outline with PrivateCallOffNetwork and PrivateCallKMSURI/entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "mode-local 0+ and double wrapper, ProSeUserEntryType User-Info-ID"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "outgoing off-network associated peer User-Info-ID and empty-entry initial fallback; TS 24.483 pointer only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcvideo-incoming-list",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "同一 OnNetwork 来话 IncomingPrivateCallList 的名单级 KMS 项和其所列 MCVideo 对端 ID。"
+      ],
+      "conclusion": "MCVideo 在网来话，§9.3.2.7 的 OnNetwork/anyExt/IncomingPrivateCallList/PrivateCallURI 给可接收私呼的对端 MCVideo ID（TS 24.483 §13.2.87C3）。名单级 anyExt/PrivateCallKMSURI/PrivateCallKMSURI 给这些 ID 的 KMS URI（§13.2.87C4），其 uri-entry 确知为空才用 MCS 初始配置文档中的 KMS。未知、缺项或解析失败不算空；此条件不能移给个人项。§.1 来话名单在外层 anyExt 下；§.3 是名单全局声明与整组 choice 1..unbounded。§.7 名单 KMS 用途省写 OnNetwork 后的外层 anyExt，不能据此造第二条声明路径。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "OnNetwork optional anyExt with IncomingPrivateCallList and two KMS placement descriptions"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "IncomingPrivateCallList global declaration, shared choice and EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "incoming peer ID and list-wide KMS, present-empty uri-entry, original outer wrapper omission"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcvideo-incoming-peer",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "同一 OnNetwork 来话名单内按 PrivateCallURI 所带 MCVideo ID 的个人项，与该名单级 URI 对照。"
+      ],
+      "conclusion": "MCVideo 在网来话，§9.3.2.7 的个人项是 OnNetwork/anyExt/IncomingPrivateCallList/PrivateCallURI/anyExt/PrivateCallKMSURI/PrivateCallKMSURI。该项出现只在此对端 MCVideo ID 的 KMS URI 不同于名单级同名双层的 uri-entry 时；不同不等于必须配置，相同不满足必要条件。比较只看同一来话名单中这个已辨明对端的 KMS URI 与该名单级的 uri-entry。任一比较值缺失、未读到或未知，不能认定两者不同。只有名单句另写确知 uri-entry 空的初始配置回退，个人项不借用。没有 URI 比较算法或先回退再比较的次序。两处 KMS 都指 TS 24.483 §13.2.87C4。§.7 比较端省写 OnNetwork 后的外层 anyExt；§.1 原把个人 anyExt 印在 uri-entry 后的 which contains 下，§.3 个人 PrivateCallURI 的 EntryType 把两者列为兄弟（uri-entry 必需、anyExt 可选）。不据此判第二条链或整档解析。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "incoming outline printed which contains under PrivateCallURI/uri-entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "incoming global list choice and EntryType uri-entry/anyExt siblings"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "per-ID only-if difference against list uri-entry, outer wrapper printed distinction and shared C4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcdata-outgoing-one-to-one",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "Common/One-to-One-Communication 中本一对一去话对端的参数，区分本用户 KMS 与来话。"
+      ],
+      "conclusion": "MCData 去话查 Common/One-to-One-Communication 的对端 MCData-ID-KMSURI，为配置用户有权向其发起一对一通信的 MCData ID 的安全域地址；本句未另列在网或离网条件。§10.3.2.7 仅在本处 MCData-ID-KMSURI 参数确知未提供时，指向 MCS UE 初始档 App-Server-Info/kms-sec（§7.2.2.1 的指向）；已提供却空、未知或片段不全不算参数未提供。§10.3.2.7 原印 One-to-One-Communication-ListEntry；§.1/.3 为 One-to-One-CommunicationListEntry，不判别名。§.1 配置后 1+ 条目；§.3 共用列表型的条目 0..unbounded，条目整组 choice 1..unbounded，KMS EntryType 内具名必需 xs:anyURI uri-entry。不从局部结构判整档。 TS 24.483 §10.2.16H（MCDataIDKMSURI）只定位。不挪来话、FD 或 Video 空项规则。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "Common optional one-to-one list with outgoing target ID and peer KMS"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "One-to-One-CommunicationType and EntryType occurrences"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "outgoing role KMS URI and known-absent parameter with printed entry name, MO pointer only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "7.2.2.1"
+          ],
+          "items": [
+            "printed initial configuration pointer only; naming comparison is owned by the group-server topic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcdata-incoming-one-to-one",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "OnNetwork/anyExt/IncomingOne-to-OneCommunicationList 本一对一来话对端，不跨用去话条目。"
+      ],
+      "conclusion": "MCData 在网来话查 OnNetwork/anyExt/IncomingOne-to-OneCommunicationList 的对端 MCData-ID-KMSURI，为配置用户有权从其接收一对一通信的 MCData ID 的安全域地址，不是 Common 去话。§10.3.2.7 仅在本处 MCData-ID-KMSURI 参数确知未提供时，指向 MCS UE 初始档 App-Server-Info/kms-sec（§7.2.2.1 的指向）；已提供却空、未知或片段不全不算参数未提供。§10.3.2.7 原印 One-to-One-Communication-ListEntry；§.1/.3 为 One-to-One-CommunicationListEntry，不判别名。§.1 配置后 1+ 条目；§.3 共用列表型的条目 0..unbounded，条目整组 choice 1..unbounded，KMS EntryType 内具名必需 xs:anyURI uri-entry。不从局部结构判整档。 TS 24.483 §10.2.97C4（MCDataIDKMSURI）只定位，不从 Video 移入个人项只在不同才出现的规则。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "OnNetwork anyExt may contain incoming one-to-one list"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "incoming list global shared type and EntryType occurrences"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "incoming authorised-source role, known absent parameter, printed list entry and pointer"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "7.2.2.1"
+          ],
+          "items": [
+            "printed initial configuration pointer only; naming comparison is owned by the group-server topic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-peer-kms-uri-mcdata-file-distribution-cancel",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "同一 Common/FileDistribution/FD-Cancel-List-Entry 的两条语义，保留相邻原句职能差异。"
+      ],
+      "conclusion": "MCData §10.3.2.7 的 Common/FileDistribution/FD-Cancel-List-Entry 下，MCData-ID 句说可取消正在发送或等待发送的文件分发的用户。相邻 MCData-ID-KMSURI 句却原印配置用户获准向其发起一对一通信的对端，仍在此 FD 条目，不以 KMS 项授予取消权或说明已经取消。§10.3.2.7 仅在本处 MCData-ID-KMSURI 参数确知未提供时，指向 MCS UE 初始档 App-Server-Info/kms-sec（§7.2.2.1 的指向）；已提供却空、未知或片段不全不算参数未提供。§.1 名列 1+ 取消条目；§.3 此条目 0..unbounded，条目内整组 choice 1..unbounded，KMS 项用 EntryType 的必需 xs:anyURI uri-entry。TS 24.483 §10.2.21A（MCDataIDKMSURI）只定位，不用 Common/MCDataUserID-KMSURI 的本用户项代答。配置不证明实际获准、联系 KMS 或操作成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "Common FileDistribution and FD-Cancel-List-Entry outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "local FD list and FD-Cancel-ListEntryType versus EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "adjacent ID cancellation-role and KMS outgoing-role literal discrepancy; known absent parameter"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "7.2.2.1"
+          ],
+          "items": [
+            "printed initial configuration pointer only; naming comparison is owned by the group-server topic"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "TS 24.483 等外引只定位。保留路径和角色原写，不搬组、本机、MCPTT 或其他方向的回退；不验证解析器、安全过程、地址可用性、授权或实际收发取消。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-private-call-kms-uri",
+    "r20-identity-mcvideo-mcdata-user-profile-group-server-info",
+    "r20-identity-mcvideo-mcdata-user-profile-prose-ids",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
