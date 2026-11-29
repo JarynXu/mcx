@@ -1,0 +1,251 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-group-emergency-destination",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 或 MCData 用户档三种指定组用途的目的。",
+    "各 §.3 的 EntryType 中 uri-entry 是具名必需 xs:anyURI，display-name 可省，entry-info 为可选属性，无 default/fixed。EntryInfoTypeList 为 xs:normalizedString 的 UseCurrentlySelectedGroup、DedicatedGroup、UsePreConfigured、LocallyDetermined；后两值不能从类型移作本主题组用途。",
+    "各 §.6 要求整档符合 Schema，不另列 entry-info 专门 409；组用途不推实际权限、地址使用、发送或抢占。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-group-emergency-destination-mcvideo-emergency-group-call",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "查 MCVideo 紧急组呼的组发起项，分别看结构、用途原写和地址条件。"
+      ],
+      "conclusion": "MCVideo §9.3.2.1/.3 的组发起项是 Common/MCVideo-group-call/EmergencyCall/MCVideoGroupInitiation/entry。§9.3.2.7 的 Usage 从 MCVideo-group-call 起，没写 Common。a) 用 UseCurrentlySelectedGroup 时取当前已选 MCVideo 组，句内未另列模式，行尾原印「; or」。b) 原写在网紧急组呼，取本条目 entry/uri-entry。在 b) 的配置 URI 分支，DedicatedGroup 不以选组状态为条件；UseCurrentlySelectedGroup 只有确知没有当前选组才走这条，未知不算没有。 URI、显示名、Usage 分别指向 TS 24.483 §13.2.38D3／§13.2.38D4／§13.2.38D5，仅定位。只做规则查阅不要求先有抓包；缺属性或地址数据，不推默认、具体结果、离网行为或实际许可、发送。前述字段的用途不借私条目。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "Common item 8(e)(ii) structure"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "actual Common group-call and emergency type"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "emergency group call exact Usage path, a/b, and three MO pointers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-emergency-destination-mcvideo-imminent-peril-group-call",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "只查 MCVideo 紧迫险情组呼的本组发起项，不用紧急组呼或告警的条目代答。"
+      ],
+      "conclusion": "MCVideo §9.3.2.1/.3 的组发起项是 Common/MCVideo-group-call/ImminentPerilCall/MCVideoGroupInitiation/entry。§9.3.2.7 的 Usage 从 MCVideo-group-call 起，没写 Common。a) 用 UseCurrentlySelectedGroup 时取当前已选 MCVideo 组，句内未另列模式，行尾原印「; or」。b) 原写在网紧迫险情呼叫，取本条目 entry/uri-entry。在 b) 的配置 URI 分支，DedicatedGroup 不以选组状态为条件；UseCurrentlySelectedGroup 只有确知没有当前选组才走这条，未知不算没有。 URI、显示名、Usage 分别指向 TS 24.483 §13.2.38G3／§13.2.38G4／§13.2.38G5，仅定位。只做规则查阅不要求先有抓包；缺属性或地址数据，不推默认、具体结果、离网行为或实际许可、发送。前述字段的用途不借私条目。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "Common item 8(e)(iii) structure"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "actual Common group-call and imminent peril type"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "imminent peril group call exact Usage path, a/b(i)/(ii), and three MO pointers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-emergency-destination-mcvideo-group-emergency-alert",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "核对 MCVideo 的组紧急告警条目，不转到 PrivateEmergencyAlert 或另一份组呼配置。"
+      ],
+      "conclusion": "MCVideo §9.3.2.1/.3 的告警项是 Common/MCVideo-group-call/EmergencyAlert/entry。§9.3.2.7 的 Usage 只印 EmergencyAlert/entry，URI 与显示名句仍明写所在 MCVideo-group-call，不能改成 PrivateEmergencyAlert。a) 用 UseCurrentlySelectedGroup 时取当前已选 MCVideo 组，句内未另列模式，行尾只印「;」。b) 原写在网组紧急告警，取本条目 entry/uri-entry。在 b) 的配置 URI 分支，DedicatedGroup 不以选组状态为条件；UseCurrentlySelectedGroup 只有确知没有当前选组才走这条，未知不算没有。 URI、显示名、Usage 分别指向 TS 24.483 §13.2.38A5／§13.2.38A6／§13.2.38A7，仅定位。只做规则查阅不要求先有抓包；缺属性或地址数据，不推默认、具体结果、离网行为或实际许可、发送。前述字段的用途不借私条目。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "Common item 8(e)(iv) group emergency alert structure"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "local group-call EmergencyAlertType and entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "shortened group alert Usage path versus URI/name, a/b, and three MO pointers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-emergency-destination-mcdata-group-emergency-communication",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "读 MCData EmergencyCall 的用途原句、b) 在网字样和各条件，不联用第三条告警。"
+      ],
+      "conclusion": "MCData §10.3.2.1 把 MCData-group-call 列为 ruleset/rule/actions/anyExt 可含项，§10.3.2.3 为同名全局声明，未移到 Common。§10.3.2.7 主句的 MCData-group-call/EmergencyCall/MCDataGroupInitiation/entry 指紧急组通信。a) UseCurrentlySelectedGroup 取当前已选 MCData 组，句内未另列模式，末尾原印 and。b) 却原印 for an on-network group emergency alert。b) 取本条目 entry/uri-entry，条件是 DedicatedGroup 或 UseCurrentlySelectedGroup 加确知无当前选组。DedicatedGroup 不以选组状态为条件，未知不算没有。不改 a) 的 and，也不把不同属性或选组状态叠为一次必须同时满足的条件。本用途句未列 MO 指向；不把 b) 改成紧急组通信或并到 Common/GroupEmergencyAlert，也不据此断定实际紧急组通信目的。查规范不需现场证据；应用时另核条目及该分支所需的模式、属性、选组状态或地址，不以缺项设默认，不推实际许可、使用或发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "ruleset item 11(b)(xx)(H) outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "global group-call type and local emergency group entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "emergency communication main line, a-and and b original alert label with or"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-emergency-destination-mcdata-group-imminent-peril-communication",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "读 MCData ImminentPerilCall 的用途原句及其 b)；不根据邻项推同一个动作或修原印。"
+      ],
+      "conclusion": "MCData §10.3.2.1 把 MCData-group-call 列为 ruleset/rule/actions/anyExt 可含项，§10.3.2.3 为同名全局声明，未移到 Common。§10.3.2.7 主句的 MCData-group-call/ImminentPerilCall/MCDataGroupInitiation/entry 指紧迫险情组通信。a) UseCurrentlySelectedGroup 取当前已选 MCData 组，句内未另列模式，末尾原印 and。b) 却原印 for an on-network group emergency alert。b) 取本条目 entry/uri-entry，条件是 DedicatedGroup 或 UseCurrentlySelectedGroup 加确知无当前选组。DedicatedGroup 不以选组状态为条件，未知不算没有。不改 a) 的 and，也不把不同属性或选组状态叠为一次必须同时满足的条件。本用途句未列 MO 指向；不把 b) 改成紧迫险情组通信或并到 Common/GroupEmergencyAlert，也不据此断定实际紧迫险情组通信目的。查规范不需现场证据；应用时另核条目及该分支所需的模式、属性、选组状态或地址，不以缺项设默认，不推实际许可、使用或发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "ruleset item 11(b)(xx)(H) outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "global group-call type and local imminent peril group entry"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "imminent peril communication main line, a-and and b original alert label with or"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-group-emergency-destination-mcdata-group-emergency-alert",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "只查 MCData Common 的 GroupEmergencyAlert；对照另外两条 b) 的原写而不互换。"
+      ],
+      "conclusion": "MCData §10.3.2.1/.3 的 Common/GroupEmergencyAlert/entry 才是 §10.3.2.7 该条的组紧急告警路径，不是 MCData-group-call/EmergencyAlert，也不是 Common 的一对一紧急配置。a) UseCurrentlySelectedGroup 取当前已选 MCData 组，句内未另列模式，末尾原印 and。b) 原写 for an on-network group emergency alert。b) 取本条目 entry/uri-entry，条件是 DedicatedGroup 或 UseCurrentlySelectedGroup 加确知无当前选组。DedicatedGroup 不以选组状态为条件，未知不算没有。不改 a) 的 and，也不把不同属性或选组状态叠为一次必须同时满足的条件。URI、显示名、Usage 分别指向 TS 24.483 §10.2.38／§10.2.39／§10.2.40，仅定位；这不是前两条通信 b) 的条目。查规范不需现场证据；应用时另核条目及该分支所需的模式、属性、选组状态或地址，不以缺项设默认，不推实际许可、使用或发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "Common item 8(i) group alert outline"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "CommonType named group alert and separate group-call child"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "Common group alert URI/name/Usage pointers and a-and/b-or conditions"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "外引只定位。保语义原写与结构差别，不修 Data b) 或 a) and；不移植 MCPTT 或私用分支，不验证终端、解析器、授权、响应、交付或互通。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-group-destination",
+    "r20-identity-mcvideo-mcdata-user-profile-private-emergency-destination",
+    "r20-identity-mcvideo-mcdata-user-profile-group-presentation-priority",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
