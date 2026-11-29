@@ -1,0 +1,67 @@
+{
+  "topic_id": "r19-groups-invite-location-report",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网 MCPTT 组呼。",
+    "按实际角色、呼叫类型和消息选择对应步骤；假定前序步骤未终止该请求。发起客户端的条件不由控制功能继承。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "prearranged-controller-can-remember",
+      "clause": "10.1.1.4.2 steps 9, 13–15 (step 13: location)",
+      "conditions": [
+        "组控制 MCPTT 功能处理发给它的预安排组呼 SIP INVITE，执行到第 13 步。",
+        "收到的 SIP INVITE 含 application/vnd.3gpp.mcptt-location-info+xml 类型的 MIME 正文；其 <location-info> 根元素内有 <Report> 元素。"
+      ],
+      "conclusion": "控制 MCPTT 功能能记下 <location-info> 根元素中的位置信息。原文用 can，不要求一定保存。第 9 步已经判断组呼是否在进行；第 13 步在第 14 步（尚未进行）和第 15 步（已在进行）两种分支之前，不限于新建组呼。",
+      "printed_pages": [
+        295,
+        297
+      ]
+    },
+    {
+      "id": "adhoc-controller-can-remember",
+      "clause": "17.4.2.2 steps 13–14 (step 14: location)",
+      "conditions": [
+        "控制 MCPTT 功能处理发给它的 ad hoc 组呼 SIP INVITE，执行到第 14 步。",
+        "收到的 SIP INVITE 含 application/vnd.3gpp.mcptt-location-info+xml 类型的 MIME 正文；其 <location-info> 根元素内有 <Report> 元素。"
+      ],
+      "conclusion": "控制 MCPTT 功能能记下 <location-info> 根元素中的位置信息。原文用 can，不要求一定保存。第 13 步先要求创建 ad hoc 组会话并分配 MCPTT 会话标识。第 14 步的位置报告不是这两项操作的前提。",
+      "printed_pages": [
+        673
+      ]
+    },
+    {
+      "id": "prearranged-originator-conditional-report",
+      "clause": "10.1.1.2.1.1 opening and steps 16, 16(a)",
+      "conditions": [
+        "发起 MCPTT 客户端正在构造按需预安排组呼的初始 SIP INVITE。",
+        "需要隐式话权请求，且以主叫 MCPTT ID 标识的 MCPTT 用户配置中，<ruleset> 下的 <allow-location-info-when-talking> 为 true。"
+      ],
+      "conclusion": "客户端须按 §6.4 表明隐式话权请求，并须在 INVITE 内加入 application/vnd.3gpp.mcptt-location-info+xml 正文，其中 <location-info> 根元素内有 <Report>。第 16 步要求在需要隐式话权时表明该请求；用户配置为 true 是 16(a) 加入位置报告的附加条件，不是表明话权请求的附加条件。不能从控制功能收到同形正文反推此客户端步骤曾执行。",
+      "printed_pages": [
+        268,
+        269
+      ]
+    }
+  ],
+  "limitations": [
+    "这两处控制侧步骤只处理实际收到的特定正文；其他正文、缺少 Report 或节点位于别处，不能据此触发本步。没有为缺失规定拒绝码，也不保证请求获准。",
+    "这两步没有要求重新测位、写数据库、保留多久、向他人转送或向 LMS 上报；收到正文不证明已经保存、分享或测得新位置。",
+    "客户端例子限按需预安排组呼，不给 ad hoc 客户端规定构造规则，也不为控制功能的入站报告认定发送源、采集方式或上游转送链。"
+  ],
+  "related": [
+    "prearranged-origination.md",
+    "adhoc-explicit-list-establishment.md",
+    "../location/lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
