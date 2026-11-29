@@ -1,0 +1,99 @@
+{
+  "topic_id": "r19-calls-prearranged-group-split",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0 Stage 3；进行中的普通预安排 MCPTT 组呼，执行方是该 MCPTT 组的非控制功能。",
+    "该功能从控制 MCPTT 功能收到 SIP BYE 请求或最终 SIP 拒绝响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "split-trigger-leg",
+      "clause": "10.1.1.5.2.4 opening",
+      "conditions": [
+        "比对收到的 SIP 消息类型及发送方。"
+      ],
+      "conclusion": "控制功能发来的 BYE 或最终 SIP 拒绝响应，分别都能进入本条；不能换成一般最终响应、临时响应或用户客户端发来的 BYE。",
+      "printed_pages": [
+        314
+      ]
+    },
+    {
+      "id": "keep-active-controls-media-switch",
+      "clause": "10.1.1.5.2.4 step 1; 6.3.8.1 policy reference",
+      "conditions": [
+        "按 §6.3.8.1 的释放策略应保持预安排组呼活动。"
+      ],
+      "conclusion": "非控制功能须请求媒体面按 TS 24.380 §6.3.5 切换到控制模式。释放条件由 §6.3.8.1 及其知识入口维护；本条不展开策略、模式切换实现或实际恢复。",
+      "printed_pages": [
+        164,
+        314
+      ]
+    },
+    {
+      "id": "switch-completes-before-next-step",
+      "clause": "10.1.1.5.2.4 NOTE 1",
+      "conditions": [
+        "步骤1已发出切换请求。"
+      ],
+      "conclusion": "切换引起的媒体面处理完成后才执行下一步骤；不是请求一发出就可先回 BYE 或发通知。该注释规定顺序，不证明某次媒体面实际切换成功。",
+      "printed_pages": [
+        314
+      ]
+    },
+    {
+      "id": "bye-gets-200-regardless-of-keep",
+      "clause": "10.1.1.5.2.4 step 2",
+      "conditions": [
+        "收到的是 SIP BYE 请求。"
+      ],
+      "conclusion": "须向这笔 BYE 回复 200 (OK)，不以保留呼叫为条件。最终 SIP 拒绝响应能触发拆分，但不是 BYE，本条不要求给它回复这个 200；200 也不能用来判定本地呼叫是否保留。",
+      "printed_pages": [
+        314
+      ]
+    },
+    {
+      "id": "notify-gate-audience",
+      "clause": "10.1.1.5.2.4 step 3; 10.1.3.5.2 notification procedure reference",
+      "conditions": [
+        "释放策略允许保持呼叫，且剩余 MCPTT 客户端至少有一方已订阅 conference 事件包。"
+      ],
+      "conclusion": "非控制功能须按 §10.1.3.5.2 向所有订阅 conference 事件包的参与者发 NOTIFY；触发门槛不限定唯一收件者，也不包括未订阅者。引用其生成和发送程序，不用该节自身的参与者 BYE/新增参与者入口替代本条控制功能 BYE/最终拒绝入口。",
+      "printed_pages": [
+        314,
+        362
+      ]
+    },
+    {
+      "id": "notify-nonlocal-leave-indication",
+      "clause": "10.1.1.5.2.4 NOTE 2",
+      "conditions": [
+        "已命中步骤3的保留和订阅条件，要发送本次 NOTIFY。"
+      ],
+      "conclusion": "通知标示除该非控制功能所托管组成组的 MCPTT 用户之外的所有参与者已离开该组会话。该例外不是对这些用户之后状态的承诺；不能以通知语义证明成员归属改变、终端收到消息或媒体状态。",
+      "printed_pages": [
+        314
+      ]
+    }
+  ],
+  "limitations": [
+    "§6.3.8.1 的释放条件与拆分后的 TNG3 动作不在本主题重述；先核定义角色、策略、各自条款适用条件。",
+    "§10.1.3.5.2 仅作通知生成与发送依赖；不展开通知正文构造、订阅授权和合并算法。TS 24.380 §6.3.5 仅作媒体面引用。",
+    "不据此推导策略不保留时的完整释放、取消、通用 BYE 路由、其他最终响应、控制腿重建、加入与迁移、成员归属或实际占用状态。"
+  ],
+  "related": [
+    "group-release-timers.md",
+    "group-participant-leave.md",
+    "../groups/temporary-group-lifecycle.md",
+    "../groups/conference-state.md",
+    "../groups/conference-state-merge.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
