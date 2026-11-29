@@ -1,0 +1,248 @@
+{
+  "topic_id": "r20-identity-mcvideo-user-profile-simultaneous-receive-limits",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。对象是 MCVideo 用户配置档；字段位置、计量单位和来源表述分别核对。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-user-profile-simultaneous-receive-limits-group-calls",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "读 MCVideo 用户配置档 Common/MCVideo-group-call 的 MaxSimultaneousCallsN6。"
+      ],
+      "conclusion": "N6 是同时接收的 MCVideo 组呼数上限，计量对象是组呼，不是视频流或获准归属的组。§9.3.2.3 的声明与 §9.3.2.7 的类型都是 positiveInteger，值从 1 起；这两处未给 N6 指定 65535 的上界或默认值。.7 所指 MO 为 TS 24.483 §13.2.38G7 的 MaxSimultaneousCallsN6。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 8(e)(i), under Common / MCVideo-group-call"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideoGroupCallType choice: MaxSimultaneousCallsN6 declaration"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo-group-call / MaxSimultaneousCallsN6; corresponding MO MaxSimultaneousCallsN6 in TS 24.483 clause 13.2.38G7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-simultaneous-receive-limits-video-streams",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "读 MCVideo 在网用户档 OnNetwork 的具名子项 MaxSimultaneousVideoStreams。"
+      ],
+      "conclusion": "这是该 MCVideo 用户可同时接收的视频流数上限，属 OnNetwork，不属组条目或 MCVideo-group-call。.7 对应 TS 24.483 §13.2.74 MaxStreams。未把上限按组分配，也未给出每个组呼占用几路流，不能由 N6 换算。其语义句写 unsignedShort，但 .3 的局部声明写 xs:positiveInteger。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 9(e), direct child of optional OnNetwork"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "OnNetworkType choice: MaxSimultaneousVideoStreams declaration, minOccurs=0"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "OnNetwork / MaxSimultaneousVideoStreams; corresponding MO MaxStreams in TS 24.483 clause 13.2.74"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-simultaneous-receive-limits-field-presence",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "比较用户档提纲 8(e)(i) 与 9(e)，并按各字段的父类型读取 XML Schema。"
+      ],
+      "conclusion": "提纲要求一个 Common、其中一个 MCVideo-group-call、其中一个 N6。OnNetwork 是 0..1，块内 9(e) 写可含 MaxSimultaneousVideoStreams。Schema 中根与 CommonType 的 choice 均为 1..unbounded；MCVideoGroupCallType、OnNetworkType 的 choice 都是 0..unbounded，视频流数选项自身还标 minOccurs=0。这是整组选择次数和分支声明，不是每个具名子项的全局次数。两项局部声明均无 default 或 fixed；省略视频流上限不自动得到 0、不限或 N6，未读全配置也不等于已知缺项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "items 8, 8(e), 8(e)(i), 9 and 9(e)"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "mcvideo-user-profile root and CommonType enclosing choices"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideoGroupCallType choice: MaxSimultaneousCallsN6 declaration"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "OnNetworkType choice: MaxSimultaneousVideoStreams declaration, minOccurs=0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-simultaneous-receive-limits-stream-type-boundaries",
+      "clause": "9.3.2.3",
+      "conditions": [
+        "只判给定整数是否落入 MaxSimultaneousVideoStreams 的两个局部类型值域，不判整档或运行结果。"
+      ],
+      "conclusion": "§9.3.2.3 比较 xs:positiveInteger；§9.3.2.7 把同一字段写为 unsignedShort。0 仅落入后者，1 至 65535（含）两者皆容纳，65536 仅落入前者，负整数两者均不容纳。交集只是值域比较，不是条文裁决、独立的配置范围或校验器的实测结果。N6 的 .3 和 .7 均是 positiveInteger，不承担此分歧。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "OnNetworkType choice: MaxSimultaneousVideoStreams declaration, minOccurs=0"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "OnNetwork / MaxSimultaneousVideoStreams; corresponding MO MaxStreams in TS 24.483 clause 13.2.74"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideoGroupCallType choice: MaxSimultaneousCallsN6 declaration"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo-group-call / MaxSimultaneousCallsN6; corresponding MO MaxSimultaneousCallsN6 in TS 24.483 clause 13.2.38G7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-simultaneous-receive-limits-validation-and-runtime",
+      "clause": "9.3.2.6",
+      "conditions": [
+        "区分配置文档写入与运行时接收；先区分是组呼还是视频流。"
+      ],
+      "conclusion": "§9.3.2.6 要求整档符合 §9.3.2.3，未为 N6 或视频流上限单列专用 409 条件或短语。局部类型符合或不符不证明一次写入实际返回了什么。档案上限不提供当前占用、剩余额度、呼叫与流的固定比率或超限处置；不能据两个数推定某次组呼或流已接收、拒绝或抢占。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "general document Schema-conformance rule and all field-specific validation paragraphs"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideoGroupCallType choice: MaxSimultaneousCallsN6 declaration"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "OnNetworkType choice: MaxSimultaneousVideoStreams declaration, minOccurs=0"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo-group-call / MaxSimultaneousCallsN6; corresponding MO MaxSimultaneousCallsN6 in TS 24.483 clause 13.2.38G7"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "OnNetwork / MaxSimultaneousVideoStreams; corresponding MO MaxStreams in TS 24.483 clause 13.2.74"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "TS 24.483 的 MO 名和条号只登记本文件的外引，不导入外部定义。",
+    "配置文档的类型、形状和上限不等于运行时接收结果；不跨用 MCPTT 或 MCData 的字段。"
+  ],
+  "related": [
+    "r20-identity-mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists",
+    "r20-identity-mcptt-user-profile-count-limits",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
