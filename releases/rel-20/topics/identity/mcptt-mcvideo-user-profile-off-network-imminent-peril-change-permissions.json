@@ -1,0 +1,186 @@
+{
+  "topic_id": "r20-identity-mcptt-mcvideo-user-profile-off-network-imminent-peril-change-permissions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "采用 3GPP TS 24.484 V20.1.0（Release 20，Stage 3）。分别按 MCPTT 和 MCVideo 用户档中适用于该用户的规则解读；这是配置授权。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcptt-mcvideo-user-profile-off-network-imminent-peril-change-permissions-operation",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "已定位本业务的适用规则，读取 allow-offnetwork 的明确值。"
+      ],
+      "conclusion": "两张离网运行表都指示为该用户执行本业务始发参与功能的服务器：true 表示该用户获准离网运行，false 表示不获准。两表没有给此字段指定缺项默认。它与变更进行中的离网组呼是两项配置授权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "MCPTT：布尔值和始发参与功能；表前指向 TS 24.483 [4] §5.2.50 Authorised，表内指向 TS 24.379 [9]。"
+          ],
+          "tables": [
+            "8.3.2.7-20"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo：布尔值和始发参与功能；表前指向 TS 24.483 [4] §13.2.89 Authorised，表内指向 TS 24.281 [28]。"
+          ],
+          "tables": [
+            "9.3.2.7-19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-mcvideo-user-profile-off-network-imminent-peril-change-permissions-mcptt-change",
+      "clause": "8.3.2.7",
+      "conditions": [
+        "MCPTT 用户档，动作是变更一通正在进行的离网 MCPTT 组呼。"
+      ],
+      "conclusion": "allow-imminent-peril-change 指示为该用户执行始发参与 MCPTT 功能的服务器。true 表示该用户获准把正在进行的离网 MCPTT 组呼改为离网紧迫危险组呼；false 表示不获准。表的 true 行写明这个字段的语义默认是 true。尚未读到适用规则不等于确认缺项，表文默认也不是 XSD 自动补写。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "两个值及正文默认；表前指向 TS 24.483 [4] §5.2.57 ImminentPerilCallChange，表内指向 TS 24.379 [9]。"
+          ],
+          "tables": [
+            "8.3.2.7-21"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "MCPTT 字段全局声明 xs:boolean，没有 default 或 fixed。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-mcvideo-user-profile-off-network-imminent-peril-change-permissions-mcvideo-change",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "MCVideo 用户档，动作是变更一通正在进行的离网组呼。"
+      ],
+      "conclusion": "allow-imminent-peril-change 的 true 与 false 分别表示 MCVideo 用户获准和不获准把进行中的离网组呼改为离网 MCVideo 紧急组呼。两行目的原印 off-network MCVideo emergency group call，而字段名含 imminent-peril；保留差别，不自行改成紧迫危险组呼。两行以 Indicates 开头，未指名接收功能，也未给这个字段写默认值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "表内 MCVideo 两行的目的、许可措辞与未命名的接收角色；表前指向 TS 24.483 [4] §13.2.102B ImminentPerilCallChange。"
+          ],
+          "tables": [
+            "9.3.2.7-20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-mcvideo-user-profile-off-network-imminent-peril-change-permissions-xml-shape",
+      "clause": "8.3.2.1",
+      "conditions": [
+        "检查对应业务用户档中两字段的 XML 落位和缺项。"
+      ],
+      "conclusion": "两个业务各自的 §.1 第 11(b)(xx)、(xxi) 项将离网运行、变更离网组呼字段列为 ruleset/rule/actions 可含的直接子元素，§.3 在各自命名空间全局声明为 xs:boolean，没有 default 或 fixed。两张离网运行表和 MCVideo 变更表均无 prose 默认；MCPTT 变更表正文明确给 true，不能把它写成 XSD 补值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.1"
+          ],
+          "items": [
+            "MCPTT 第 11(b)(xx)、(xxi) 项。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "MCVideo 第 11(b)(xx)、(xxi) 项。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.3"
+          ],
+          "items": [
+            "MCPTT 两项全局布尔声明的属性。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideo 两项全局布尔声明的属性。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "8.3.2.7"
+          ],
+          "items": [
+            "离网运行表无默认，变更表正文写 true。"
+          ],
+          "tables": [
+            "8.3.2.7-20",
+            "8.3.2.7-21"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "离网运行表与变更表均未给默认。"
+          ],
+          "tables": [
+            "9.3.2.7-19",
+            "9.3.2.7-20"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "MCVideo 表的标题字段与两行的目的文字不一致；只记录本版印文，不猜修订，也不补接收角色或默认值。表中没说两项权限在具体程序里怎么合并，不推出新请求或取消组呼的授权。",
+    "外引的管理对象和过程只作为定位，不据以补写消息、执行结果、部署依赖或实现。"
+  ],
+  "related": [
+    "r20-identity-mcptt-mcvideo-user-profile-group-emergency-action-permissions",
+    "r20-identity-mcptt-service-off-network-priority-values",
+    "r20-identity-mcvideo-service-off-network-priority-values"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
