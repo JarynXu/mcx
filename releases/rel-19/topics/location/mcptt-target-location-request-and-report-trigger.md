@@ -20,4 +20,4 @@
 2. 若正在运行，等到期。到期时**至少一项**上报触发仍为真，须按 §13.3.4.2 发送报告；不必是最初那一项。如果届时没有条件为真，就不按这一条发送。
 3. §13.3.4.1 未说明触发发生时计时器没运行该怎样发；既不由此推立刻发，也不推不能发。[§13.3.4.1，印刷页 581](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=582)。
 
-这里说明客户端何时调用发报告过程，不展开 §13.3.4.2 的报告字段。触发、计时器到期或发出报告都不能证明测量是新的或对方已收到。[参与功能发给目标客户端的请求](mcptt-location-request-to-client.md)、[请求者客户端发起的查询](mcptt-client-send-location-query.md)和[参与功能收到报告](mcptt-report-reception.md)分别按各自入口查。
+这里说明客户端何时调用发报告过程，不展开 [§13.3.4.2 的报告字段](mcptt-client-send-location-report.md)。触发、计时器到期或发出报告都不能证明测量是新的或对方已收到。[参与功能发给目标客户端的请求](mcptt-location-request-to-client.md)、[请求者客户端发起的查询](mcptt-client-send-location-query.md)和[参与功能收到报告](mcptt-report-reception.md)分别按各自入口查。

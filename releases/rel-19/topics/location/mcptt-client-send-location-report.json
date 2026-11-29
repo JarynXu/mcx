@@ -1,0 +1,86 @@
+{
+  "topic_id": "r19-location-mcptt-client-send-location-report",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。MCPTT 客户端按 §13.3.4.2 构造、发送位置报告；分清客户端是否已因其他原因需要发 SIP 请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "attach-report-to-needed-sip-request",
+      "clause": "13.3.4.2 first branch opening and step 1",
+      "printed_pages": [
+        581,
+        582
+      ],
+      "conditions": [
+        "客户端因其他原因已需要发一条 SIP 请求。"
+      ],
+      "conclusion": "须在这条请求里带 application/vnd.3gpp.mcptt-location-info+xml MIME 正文，根 location-info 带 Report。原文以携带 MBMS 监听报告的 MESSAGE 为例；本分支没有要求另建独立 MESSAGE 或规定这条既有用途请求的目的地址。"
+    },
+    {
+      "id": "standalone-message-destination-and-headers",
+      "clause": "13.3.4.2 second branch opening and steps 1–4",
+      "printed_pages": [
+        582
+      ],
+      "conditions": [
+        "客户端不需要因其他原因发 SIP 请求。"
+      ],
+      "conclusion": "须按 TS 24.229、RFC 3428 生成单独 SIP MESSAGE。Request-URI 放收到的位置上报配置 SIP MESSAGE 的 P-Asserted-Identity 中的 SIP URI，不取索要位置的查询的 PAI。须带 Content-Type=application/vnd.3gpp.mcptt-location-info+xml 和同类型正文；Accept-Contact 须用 g.3gpp.mcptt 媒体特征标签，依 RFC 3841 带 require / explicit，不换成其他流程的 ICSI 标签。"
+    },
+    {
+      "id": "copy-request-id-for-request-induced-report",
+      "clause": "13.3.4.2 first branch step 1(a); second branch step 3(a)",
+      "printed_pages": [
+        581,
+        582
+      ],
+      "conditions": [
+        "这份 Report 由位置请求触发，适用于两条发送分支。"
+      ],
+      "conclusion": "在位置正文的 location-info 根元素内带 Report，须用入站 Request 的 RequestID 属性值填报告的 ReportID 属性。保留本条 RequestID/ReportID 原文拼写；查询发送条款的 RequestId 与报告 XSD 拼法另查既有对照，不在本条作同义归并。"
+    },
+    {
+      "id": "report-firing-triggers-and-their-location-elements",
+      "clause": "13.3.4.2 first branch step 1(b–c); second branch step 3(b–c)",
+      "printed_pages": [
+        581,
+        582
+      ],
+      "conditions": [
+        "构造两种分支中任一种位置报告正文。"
+      ],
+      "conclusion": "列 TriggerId 子元素，用对应已触发条件的 Trigger-Id 值，并带与已触发条件对应的位置报告元素；原文的子元素和所取值名称不同。不据此编出未触发条件、完整字段布局或实际采样。"
+    },
+    {
+      "id": "set-start-timer-and-reset-all-triggers",
+      "clause": "13.3.4.2 first branch steps 2–3; second branch steps 5–7",
+      "printed_pages": [
+        582
+      ],
+      "conditions": [
+        "使用两条发送分支中的任一条。"
+      ],
+      "conclusion": "客户端须把 minimumReportInterval 计时器设为 minimumReportInterval 时间并启动，须复位全部触发条件。单独 MESSAGE 分支第 7 步随后按 TS 24.229 发送；不对附带报告的原请求补相同显式发送步骤。§13.3.3.1 单列实收查询后的计时器重置，此处不合并动作或推断运行时调度。"
+    }
+  ],
+  "limitations": [
+    "保持两种发送分支和地址来源；不补无配置时的回退、完整 XML、测量或送达。",
+    "不复制 §13.3.3.2 查询构造、§13.3.4.1 触发条件或 §13.2.4 参与功能收件。"
+  ],
+  "related": [
+    "mcptt-target-location-request-and-report-trigger.md",
+    "mcptt-client-send-location-query.md",
+    "mcptt-location-reporting-configuration-to-client.md",
+    "mcptt-report-reception.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
