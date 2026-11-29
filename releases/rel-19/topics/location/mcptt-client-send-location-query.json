@@ -1,0 +1,92 @@
+{
+  "topic_id": "r19-location-mcptt-client-send-location-query",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。获准的 MC 用户 A 需要查询一个或多个 MCPTT 客户端的位置。这里处理 §13.3.3.2 的 A 侧客户端出站 SIP MESSAGE，不是被查客户端收件或改配置。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "build-send-to-requester-serving-function",
+      "clause": "13.3.3.2 opening and steps 4, 9",
+      "printed_pages": [
+        580,
+        581
+      ],
+      "conditions": [],
+      "conclusion": "A 的客户端须按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE，请求行 Request-URI 写服务 A 的参与 MCPTT 功能的公共业务标识（PSI），按 TS 24.229 发送。按请求者的服务方确定这个目的，不按被查用户或其位置管理方选地址。发送不表示受理、共享许可或取得报告。"
+    },
+    {
+      "id": "mcptt-preferred-service-contact-and-optional-pui",
+      "clause": "13.3.3.2 steps 1–3",
+      "printed_pages": [
+        580
+      ],
+      "conditions": [],
+      "conclusion": "须在 P-Preferred-Service 带 ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt（TS 24.229 编码、RFC 6050 写入）；Accept-Contact 的 g.3gpp.icsi-ref 须用同值，按 RFC 3841 带 require 和 explicit。可按 TS 24.229 在 P-Preferred-Identity 带公共用户标识（PUI）；这是首选身份，不是参与功能读的 P-Asserted-Identity。"
+    },
+    {
+      "id": "target-list-or-activated-alias-and-receiving-boundary",
+      "clause": "13.3.3.2 step 5(i–ii); 13.2.3.2 step 4 (comparison)",
+      "printed_pages": [
+        575,
+        581
+      ],
+      "conditions": [],
+      "conclusion": "出站第 5 步列两种目标：按 RFC 5366 在 application/resource-lists+xml 正文的 resource-lists/list/entry 的 uri 属性填各被查用户的 MCPTT ID；或在 application/vnd.3gpp.mcptt-info+xml 正文的 mcpttinfo/mcptt-Params/anyExt/location-of-functional-alias-URI 写一个已激活的功能别名的 URI。同版接收方 §13.2.3.2 第 4 步若缺名单 MIME 须回 403/192，不因另有别名正文豁免。不据此补两正文并用、空名单或兼容规则。"
+    },
+    {
+      "id": "request-id-and-report-correlation",
+      "clause": "13.3.3.2 step 6 and NOTE; F.3.2 tRequestType/tReportType; F.3.3 Request/Report; 13.2.3.2 step 7A(b)(v)(B) (comparison only)",
+      "printed_pages": [
+        576,
+        581,
+        748,
+        749,
+        764
+      ],
+      "conditions": [],
+      "conclusion": "须带 application/vnd.3gpp.mcptt-location-info+xml 正文，location-info 根下有 Request，以 RequestId 属性标识。第 6 步的注和 F.3.3 说以对应报告的 ReportId 返回该值作关联。F.3.2 XSD 将 RequestId 声明为必填字符串，报告实写 ReportID，声明为可选字符串。对照参与功能构造本地报告的 §13.2.3.2 7A(b)(v)(B)，该项印作由入站 RequestID 取值填 ReportID；它与发送侧的 RequestId 在大小写上也不同。两种报告属性拼法不当作可互换，也不把 XSD 可选性当成报告转发条件。"
+    },
+    {
+      "id": "optional-immediate-refresh",
+      "clause": "13.3.3.2 step 7; F.3.3 Request",
+      "printed_pages": [
+        581,
+        764
+      ],
+      "conditions": [
+        "客户端选择在本笔请求要求更新。"
+      ],
+      "conclusion": "可在 application/vnd.3gpp.mcptt-location-info+xml 正文的 Request 元素带 refresh=\"true\"。这是请求立即更新，不证明发生测量；本条不由缺项定一个实际更新结果。"
+    },
+    {
+      "id": "optional-location-filter-identifier-and-polarity",
+      "clause": "13.3.3.2 step 8(i–ii)",
+      "printed_pages": [
+        581
+      ],
+      "conditions": [
+        "客户端选择给查询加区域过滤条件。"
+      ],
+      "conclusion": "可与 Request 同带第 8 步所述 location-info 的 anyExt 中的 LocationFilter。其 AreaIdentifier 写与指定地理区域关联的 TriggerId；AreaIn 为 true 限所查用户在区域内，为 false 限在区域外。保留本条的扩展元素措辞，不据此补固定 XML 布局或省略分支。"
+    }
+  ],
+  "limitations": [
+    "只覆盖客户端发起查询的构造与发送。§13.2.3.2 的接收门槛及 Annex F.3 的报告拼法用于划清边界，不复述后续查询、共享授权、报告转发或刷新实现。",
+    "不推两份目标正文冲突处理、空名单兼容、过滤器完整布局、报告数量或数据交付。"
+  ],
+  "related": [
+    "mcptt-client-location-request.md",
+    "mcptt-report-reception.md",
+    "mcptt-client-send-location-configuration-change.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

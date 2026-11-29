@@ -45,6 +45,7 @@
 - **MCPTT 客户端发位置配置修改请求，目的地址和目标名单怎么填？** 查[这条 MESSAGE 的头字段和两种正文](topics/location/mcptt-client-send-location-configuration-change.md)。
 - **用 SIP 请求改位置上报配置，谁验权，200 后会怎么转发？** 查[配置请求的 194、目标名单与两种授权](topics/location/mcptt-location-reporting-configuration-change.md)。
 - **参与功能向目标客户端索要位置，SIP MESSAGE 怎么填？** 查[客户端地址、业务头域和两个正文](topics/location/mcptt-location-request-to-client.md)。
+- **MCPTT 客户端发位置查询，名单或别名怎么带，怎么关联报告？** 查[出站请求、RequestId 和可选条件](topics/location/mcptt-client-send-location-query.md)。
 - **客户端按别名查位置为什么会被拒，回 200 后查询或报告发给谁？** 查[请求者准入、目标选择和逐目标处理](topics/location/mcptt-client-location-request.md)。
 - **跨服务器查位置，200 代表目标同意了吗？** 查[逐目标授权、更新位置和返回报告](topics/location/mcptt-cross-server-location-request.md)。
 - **参与功能收到 SIP 位置报告，是验权还是转发？** 先看[报告来自客户端还是另一服务器](topics/location/mcptt-report-reception.md)。
