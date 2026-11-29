@@ -1,0 +1,104 @@
+{
+  "topic_id": "r19-groups-ongoing-group-response-warnings",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼的组控制功能。",
+    "§10.1.1.4.2 第 15 步，同组已有进行中的组呼，且前序处理未终止本次请求；不覆盖新建呼叫以及其余响应入口。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "existing-session-200-and-sdp",
+      "clause": "10.1.1.4.2 opening; step 15(h–j)",
+      "conditions": [
+        "组呼已在进行，控制功能走到第 15(h–j) 步。"
+      ],
+      "conclusion": "须按 §6.3.3.2.3.2 生成 200 (OK)，按 §6.3.3.2.1 包含对来话 SIP INVITE 中 SDP offer 的 answer，按 §4.4 包含警告文字 123 MCPTT session already exists。123 不是拒绝码；15(j) 不以 149 的条件为前提。",
+      "printed_pages": [
+        293,
+        297,
+        298,
+        299
+      ]
+    },
+    {
+      "id": "unauthorised-emergency-alert-warning",
+      "clause": "10.1.1.4.2 step 15(k)",
+      "conditions": [
+        "本步写收到 SIP re-INVITE，其中 alert 指示为 true。",
+        "按 §6.3.3.1.13.1 判定此 MCPTT 紧急告警请求未经授权。"
+      ],
+      "conclusion": "须按 §4.4 在上述 SIP 200 的 Warning 头中包含文字 149 SIP INFO request pending。两项须同时成立；未获准的是紧急告警请求，不能改读成第 10 步拒绝紧急组呼。外层入口是 INVITE，本步文字是 re-INVITE，不据此补一笔消息或裁定两者等同。",
+      "printed_pages": [
+        293,
+        299
+      ]
+    },
+    {
+      "id": "imminent-peril-request-in-emergency-group",
+      "clause": "10.1.1.4.2 step 15(l); NOTE 8",
+      "conditions": [
+        "本步写收到 SIP re-INVITE，含 application/vnd.3gpp.mcptt-info+xml MIME 正文，其中 <imminentperil-ind> 为 true。",
+        "该组的进行中紧急状态为 true，不是用户状态。"
+      ],
+      "conclusion": "须按 §4.4 在这笔 200 的 Warning 中包含 149 SIP INFO request pending。注 8 解释本步：同组已有更高优先级的紧急呼叫，拒绝的是迫近危险这一项，请求仍以紧急级优先获得批准。该解释不是 15(k) 的结果；保留本步 re-INVITE 与外层 INVITE 的文字差异。",
+      "printed_pages": [
+        293,
+        299
+      ]
+    },
+    {
+      "id": "media-before-response-towards-inviter",
+      "clause": "10.1.1.4.2 steps 15(m–n); NOTE 9",
+      "conditions": [
+        "到达应答发送阶段。"
+      ],
+      "conclusion": "控制功能须依 TS 24.380 §6.3 与媒体面交互；注 9 说明相应媒体处理在下一步前完成。随后须按 TS 24.229 将 200 发向发起邀请的 MCPTT 客户端或发起邀请的非控制 MCPTT 功能，不是向组内各用户广播 200。",
+      "printed_pages": [
+        299
+      ]
+    },
+    {
+      "id": "join-notify-conference-subscribers",
+      "clause": "10.1.1.4.2 steps 15(o–p)",
+      "conditions": [
+        "控制功能走到入会通知步骤。",
+        "收件方是已订阅 conference event package 的 MCPTT 客户端。"
+      ],
+      "conclusion": "须按 §6.3.3.4 生成通知，说明发起邀请的 MCPTT 用户已加入该组呼，并须按 TS 24.229 向上述每个订阅客户端发 SIP NOTIFY。不是逐个通知所有组成员，发送也不是送达证明。",
+      "printed_pages": [
+        299
+      ]
+    },
+    {
+      "id": "ack-of-same-200-containing-149",
+      "clause": "10.1.1.4.2 steps 15(q–r)",
+      "conditions": [
+        "控制功能收到对上述 SIP 200 (OK) 的 SIP ACK。",
+        "同一 200 的 Warning 头按 §4.4 所给的警告文字含 mcptt-warn-code 149。"
+      ],
+      "conclusion": "两项同时成立才须按 §6.3.3.1.18 处理；别笔 ACK、另一响应带 149、或只有 123 的本笔 200 均不满足 15(q)。15(r) 要求不再执行此条其余部分；本段不凭 149 或 ACK 证明已发送或收到 INFO。",
+      "printed_pages": [
+        299
+      ]
+    }
+  ],
+  "limitations": [
+    "条款入口及 15(i) 说 INVITE，15(k)/(l) 说 re-INVITE；不把两项改成普遍初始 INVITE 规则，不增设第二笔请求，也不借会话内 §10.1.1.4.7 填空。",
+    "15(j) 的 123 与 (k)/(l) 的 149 分别规定；不据此指定 Warning 的头数、顺序、去重或优先覆盖。",
+    "§6.3.3.1.18、§6.3.3.4、TS 24.380、TS 24.229 等为此段引用；不推断后续 INFO 的实际收件、内容和结果。"
+  ],
+  "related": [
+    "active-call-entry.md",
+    "prearranged-priority-invite-rejection.md",
+    "../emergency/group-imminent-request-feedback.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
