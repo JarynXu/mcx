@@ -20,4 +20,6 @@
 
 这些条文只管告警名单，不确定同一告警如何合并或关联呼叫怎样处理。另查[告警合并](ad-hoc-group-emergency-alert-merge.md)。用户档中的[接收告警参与者信息许可](../identity/mcptt-mcvideo-user-profile-adhoc-group-emergency-alert-permissions.md)也不是确定名单的规则。
 
+[另查组紧急告警通知与确认](ad-hoc-group-emergency-alert-notification.md)：通知和确认机制、受众与别名不由本页的名单分发或必要时重试推定。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-emergency-alert-participant-list.json)
