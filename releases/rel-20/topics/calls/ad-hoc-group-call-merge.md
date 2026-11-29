@@ -23,4 +23,6 @@
 
 附录 F（资料性，印刷页 110）把 ad hoc 组呼合并记在 SA#107 的 CR 0176r1、V20.0.0；SA#109 的 CR 0179r1 在 V20.1.0 涉及合并授权。V20.2.0 的 SA#111 CR 0181r1 标为更新概述。V20.2.0 是本文核对的版本，不是该功能首次加入的版本。
 
+若从多名用户新组一次通信，而非合并多通已有通信，另查[参与者标识、别名与一次接收](ad-hoc-group-communication-participant-identities.md)。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [3GPP 版本目录](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3017) · [来源记录](../../sources.json) · [结构化记录](ad-hoc-group-call-merge.json)
