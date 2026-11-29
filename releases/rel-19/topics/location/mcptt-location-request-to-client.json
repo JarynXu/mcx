@@ -1,0 +1,66 @@
+{
+  "topic_id": "r19-location-mcptt-location-request-to-client",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。参与 MCPTT 功能需要向目标 MCPTT 客户端索要该客户端的位置，按 §13.2.3.1 构造出站请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "generate-and-send-to-target-client",
+      "clause": "13.2.3.1 opening and steps 1, 6",
+      "printed_pages": [
+        574,
+        575
+      ],
+      "conditions": [],
+      "conclusion": "参与 MCPTT 功能须按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE。Request-URI 设为与目标 MCPTT 客户端身份对应的 URI；按 TS 24.229 发送。该条未指定从用户 ID 推导这个客户端 URI 的办法。"
+    },
+    {
+      "id": "mcptt-service-headers",
+      "clause": "13.2.3.1 steps 2 and 5",
+      "printed_pages": [
+        574,
+        575
+      ],
+      "conditions": [],
+      "conclusion": "须带 Accept-Contact，其媒体特征标签 g.3gpp.icsi-ref 的值为 urn:urn-7:3gpp-service.ims.icsi.mcptt，按 RFC 3841 同带 require 和 explicit 参数；须带 P-Asserted-Service，值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。require 和 explicit 属于 Accept-Contact。"
+    },
+    {
+      "id": "two-mime-bodies-and-user-id",
+      "clause": "13.2.3.1 steps 3–4",
+      "printed_pages": [
+        574,
+        575
+      ],
+      "conditions": [],
+      "conclusion": "须带 application/vnd.3gpp.mcptt-info+xml MIME 正文，其中的 mcptt-request-uri 元素装 MCPTT 用户的 MCPTT ID；另须带 application/vnd.3gpp.mcptt-location-info+xml MIME 正文，在 location-info 根元素下放 Request。mcptt-request-uri 所装的用户标识与请求行所指的客户端身份各有职责；本条未要求设置 Request 的 refresh 属性。"
+    },
+    {
+      "id": "functional-alias-lookup-note",
+      "clause": "13.2.3.1 NOTE",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [],
+      "conclusion": "注描述参与 MCPTT 功能可以先找出激活了某个功能别名的用户，并可通过 §9A.2.2.2.8 获知某 MCPTT ID 激活了哪些别名；未由此要求查别名、把别名写入出站请求或替代 MCPTT ID。"
+    }
+  ],
+  "limitations": [
+    "仅覆盖 §13.2.3.1 的参与功能 → 客户端请求构造和发送。何时启动刷新、报告如何接收和转发等分别按 §13.2.3.2、§13.2.3.3 和 §13.2.4 的对应分支。",
+    "生成和发送请求不等于客户端已收到、完成测量或提交位置报告。本条不指定额外 Request 属性或完整 SIP 事务实现。"
+  ],
+  "related": [
+    "mcptt-client-location-request.md",
+    "mcptt-cross-server-location-request.md",
+    "mcptt-report-reception.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
