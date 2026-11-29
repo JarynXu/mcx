@@ -27,4 +27,4 @@ A 请自己的 MCPTT 服务器查询 B、C 的位置。另一服务器的参与 
 | `Report/CurrentLocation` | **B** 的当前位置。位置形式取决于配置和实现，可以是小区标识，不保证有经纬度。 |
 | `Report/mcptt-reporting-uri` | **B 的 MCPTT ID**，标明报告说的是谁。 |
 
-位置报告的正文类型是 `application/vnd.3gpp.mcptt-location-info+xml`，根元素是 `location-info`，其中包含 `Report`。见[第 4(v) 项与注 3，印刷页 578](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=579)。A 所属的参与功能收到报告后，[怎样再转给 A](mcptt-report-reception.md)是 §13.2.4.2 的下一段程序；这里完成发送，不等于 A 已收到。若线上是向 LMS 发 HTTP POST，应查[一次性位置请求](lms-one-time-location-request.md)。
+位置报告的正文类型是 `application/vnd.3gpp.mcptt-location-info+xml`，根元素是 `location-info`，其中包含 `Report`。见[第 4(v) 项与注 3，印刷页 578](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=579)。A 所属的参与功能收到报告后，[怎样再转给 A](mcptt-report-reception.md)是 §13.2.4.2 的下一段程序；这里完成发送，不等于 A 已收到。若入站请求直接来自 MCPTT 客户端，查[客户端位置查询的三项拒绝和目标选择](mcptt-client-location-request.md)。若线上是向 LMS 发 HTTP POST，应查[一次性位置请求](lms-one-time-location-request.md)。

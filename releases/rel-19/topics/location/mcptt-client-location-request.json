@@ -1,0 +1,103 @@
+{
+  "topic_id": "r19-location-mcptt-client-location-request",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3。参与 MCPTT 功能收到 MCPTT 客户端发来的、包含位置查询的 SIP MESSAGE；按 §13.2.3.2 的客户端入口处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "optional-resource-rejection",
+      "clause": "13.2.3.2 step 1",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [
+        "因资源不足无法处理该请求，或存在拥塞风险。"
+      ],
+      "conclusion": "参与功能可用 SIP 500 (Server Internal Error) 拒绝，可按 RFC 3261 在该 500 中带 Retry-After；若拒绝，须停止后续步骤。"
+    },
+    {
+      "id": "requester-identity-and-binding",
+      "clause": "13.2.3.2 steps 2–3 and NOTE 1",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [
+        "未在资源不足或拥塞风险分支拒绝，继续处理。"
+      ],
+      "conclusion": "须从入站 MESSAGE 的 P-Asserted-Identity 头中的公共用户标识确定请求者的 MCPTT ID。注 1 说明这两种身份在业务授权时绑定，指向 §7.3。查不到绑定或已有绑定有效期已过，须回 404 Not Found，Warning 文本为 “141 user unknown to the participating function”（§4.4），停止后续步骤。"
+    },
+    {
+      "id": "required-resource-list-body",
+      "clause": "13.2.3.2 step 4",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [
+        "未在资源不足或拥塞风险分支拒绝，继续处理。",
+        "已从 P-Asserted-Identity 所载公共用户标识确定请求者的 MCPTT ID，绑定存在且未过期。",
+        "入站 SIP MESSAGE 没有 application/resource-lists+xml MIME 正文。"
+      ],
+      "conclusion": "须回 403 Forbidden，Warning 文本为 “192 invalid location request target client list”（§4.4），并停止。别名正文不代替这个检查。判据是缺少该 MIME 正文，本步未把存在但空的名单等同于缺正文。"
+    },
+    {
+      "id": "requester-permission",
+      "clause": "13.2.3.2 step 5 and NOTE 2",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [
+        "未在资源不足或拥塞风险分支拒绝，继续处理。",
+        "已从 P-Asserted-Identity 所载公共用户标识确定请求者的 MCPTT ID，绑定存在且未过期。",
+        "请求包含 application/resource-lists+xml MIME 正文。"
+      ],
+      "conclusion": "须查请求者这个 MC 用户是否获准发送位置查询。未获准则回 403 Forbidden，Warning 文本为 “193 user not authorized to request location information”（§4.4），停止。怎样判断此权限不在本规范范围内。这不是被查目标授权分享位置。"
+    },
+    {
+      "id": "early-message-response",
+      "clause": "13.2.3.2 steps 6–7",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [
+        "未在资源不足或拥塞风险分支拒绝，继续处理。",
+        "已从 P-Asserted-Identity 所载公共用户标识确定请求者的 MCPTT ID，绑定存在且未过期。",
+        "请求包含 application/resource-lists+xml MIME 正文。",
+        "请求者获准发送位置查询。"
+      ],
+      "conclusion": "须按 TS 24.229 生成并发送针对入站 MESSAGE 的 SIP 200 OK，然后才确定被请求定位的客户端。200 不证明目标名单已解析、目标同意共享、已经取得位置或报告已送达。"
+    },
+    {
+      "id": "target-list-or-active-alias",
+      "clause": "13.2.3.2 step 7(a–b)",
+      "printed_pages": [
+        575
+      ],
+      "conditions": [
+        "未在资源不足或拥塞风险分支拒绝，继续处理。",
+        "已从 P-Asserted-Identity 所载公共用户标识确定请求者的 MCPTT ID，绑定存在且未过期。",
+        "请求包含 application/resource-lists+xml MIME 正文。",
+        "请求者获准发送位置查询。",
+        "已执行步骤 6。"
+      ],
+      "conclusion": "7a 按 application/resource-lists+xml 正文中每个 list/entry 的 uri 属性确定各目标；该小项将上层元素印作单数 <resource-list>。或 7b 按 application/vnd.3gpp.mcptt-info+xml 中 mcpttinfo/mcptt-Params/anyExt/location-of-functional-alias-URI 指定的功能别名，使用别名所属 MCPTT 服务器的激活状态确定程序（§9A.2.2.2.7），将激活该别名的各客户端作为目标。进入 7b 也须先通过第 4 步。本段不规定两种选择同时出现时的优先级或合并规则。"
+    }
+  ],
+  "limitations": [
+    "本页仅覆盖 §13.2.3.2 第 1–7 步及注 1、2，不把第 7 步之后的逐目标处理或位置报告当成 200 的结果。",
+    "另一服务器发起的查询见 §13.2.3.3，收到位置报告见 §13.2.4；不将这两种入口的条件加到客户端查询上。"
+  ],
+  "related": [
+    "mcptt-cross-server-location-request.md",
+    "mcptt-report-reception.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
