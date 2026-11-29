@@ -1,0 +1,83 @@
+{
+  "topic_id": "r19-groups-originating-location-forwarding",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网预安排 MCPTT 组呼；执行者是发起参与 MCPTT 功能（O-PF），前序处理未终止请求。",
+    "按需入口：§10.1.1.3.1.1 收到 session-type=prearranged 的发起侧 INVITE，且不含 <associated-group-id>。预建立入口：§10.1.1.3.1.2 收到符合其入口条件的预建立会话 REFER，Refer-To 通过 cid 引到以预安排组为目标的名单条目。两者是备选入口；不把按需的无 associated-group-id 条件加给 REFER。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "on-demand-typed-body-copy",
+      "clause": "10.1.1.3.1.1 no-associated-group-id branch, step 7",
+      "conditions": [
+        "仅按需入口；收到的 INVITE 有符合 §F.3 的 application/vnd.3gpp.mcptt-location-info+xml 正文，且该正文内容尚未复制。"
+      ],
+      "conclusion": "O-PF 须把收到的位置正文内容复制到出站 SIP 请求中同类型的 MIME 正文。第 7 步没有把隐式话权、Report 或主叫配置为 true 单列为条件。不能把这一动作改写为第 9 步的授权结论。",
+      "printed_pages": [
+        280,
+        281
+      ]
+    },
+    {
+      "id": "implicit-floor-copy-from-ingress",
+      "clause": "10.1.1.3.1.1 no-associated-group-id branch, step 9; 10.1.1.3.1.2 step 18a (first arm)",
+      "conditions": [
+        "按 §6.4，将相应入站消息判作隐式请求向发起 MCPTT 客户端授予话权：按需看 INVITE，预建立看 REFER。",
+        "主叫 MCPTT 用户的 MCPTT ID 对应用户配置文件，其 <ruleset> 下的 <allow-location-info-when-talking> 为 true。",
+        "相应入站消息的 application/vnd.3gpp.mcptt-location-info+xml 正文在 <location-info> 根元素内含 <Report>。"
+      ],
+      "conclusion": "O-PF 须把收到的整份位置正文复制到出站 INVITE：按需从 INVITE 复制，预建立从 REFER 复制。此分支不要求 O-PF 另行持有位置。",
+      "printed_pages": [
+        281,
+        285
+      ]
+    },
+    {
+      "id": "implicit-floor-use-available-originator-location",
+      "clause": "10.1.1.3.1.1 no-associated-group-id branch, step 9; 10.1.1.3.1.2 step 18a (otherwise arm)",
+      "conditions": [
+        "按 §6.4，将相应入站消息判作隐式请求向发起 MCPTT 客户端授予话权：按需看 INVITE，预建立看 REFER。",
+        "本步骤复制入站报告的条件不成立。",
+        "主叫 MCPTT 用户的 MCPTT ID 对应用户配置文件，其 <ruleset> 下的 <allow-location-info-when-talking> 为 true。",
+        "O-PF 手头有这名发起客户端的位置；按需条文称 originating client，预建立条文称 initiating client。"
+      ],
+      "conclusion": "O-PF 须在出站 INVITE 中加入 application/vnd.3gpp.mcptt-location-info+xml 正文，其中 <location-info> 根元素内有 <Report>。这里的依据是已有位置，不要求重新测位，也不要求为获取位置调用 LMS。",
+      "printed_pages": [
+        281,
+        285
+      ]
+    },
+    {
+      "id": "forward-generated-invite-not-ingress-refer",
+      "clause": "10.1.1.3.1.1 no-associated-group-id branch, step 10; 10.1.1.3.1.2 steps 15, 19",
+      "conditions": [
+        "按实际入口处理到其转发步骤。"
+      ],
+      "conclusion": "两种入口都须按 TS 24.229 转发 INVITE。预建立流程第 15 步先按 §6.3.2.1.4 生成 INVITE；第 19 步转发的不是原 REFER。第 10/19 步没有把满足位置分支列为转发前提；不能由要求转发推断控制功能已经收到或保存。",
+      "printed_pages": [
+        281,
+        284,
+        285
+      ]
+    }
+  ],
+  "limitations": [
+    "第 7 步是按需入口的有条件正文复制；第 9/18a 步才是隐式话权下的报告选择。配置为 false 或未满足 true，只说明这两步的 true 条件不成立，不是全流程删除正文的指令。",
+    "第 7 步的“尚未复制”不能解释为规定了两个步骤交会时的覆盖、合并、去重算法或正文份数。预建立第 15 步另引 INVITE 构造程序，不能靠第 18a 步未触发就断言出站无位置。",
+    "不展开位置取得方式、精度、时效、跨系统披露规则或下游实际处理。不适用于 ad hoc、私呼、含 associated-group-id 的按需重组分支或对话内更新。"
+  ],
+  "related": [
+    "invite-location-report.md",
+    "prearranged-origination.md",
+    "../calls/preestablished-group-association.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
