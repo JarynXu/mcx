@@ -1,0 +1,169 @@
+{
+  "topic_id": "r20-identity-mcdata-user-profile-affiliation-request-permissions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "采用 3GPP TS 24.484 V20.1.0（Release 20，Stage 3）的 MCData 用户配置档；按发起方用户的适用规则读取，区分发起用户与请求或建议针对的目标。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcdata-user-profile-affiliation-request-permissions-query",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "在适用规则中，读发起用户查询组归属列表的字段，字段给出显式值。"
+      ],
+      "conclusion": "allow-request-affiliated-groups 告知为发起用户执行始发参与 MCData 功能的 MCData 服务器：true 表示该发起用户获准请求一个指定 MCData 用户已归属的 MCData 组列表；false 表示未获准提出该请求。false 行原印 the a specified，仍指指定的目标 MCData 用户。授权本身不表示已提出请求或取得列表。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "true、false 两行；发起用户的 O-PF、一个指定目标用户及其归属的组列表。"
+          ],
+          "tables": [
+            "10.3.2.7-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-affiliation-request-permissions-request-change",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "在适用规则中，读发起用户请求变更组归属的字段，字段给出显式值。"
+      ],
+      "conclusion": "allow-request-to-affiliate-other-users 告知为发起用户执行始发参与 MCData 功能的 MCData 服务器：true 表示该发起用户获准请求让指定的一个或多个 MCData 用户归属到指定的一个或多个 MCData 组，或取消对指定组的归属；false 表示未获准提出这种请求。授权不表示目标归属已变更，也不同于改选已选组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "true、false 两行各指发起用户的 O-PF；指定用户和组；affiliated to/deaffiliated from。"
+          ],
+          "tables": [
+            "10.3.2.7-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-affiliation-request-permissions-recommend",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "在适用规则中，读发起用户建议归属的字段，字段给出显式值。"
+      ],
+      "conclusion": "allow-recommend-to-affiliate-other-users 告知为发起用户执行始发参与 MCData 功能的 MCData 服务器：true 表示该发起用户获准向指定的一个或多个 MCData 用户建议归属到指定的一个或多个 MCData 组；false 表示未获准提出这种建议。此表只说建议归属，不提供建议取消归属的授权，不等于可直接请求变更或目标用户已接受建议。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "true、false 两行各指发起用户的 O-PF；指定用户和组；recommend to … affiliate to。"
+          ],
+          "tables": [
+            "10.3.2.7-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-affiliation-request-permissions-xml-and-omission",
+      "clause": "10.3.2.1",
+      "conditions": [
+        "定位三项 XML 字段，或已确认适用规则未写其中一项。"
+      ],
+      "conclusion": "allow-request-affiliated-groups、allow-request-to-affiliate-other-users、allow-recommend-to-affiliate-other-users 分别是 ruleset/rule/actions 可直接包含的子元素，不是 OnNetwork 名单或 anyExt 扩展；Schema 各自全局声明为 xs:boolean，无 default 或 fixed。三张表只解释显式 true/false，无缺项值。不能将缺项视为显式允许、拒绝或沿用另一项的值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "第 11(b)(v)、(vi)、(vii) 项列出 actions 的三个直接子元素。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "三个独立的全局布尔声明。"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "三表各自的两行显式取值。"
+          ],
+          "tables": [
+            "10.3.2.7-5",
+            "10.3.2.7-6",
+            "10.3.2.7-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-affiliation-request-permissions-mo-scope",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "按三张表前说明定位管理对象，或对照 TS 24.484 的用户档 XML。"
+      ],
+      "conclusion": "表 -5 的说明称该项不出现在 TS 24.483 [4] 所指定的用户配置档管理对象；表 -6/-7 均明确写 MCData 用户配置档管理对象。此处只据 TS 24.484 的表前引用判断，从 MO 中缺失不推出在本规范的用户档缺项或禁用，也不推出部署下发路径。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "分别核对 -5 泛称、-6/-7 具名的表前说明；不把 MO 与当前用户档混用。"
+          ],
+          "tables": [
+            "10.3.2.7-5",
+            "10.3.2.7-6",
+            "10.3.2.7-7"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1",
+            "10.3.2.3"
+          ],
+          "items": [
+            "同版 MCData 用户档的结构和全局声明对照。"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "三张表是发起用户授权的配置语义，不定位协议请求接收者、消息、执行顺序、响应、归属结果或动态重组许可。",
+    "只核本版表前对 TS 24.483 [4] 管理对象的说明；不从所引文献补程序。"
+  ],
+  "related": [
+    "r20-identity-mcdata-user-profile-presence-and-remote-group-change",
+    "r20-identity-mcvideo-mcdata-user-profile-affiliation-rules",
+    "r20-identity-mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
