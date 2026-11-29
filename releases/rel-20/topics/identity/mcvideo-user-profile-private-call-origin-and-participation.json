@@ -1,0 +1,265 @@
+{
+  "topic_id": "r20-identity-mcvideo-user-profile-private-call-origin-and-participation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 用户档任意对端私呼发起与受邀参与两项。",
+    "发起动作读发起用户适用的配置，参与动作读受邀用户适用的配置。先确定动作与证据，不将任何一项当完整呼叫流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-user-profile-private-call-origin-and-participation-originating-true",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "已选发起用户适用的 MCVideo 用户档动作 allow-private-call-to-any-user，值为 true。"
+      ],
+      "conclusion": "表 9.3.2.7-25 向为发起用户执行始发参与功能的 MCVideo 服务器说明：该用户获准请求发起私呼，目标可为任一 MCVideo 用户，不限于原文 PrivateCall 所述 entry 中的用户。这里的权限是提出请求，不表示已发起、对端获准参加或私呼已建立。流程仅指所引 TS 24.281 [28]。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-to-any-user literal true/false and missing action rule; originating participating role and TS 24.281 pointer"
+          ],
+          "tables": [
+            "9.3.2.7-25"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 11(b)(xxvi) and 11(b)(xxviii), directly in ruleset/rule/actions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-private-call-origin-and-participation-originating-false",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "发起用户本业务适用的 allow-private-call-to-any-user 已确认为 false 或动作元素确实缺失。"
+      ],
+      "conclusion": "表 9.3.2.7-25 的 false 行指示为发起用户执行始发参与功能的 MCVideo 服务器，按所引 TS 24.281 [28] 的过程拒绝私呼请求。该行明写是确认缺项时的默认；不限制为仅名单外，也没设名单命中豁免。不能拿字段缺失推定已拒绝，不能借 .3 声明或另一动作补缺项规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-to-any-user literal true/false and missing action rule; originating participating role and TS 24.281 pointer"
+          ],
+          "tables": [
+            "9.3.2.7-25"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "two separate global action declarations xs:boolean, no default or fixed"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "outbound on-network PrivateCallURI identity semantics for the configured caller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-private-call-origin-and-participation-participation",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "只读受邀用户的 MCVideo 用户档 allow-private-call-participation，对象是该用户获邀参与的私呼。"
+      ],
+      "conclusion": "表 9.3.2.7-27 面向为该受邀用户执行终接参与功能的 MCVideo 服务器；true 说明该受邀用户获准参加受邀私呼。false 原印片段为 “that the MCVideo user to reject private call requests that they are invited to”，含拒绝被邀私呼请求的文字，但语句不完整；不修作某角色必发拒绝消息，原表没给缺项取值、状态码或已拒绝的证据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-participation true and malformed false; terminating participation for the invited user, no absence default written"
+          ],
+          "tables": [
+            "9.3.2.7-27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-private-call-origin-and-participation-literal-target-list",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "分别核对表 25 真值句与同版 §9.3.2.1/.3/.7 的在网出向对端结构；不把不同文本层当同一 XPath。"
+      ],
+      "conclusion": "表 9.3.2.7-25 原写 PrivateCall 所述 entry，不写 PrivateCallList 或 IncomingPrivateCallList。结构提纲 §9.3.2.1 8(d)(i) 另列 Common/PrivateCall/PrivateCallList，区分 PrivateCallOnNetwork 与 PrivateCallOffNetwork；在网项下的 PrivateCallURI 在 §.3 用 EntryType，具名 uri-entry 为 xs:anyURI。§.7 的在网出向 PrivateCallURI 条目语义标识配置用户获准向其发起私呼的 MCVideo ID。保留原写和层次，不由表格短语造新元素，也不由列名补发起 false 行例外。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-to-any-user literal true/false and missing action rule; originating participating role and TS 24.281 pointer"
+          ],
+          "tables": [
+            "9.3.2.7-25"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 8(d)(i) Common / PrivateCall / PrivateCallList with on- and off-network subitems"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MCVideoPrivateCallType, PrivateCallListType, PrivateCallOnNetworkType, and EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "outbound on-network PrivateCallURI identity semantics for the configured caller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-private-call-origin-and-participation-placement-and-defaults",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "对照本业务用户档配置提纲、Schema、取值表和 .6 校验；区分明确 false、已确认缺项、缺证据和现有异常值。"
+      ],
+      "conclusion": "§9.3.2.1 11(b)(xxvi) 与 11(b)(xxviii) 直列在 ruleset/rule/actions。§9.3.2.3 在本业务命名空间各声明全局 xs:boolean，无 default/fixed。表 25 明确缺项取 false，是语义默认而非 Schema 补 XML；表 27 未规定参与项缺项值。仅见配置片段或读到异常值不等于已确认缺项。§9.3.2.6 有通用 Schema 校验，未给这两项专用 409 条件或短语，不据此裁定整档写入或运行结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 11(b)(xxvi) and 11(b)(xxviii), directly in ruleset/rule/actions"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "two separate global action declarations xs:boolean, no default or fixed"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-to-any-user literal true/false and missing action rule; originating participating role and TS 24.281 pointer"
+          ],
+          "tables": [
+            "9.3.2.7-25"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-participation true and malformed false; terminating participation for the invited user, no absence default written"
+          ],
+          "tables": [
+            "9.3.2.7-27"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "generic user profile schema conformance and field-specific validation branches"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-user-profile-private-call-origin-and-participation-call-not-established",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "比较发起用户的表 25 与受邀用户的表 27；不把两个适用的动作当完整流程或运行记录。"
+      ],
+      "conclusion": "表 25 管发起用户能否请求向任一 MCVideo 用户发起；表 27 管受邀用户参加该受邀私呼的权限，两者面向不同服务器功能。两表不确定相互优先、合并算法、邀请已达、应答、拒绝报文或实际建呼。TS 24.281 [28] 仅为过程引用；TS 24.483 [4] 的 AuthorisedAny §13.2.38I1 对应表 25，EnabledParticipation §13.2.87A 对应表 27，未核外部正文。来话来源许可与 MCPTT 同名字段各有自己的主题。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-to-any-user literal true/false and missing action rule; originating participating role and TS 24.281 pointer"
+          ],
+          "tables": [
+            "9.3.2.7-25"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "allow-private-call-participation true and malformed false; terminating participation for the invited user, no absence default written"
+          ],
+          "tables": [
+            "9.3.2.7-27"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "TS 24.281、TS 24.483 只定位本版外引，未引正文。",
+    "不改写表 27 原句，不推拒绝消息、交互流程、实际建立或部署；不代用表 37 来话来源许可或 MCPTT 同名字段。"
+  ],
+  "related": [
+    "r20-identity-mcvideo-mcdata-user-profile-incoming-any",
+    "r20-identity-mcptt-user-profile-private-call-any-peer",
+    "r20-identity-mcvideo-mcdata-user-profile-peer-kms-uri"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
