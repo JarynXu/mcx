@@ -1,0 +1,292 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-incoming-any",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 私呼与 MCData 一对一通信的来话，按本业务接收方用户配置档和终接参与功能分别读。",
+    "判断取值先确定适用动作；只有确认元素不存在时才用各自表的缺项分支。读条款或配置本身，不以实际事件已经发生为前提。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-incoming-any-video-false",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "已核实 MCVideo 接收方的适用动作明确为 false 或元素确实缺项；对象是 MCVideo 私呼请求。"
+      ],
+      "conclusion": "表 9.3.2.7-37 指示为该用户执行终接参与 MCVideo 功能的服务器，按所引 TS 24.281 [28] 拒绝私呼请求；这行是该动作的缺项默认。它没有“只拒绝名单外”条件或名单命中例外。§9.3.2.7 另说明 IncomingPrivateCallList 的 PrivateCallURI 标识可向该用户来话的 MCVideo ID，不能据这句改写 false 行，也不能证明实际请求已经拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-to-receive-private-call-from-any-user; terminating participating function; TS 24.281 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "9.3.2.7-37"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "PrivateCallURI of IncomingPrivateCallList in OnNetwork anyExt; initiating MCVideo ID meaning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-incoming-any-data-false",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "已核实 MCData 接收方的适用动作明确为 false 或元素确实缺项；对象是 MCData 一对一通信。"
+      ],
+      "conclusion": "表 10.3.2.7-20 指示为该用户执行终接参与 MCData 功能的服务器：用户不获准接收来自任意 MCData 用户的一对一通信；接收范围限于 IncomingOne-to-OneCommunicationList 条目识别的 MCData 用户所发起的通信，按所引 TS 24.282 [25] 的过程。false 是该动作的缺项默认。这不是拒绝所有通信或保证名单内实际放行，也未规定名单缺失、空或未识别时的具体响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-one-to-one-communication-from-any-user; terminating participating function; TS 24.282 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "10.3.2.7-20"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData-ID of IncomingOne-to-OneCommunicationList in OnNetwork anyExt; initiating MCData ID meaning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-incoming-any-true-list-scope",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "从两业务各自被服务用户的终接参与功能角色读同版本真值行；区分私呼请求与一对一通信。"
+      ],
+      "conclusion": "MCVideo 表 9.3.2.7-37 的 true 表示用户获准接收私呼请求，来话方可以是任一 MCVideo 用户，不限于 IncomingPrivateCallList 已列者，未写“名单存在时须忽略”。MCData 表 10.3.2.7-20 的 true 表示用户可接收任一 MCData 用户发来的一对一通信，明确指示已配置的 IncomingOne-to-OneCommunicationList 必须忽略。这不要求删除配置，也不保证接入或接收结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-to-receive-private-call-from-any-user; terminating participating function; TS 24.281 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "9.3.2.7-37"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-one-to-one-communication-from-any-user; terminating participating function; TS 24.282 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "10.3.2.7-20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-incoming-any-action-location",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "看本业务用户档提纲与各自 Schema；不把准入动作套到发起者档、终端配置或功能别名名单上。"
+      ],
+      "conclusion": "两个动作都在 ruleset/rule/actions/anyExt：MCVideo allow-to-receive-private-call-from-any-user（§9.3.2.1 11(b)(xxxiv)(E)），MCData allow-one-to-one-communication-from-any-user（§10.3.2.1 11(b)(xx)(C)）。名单另列于 OnNetwork/anyExt：MCVideo 9(h)(ii) 列在可有的外层扩展中，MCData 9(i) 写有在网块时须有外层扩展，9(i)(iv) 写扩展可含名单。两份 §.3 各自在本业务命名空间全局声明动作类型 xs:boolean 与具名名单；名单不嵌套在布尔动作里。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "MCVideo item 11(b)(xxxiv)(E) action; item 9(h)(ii) list"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "MCData item 11(b)(xx)(C) action; item 9(i)(iv) list"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "profile namespace local global action xs:boolean, list global entry type"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "profile namespace local global action xs:boolean, list global entry type"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-incoming-any-listed-initiator",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "只读两业务 OnNetwork/anyExt 中各自的来话名单；不扩展到去话、KMS 或 ProSe。"
+      ],
+      "conclusion": "MCVideo §9.3.2.7 的 IncomingPrivateCallList/PrivateCallURI 给配置用户获准接收其私呼的 MCVideo 用户 ID；MCData §10.3.2.7 的 IncomingOne-to-OneCommunicationList 中的 MCData-ID 给配置用户获准接收其一对一通信的 MCData 用户 ID。前者的名单语义不为表 9.3.2.7-37 的 false 行加例外，后者作表 10.3.2.7-20 false 的发起方范围。不是去话收件人、功能别名或接收用户自己的 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "PrivateCallURI of IncomingPrivateCallList in OnNetwork anyExt; initiating MCVideo ID meaning"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData-ID of IncomingOne-to-OneCommunicationList in OnNetwork anyExt; initiating MCData ID meaning"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-to-receive-private-call-from-any-user; terminating participating function; TS 24.281 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "9.3.2.7-37"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-one-to-one-communication-from-any-user; terminating participating function; TS 24.282 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "10.3.2.7-20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-incoming-any-missing-and-source",
+      "clause": "9.3.2.6",
+      "conditions": [
+        "明确区分字段已知缺项、仅未读全档、字段存在但值异常；区分写档校验与运行处理。"
+      ],
+      "conclusion": "两个动作各自的全局 xs:boolean 在 §.3 无 default/fixed。缺项 false 分别来自表 9.3.2.7-37、10.3.2.7-20 的各自原写，不是 Schema 插入元素。字段异常、仅未读全与确认不存在不同。两份 §.6 有通用 Schema 要求，未为这两项及名单另列专用 409。MCVideo 表的两行指向 TS 24.281 [28]，MCData 表的 false 行指向 TS 24.282 [25]；TS 24.483 AuthorisedIncomingAny 对应 MCVideo §13.2.87B、MCData §10.2.97B，仅定位外引。不能据此填运行拒绝码、实际结果或完整流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "profile namespace local global action xs:boolean, list global entry type"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "profile namespace local global action xs:boolean, list global entry type"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "general document Schema compliance and entire field-specific diagnostic set"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "general document Schema compliance and entire field-specific diagnostic set"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-to-receive-private-call-from-any-user; terminating participating function; TS 24.281 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "9.3.2.7-37"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "two rows and absence default for allow-one-to-one-communication-from-any-user; terminating participating function; TS 24.282 and TS 24.483 pointers"
+          ],
+          "tables": [
+            "10.3.2.7-20"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "两项外部过程与 MO 不核正文、不套其他业务或私呼转移。",
+    "不由本文推运行时名单匹配、缺名单的协议响应、通信结果或运行态标识；未做实现验证。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-private-call-any-peer",
+    "r20-identity-mcvideo-mcdata-user-profile-peer-kms-uri",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
