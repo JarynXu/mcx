@@ -1,0 +1,129 @@
+{
+  "topic_id": "r19-calls-prearranged-group-upstream-response",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网 MCPTT。",
+    "收件侧没有正在进行的预安排组呼；非控制功能收到来自控制功能、发给该组非控制功能的专用 INVITE，Contact 含 isfocus；前置检查未使流程停止，已进入第 9 步及之后的分支。成员 INVITE 与控制侧原 INVITE 是两段不同的请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "required-members-early-progress",
+      "clause": "10.1.1.5.2.2 steps 9–10",
+      "conditions": [
+        "按 §6.3.5.5 确定要邀请的成员；从 GMS 取回的组文档含 <on-network-required> 成员。"
+      ],
+      "conclusion": "非控制功能须按 §6.3.4.2.2.1 就控制侧原 INVITE 回 183，application/vnd.3gpp.mcptt-info+xml 正文中的 <required> 须为 true；不是等到这些成员应答才发。",
+      "printed_pages": [
+        311
+      ]
+    },
+    {
+      "id": "no-required-members-local-policy",
+      "clause": "10.1.1.5.2.2 step 11",
+      "conditions": [
+        "从 GMS 取回的组文档没有 <on-network-required> 成员。"
+      ],
+      "conclusion": "非控制功能可按本地策略依 §6.3.4.2.2.1 就原 INVITE 回 183，不是必发；本步未规定 required=false。",
+      "printed_pages": [
+        312
+      ]
+    },
+    {
+      "id": "invite-selected-members-and-initial-wait",
+      "clause": "10.1.1.5.2.2 steps 9, 12–13 and following paragraph",
+      "conditions": [
+        "已到逐成员邀约阶段；等待上行应答的规则仅适用于第 10、11 步均未向控制功能发送应答的情形。"
+      ],
+      "conclusion": "须按 §10.1.1.5.1 邀请第 9 步确定的每个成员，按 TS 24.380 §6.3 与媒体面交互。若未在第 10、11 步发过应答，向控制功能回应前须等任一受邀终端的首个临时响应或首个 200；不是每个 1xx 都触发上行 183 或 200。",
+      "printed_pages": [
+        311,
+        312
+      ]
+    },
+    {
+      "id": "first-18x-no-answer-state",
+      "clause": "10.1.1.5.2.2 first 18x without P-Answer-State, steps 1–2",
+      "conditions": [
+        "对发给受邀终端的 INVITE 收到首个 18x，不带 P-Answer-State；尚未就控制侧原 INVITE 发过 183。"
+      ],
+      "conclusion": "非控制功能须按 §6.3.4.2.2.1 生成 183，按所引 TS 24.229 转给控制功能；不要求复制终端的原 18x 状态码。",
+      "printed_pages": [
+        312
+      ]
+    },
+    {
+      "id": "first-18x-unconfirmed-with-buffering",
+      "clause": "10.1.1.5.2.2 first 18x with P-Answer-State Unconfirmed, steps 1–4 and NOTE 2",
+      "conditions": [
+        "首个受邀终端 18x 带 P-Answer-State: Unconfirmed（所引 RFC 4964）；尚未就原 INVITE 发过 183，且非控制功能支持媒体缓冲。"
+      ],
+      "conclusion": "须先按 §6.3.4.2.2.2 生成 200，按 §6.3.4.2.1 包含对控制侧原 INVITE 内 SDP offer 的 answer，并按所引 TS 24.380 §6.3.5 与媒体面交互。NOTE 2 说明相关媒体面处理完成后才向控制功能发送 200；不是把该终端的 18x 当作接听。",
+      "printed_pages": [
+        312
+      ]
+    },
+    {
+      "id": "no-required-first-client-ok",
+      "clause": "10.1.1.5.2.2 first invited-client 200 when none required, steps 1–4 and NOTE 3",
+      "conditions": [
+        "组文档没有 <on-network-required> 成员，收到发给受邀终端的 INVITE 的首个 200。"
+      ],
+      "conclusion": "须按 §6.3.4.2.2.2 生成 200，按 §6.3.4.2.1 含对控制侧原 INVITE 中 SDP offer 的 answer，按所引 TS 24.380 §6.3.5 与媒体面交互，处理完成后向控制功能发送 200。这里没有“此前未发过 183”的条件，不据此增设重复发送规则。",
+      "printed_pages": [
+        312
+      ]
+    },
+    {
+      "id": "all-required-replies-before-upstream-ok",
+      "clause": "10.1.1.5.2.2 required members paragraph before NOTE 4",
+      "conditions": [
+        "组文档含 <on-network-required> 成员；判断非控制功能何时可向控制功能发 200。"
+      ],
+      "conclusion": "须先收到每一名必需终端对成员 INVITE 的 200，或其带 Warning 文字 196 user participates under another constituent group 的 3xx、4xx、5xx 或 6xx。Warning 不限定 200；这是发出前的等待条件，不证明成员已在本组接听或整组一定建立。",
+      "printed_pages": [
+        312
+      ]
+    },
+    {
+      "id": "not-all-required-positive",
+      "clause": "10.1.1.5.2.2 NOTE 4",
+      "conditions": [
+        "并非所有 <on-network-required> 终端都对发给它们的 INVITE 作出肯定应答。"
+      ],
+      "conclusion": "NOTE 4 将非控制功能在该情形的行为留给实现，不规定一个通用最终码或超时。不得借此删除全体受邀终端拒绝时的另列程序，或为相交条件补出先后顺序。",
+      "printed_pages": [
+        313
+      ]
+    },
+    {
+      "id": "all-invited-reject-cached-priority",
+      "clause": "10.1.1.5.2.2 all invited reject, steps 1–3",
+      "conditions": [
+        "所有受邀 MCPTT 终端都以 3xx、4xx、5xx 或 6xx 拒绝了发给它们的 INVITE。只看必需成员不足以成立本条件。"
+      ],
+      "conclusion": "非控制功能须按 TS 24.229 生成拒绝响应，从其已缓存的拒绝码中按 RFC 3261 选优先级最高者，再按 TS 24.229 向控制功能发送。此处不展开选码算法；发出不证明上游收到。",
+      "printed_pages": [
+        313
+      ]
+    }
+  ],
+  "limitations": [
+    "仅取本条的角色、条件、响应和动作顺序；不把 isfocus 用作任意 INVITE 的发送方判据。第 4、5 步的互助拒绝和已在进行的预安排组呼另见相邻条目。",
+    "不从外引 TS 24.229、TS 24.380、TS 24.481 或 RFC 导入选码算法、计时器、SDP 编码或媒体实现；不替未匹配的 18x 首部或配置规定默认结果。",
+    "等待全部必需终端与全部受邀终端拒绝是不同条件。保留 NOTE 4 和另列拒绝程序，不规定两段的优先级、丢包重传、重复最终应答或实际送达。"
+  ],
+  "related": [
+    "prearranged-group-trusted-refusal.md",
+    "group-acknowledged-start.md",
+    "ongoing-group-controller-invite.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
