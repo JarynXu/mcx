@@ -1,0 +1,78 @@
+{
+  "topic_id": "r19-calls-noncontrolling-floor-info-body",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3，在网 MCPTT；本侧执行者是组的非控制 MCPTT 功能（NCF），消息的另一端是控制 MCPTT 功能（CF）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "info-package-and-distinct-group-ids",
+      "clause": "6.3.4.1.3 opening and steps 1–3 (header and group body)",
+      "conditions": [
+        "调用 §6.3.4.1.3 构造发往控制 MCPTT 功能的话权 SIP INFO。"
+      ],
+      "conclusion": "须按引用的 TS 24.229 和 RFC 6086 构造 INFO：SIP 头 Info-Package 为 g.3gpp.mcptt-floor-request；application/vnd.3gpp.mcptt-info+xml 正文的 <mcptt-request-uri> 填临时 MCPTT 组 ID，<mcptt-calling-group-id> 填组成 MCPTT 组 ID；另有 application/vnd.3gpp.mcptt-floor-request+xml 正文，其 Content-Disposition 为 Info-Package。<mcptt-request-uri> 是 XML 元素，此处不规定 SIP 请求行 Request-URI 的值。",
+      "printed_pages": [
+        155
+      ]
+    },
+    {
+      "id": "floor-fields-for-each-current-speaker",
+      "clause": "6.3.4.1.3 step 3(a–h)",
+      "conditions": [
+        "调用 §6.3.4.1.3 构造发往控制 MCPTT 功能的话权 SIP INFO。",
+        "按每位当前发言者填话权正文。"
+      ],
+      "conclusion": "须填 <floor-type>（general 或 dual，原文指向 §F.5.3）、获准发媒体的客户端 <ssrc>、实际 <floor-priority>、获准发媒体用户的 MCPTT ID（<user-id>）。<track-info> 内填排队能力、参与者类型和至少一个 <floor-participant-reference>，引用顺序按 TS 24.380 §8.2.3.13 的 Track Info。若有附加信息，须填 <floor-indicator>。逐发言者填写不等于本步骤给出了 MIME 分部数量、位置对应或 Report 数量。",
+      "printed_pages": [
+        155,
+        156
+      ]
+    },
+    {
+      "id": "location-report-on-available-unsent-or-changed-and-allowed",
+      "clause": "6.3.4.1.3 step 4(a–c)",
+      "conditions": [
+        "调用 §6.3.4.1.3 构造发往控制 MCPTT 功能的话权 SIP INFO。",
+        "NCF 已掌握该 MCPTT 客户端的位置信息（本步骤指向 §13.2.4）。",
+        "这份位置未曾向 CF 发送，或与上次发送给 CF 时相比已变。",
+        "主叫 MCPTT 用户的 MCPTT ID 所标识的用户配置文件，其 <ruleset> 中 <allow-location-info-when-talking> 为 true。"
+      ],
+      "conclusion": "三项都成立时，NCF 须在同一份 INFO 加上 application/vnd.3gpp.mcptt-location-info+xml 正文，其 <location-info> 根中有 <Report>。第 4 步只约束附带的位置正文，不是发整条 INFO 的门槛；这里说的是已发出，不是已获接收确认。第 3 步每位发言者的 <user-id> 不能代替此处的主叫配置取值，也不能证明每人都有位置 Report。",
+      "printed_pages": [
+        156
+      ]
+    },
+    {
+      "id": "ongoing-chat-ack-cached-speaker-sends-info",
+      "clause": "10.1.2.5.1.3 opening and on ACK step 1(a–b)",
+      "conditions": [
+        "收到发给非控制功能的专用 SIP INVITE 时聊天组呼已在进行；处理到收到该流程的 SIP ACK，且已缓存当前发言者信息。"
+      ],
+      "conclusion": "NCF 须按 §6.3.4.1.3 生成 SIP INFO，并按引用的 TS 24.229 发给 CF。位置可用、已发送/变化及主叫配置不是这个发送条件。已有预安排组呼的对应入口另见 §10.1.1.5.2.3 与该流程主题。",
+      "printed_pages": [
+        353,
+        354
+      ]
+    }
+  ],
+  "limitations": [
+    "第 4 步未规定变化比较算法、测位、保留期限、逐发言者的位置绑定或每人一份 Report；不能用 SSRC 或组成组 ID 推导主叫配置。",
+    "位置三项不齐，本步骤不要求附位置；不能据此删除全条 INFO，或断言其他程序没有位置动作。发送也不能证明 CF 收到、保存或授予话权。",
+    "两个 ACK 入口限接入已有预安排或聊天组呼。没有当前发言者缓存时，该入口第 1 步不触发，不能据此概括所有 INFO 发送程序。TS 24.229、RFC 6086、TS 24.380、TS 24.484 均只按此处引用定位。"
+  ],
+  "related": [
+    "ongoing-group-controller-invite.md",
+    "partner-group-invite-ok-and-floor-info.md",
+    "../groups/originating-location-forwarding.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
