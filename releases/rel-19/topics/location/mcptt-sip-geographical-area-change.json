@@ -1,0 +1,90 @@
+{
+  "topic_id": "r19-location-mcptt-sip-geographical-area-change",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。仅查 SIP 位置配置 XML 中非紧急 Configuration/TriggeringCriteria 的 GeographicalAreaChange；不含紧急 TriggeringCriteria 或 LMS HTTP。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sequence-schema-vs-optional-prose",
+      "clause": "F.3.2 TriggeringCriteriaType and tGeographicalAreaChange; F.3.3 Configuration step 3 opening and 3(i)",
+      "printed_pages": [
+        749,
+        754,
+        757,
+        759
+      ],
+      "conditions": [
+        "核对非紧急 TriggeringCriteria 下是否需要 GeographicalAreaChange。"
+      ],
+      "conclusion": "F.3.3 第 3(i) 项称 GeographicalAreaChange 可选；F.3.2 将它列入 TriggeringCriteriaType 的序列，未写 minOccurs 或 maxOccurs，XSD 缺省均为 1，即出现一次。其内三个命名子元素各写 minOccurs=0，未写 maxOccurs，在该 sequence 中各为 0..1；仅出现空外层不能证明有生效的地理触发。保留差异，不据此给出缺项时的实际解析或接收结论。"
+    },
+    {
+      "id": "any-area-change-and-active-area",
+      "clause": "F.3.2 tEmptyType, tEmptyTypeAttribute, tGeographicalAreaChange; F.3.3 Configuration 3(i)(I)",
+      "printed_pages": [
+        750,
+        754,
+        759
+      ],
+      "conditions": [
+        "配置使用 AnyAreaChange。"
+      ],
+      "conclusion": "语义以任意地理区域变化为触发，要求本项有唯一字符串 TriggerId；且至少有一个 GeographicalArea 及其子元素，在本项或另一生效触发项。XSD 将 AnyAreaChange 列为 0..1，类型 tEmptyTypeAttribute 扩展 tEmptyType，要求 TriggerId，不声明本项直接含 GeographicalArea 的子元素。不推接收方怎样解决两处写法。"
+    },
+    {
+      "id": "entry-and-exit-specific-area",
+      "clause": "F.3.2 tGeographicalAreaChange and tSpecificAreaType; F.3.3 Configuration 3(i)(II–III)",
+      "printed_pages": [
+        754,
+        759
+      ],
+      "conditions": [
+        "使用 EnterSpecificAreaType 或 ExitSpecificAreaType。"
+      ],
+      "conclusion": "两项分别在进入、退出其指定地理区域时触发，各须有唯一字符串 TriggerId。XSD 中两项各为 0..1，出现时两项用同一 tSpecificAreaType，要求 GeographicalArea 子元素和 TriggerId 属性。F.3.3 对进入项的 GeographicalArea 写可选，退出项写包含该定义。不能用语义的可选措辞改写印刷 XSD。"
+    },
+    {
+      "id": "area-shapes-listed-not-selection-algorithm",
+      "clause": "F.3.2 tGeographicalAreaDef; F.3.3 Configuration 3(i)(II)(A)(x1–x2)",
+      "printed_pages": [
+        755,
+        759
+      ],
+      "conditions": [
+        "检查这项配置的 GeographicalArea 所列形状。"
+      ],
+      "conclusion": "PolygonArea 和 EllipsoidArcArea 在 XSD 里分别位于序列，均 minOccurs=0。语义分别指向 TS 23.032 §5.4（多边形）和 §5.7（椭球弧）。这里只记录对形状的声明与指针，不推两形状的优先级、坐标处理或实际越界。"
+    },
+    {
+      "id": "inner-inward-outer-outward-nonzero-borders",
+      "clause": "F.3.2 tGeographicalAreaDef extension elements and tOneByteUnsignedHalfRangeType; F.3.3 Configuration 3(i)(II)(A)(x3–x4)",
+      "printed_pages": [
+        755,
+        759
+      ],
+      "conditions": [
+        "配置使用所述内侧或外侧宽度。"
+      ],
+      "conclusion": "XSD 在区域形状类型的扩展注释下列 InnerBorderWidth、OuterBorderWidth，注明单位为米，类型为 0 至 127 的整数。语义只在对应宽度存在且不为 0 时替换判断线：向内跨内侧平行围栏触发进入，向外跨外侧平行围栏触发退出。没有据此补缺项默认值、边界点或围栏算法。"
+    }
+  ],
+  "limitations": [
+    "分别保留非紧急条文的语义正文与 XSD；不裁定合规解析器、空配置、具体布局、几何判定或实际发送。",
+    "TS 23.032 是形状引用；本页不引入该原文、紧急区域配置或 LMS HTTP 模型。"
+  ],
+  "related": [
+    "mcptt-sip-location-configscope.md",
+    "mcptt-target-location-request-and-report-trigger.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

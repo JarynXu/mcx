@@ -1231,6 +1231,16 @@
 
 [查看本域全部主题](topics-location.json)
 
+### MCPTT SIP 非紧急地理区域变化触发
+
+- **能回答：**查任意区域变化、进入和退出的结构，配置区域在哪里定义，非零内外宽度使哪条线生效。
+- **只到条件或接口：**只在非紧急 TriggeringCriteria 的地理区域变化项。保留 F.3.3 称可选与 F.3.2 未写 minOccurs 等差异。
+- **尚未建立的结论：**不推缺项互通、形状竞争、实际跨界/上报，也不套用紧急配置或 LMS HTTP。
+
+入口：[MCPTT SIP 的非紧急地理区域触发：任意变化、进出和边界宽度](topics/location/mcptt-sip-geographical-area-change.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT SIP 位置配置的 XML 结构与 Full/Update
 
 - **能回答：**查 location-info 的命名分支、配置必有的 TriggeringCriteria、ConfigScope 的大小写、替换、追加与删除边界。
