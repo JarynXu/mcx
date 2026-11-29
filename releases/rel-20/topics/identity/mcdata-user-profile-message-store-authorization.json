@@ -1,0 +1,274 @@
+{
+  "topic_id": "r20-identity-mcdata-user-profile-message-store-authorization",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。MCData 用户配置档中的消息存储动作和在网主机名；不替用其他业务的字段。",
+    "各项都按配置作用域读取。解释布尔值时须先确定适用动作或组条目；布尔值、授权、已请求、已持久化是不同证据。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcdata-user-profile-message-store-authorization-all-communications",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "已定位该用户适用的 MCData 用户档 ruleset/rule/actions 中的顶层存储动作和取值。"
+      ],
+      "conclusion": "表 10.3.2.7-22 将此项称为顶层控制。true 表示用户获准存储，或参与 MCData 功能获准存储该用户的通信；false 表示用户不获准存储这些通信，参与 MCData 功能也不获准存储该用户的通信。表未将参与功能这支改写为该用户请求它代存，也未说它须等用户请求。本版对应 TS 24.483 §10.2.97I AllowStoreCommsInMsgstore；TS 24.282 [25] 只定位外部流程。配置值不证明实际存储。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 11(b)(xviii) and (xix): two optional direct rule actions; (xx) is sibling extension"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "top-level communications storage permission, two rows; external TS 24.282 and TS 24.483 MO"
+          ],
+          "tables": [
+            "10.3.2.7-22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-message-store-authorization-private-communications",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "已定位该用户适用的 MCData 用户档 ruleset/rule/actions 中的私有通信存储动作和取值。"
+      ],
+      "conclusion": "表 10.3.2.7-23 将此项称为第二层控制。true 授权用户存储自己的私有通信，或请求参与 MCData 功能存储；false 表示用户既无权存储自己的私有通信，也无权请求参与 MCData 功能代存。第二支的主体是发出请求的用户，不是另由此动作直接授予参与功能存储权限。本版对应 TS 24.483 §10.2.97J AllowStorePrivateCommsInMsgstore；TS 24.282 [25] 只定位外部流程。不能推定参与功能收到或执行请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 11(b)(xviii) and (xix): two optional direct rule actions; (xx) is sibling extension"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "second-level private communications storage and permission to request participating MCData function; external pointers only"
+          ],
+          "tables": [
+            "10.3.2.7-23"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "top-level communications storage permission, two rows; external TS 24.282 and TS 24.483 MO"
+          ],
+          "tables": [
+            "10.3.2.7-22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-message-store-authorization-group-communications",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "已定位配置用户在网档对应的 MCDataGroupInfo 条目，按 §10.3.2.7 的语义确认该组项明确为 true。"
+      ],
+      "conclusion": "在网组条目的 allow-store-group-comm-in-msgstore 为 true 时，用户获准请求一个 MCData 服务器存储该用户的该组通信。它不为其他组、私有通信或该组其他用户提供证明；这里不把 MCData 服务器指定为始发或终接参与功能。语义只写 true，未定义 false 的处置或缺项默认。本版对应 TS 24.483 §10.2.55C AllowStoreGroupCommInMsgstore，流程只引 TS 24.282 [25]。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 9(b)(vi)/(vii): optional direct group flag and separate group extension"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "OnNetwork MCDataGroupInfo anyExt paragraph defining allow-store-group-comm-in-msgstore and its true value only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-message-store-authorization-placement",
+      "clause": "10.3.2.1",
+      "conditions": [
+        "只核同一版本的三个文本表面：结构提纲、局部 Schema、数据语义。"
+      ],
+      "conclusion": "§10.3.2.1 11(b)(xviii)/(xix) 为 ruleset/rule/actions 下两个直接动作，各零或一个；(xx) anyExt 是旁项。9(b)(vi) 为 OnNetwork/MCDataGroupInfo 的零或一个直接项，9(b)(vii) 的组 anyExt 另列。§10.3.2.7 将同一个按组字段放在该组条目内的 anyExt。§10.3.2.3 三项为三条全局 xs:boolean 声明；MCDataGroupInfoType 声明可选 anyExt、未声明该布尔的同名直接子项，按组字段的全局声明旁标注 MCDataGroupInfo 的 anyExt。虽然 OnNetworkType 与 OffNetworkType 都引用 MCDataGroupInfoType，不能从类型共用搬来在网语义。分开保留三处，不裁定实际写档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 11(b)(xviii) and (xix): two optional direct rule actions; (xx) is sibling extension"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 9(b)(vi)/(vii): optional direct group flag and separate group extension"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "three global Boolean declarations; MCDataGroupInfoType sequence with optional anyExt and no typed direct entry for the flag"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "OnNetwork MCDataGroupInfo anyExt paragraph defining allow-store-group-comm-in-msgstore and its true value only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-message-store-authorization-mixed-and-missing",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "分别读取这些字段的配置许可；区分已知混合配置、确认缺项与读取范围不全，不做运行裁决。"
+      ],
+      "conclusion": "总项表称顶层、私有通信表称第二层，分别给各自 true/false 的许可；按组语义仅给 true 时该用户可请求。该版这些条款未给出三项的合并算法、判断顺序、覆盖或混合值决定，不能推导是否存下。三项 xs:boolean 均无 default/fixed，语义也未规定动作缺项默认；明确 false、确认缺项与没读全不互换。§10.3.2.6 有通用 Schema 要求，未为三项另列 409 条件或短语。不能把写档结果等同运行授权或持久化。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "top-level communications storage permission, two rows; external TS 24.282 and TS 24.483 MO"
+          ],
+          "tables": [
+            "10.3.2.7-22"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "second-level private communications storage and permission to request participating MCData function; external pointers only"
+          ],
+          "tables": [
+            "10.3.2.7-23"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "OnNetwork MCDataGroupInfo anyExt paragraph defining allow-store-group-comm-in-msgstore and its true value only"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "three global Boolean declarations; MCDataGroupInfoType sequence with optional anyExt and no typed direct entry for the flag"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "general Schema conformance and complete list of field-specific validations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-message-store-authorization-hostname-not-permission",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "读取 MCData 用户档的 OnNetwork 外层扩展中的 MessageStoreHostname，不混用其他地址或存储动作。"
+      ],
+      "conclusion": "MessageStoreHostname 是标识消息存储功能的主机名。§10.3.2.1 第 9 项列 OnNetwork 零或一个；9(i)(iii) 写存在该在网块时，外层 anyExt 含一个主机名。§10.3.2.3 全局 xs:string。§10.3.2.7 对应 TS 24.483 §10.2.97E MessageStoreHostname。该字段不授存储权限、不证明网络可达或已存，也不是业务档的通知服务器名单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 9 and 9(i)(iii): optional OnNetwork block, one MessageStoreHostname in block extension"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "global MessageStoreHostname is xs:string; OnNetworkType anyExt declaration"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MessageStoreHostname identifies the message store function; TS 24.483 clause 10.2.97E is an external pointer"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "TS 24.282、TS 24.483 是本版外引，只定位，不核其正文。",
+    "不填补三项算法、缺项默认、实际写档和消息存储结果；入库、取回、删除、实现和互通均未验证。"
+  ],
+  "related": [
+    "r20-identity-mcdata-user-profile-conversation-management",
+    "r20-identity-mcdata-on-network-notification-server-config",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
