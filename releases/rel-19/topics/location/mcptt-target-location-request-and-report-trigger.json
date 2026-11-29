@@ -1,0 +1,62 @@
+{
+  "topic_id": "r19-location-mcptt-target-location-request-and-report-trigger",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。以被查的 MCPTT 客户端为处理者。区分 §13.3.3.1 的查询收件与 §13.3.4.1 的事件触发；不是上游请求方或参与功能的报告接收过程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "actual-location-query-reception-guards",
+      "clause": "13.3.3.1 opening items 1–3",
+      "printed_pages": [
+        580
+      ],
+      "conditions": [
+        "MCPTT 客户端收到 SIP MESSAGE。"
+      ],
+      "conclusion": "收件入口同时要求 Accept-Contact 的 g.3gpp.icsi-ref 值为 urn:urn-7:3gpp-service.ims.icsi.mcptt，Content-Type 头字段为 application/vnd.3gpp.mcptt-location-info+xml，且同类型 MIME 正文含 location-info 根以内的 Request 元素；头字段与正文分别检查，Configuration 不代替 Request。"
+    },
+    {
+      "id": "send-report-then-reset-on-explicit-request",
+      "clause": "13.3.3.1 client steps 1–2; 13.3.4.1 final paragraph",
+      "printed_pages": [
+        580,
+        581
+      ],
+      "conditions": [
+        "目标 MCPTT 客户端实际收到符合 §13.3.3.1 开头三项检查的 SIP MESSAGE。"
+      ],
+      "conclusion": "须按 §13.3.4 发送位置报告，然后重置 minimumReportInterval；§13.3.4.1 末段将实收 §13.3.3 位置查询指向 §13.3.4.2 的发送过程。收件分支未列事件分支的等待或条件检查，也未列等报告应答才重置；不据此推已获新测量或已送达。"
+    },
+    {
+      "id": "check-running-timer-and-still-true-triggers",
+      "clause": "13.3.4.1 opening and step 1",
+      "printed_pages": [
+        581
+      ],
+      "conditions": [
+        "客户端发生位置上报触发。"
+      ],
+      "conclusion": "客户端检查 minimumReportInterval；若正在运行，则等待到期。到期时至少一项上报触发仍为真，须按 §13.3.4.2 发送；不要求仍为真的就是最初那项。没有仍为真的条件则不按该分支发送。本条未说明计时器原来没运行时怎样发，不从此推立即发送或禁止发送。"
+    }
+  ],
+  "limitations": [
+    "§13.3.4.2 仅为发送过程指针；本主题不定义报告字段、地址、时延、过期与复位争用、测量或传输结果。",
+    "配置收件、请求发送、查询收件、触发报告和报告送达不能互相代作证据。"
+  ],
+  "related": [
+    "mcptt-location-request-to-client.md",
+    "mcptt-client-send-location-query.md",
+    "mcptt-location-configuration-trigger-and-reception.md",
+    "mcptt-report-reception.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

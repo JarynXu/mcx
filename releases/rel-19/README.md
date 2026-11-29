@@ -48,6 +48,7 @@
 - **MCPTT 客户端发位置查询，名单或别名怎么带，怎么关联报告？** 查[出站请求、RequestId 和可选条件](topics/location/mcptt-client-send-location-query.md)。
 - **客户端按别名查位置为什么会被拒，回 200 后查询或报告发给谁？** 查[请求者准入、目标选择和逐目标处理](topics/location/mcptt-client-location-request.md)。
 - **跨服务器查位置，200 代表目标同意了吗？** 查[逐目标授权、更新位置和返回报告](topics/location/mcptt-cross-server-location-request.md)。
+- **目标客户端收到查询，还是上报条件触发？计时器什么时候等、什么时候重置？** 查[两种发送位置报告的入口](topics/location/mcptt-target-location-request-and-report-trigger.md)。
 - **参与功能收到 SIP 位置报告，是验权还是转发？** 先看[报告来自客户端还是另一服务器](topics/location/mcptt-report-reception.md)。
 - **组呼邀请从哪取位置？** 看[发起参与功能收到 INVITE 或 REFER 后怎样复制或补入报告](topics/groups/originating-location-forwarding.md)。
 - **组呼 INVITE 里有位置报告，是否必须存？** 查[客户端带报告与控制端记下位置的区别](topics/groups/invite-location-report.md)；向 LMS 上报是另一笔事务。
