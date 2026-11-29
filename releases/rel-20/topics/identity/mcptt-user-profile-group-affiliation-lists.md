@@ -11,6 +11,8 @@
 
 两条 ID 说明都位于 §8.3.2.7 的 `uri-entry` 段，并点名名单的 `entry`。隐式名单的名称句主语却写名单，保留原印的 `name of of`；不因此在名单下新增一个具名直子项。§8.3.2.3 的共用 `EntryType` 把 `uri-entry` 声明为必需的 `xs:anyURI`，把 `display-name` 声明为可选 `DisplayNameElementType`（扩展 `xs:string`）。名称不代替组 ID，不是服务器 URI；相同名称也不能证明相同组。邻近的 `RemoteGroupSelectionURIList` 指用户的 MCPTT ID，不是这里的组 ID，也不为这两份名单提供远程切组条件。
 
+这两份名单描述用户的配置，不回答谁有权查询其组归属或请求变更。若问题是发起者能否查询、请求变更或建议归属，查[三项用户档许可](mcptt-user-profile-affiliation-request-permissions.md)。
+
 ## 名单可省与名单有几个条目
 
 §8.3.2.1 各允许零或一个 `OnNetwork` 和 `OffNetwork`。在网块出现时，提纲写一个 `MCPTTGroupInfo`，含零个或多个 `entry`；可另有一个 `ImplicitAffiliations`，此名单出现时含一个或多个 `entry`。对照：离网块出现时含一个 `MCPTTGroupInfo`，提纲写一个或多个条目。
