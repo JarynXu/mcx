@@ -1,0 +1,251 @@
+{
+  "topic_id": "r20-identity-mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 与 MCData 各自的在网用户档 MaxAffiliationsN2 和 ImplicitAffiliations。",
+    "计数属于本业务的配置用户。名单的标识和可读名称指本档所列本业务的组，不是目标用户或跨业务配额。",
+    "查条款不以现场为前提。已知配置、缺项和未知要区分；数字和名单都不证明实际归属、名册、运行配额或响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists-on-network-count-and-list-shape",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "分别读 MCVideo 与 MCData 的在网用户档；只比较各自提纲、局部 Schema 和校验。"
+      ],
+      "conclusion": "MCVideo 与 MCData 在网用户档各自 §9.3.2.1／§10.3.2.1 第 9 项写 OnNetwork 零或一个；块内 9(c) 写必需一个 MaxAffiliationsN2，9(d) 写可含 ImplicitAffiliations，名单含 1+ entry。各自 .3 都把两项列为 OnNetworkType 具名同级，非 anyExt 或组条目内部；根 choice 1..unbounded、OnNetworkType choice 0..unbounded 都是整组次数，不是每个具名项的次数。ListEntryType 的整组 choice 0..unbounded 含 entry 和扩展；与提纲 1+ 分开。EntryType 的 uri-entry 为必需 xs:anyURI，display-name 可省且不代 ID。确认零条目、确认缺项与记录不全不同，不从局部声明判整档接纳。两业务 .6 有通用 Schema 要求，未为这两个字段单列专用 409 或缺项回退。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 9 and 9(c)/(d), on-network block and separate sibling fields"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 9 and 9(c)/(d), on-network block and separate sibling fields"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "mcvideo-user-profile root, OnNetworkType, ListEntryType, EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "mcdata-user-profile root, OnNetworkType, ListEntryType, EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.6"
+          ],
+          "items": [
+            "schema conformance and no dedicated branch naming these two fields"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "schema conformance and no dedicated branch naming these two fields"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists-mcvideo-max-affiliations-n2",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "读同一 MCVideo 用户的 OnNetwork/MaxAffiliationsN2，不读并发流或跨业务名单。"
+      ],
+      "conclusion": "MCVideo 在网用户档 OnNetwork/MaxAffiliationsN2 是该 MCVideo 用户获准归属的 MCVideo 组数上限。位置由 §9.3.2.1 的 9(c) 和 §9.3.2.3 声明定位；§9.3.2.7 的计数句没有重写父项。档内元素写 MaxAffiliationsN2，.7 所引 TS 24.483 §13.2.67 的 MO 名原印 MaxAffiliationsNc2，只定位，不改元素名或另立别名。.3 为 xs:nonNegativeInteger，无 default/fixed 或局部最大值约束；0 是该类型的值，负数不属于该类型，不从 0 或缺项推默认或关闭。该值不是隐式归属名单条数、当前已归属组数、同时接收的视频流数或并发组呼数。本条未说明隐式归属组如何计入上限，也不提供具体组许可、实际剩余配额或运行判决。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 9(c) under on-network"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "MaxAffiliationsN2 declaration under OnNetworkType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo user maximum of authorised MCVideo group affiliations; printed MaxAffiliationsNc2 locator; adjacent N6 and stream counts only as comparisons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists-mcdata-max-affiliations-n2",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "读同一 MCData 用户的 OnNetwork/MaxAffiliationsN2，不以名单长度或另一业务代替。"
+      ],
+      "conclusion": "MCData 在网用户档 OnNetwork/MaxAffiliationsN2 是该 MCData 用户获准归属的 MCData 组数上限。位置由 §10.3.2.1 的 9(c) 和 §10.3.2.3 声明定位；§10.3.2.7 的计数句没有重写父项。所引 TS 24.483 §10.2.71 的 MO 名原印 MaxAffiliationsN2，和 MCVideo 外引的 Nc2 拼写不同，只定位。.3 为 xs:nonNegativeInteger，无 default/fixed 或局部最大值约束；0 是该类型的值，负数不属于该类型。0、缺项和未知不同，不据此补默认或推关闭。不能按隐式归属名单条数补出上限，不借 MCVideo 或 MCPTT 的值或行为；不由数字判具体组许可、实际归属数或服务器决定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 9(c) under on-network"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "MaxAffiliationsN2 declaration under OnNetworkType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData user maximum of authorised MCData group affiliations; printed MaxAffiliationsN2 locator"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "comparison only: MCVideo prints MaxAffiliationsNc2 as its MO locator"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists-mcvideo-implicit-affiliation-groups",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "读同一 MCVideo 用户的 OnNetwork/ImplicitAffiliations/entry，不将别的组名单或归属动作与它合并。"
+      ],
+      "conclusion": "MCVideo 在网用户档 §9.3.2.7 的 OnNetwork/ImplicitAffiliations/entry：uri-entry 是该 MCVideo 用户隐式归属的 MCVideo 组 ID，所引 TS 24.483 §13.2.55（MCVideoGroupID）；display-name 是该组的可读名称，§13.2.56（DisplayName），只定位外引。名称不是 ID。它不是用户 ID，不提供 MaxAffiliationsN2，也不把名单与 MCVideoGroupInfo 推成子集关系。档中确认组条目不证明已发归属消息、实际组状态或此次归属结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1"
+          ],
+          "items": [
+            "item 9(d) implicit affiliation list"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.3"
+          ],
+          "items": [
+            "ImplicitAffiliations ListEntryType and EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "items": [
+            "MCVideo group ID in uri-entry; name in display-name; separate MO locators"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-mcdata-user-profile-affiliation-counts-and-implicit-lists-mcdata-implicit-affiliation-groups",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "读同一 MCData 用户的 OnNetwork/ImplicitAffiliations/entry，排除目标用户名单及其它业务。"
+      ],
+      "conclusion": "MCData 在网用户档 §10.3.2.7 的 OnNetwork/ImplicitAffiliations/entry：uri-entry 是该 MCData 用户隐式归属的 MCData 组 ID，所引 TS 24.483 §10.2.59（MCDataGroupID）；display-name 是该组的可读名称，§10.2.60（DisplayName），只定位外引。名称不是 ID。组条目不等于 PresenceStatus 或 RemoteGroupChange 所列的目标用户，也不提供 MaxAffiliationsN2。不从名单推它与 MCDataGroupInfo 的子集关系、实际归属或远程改组选组结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 9(d) implicit affiliation list"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "ImplicitAffiliations ListEntryType and EntryType"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "MCData group ID and name with separate MO locators; adjacent target-user list distinction only"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "TS 24.483 只定位；保留 MCVideo MaxAffiliationsNc2 与 MCData MaxAffiliationsN2 的外引原写。两业务之间不合并额度或名单，也不引申 MCPTT 规则。"
+  ],
+  "related": [
+    "r20-identity-mcptt-user-profile-count-limits",
+    "r20-identity-mcptt-user-profile-group-affiliation-lists",
+    "r20-identity-mcvideo-mcdata-user-profile-affiliation-rules",
+    "r20-identity-mcdata-user-profile-presence-and-remote-group-change",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
