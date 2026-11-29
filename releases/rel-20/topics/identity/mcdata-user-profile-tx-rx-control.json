@@ -1,0 +1,186 @@
+{
+  "topic_id": "r20-identity-mcdata-user-profile-tx-rx-control",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCData 用户档 Common/TxRxControl 的两个发送上限及释放请求名单。",
+    "发送数据量与时长各针对单次一对一通信请求，不把名单当上限或动作已执行。三者与业务档同类名字、FD 取消分开。",
+    "§10.3.2.6 的通用 Schema 要求继续适用。查规范可无现场材料；字段内容和局部结构不替代实际证据。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcdata-user-profile-tx-rx-control-common-structure",
+      "clause": "10.3.2.1",
+      "conditions": [
+        "同版 MCData 用户配置档的 Common 结构与局部类型，不读业务配置档的 tx-and-rx-control。"
+      ],
+      "conclusion": "MCData 用户档 §10.3.2.1 第 8(h) 项要求 Common 有一个 TxRxControl，内列 MaxData1to1、MaxTime1to1 各一个和 TxReleaseList。§10.3.2.3/.7 用 MaxData1To1、MaxTime1To1，不判别名或替代路径。§.3 CommonType 的 1..unbounded 属整组 choice，不是某个具名项次数；采用 TxRxControlType 的局部块在 sequence 内要求三个具名项按序出现，另有可选扩展。TxReleaseList 可有零条 entry，不等于可以省名单。§.6 要求符合 Schema，未为本三项单列 409；局部声明不判整档或实际响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 8(h)(i)–(iii), literal outline spellings and entry occurrence"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "CommonType whole choice and TxRxControlType local sequence"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "generic Schema requirement, no three field-specific 409"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "the two comparison spellings in data semantics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-tx-rx-control-single-request-data-limit",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "只读 MCData 用户档 Common/TxRxControl 的 MaxData1To1，区分一对一请求与业务配置。"
+      ],
+      "conclusion": "MCData 用户档 §10.3.2.7 的 Common/TxRxControl/MaxData1To1 是一对一通信中，MCData 用户在一次请求内能发送的最大数据量。原文单位是 megabytes（MB），没有给出本项 MB 换算、计数口径或跨请求累计规则；它不是 SDS／单文件字节上限或自动接收量。§10.3.2.3 局部类型为 xs:positiveInteger，0 不属于该类型，无 default/fixed。§.7 未另列在网或离网。TS 24.483 §10.2.25 只定位。没有因字段没看到便判不限的条款，不能据此断实际计数、上限已到、配置是否获准或 409。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "local MaxData1To1 positiveInteger declaration without default/fixed"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "single one-to-one request outbound data amount in megabytes and MO pointer"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "generic validation only, no named case"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-tx-rx-control-single-request-transmission-time",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "MCData 用户档 Common/TxRxControl 的 MaxTime1To1，只读这次一对一请求中的发送时长。"
+      ],
+      "conclusion": "MCData 用户档 §10.3.2.7 的 Common/TxRxControl/MaxTime1To1 是 MCData 用户在一次一对一通信请求内能发送数据的最长时间。不是整次通信总长、暂存等待或周期公告，也不借业务配置档的格式或超时诊断。§10.3.2.3 局部类型为 xs:duration，无 default/fixed；§.7 未另列模式、计时起止、缺项回退或超时响应。TS 24.483 §10.2.26 只定位。不能以未知当缺项，或据类型判部署、解析、实际时长或 409。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "local MaxTime1To1 duration declaration without default/fixed"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "single one-to-one request time spent transmitting and MO pointer"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.6"
+          ],
+          "items": [
+            "generic validation, not a specialized local-duration response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-tx-rx-control-ongoing-transmission-release-list",
+      "clause": "10.3.2.7",
+      "conditions": [
+        "只读 MCData 用户档 Common/TxRxControl 的在传释放请求名单，不借发送上限或 FD-Cancel。"
+      ],
+      "conclusion": "MCData 用户档 Common/TxRxControl/TxReleaseList 是独立名单。§.1 允许零或多条 entry；§.3 具名名单在 TxRxControlType 的 sequence 中必需，ListEntryType 的 0..unbounded 属整组 choice。条目内 uri-entry 为必需 xs:anyURI，display-name 可省。§10.3.2.7 的 ID 句印有 this MCData user is allowed，对应 TS 24.483 §10.2.30 MCDataID；名称句印 that is allowed，未重写 this MCData user，对应 §10.2.31 DisplayName。两句都写请求释放正在进行的传输；不由该差别断谁持有传输、谁代谁请求、谁实际获准或传输已释放。名称不代替 ID，名单无条目不等于省略名单。不是文件分发取消。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "item 8(h)(iii), zero-or-more entries inside named release list"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "TxReleaseList, whole ListEntryType choice, EntryType leaf and optional name"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "uri-entry ID vs display-name literal actor wording, ongoing release request and separate MO pointers"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "外引只定位，不补 MB 换算、默认、权限判定、相邻段 409、有效整档、请求执行、释放结果或部署行为。"
+  ],
+  "related": [
+    "r20-identity-mcdata-on-network-tx-rx-byte-limits",
+    "r20-identity-mcdata-common-tx-rx-duration-config",
+    "r20-identity-mcvideo-mcdata-user-profile-peer-kms-uri",
+    "r20-identity-mcvideo-mcdata-user-profile-xcap-validation"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
