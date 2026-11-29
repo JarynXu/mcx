@@ -1204,6 +1204,93 @@
         "independent_source_review": false,
         "independent_usage_acceptance": false
       }
+    },
+    {
+      "id": "history-selectors-upstream-report-versus-requester-notification-shape",
+      "conditions": [
+        "TS 24.283 V19.3.0 的一次性 LMS_Information 查询。可独立查本版结构，无需抓包；判断实际内容时分别识别请求端查询、目标端到 LMS 的报告和发回请求端的对应回调，不能拿一腿替另一腿。"
+      ],
+      "conclusion": "§6.3.2.2.2 的 requestedLocationHistory 和 requestedLocationStatus 是可选输入。A.3 的 requestLocationHistory 指到 TS24283_Lms_Reporting.yaml#/components/schemas/RequestedLocationHistory，requestHistoryStatus 为可选布尔值；表 7.2.6.2.2-1 的字段名同 A.3。步骤 12 只在 refresh 存在且为 true 时要求发起该步的目标 LocationReportRequest，不从两种历史选项本身推触发或自动传参。目标→LMS 的 MCUELocation 可带不同的 locationHistoryData（有 locTimestamp 的事件条目）和 locationHistoryStatus（状态摘要）。§6.3.2.4.2、表 7.2.6.2.3-1/.4-1 与 A.3：发回请求端的 LocationNotification.mcUEResponseList[] 是 MCUserLocation，locationInfo 明确引用 A.2 的 LocationInfo，而不是整个 MCUELocation。通知、记录项及该 LocationInfo 未声明这两个历史属性，也未给上游历史事件时间指定返回位置；所列条款/类型没规定将上游历史明细或状态映射到通知。",
+      "limitations": [
+        "历史输入、查询资源已创建、上游报告已到和请求端通知实收是不同证据。通知条目可来自多个 MC UE，不能把数量与历史点一一配对，不证明历史完整、刚测、排序、权限或任何测量时间。字段未声明或实际未见，不证明 LMS 或目标没有历史，也不规定扩展被禁止、部署必不支持或任何 Stage 2 流程不存在。",
+        "不把印刷、正文和 A.3 的字段拼法宣布为别名；不为原文补发起条件、按目标转送、历史数据或摘要的映射、计数、替代回调、保留或补报规则。处理实际结果须核匹配回调正文与已核实的实际接口约定，不能借上游成功或字段不在当前定义判收件或服务能力。"
+      ],
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "6.3.2.2.2 items 5–6, step 12 and ensuing notifications (selectors, refresh guard, and recipient outputs)"
+          ],
+          "printed_pages": [
+            25,
+            26
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "6.3.2.4.2 (LocationInfoNotify POST and body)"
+          ],
+          "printed_pages": [
+            28
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "7.2.6.2.2–.4, Tables 7.2.6.2.2-1, 7.2.6.2.3-1 and 7.2.6.2.4-1 (three stated types)"
+          ],
+          "printed_pages": [
+            70,
+            71
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "Annex A.3 ClientOriginatingLocationRequest, MCUserLocation and LocationNotification"
+          ],
+          "printed_pages": [
+            94,
+            95
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "Annex A.2 LocationInfo (actual target of the LocationInfo reference)"
+          ],
+          "printed_pages": [
+            87
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "3gpp-ts-24.283-v19.3.0",
+          "clauses": [
+            "6.2.2.7.2–6.2.2.8.2, Table 7.1.6.2.49-1, Annex A.2 MCUELocation and both location-history types (upstream only)"
+          ],
+          "printed_pages": [
+            21,
+            22,
+            23,
+            56,
+            86,
+            87,
+            88
+          ],
+          "usage": "comparison-only"
+        }
+      ],
+      "verification": {
+        "original_clauses_checked": true,
+        "independent_source_review": false,
+        "independent_usage_acceptance": false
+      }
     }
   ],
   "limitations": [

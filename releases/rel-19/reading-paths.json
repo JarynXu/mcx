@@ -5844,6 +5844,26 @@
           "read": "topics/location/lms-subscription-notification.md"
         }
       ]
+    },
+    {
+      "id": "lms-one-time-history-request-report-and-notification-differ",
+      "question": "LMC 查一次位置时请求了历史明细或状态，LMS 的 LocationNotification 会把目标的历史明细或状态转给请求端吗？",
+      "start": "topics/location/lms-one-time-location-request.md#查了一次历史位置通知会带原报告的历史明细吗",
+      "boundary": "TS 24.283 V19.3.0：一次性查询可请求历史明细或状态（§6.3.2.2.2 p25，A.3 p94 的 requestLocationHistory 引 A.2 RequestedLocationHistory，另有 requestHistoryStatus）；步骤 12 明确要求 refresh 存在且为 true，不用历史选项替代。目标 LMC→LMS 的 MCUELocation 可含 locationHistoryData 或 locationHistoryStatus（A.2 p86–88）。LMS→请求端的 LocationNotification.mcUEResponseList[] 为 MCUserLocation，locationInfo 引用 A.2 LocationInfo（§7.2.6.2.3/.4 p70–71，A.3 p94–95）；不是 MCUELocation。通知类型未声明这两个历史字段，也没有上游历史条目或状态的转送映射。不把多终端位置条目当历史点、算完整或推新鲜度，不据此判实际是否有历史或禁止扩展。实际到账核匹配通知正文。",
+      "next_if": [
+        {
+          "condition": "已识别为目标 LMC 回给 LMS 的位置报告，要读历史明细、状态摘要、范围或条目时间。",
+          "read": "topics/location/lms-location-report-request.md"
+        },
+        {
+          "condition": "只问某坐标是否刚测、是否来自本次刷新或来源报告，另核具体目标和测量证据。",
+          "read": "topics/location/lms-one-time-location-request.md#怎样判断位置是否新测"
+        },
+        {
+          "condition": "转问 TS 23.280 V19.9.0 Stage 2 的历史补报，不把它填成这个 Stage 3 的字段。",
+          "read": "topics/location/history-recovery.md"
+        }
+      ]
     }
   ]
 }

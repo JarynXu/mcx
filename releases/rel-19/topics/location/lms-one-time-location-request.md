@@ -35,6 +35,18 @@
 
 [通知程序 §6.3.2.4.2，页 28](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=29)；[通知表与数据类型 §§7.2.5–7.2.6，页 69–71](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=70)；[A.3 的结果类型，页 94–95](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=95)。
 
+## 查了一次历史位置，通知会带原报告的历史明细吗？
+
+**不能把请求里的历史选项当成通知提供的字段。** 这版 TS 24.283 给查询、目标上报和返回通知定义了三种不同的正文：
+
+| 哪一笔 | 本版怎样写 |
+| --- | --- |
+| **请求端 LMC → LMS：一次性查询** | A.3 的 `ClientOriginatingLocationRequest` 可用 `requestLocationHistory` 指明所要的历史，引用 A.2 的 `RequestedLocationHistory`；也可用布尔值 `requestHistoryStatus` 请求历史状态。过程分别写 `requestedLocationHistory`、`requestedLocationStatus`，不是额外的字段。步骤 12 仍只在 `refresh` 存在且为 `true` 时要求发起该步的 `LocationReportRequest`；仅填写历史选项不证明已索要报告，也不说明选项怎样传到目标端。[§6.3.2.2.2，印刷页 25–26](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=26)；[表 7.2.6.2.2-1，印刷页 70](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=71)；[A.3，印刷页 94](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=95)。 |
+| **目标 LMC → LMS：位置报告** | A.2 的 `MCUELocation` 可带 `locationHistoryData`（带测量时间的历史条目）和另一个 `locationHistoryStatus`（历史状态摘要）。这是交给 LMS 的报告，不是请求端收到的通知。查具体的[目标端历史报告](lms-location-report-request.md)。[§§6.2.2.7.2–6.2.2.8.2，印刷页 21–23](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=22)；[A.2，印刷页 86–88](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=87)。 |
+| **LMS → 请求端 LMC：位置通知** | A.3 的 `LocationNotification.mcUEResponseList[]` 列的是 `MCUserLocation`，其中的 `locationInfo` 引用 A.2 的 **`LocationInfo`**，不是整个 `MCUELocation`。这三个类型没有声明 `locationHistoryData` 或 `locationHistoryStatus`，也没给上游历史条目的 `locTimestamp` 指定通知字段。过程要求发位置通知，但本版所列条文和类型没有规定怎样把上游的历史明细或状态映射到这份通知。[§6.3.2.4.2，印刷页 28](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=29)；[表 7.2.6.2.3-1、7.2.6.2.4-1，印刷页 70–71](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=71)；[A.3，印刷页 94–95](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=95)；[A.2 的 LocationInfo，印刷页 87](https://www.etsi.org/deliver/etsi_ts/124200_124299/124283/19.03.00_60/ts_124283v190300p.pdf#page=88)。 |
+
+例如，LMS 拿到目标终端两条历史记录，请求端也收到两条位置通知条目，不能按数量把它们一一对应。通知可以含多个终端的位置；条目多少不表示历史记录数或查询完整，也不证明位置都是现在测的。判断实际到了什么，看**与这次查询匹配的通知正文**和已核实的接口约定。反过来，通知缺这些字段不能证明 LMS 没有历史。这里说的是这版通知类型没有给出这段映射，不是禁止扩展，也不否定[另查 Stage 2 的历史补报流程](history-recovery.md)。
+
 ## 怎样判断位置是否新测？
 
 步骤 12 要求 `refresh` **存在且为 true**，LMS 才因这一条件向相应目标 LMC 要报告。地址来自目标端注册时提交的上报请求回调，不是请求端的 `locationNotificationUri`。`false`、`null` 或未传不满足这一步，也不能反推目标没有因其他事件更新。即使是 true，仍要看目标实际给了哪次测量：将目标、设备、报告与本次结果关联，核完整报告的 `locTimestamp`（测量时刻）或可独立验证的测量证据。请求时间和回调到达时间都不是测量时间；通知条目只嵌套 `LocationInfo`，不是整个 `MCUELocation`。位置也不必是经纬度。可选的历史范围或状态请求不是已经取回完整历史的证明。
