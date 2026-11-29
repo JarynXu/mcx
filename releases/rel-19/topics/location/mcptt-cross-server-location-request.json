@@ -1,0 +1,101 @@
+{
+  "topic_id": "r19-location-mcptt-cross-server-location-request",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3；参与 MCPTT 功能收到另一 MCPTT 服务器通过 SIP MESSAGE 发来的位置查询，按 §13.2.3.3 处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "resource-or-congestion-rejection",
+      "clause": "13.2.3.3 step 1",
+      "printed_pages": [
+        577
+      ],
+      "conditions": [
+        "因资源不足而无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "参与 MCPTT 功能可用 SIP 500 拒绝这条 MESSAGE，并可在 500 中带 Retry-After；走拒绝分支就须跳过余下步骤。拒绝和附带这个头均为可选。"
+    },
+    {
+      "id": "requester-and-early-response",
+      "clause": "13.2.3.3 steps 2–3, NOTE 1 and step 4 opening",
+      "printed_pages": [
+        577
+      ],
+      "conditions": [
+        "未按步骤 1 拒绝，继续处理请求。"
+      ],
+      "conclusion": "参与功能须从入站 MESSAGE 的 P-Asserted-Identity 头中的公共用户标识确定请求者的 MCPTT ID，然后按 TS 24.229 生成并发送 SIP 200 OK。两种身份在业务授权时绑定（NOTE 1 指向 §7.3）。200 回答入站 MESSAGE，先于逐目标检查；它不能证明目标已同意、位置已取到或报告已发出。"
+    },
+    {
+      "id": "per-target-sharing-permission",
+      "clause": "13.2.3.3 step 4 opening and 4(i), NOTE 2",
+      "printed_pages": [
+        577
+      ],
+      "conditions": [
+        "未按步骤 1 拒绝，继续处理请求。",
+        "按收到的 application/resource-lists+xml 正文中每个 list/entry 的 uri 属性，逐一处理所列被查 MCPTT 客户端。"
+      ],
+      "conclusion": "参与功能须核对被查用户是否授权向这位请求者提供自己的位置；未获授权，就静默忽略该目标，不再为该客户端执行本条后续步骤。其他所列目标各自判断。此处不规定被查客户端怎样授予共享权限，也不是终端有无权限发送报告的检查。"
+    },
+    {
+      "id": "immediate-update-and-distinct-time-values",
+      "clause": "13.2.3.3 steps 4(ii) and 4(iii); 13.2.3.1 referenced for the outgoing location request",
+      "printed_pages": [
+        577
+      ],
+      "conditions": [
+        "未按步骤 1 拒绝，继续处理请求。",
+        "按收到的 application/resource-lists+xml 正文中每个 list/entry 的 uri 属性，逐一处理所列被查 MCPTT 客户端。",
+        "被查用户已授权向这位请求者提供自己的位置。"
+      ],
+      "conclusion": "第 ii 项：没有该客户端的已存位置，或入站位置正文的 Request 元素带 refresh=\"true\"。第 iii 项另查：已存位置的年龄超过实现选定的阈值。各项条件成立时，参与功能须按 §13.2.3.1 向被查客户端请求即时更新，等待由实现决定的一段时间，收到报告时保存或更新位置。位置年龄阈值不等于等报告的时长；原文没给固定值，也没规定两项条件都涉及同一目标时的固定发包次数、超时回退或新测量保证。"
+    },
+    {
+      "id": "area-filter-direction",
+      "clause": "13.2.3.3 step 4(iv)(A–B)",
+      "printed_pages": [
+        577
+      ],
+      "conditions": [
+        "未按步骤 1 拒绝，继续处理请求。",
+        "按收到的 application/resource-lists+xml 正文中每个 list/entry 的 uri 属性，逐一处理所列被查 MCPTT 客户端。",
+        "被查用户已授权向这位请求者提供自己的位置。",
+        "入站位置正文的 Request 元素包含本项所述的 LocationFilter，条文把它写作 location-info 的 anyExt 扩展中的元素。"
+      ],
+      "conclusion": "以 AreaIdentifier 子元素的 TriggerId 内容所标识的地理区域为准。AreaIn 为 true 且该客户端在区域外，或为 false 且该客户端在区域内，均跳过本过程的余下步骤。这两种组合不执行随后为该目标生成报告的步骤。此项未像 4(i) 那样明说后续名单项如何处理，不据此规定整表停止或继续，也不据此规定边界几何。"
+    },
+    {
+      "id": "reply-destination-subject-and-correlation",
+      "clause": "13.2.3.3 step 4(v)(A–E) and NOTE 3",
+      "printed_pages": [
+        578
+      ],
+      "conditions": [
+        "未按步骤 1 拒绝，继续处理请求。",
+        "按收到的 application/resource-lists+xml 正文中每个 list/entry 的 uri 属性，逐一处理所列被查 MCPTT 客户端。",
+        "被查用户已授权向这位请求者提供自己的位置。",
+        "处理到步骤 4(v)，未被前述跳过条件截断。"
+      ],
+      "conclusion": "参与功能须另行构造并发送 SIP MESSAGE。Request-URI 取请求者所属参与 MCPTT 功能的公共业务标识；application/vnd.3gpp.mcptt-location-info+xml 正文的 location-info 根中放 Report，其 ReportID 属性取入站 RequestID 的值。Report/CurrentLocation 放被查客户端的当前位置，Report/mcptt-reporting-uri 放该客户端的 MCPTT ID。位置形式取决于位置配置和实现，例如小区标识或地理坐标；不能从已发报告推出一定有经纬度或请求端已收到。"
+    }
+  ],
+  "limitations": [
+    "此处处理另一服务器发来的位置请求，不是请求者一侧向终端转发已收到的报告（§13.2.4.2），也不是 LMS 的 HTTP 请求。",
+    "本条不规定位置共享授权的授予机制、等待超时后使用哪个值，也不证明具体抓包中的报告已抵达。"
+  ],
+  "related": [
+    "mcptt-report-reception.md",
+    "lms-one-time-location-request.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
