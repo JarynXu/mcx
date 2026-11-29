@@ -1,0 +1,133 @@
+{
+  "topic_id": "r19-calls-prearranged-group-session-update",
+  "release": 19,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0 Stage 3。服务该发起方客户端的参与 MCPTT 功能收到会话内 SIP re-INVITE；消息标识按需预安排组会话或预建立会话。",
+    "读者问题限普通预安排组呼更新。条款本身也提及紧急标志和优先级头；这里不裁决紧急状态、优先策略或参与者名单。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "local-overload-rejection",
+      "clause": "10.1.1.3.1.3 opening, step 1 and NOTE 1",
+      "conditions": [
+        "资源不足以处理该请求，或存在拥塞风险。"
+      ],
+      "conclusion": "发起侧参与功能可选择返回 500；若拒绝，结束本次处理，Retry-After 可带可不带。NOTE 1 说带 emergency-ind=true 的请求可被接受，不是跳过随后媒体检查的指令。",
+      "printed_pages": [
+        286
+      ]
+    },
+    {
+      "id": "media-offer-gate",
+      "clause": "10.1.1.3.1.3 step 2",
+      "conditions": [
+        "没有在步骤1拒绝；检查收到的 SDP offer。"
+      ],
+      "conclusion": "须同时确认媒体参数可接受且 offer 提供 MCPTT 语音编解码器；任一不满足必须返回 488，两项满足才继续。预建立模式也要检查收到的 offer。",
+      "printed_pages": [
+        286
+      ]
+    },
+    {
+      "id": "associated-pe-two-sections",
+      "clause": "10.1.1.3.1.3 NOTE 2",
+      "conditions": [
+        "在已与 MCPTT 组会话关联的预建立会话内收到此 re-INVITE。"
+      ],
+      "conclusion": "注释预期本次 offer 的 MCPTT 语音媒体段和媒体话权控制实体的媒体段分别与该预建立会话此前协商的相应段相同；不是整份 SDP 必须相同，也不是独立的 488 判据。",
+      "printed_pages": [
+        287
+      ]
+    },
+    {
+      "id": "generated-request-and-identities",
+      "clause": "6.3.2.1.9 steps 1–3; 10.1.1.3.1.3 steps 3–4",
+      "conditions": [
+        "创建出站 re-INVITE；分别判断各入站 MIME body 的条件。"
+      ],
+      "conclusion": "资源列表 application/resource-lists 含受邀用户 MCPTT ID 时，按 RFC 5366 复制该列表；入站有 application/vnd.3gpp.mcptt-info+xml 或 application/vnd.3gpp.mcptt-location-info+xml 时各复制相应体。另将发起用户 MCPTT ID 写入出站 MCPTT info 的 <mcptt-calling-user-id>；不要把它与列表的受邀者混作一个身份。不是照抄所有 MIME body。",
+      "printed_pages": [
+        115,
+        287
+      ]
+    },
+    {
+      "id": "ondemand-outgoing-offer",
+      "clause": "10.1.1.3.1.3 step 5",
+      "conditions": [
+        "在按需会话内收到请求，已通过本地检查。"
+      ],
+      "conclusion": "按 §6.3.2.1.1 生成出站 SDP offer，依据是此次收到的 re-INVITE 中的 SDP offer；“依据”不表示逐字复制。",
+      "printed_pages": [
+        287
+      ]
+    },
+    {
+      "id": "pe-outgoing-offer",
+      "clause": "10.1.1.3.1.3 step 6",
+      "conditions": [
+        "在预建立会话内收到请求，已通过本地检查。"
+      ],
+      "conclusion": "按 §6.3.2.1.1.2 生成出站 SDP offer，依据是该预建立会话先前协商的 SDP，而非把刚收到的 offer 当模板；与步骤2检查入站 offer 并不矛盾。",
+      "printed_pages": [
+        287
+      ]
+    },
+    {
+      "id": "priority-and-forward",
+      "clause": "10.1.1.3.1.3 steps 7–8 and NOTE 3",
+      "conditions": [
+        "已经构造出站 re-INVITE。"
+      ],
+      "conclusion": "入站有 Resource-Priority 才按步骤7复制其原值，NOTE 3 将有效性判定交给控制功能。步骤8按 TS 24.229 转发请求；响应段对步骤7的引用不使此头成为响应分支的前提。",
+      "printed_pages": [
+        287
+      ]
+    },
+    {
+      "id": "upstream-success",
+      "clause": "10.1.1.3.1.3 2xx paragraph steps 1–6",
+      "conditions": [
+        "收到对应出站请求的下游 2xx。"
+      ],
+      "conclusion": "向服务的 MCPTT 客户端生成 200（§6.3.2.1.5.2），携带 §6.3.2.1.2.1 的 SDP answer；原文的 Warning 复制项特指收到的 200 中已有的 Warning，P-Asserted-Identity 填参与功能的公共服务身份（PSI）。按 TS 24.229 发送，再按 TS 24.380 与媒体面交互；这不证明语音已通。",
+      "printed_pages": [
+        287
+      ]
+    },
+    {
+      "id": "upstream-forbidden",
+      "clause": "10.1.1.3.1.3 403 paragraph steps 1–5",
+      "conditions": [
+        "收到对应出站请求的下游 403。"
+      ],
+      "conclusion": "向服务的 MCPTT 客户端生成并转发 403；仅当收到的 403 含 MCPTT info body 时才复制它，并带上该响应已有的 Warning。按 TS 24.380 与媒体面交互；不是所有下游失败均映射成 403。",
+      "printed_pages": [
+        287
+      ]
+    }
+  ],
+  "limitations": [
+    "响应两段都写步骤7，实际转发列在步骤8；403段称前述 SIP INVITE。保留版本文字，不新增一笔初始 INVITE 或优先级前提。",
+    "以下援引 §6.3.2.1.1/.1.1.2、§6.3.2.1.5.2/.1.2.1 及 TS 24.229、TS 24.380，仅限本条明示的交叉引用，不展开完整 SDP 或媒体面流程。",
+    "不推导重新加入、Chat、紧急升级/降级、其他失败码、ACK/BYE、实际传送或话权。"
+  ],
+  "related": [
+    "../groups/prearranged-origination.md",
+    "preestablished-group-association.md",
+    "../groups/rejoin-session.md",
+    "chat-existing-session-update.md",
+    "../emergency/group-inprogress-upgrade.md",
+    "../emergency/group-inprogress-cancel.md",
+    "../emergency/group-imminent-request-feedback.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "standard_stage": 3
+}
