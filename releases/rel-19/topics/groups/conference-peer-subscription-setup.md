@@ -30,4 +30,4 @@ NCF 在 §10.1.3.5.3 本身的入口，是收到 **MCPTT 客户端的首个** `c
 
 不同。两条发端规则都写 `mcptt-calling-group-id`；两条收件入口都检查 `mcptt-calling-user-id`。CF 收件入口列的是参与者 MCPTT ID，或临时组会话中某 NCF 的组成 MCPTT 组 ID；NCF 收件入口列的是会话参与者或临时组 ID。两处收件入口另都写 `P-Asserted-Service`；上表仍按发送条款保留 CF 的 `P-Preferred-Service`。这是几处条文的字面对照，不能据此认定字段互为别名、途中会改写、对端会拒绝或放行。[§10.1.3.4.1 收件入口，印刷页 359](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=360)；[§10.1.3.5.1 收件入口，印刷页 361](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=362)。
 
-发出订阅不证明已收到应答或取得会议状态。普通客户端的订阅与权限见[会议状态订阅](conference-state.md)；专用 INVITE 的 200 与 INFO 分流见[伙伴侧的两个消息入口](../calls/partner-group-invite-ok-and-floor-info.md)；退订见[两侧的到期与终止](conference-subscription-termination.md)。
+发出订阅不证明已收到应答或取得会议状态。 实际收到后，查[会议状态怎样保存和转发](conference-peer-notify-forwarding.md)。普通客户端的订阅与权限见[会议状态订阅](conference-state.md)；专用 INVITE 的 200 与 INFO 分流见[伙伴侧的两个消息入口](../calls/partner-group-invite-ok-and-floor-info.md)；退订见[两侧的到期与终止](conference-subscription-termination.md)。
