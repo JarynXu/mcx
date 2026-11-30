@@ -1,0 +1,170 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-monp-and-sdp",
+  "title": "离网 MCPTT 私呼：MONP 发往哪里，SDP 要写什么？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "3GPP TS 24.379 V19.4.0，Rel‑19 Stage 3；§11.2.1.1 的离网 MCPTT 私呼共用 MONP 发送与接收、SDP 规则。",
+    "不以在网 SIP、离网 MCPTT 组呼或 MCVideo 的规则补写本条；自动、手动建立及释放按各自状态和事件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-private-monp-and-sdp-send",
+      "clause": "11.2.1.1.1 item 1",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "MCPTT 客户端在离网私呼中发送 MONP。"
+      ],
+      "conclusion": "将 MONP 作为 UDP 消息发往 MCPTT 用户的本地 IP 地址，UDP 目的端口 8809，IP TTL 255。",
+      "normative_strength": "SHALL；条件满足时要求列明行为。",
+      "limitations": [
+        "本条不规定用户 ID 到该本地 IP 的解析流程，也不从 SDP 的本端连接地址推定目的地址。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-receive-source-wording",
+      "clause": "11.2.1.1.1 item 2",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "用本条判断接收端口或收到的 UDP 消息如何归类。"
+      ],
+      "conclusion": "接收项原文要求将从 port TBD 收到的 UDP 消息按收到的 8809 messages 处理；单凭此项不能确定实际接收端口。",
+      "normative_strength": "原文用 SHALL，但接收端口及消息用词存在占位或歧义。",
+      "limitations": [
+        "接收项保留 port TBD 和 8809 messages 的字面；不能从同条发送值、离网组呼或 MCVideo 补出确定接收规则。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-ipv6-note",
+      "clause": "11.2.1.1.1 NOTE",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "MCPTT 客户端支持 IPv6。"
+      ],
+      "conclusion": "该附注说支持 IPv6 的客户端监听 IPv6 地址。",
+      "normative_strength": "附注用 SHALL；支持 IPv6 是本句前提，不是本句另外规定的能力。",
+      "limitations": [
+        "附注未填补接收端口。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-sdp-basis",
+      "clause": "11.2.1.1.2 lead-in",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "MCPTT 客户端为离网私呼生成 SDP。"
+      ],
+      "conclusion": "离网会话的媒体是 MCPTT 语音，并包含一个媒体话权控制实体；私呼 SDP 按 RFC 4566 和 RFC 3264 生成。",
+      "normative_strength": "媒体组成按本条陈述；生成私呼 SDP 用 SHALL。",
+      "limitations": [
+        "SDP 规则不证明终接媒体实际可建、密钥校验或话权许可。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-sdp-session",
+      "clause": "11.2.1.1.2 item 1 a–c",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "生成私呼 SDP 的会话层。"
+      ],
+      "conclusion": "o= 的用户名是 -；s= 的会话名是 -；c= 网络类型为 IN，地址类型为本 MCPTT 客户端单播 IP 对应的版本，连接地址为该单播 IP。",
+      "normative_strength": "SHALL；条件满足时要求列明行为。"
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-sdp-speech",
+      "clause": "11.2.1.1.2 item 2 a–c",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "生成私呼 SDP 的 MCPTT 语音媒体段。"
+      ],
+      "conclusion": "m= 用 audio、MCPTT 组语音端口、RTP/AVP 及 RTP 载荷类型编号；i=speech；用 a=fmtp:、a=rtpmap: 或两者标出编解码器和语音参数。",
+      "normative_strength": "SHALL；条件满足时要求列明行为。",
+      "limitations": [
+        "没有从 MONP 的端口继承端口值；未指定编解码器和载荷类型常量。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-sdp-rtcp",
+      "clause": "11.2.1.1.2 item 2 d",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "语音媒体流使用不同于默认 IP 的地址。"
+      ],
+      "conclusion": "按 RFC 3605 选择本 MCPTT 客户端的 RTCP 端口，并写入 a=rtcp:。",
+      "normative_strength": "SHALL；条件满足时要求列明行为。",
+      "limitations": [
+        "不同 IP 是本项条件；只换端口不触发本项。默认 IP 分支不由本项判断 a=rtcp: 是否允许。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-sdp-floor",
+      "clause": "11.2.1.1.2 item 3 a–b",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "生成私呼 SDP 的媒体话权控制段。"
+      ],
+      "conclusion": "m= 用 application、MCPTT 组媒体话权控制实体端口、udp、MCPTT；a=fmtp:MCPTT 按 TS 24.380 给出媒体话权控制参数。",
+      "normative_strength": "SHALL；条件满足时要求列明行为。",
+      "limitations": [
+        "不由 MONP 的目的端口推定话权端口；本条没有规定实际话权仲裁和许可。"
+      ]
+    },
+    {
+      "id": "offnetwork-private-monp-and-sdp-sdp-offer-ikey",
+      "clause": "11.2.1.1.2 item 4",
+      "printed_pages": [
+        513
+      ],
+      "conditions": [
+        "本 MCPTT 客户端已生成 MIKEY-SAKKE I_MESSAGE。"
+      ],
+      "conclusion": "按 RFC 4567，在 SDP offer 的 a=key-mgmt 中以 mikey 携带该 I_MESSAGE。",
+      "normative_strength": "SHALL；条件满足时要求列明行为。",
+      "limitations": [
+        "本项不要求一定生成 I_MESSAGE，也不据此给 SDP answer 加相同要求。"
+      ]
+    }
+  ],
+  "limitations": [
+    "本条不封闭私呼的接收端口、用户地址发现、媒体能否建立、验签及话权许可；仅保留所引 RFC 和 TS 24.380 的入口。"
+  ],
+  "related": [
+    "offnetwork-private-auto-control.md",
+    "offnetwork-private-manual-answer.md",
+    "offnetwork-private-release.md",
+    "../security/offnetwork-private-key-protection.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  },
+  "source_issues": [
+    {
+      "clause": "11.2.1.1.1",
+      "printed_pages": [
+        513
+      ],
+      "issue": "接收项保留 port TBD 和 8809 messages 的字面；不能从同条发送值、离网组呼或 MCVideo 补出确定接收规则。"
+    }
+  ]
+}
