@@ -1,0 +1,115 @@
+{
+  "topic_id": "r19-location-mcptt-sip-report-bearing-and-speed",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3；仅核对 MCPTT SIP 位置 XML 中 Report/CurrentLocation/anyExt/CL_BearingAndSpeed 的位置、编码描述、印刷 XSD 和保护条件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "report-bearing-speed-placement-and-selector-boundary",
+      "clause": "F.3.2 tRequestedLocationType and R_BearingAndSpeed extension, tCurrentLocationType and global CL_BearingAndSpeed; F.3.3 Configuration 1(j), 2(j); Report 3(f), 3(f)(vii)",
+      "printed_pages": [
+        753,
+        754,
+        756,
+        757,
+        764,
+        765
+      ],
+      "conditions": [
+        "在 MCPTT SIP 位置报告中找实际的方位和速度值，区分配置项和外层扩展。"
+      ],
+      "conclusion": "正文把 CL_BearingAndSpeed 列为 Report/CurrentLocation/anyExt 中的可选项。XSD 在 CurrentLocation 的扩展段全局声明该字段。它不在 Report 自己的 anyExt；Configuration 的 R_BearingAndSpeed 选择所需数据，不在报告里承载实际值。缺该可选项不能认定 UE 静止。"
+    },
+    {
+      "id": "report-bearing-speed-content-eight-fifteen-and-spare-bits",
+      "clause": "F.3.2 comment on tBearingAndSpeedType; F.3.3 Report 3(f)(vii)",
+      "printed_pages": [
+        749,
+        765
+      ],
+      "conditions": [
+        "解释第 3(f)(vii) 项描述的方位和速度编码内容。"
+      ],
+      "conclusion": "正文写七个字节用 14 个十六进制字符表示。数据编码 UE 的方位、水平和垂直速度及其水平和垂直速率不确定度，参照 TS 23.032 §8.15 [54]；备用位置零。只检查字符个数与范围不能验证编码内容或备用位。"
+    },
+    {
+      "id": "report-bearing-speed-xsd-required-nested-element",
+      "clause": "F.3.2 global CL_BearingAndSpeed, tBearingAndSpeedType and BearingAndSpeedFormat; F.3.3 Report 3(f)(vii)",
+      "printed_pages": [
+        749,
+        754,
+        765
+      ],
+      "conditions": [
+        "对照正文的字符串描述和印刷 XSD 的 XML 层级。"
+      ],
+      "conclusion": "正文用字符串描述 CL_BearingAndSpeed；印刷 XSD 把外层声明为 mcpttloc:tBearingAndSpeedType，要求其中有一个 BearingAndSpeed 子元素，类型为 mcpttloc:BearingAndSpeedFormat。字符数据在 XSD 的内层，不能把它写成外层简单类型的声明。序列随后才允许外部命名空间元素及扩展。"
+    },
+    {
+      "id": "report-bearing-speed-literal-xsd-pattern",
+      "clause": "F.3.2 BearingAndSpeedFormat and F.3.3 Report 3(f)(vii); W3C XML Schema Part 2 Appendix F",
+      "printed_pages": [
+        749,
+        765
+      ],
+      "conditions": [
+        "按 XML Schema 正则语法读同版印刷 pattern，不把它当作 PCRE 或 JavaScript 字符串正则。"
+      ],
+      "conclusion": "印刷模式为 ^[A-Fa-f0-9]{14}$。XML Schema Part 2 附录 F 的模式匹配整个字面量，这里的 ^ 和 $ 是普通字符。按本版印刷 XSD 用 libxml2 2.14.6 核对，无首尾符号的内层 14 个十六进制字符不通过模式，带字面首尾符号的内层对照通过。该对照不支持把这两个字符发到线上或把模式写法当作正文语义。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "F.3.2 BearingAndSpeedFormat",
+            "F.3.3 Report 3(f)(vii)"
+          ],
+          "printed_pages": [
+            749,
+            765
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "w3c-xmlschema-2-20041028",
+          "clauses": [
+            "Appendix F Regular Expressions, whole-literal matching and grammar [9]–[10]"
+          ],
+          "usage": "dependency"
+        }
+      ]
+    },
+    {
+      "id": "report-bearing-speed-protection-prose-and-xsd",
+      "clause": "F.3.2 tBearingAndSpeedType; F.3.3 rules following Report 3(f), 1(b), 2(a) and 2(c)",
+      "printed_pages": [
+        749,
+        765,
+        766
+      ],
+      "conditions": [
+        "报告中已包含 CL_BearingAndSpeed，比较要求或不要求保密保护的正文与该印刷 XSD 类型。"
+      ],
+      "conclusion": "不要求保密保护时，正文 1(b) 规定 type=Normal 且值为明文。要求保护时，2(a) 规定 type=Encrypted，2(c) 规定包含 xenc:EncryptedData。印刷 XSD 的类型未命名声明 type，只留通配属性；外部命名空间子元素通配符在必有 BearingAndSpeed 之后，不是其替代。保持这两组描述，不用 XSD 的结构判断替代正文的保护条件。"
+    }
+  ],
+  "limitations": [
+    "本页没复核 TS 23.032 §8.15 的位布局、单位或取值，不提供解码实现。",
+    "不擅改印刷结构或模式，不决定实际接收、处理、协商结果或某份真实报告是否合规；不展开保护算法或密钥过程。",
+    "不把 Configuration 的选择项当报告内容，也不套用到 LMS HTTP JSON。"
+  ],
+  "related": [
+    "mcptt-sip-report-current-radio-areas.md",
+    "mcptt-client-send-location-report.md",
+    "lms-location-report-request.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
