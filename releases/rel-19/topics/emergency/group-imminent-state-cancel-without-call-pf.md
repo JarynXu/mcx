@@ -22,7 +22,7 @@ O-PF 此时看正文中的 `mcptt-request-uri` 是**组身份**，用于后续�
 - **O-PF → CF：**根据正文里的组身份找对应 CF 的 PSI，作新请求的 `Request-URI`。注列出主系统和伙伴系统两种情况；跨信任域时，PSI 可指向伙伴入口网关。PSI 查找和网关路由算法未规定。复制收到的 `application/vnd.3gpp.mcptt-info+xml` 正文，再把其中的 `mcptt-calling-user-id` 设为头域绑定查得的主叫 MCPTT ID。新请求的 `P-Asserted-Identity` 取 O-PF 自己的 PSI。另有两项 `Accept-Contact` 要求：`g.3gpp.mcptt`、以及取 MCPTT ICSI 的 `g.3gpp.icsi-ref`，各带 `require` 和 `explicit`。[§10.1.6.3.1.1 第 5 项及注 2，印刷页 378](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=379)；[注 3–6、第 6–14 项，印刷页 379](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=380)。
 - **T-PF → 客户端：**有绑定时，按 §6.3.2.2.11 构造新 `MESSAGE`；请求行用目标 PUI，`P-Asserted-Identity` 用 T-PF 自己的 PSI。该 helper 要求保留来话中的 `Accept-Contact`、`Reject-Contact` 及其标记、值和参数（有才带），MIME 正文引用 §6.3.2.2.9；不能套用 O-PF 的复制及写主叫 ID 步骤。[§6.3.2.2.11 开头，印刷页 125](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=126)；[该 helper 第 1–4 项，印刷页 126](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=127)；[§10.1.6.3.2.1 第 4–6 项，印刷页 380](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=381)。
 
-两侧业务条款都在新请求里设置 `P-Asserted-Service` 为 MCPTT ICSI `urn:urn-7:3gpp-service.ims.icsi.mcptt`。这里只核了来话身份和出站构造入口，不展开 MIME helper 的完整处理，也不判断 CF 的授权或如何通知成员。
+两侧业务条款都在新请求里设置 `P-Asserted-Service` 为 MCPTT ICSI `urn:urn-7:3gpp-service.ims.icsi.mcptt`。这里只核了来话身份和出站构造入口，不展开 MIME helper 的完整处理，也不判断 CF 的授权或如何通知成员。 后两项另见[控制功能的许可及通知](group-imminent-state-cancel-without-call-cf.md)。
 
 ## 2xx 转成 200，要看是对哪一腿的应答
 

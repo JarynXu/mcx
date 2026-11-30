@@ -1,0 +1,121 @@
+{
+  "topic_id": "r19-emergency-group-imminent-state-cancel-without-call-cf",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3；在网无进行中目标组会话时，CF 处理组迫近危险状态取消。只核命名入口、许可、组状态、通知和所列响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "without-call-imminent-cancel-cf-named-entry",
+      "clause": "10.1.6.1; 6.3.1.3 CF imminent peril state change MESSAGE classifier; 10.1.6.4.1.1 opening",
+      "printed_pages": [
+        102,
+        377,
+        380
+      ],
+      "conditions": [
+        "选择在网且目标组没有进行中的 MCPTT 会话的组迫近危险取消程序。"
+      ],
+      "conclusion": "CF 的命名入口是发往 CF PSI 的 SIP MESSAGE，Content-Type 为 application/vnd.3gpp.mcptt-info+xml，正文 mcpttinfo/mcptt-Params 下出现 imminentperil-ind。命名条件只查元素存在，不能替代后续准入或许可；该组状态取消不等同通话释放。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-resource-optional-500",
+      "clause": "10.1.6.4.1.1 item 1",
+      "printed_pages": [
+        380
+      ],
+      "conditions": [
+        "CF 收到命名请求，资源不足以处理或存在拥塞风险。"
+      ],
+      "conclusion": "此时 CF 可拒绝并回 SIP 500，可附 Retry-After；不是任一风险出现就须回 500。第 1 项另外写 Otherwise 继续，未规定 Retry-After 是否存在作为继续的条件。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-accept-contact-service-403-stop",
+      "clause": "10.1.6.4.1.1 item 2",
+      "printed_pages": [
+        380
+      ],
+      "conditions": [
+        "已进入本条的 Accept-Contact 检查。"
+      ],
+      "conclusion": "若 Accept-Contact 不包含携带 MCPTT ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref，CF 须回 403 并不处理余项。与下一项的取消许可拒绝分开，不把一般媒体标记当所需 ICSI。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-authorization-two-literal-refs",
+      "clause": "10.1.6.4.1.1 item 3; comparison with item 2",
+      "printed_pages": [
+        380
+      ],
+      "conditions": [
+        "CF 核对收到的取消请求是否属于未授权的状态取消。"
+      ],
+      "conclusion": "第 3 项并列引用 6.3.3.1.13.B 和 6.3.3.1.13.6；本版目录及正文未查到与第一个回指同号的条款。不能替换成另一个节号，也不能将可定位的 .13.6 当作第 3 项全部守卫。若属未授权请求须以 403 拒绝；本项没有第 2 项的显式停步用语，不据此推断拒绝后仍改状态或发通知。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-helper-136-explicit-false-and-profile-omission",
+      "clause": "6.3.3.1.13.6 opening and items 1–2; compare 10.1.6.4.1.1 item 3",
+      "printed_pages": [
+        139,
+        380
+      ],
+      "conditions": [
+        "只读取可定位的 CF 授权小节 6.3.3.1.13.6；来话 mcptt-info+xml 正文的 imminentperil-ind 明确为 false。"
+      ],
+      "conclusion": "按主叫用户 MCPTT ID 找其用户配置，ruleset/allow-cancel-imminent-peril 为 true 时本 helper 判获准，为 false 或缺项时判未经许可。缺项指该配置元素，不是来话的 imminentperil-ind，也不补给客户端其它授权条款。两条结果句保留原印的 MCPTT emergency call cancellation request；标题、守卫及判定目标指 imminent peril 取消，不扩成另一流程，更不闭合整体双回指。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-group-state-and-trigger-cache",
+      "clause": "10.1.6.4.1.1 items 4–5",
+      "printed_pages": [
+        380
+      ],
+      "conditions": [
+        "在本条继续处理组迫近危险状态取消，进入组状态和缓存动作。"
+      ],
+      "conclusion": "把该组 in-progress imminent peril 状态置 false，缓存该 MCPTT 用户取消本组未结迫近危险状态的事实，并清掉所有触发本组状态置 true 的 MCPTT 用户 ID 缓存。涉及本组的触发者缓存，不是清全体组成员、普通紧急告警或结束会话。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-per-affiliate-notification-field-map",
+      "clause": "10.1.6.4.1.1 item 6(a–d); 6.3.3.1.11 opening and items 4–5/7–8",
+      "printed_pages": [
+        135,
+        136,
+        380,
+        381
+      ],
+      "conditions": [
+        "CF 执行第 6 项，为每个已归属成员生成和发送独立的取消通知。"
+      ],
+      "conclusion": "按 §6.3.3.1.11 构造 MESSAGE，Request-URI 为对应被通知成员的 T-PF PSI，P-Asserted-Identity 为 CF PSI。正文 mcptt-request-uri 带该成员的 MCPTT ID，mcptt-calling-group-id 为状态变更组的组 ID。本调用把收到的取消 MESSAGE 正文中的 mcptt-calling-user-id 复制到通知同名元素，并设置 imminentperil-ind=false，再发向对应 T-PF。迭代的是已归属成员，不从通用 helper 的未参与描述补进行中的参与者筛选。"
+    },
+    {
+      "id": "without-call-imminent-cancel-cf-upstream-200-versus-downstream-responses",
+      "clause": "10.1.6.4.1.1 items 6(d),7–8 and final responses paragraph",
+      "printed_pages": [
+        381
+      ],
+      "conditions": [
+        "分别核对 CF 对原请求应答的步骤，或 CF 实际收到与本侧出站通知 MESSAGE 对应的响应。"
+      ],
+      "conclusion": "逐成员发通知步骤列在原请求应答前；第 7、8 项生成 200 (OK) 并向 O-PF 返回给收到的取消 MESSAGE，本段没有要求等齐所有下游响应。实际收到出站通知对应的 2xx、4xx、5xx 或 6xx 时，本段仅指向 TS 24.229 处理这些响应。 两类事务不能互当回执，不推出已送达、全员同步、再次回复或回滚。"
+    }
+  ],
+  "limitations": [
+    "不替原文补 6.3.3.1.13.B 或将可定位 helper 立为唯一许可条件。拒绝措辞不推后续执行；假设未列、客户端或 PF 身份规则各自读取。",
+    "不规定通知收件的跨端效果、服务端存储实现、跨信任域路由、完整 TS 24.229/重试恢复、回滚策略或新版行为。"
+  ],
+  "related": [
+    "group-imminent-state-cancel-without-call-pf.md",
+    "group-imminent-state-cancel-without-call-client.md",
+    "group-imminent-request-feedback.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
