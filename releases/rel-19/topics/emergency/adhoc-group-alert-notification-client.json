@@ -1,0 +1,80 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-notification-client",
+  "title": "MCPTT 临时组告警通知：客户端显示谁，何时清自己的告警？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网 MCPTT 客户端收到 §12.1A.1.3 指定的临时组紧急告警通知 SIP MESSAGE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-notification-client-show-alert-and-optional-alias",
+      "clause": "12.1A.1.3 item 1(a–d), NOTE 1",
+      "printed_pages": [
+        557
+      ],
+      "conditions": [
+        "收到的通知含 application/vnd.3gpp.mcptt-info+xml 正文，且其中 adhoc-alert-ind=true。"
+      ],
+      "conclusion": "客户端宜显示临时组紧急告警及相关信息：mcptt-calling-group-id 的组身份、mcptt-calling-user-id 的原告警发起者、mc-org 的原发起者所属任务关键通信组织，以及存在时 anyExt/adhoc-additional-information 的附加信息。若提供了原发起者的功能别名，客户端可显示别名。NOTE 1 说明这是收到另一用户发起的告警通知。",
+      "normative_strength": "should display indication and listed details (additional information if present); may display originating user’s functional alias if provided; explanatory NOTE"
+    },
+    {
+      "id": "adhoc-group-alert-notification-client-show-cancellation-and-select-displayed-originator",
+      "clause": "12.1A.1.3 item 2(a)(i–ii), NOTE 2",
+      "printed_pages": [
+        557
+      ],
+      "conditions": [
+        "收到的通知含 application/vnd.3gpp.mcptt-info+xml 正文，且其中 adhoc-alert-ind=false。"
+      ],
+      "conclusion": "客户端宜显示临时组告警撤销，以及 mcptt-calling-group-id 的组身份和原告警发起者。显示用的原发起者优先取存在的 originated-by；没有该元素才取 mcptt-calling-user-id。NOTE 2 说明，获准的用户撤销的可能是接收者的告警，也可能是另一用户的告警。",
+      "normative_strength": "should display indication and listed details; conditional identity selection; explanatory NOTE"
+    },
+    {
+      "id": "adhoc-group-alert-notification-client-reset-local-alert-state-only-when-originated-by-matches-receiver",
+      "clause": "12.1A.1.3 item 2(b), NOTE 2",
+      "printed_pages": [
+        557
+      ],
+      "conditions": [
+        "收到的通知含 application/vnd.3gpp.mcptt-info+xml 正文，且其中 adhoc-alert-ind=false。",
+        "通知的 originated-by 含有 MCPTT ID，且该 ID 等于接收用户自己的 MCPTT ID。"
+      ],
+      "conclusion": "客户端须将本地临时组紧急告警状态置为 AH-MEA 1: no-adhoc-alert。只靠用于显示的 mcptt-calling-user-id 匹配接收者不满足此条件；条文未要求前态为 AH-MEA 4，也未要求清除整体 MCPTT emergency state。",
+      "normative_strength": "shall set ad hoc alert state under the explicit originated-by identity match"
+    },
+    {
+      "id": "adhoc-group-alert-notification-client-send-sip-ok-towards-server",
+      "clause": "12.1A.1.3 opening and items 5–6",
+      "printed_pages": [
+        557,
+        558
+      ],
+      "conditions": [
+        "客户端正在处理上述指定的通知请求；第 5–6 项不附 adhoc-alert-ind 值或 originated-by 匹配条件。"
+      ],
+      "conclusion": "客户端须按 TS 24.229 生成 SIP 200 (OK) 响应，并按该规范发往 MCPTT 服务器。这是对收到的通知请求的 SIP 响应，不是用户看过的回执，也不是客户端本次发出撤销请求的关联结果。",
+      "normative_strength": "shall generate and shall send towards the server under the notification scope"
+    }
+  ],
+  "limitations": [
+    "仅解释已收到指定通知的客户端如何显示、置状态与回复，不规定服务器该给谁发、发起用户如何获准或如何匹配本次撤销结果。",
+    "§12.1A.1.2 处理已发撤销请求的关联结果，收到的结果 MESSAGE 要检查 adhoc-alert-ind-rcvd=true 和匹配的 mcptt-client-id。那些条件不是 §12.1A.1.3 通知的显示或状态规则的前提。",
+    "§12.1A.1.3 第 3、4 项为 void；紧接的独立 §12.1A.1.4 也为 Void（印刷页 558），没有第二段接收流程。不能从空项推断状态变化、异常正文处理或额外消息。",
+    "本条未规定因收到 adhoc-alert-ind=true 而改变本地临时组告警状态，也未规定因收到撤销通知而清除整体 MCPTT emergency state。回给服务器的 200 (OK) 不证明用户已看到通知，也不是本客户端发出的撤销请求的业务结果。"
+  ],
+  "related": [
+    "adhoc-group-alert-cancellation.md",
+    "adhoc-group-alert-origination.md",
+    "late-emergency-alert-notification.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
