@@ -61,6 +61,7 @@
 - **跨服务器查位置，200 代表目标同意了吗？** 查[逐目标授权、更新位置和返回报告](topics/location/mcptt-cross-server-location-request.md)。
 - **目标客户端收到查询，还是上报条件触发？计时器什么时候等、什么时候重置？** 查[两种发送位置报告的入口](topics/location/mcptt-target-location-request-and-report-trigger.md)。
 - **客户端把位置报告附在哪条 SIP 请求，单发目的地址从哪取？** 查[附带或单独发送报告](topics/location/mcptt-client-send-location-report.md)。
+- **MCPTT SIP 报告里怎样找服务小区、多个邻区和广播区域？** 查[CurrentLocation 的直接字段与扩展](topics/location/mcptt-sip-report-current-radio-areas.md)。
 - **参与功能收到 SIP 位置报告，是验权还是转发？** 先看[报告来自客户端还是另一服务器](topics/location/mcptt-report-reception.md)。
 - **组呼邀请从哪取位置？** 看[发起参与功能收到 INVITE 或 REFER 后怎样复制或补入报告](topics/groups/originating-location-forwarding.md)。
 - **组呼 INVITE 里有位置报告，是否必须存？** 查[客户端带报告与控制端记下位置的区别](topics/groups/invite-location-report.md)；向 LMS 上报是另一笔事务。

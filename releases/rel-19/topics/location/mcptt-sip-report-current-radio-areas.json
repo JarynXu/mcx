@@ -1,0 +1,95 @@
+{
+  "topic_id": "r19-location-mcptt-sip-report-current-radio-areas",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3；仅核对 MCPTT SIP 位置 XML 的 Report/CurrentLocation 无线小区与广播区域值。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "report-current-location-wrapper-and-radio-placement",
+      "clause": "F.3.2 tReportType, tCurrentLocationType, global current-location extension fields and anyExtType; F.3.3 Report items 3 and 3(f), 3(f)(iv–vi)",
+      "printed_pages": [
+        749,
+        753,
+        754,
+        756,
+        764,
+        765
+      ],
+      "conditions": [
+        "读取 MCPTT SIP 位置报告中承载无线小区或广播区域的外层 XML 元素。"
+      ],
+      "conclusion": "Report 必须带一个 CurrentLocation。其直接序列列出四个可选无线字段和一个可选的 anyExt（0..1）；第 3(f) 项将三个可选的 NR／5G 无线字段列在 CurrentLocation 自己的 anyExt 中。七个无线字段在 XSD 中均为 mcpttloc:tLocationType；扩展字段是全局声明，anyExtType 通过可重复的通配符容纳子元素，未逐项规定其上限。"
+    },
+    {
+      "id": "report-direct-serving-and-neighbour-ecgi",
+      "clause": "F.3.2 tCurrentLocationType; F.3.3 Report items 3(a) and 3(b)",
+      "printed_pages": [
+        753,
+        764
+      ],
+      "conditions": [
+        "读取 CurrentLocation 的直接小区字段。"
+      ],
+      "conclusion": "CurrentServingEcgi（0..1）是服务小区的 ECGI。NeighbouringEcgi（0..unbounded）每项报告客户端能探测到的一个邻区的 ECGI。没有该项不是没有邻区的证据，这里也未要求列全所有可探测邻区。"
+    },
+    {
+      "id": "report-mbms-service-area-and-mbsfn",
+      "clause": "F.3.2 tCurrentLocationType; F.3.3 Report items 3(c) and 3(d)",
+      "printed_pages": [
+        753,
+        764
+      ],
+      "conditions": [
+        "按 Report 第 3 项的字段清单读取两个直接广播区域字段。"
+      ],
+      "conclusion": "MbmsSaId（0..1）是客户端正在使用的 MBMS 服务区 ID；MbsfnArea（0..1）是客户端所在的 MBSFN 区域。两个字段都是可选直接子元素，含义不同。"
+    },
+    {
+      "id": "report-extension-serving-neighbour-ncgi-and-5g-mbsfsa",
+      "clause": "F.3.2 tCurrentLocationType, global CurrentServingNcgi, CL_NeighbouringNcgi and CL_5GMbsfsaArea declarations, anyExtType; F.3.3 Report items 3(f) and 3(f)(iv–vi)",
+      "printed_pages": [
+        753,
+        754,
+        756,
+        764,
+        765
+      ],
+      "conditions": [
+        "按 Report 第 3(f) 项检查 CurrentLocation/anyExt，不是 Report 自己的 anyExt。"
+      ],
+      "conclusion": "CurrentServingNcgi 是服务小区的 NCGI；CL_NeighbouringNcgi 每项是客户端能探测到的一个邻区的 NCGI；CL_5GMbsfsaArea 是客户端所在的 5G MBSFSA。三项均可选，其中正文明确说 CL_NeighbouringNcgi 可重复。全局声明本身不为每个字段在扩展中的出现次数设置独立上限。"
+    },
+    {
+      "id": "report-mbms-service-area-plain-branch-location-wording",
+      "clause": "F.3.2 tCurrentLocationType; F.3.3 Report item 3(c); subsequent confidentiality rules opening and item 1(a)(iii), 1(c)(iii)",
+      "printed_pages": [
+        753,
+        764,
+        765
+      ],
+      "conditions": [
+        "对照 Report 的字段清单与不要求保密保护时对已包含字段的说明。"
+      ],
+      "conclusion": "第 3(c) 项和 XSD 的直接序列均将 MbmsSaId 列在 CurrentLocation 下。保护规则 1(a)(iii) 在直接字段中说明 SaId；1(c) 和 1(c)(iii) 又在 CurrentLocation/anyExt 的语境下提到 MbmsSaId 及其 SaId。保留这处表述差异，不推定第 3(f) 项另列了一个字段、两处都须填或扩展写法会被拒绝。CurrentLocation 下的内容可受保护，外层字段名不证明其值为明文。"
+    }
+  ],
+  "limitations": [
+    "不根据字段缺省推断无线覆盖、实际测量或探测结果；不据此判断报告何时触发、何时送达。",
+    "不展开值的加密处理、设备行为或完整报文校验；本页不定义 LMS HTTP 字段。"
+  ],
+  "related": [
+    "mcptt-client-send-location-report.md",
+    "mcptt-sip-cell-and-rat-change.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
