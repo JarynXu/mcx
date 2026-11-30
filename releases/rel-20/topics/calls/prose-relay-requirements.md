@@ -9,7 +9,7 @@
 | R-5.14-003 | **离网时**，MCX 终端之间须支持 ProSe UE-to-UE 中继功能。此条指向 §7.15（页 64）；[私用通信](off-network-prose-ue-relay-private-communication.md)和[组通信](off-network-prose-ue-relay-group-communication.md)分列在 §7.15.1 和 §7.15.2。 |
 | R-5.14-004 | **MCX 业务**须提供手段，使**机器人中的 MCX 终端**具备 ProSe UE-to-Network 中继能力。这是让该终端能充当中继，不是要求每个机器人都装一台，也不是要求它一直转发。 |
 
-**搜索中继和使用中继不是同一个动作。** R-5.14-002 的 `should` 修饰“尝试使用”。它指向的 §6.18 另有 R-6.18-003：当 MCX 终端无法从 3GPP 网络获得服务时，终端**必须搜索**能为该用户已归属的 MCX 业务组提供 MCX 业务的 UE-to-Network 中继。`shall search` 不保证找得到，也不把“尝试使用”改成“必须接入”。
+**搜索中继和使用中继不是同一个动作。** R-5.14-002 的 `should` 修饰“尝试使用”。它指向的 §6.18 另有 [R-6.18-003](prose-coverage-extension.md)：当 MCX 终端无法从 3GPP 网络获得服务时，终端**必须搜索**能为该用户已归属的 MCX 业务组提供 MCX 业务的 UE-to-Network 中继。`shall search` 不保证找得到，也不把“尝试使用”改成“必须接入”。
 
 四项均适用于 MCPTT、MCVideo 和 MCData：规范性表 A.1（页 71）、B.1（页 82）和 C.1（页 93）各列出全部四个编号。第 5 章是在网与离网的共用要求，不能据此略掉 R-5.14-002 的无服务条件或 R-5.14-003 的离网条件。
 

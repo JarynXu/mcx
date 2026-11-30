@@ -13,6 +13,7 @@
 - [组与归属](topics-groups.json)：[查当前已归属成员、各成员的 ID 和关联功能别名](topics/groups/affiliated-member-roster-and-functional-aliases.md)，也可从这里区分查询授权与后续变更。[同一组的多项业务怎样独立使用、组合与协同？](topics/groups/common-group-service-coordination.md) [同一个组使用多项 MCX 业务时怎样归属或退出？](topics/groups/common-group-service-affiliation.md) 查逻辑归属、终端能力、合并请求的部分准入和指定终端逐业务解除。[组的要求和终端能力由谁通告，缺信息时按什么假设处理？](topics/groups/group-capability-advertisement.md)依据 TS 22.280 V20.2.0 Stage 1。
 - [位置报告](topics-location.json)：[位置信息的精度、隐私与最近取得](topics/location/location-information-quality-and-control.md)查共用要求。[在网与离网的位置报告](topics/location/on-off-network-location-reporting.md)查提供、范围、激活与停用。[功能别名关联用户的位置报告](topics/location/functional-alias-location-report-coverage.md)查同一别名的报告覆盖对象。[位置更新触发](topics/location/location-update-trigger-configuration.md)查条件的配置、在网修改与发送。[紧急位置更新](topics/location/emergency-location-update-triggers.md)区分发起事件、状态、时长和触发条件。[一条周期位置消息适用于哪些业务或组？](topics/location/periodic-message-scope.md) 先看谁要求周期位置，再按全部业务、全部已归属组、全部已归属共用组或相应的单项范围分查。依据 TS 22.280 V20.2.0 Stage 1，不是 XCAP 取档或呼叫触发位置更新。
 - [ProSe 中继的两条路径](topics/calls/prose-relay-requirements.md)：终端无法从 3GPP 网络取得服务时宜怎样尝试，离网终端之间要支持什么，机器人中的终端有什么要求。
+- [离网终端经 ProSe 中继使用在网业务](topics/calls/prose-coverage-extension.md)：查中继通告、按业务组搜索、归属后的双向转发和私用通信。
 - [ProSe 终端到网络中继](topics/calls/prose-ue-to-network-relay.md)：查实时数据收发、转发授权与选节点的能力要求。
 - [离网 ProSe 终端间中继与通信切换](topics/calls/off-network-prose-ue-relay-transition.md)：查两台离网终端的收发能力及两组切换方向。
 - [离网 ProSe 中继私用通信](topics/calls/off-network-prose-ue-relay-private-communication.md)：区分用户的直通范围查询与终端的发现条件。
