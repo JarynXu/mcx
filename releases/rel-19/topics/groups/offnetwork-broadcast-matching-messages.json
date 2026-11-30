@@ -1,0 +1,71 @@
+{
+  "topic_id": "r19-groups-offnetwork-broadcast-matching-messages",
+  "title": "离网 MCPTT 广播组呼：Call ID 匹配时，公告与结束消息各做什么？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3；离网 MCPTT 广播组呼，按收到匹配已存呼叫标识的公告或结束消息读取。各条接收入口仍按原文状态及实际消息判断，并不另增角色守卫。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-broadcast-matching-messages-announcement-b2",
+      "clause": "10.3.2.4.12 opening and items 1–2",
+      "printed_pages": [
+        413
+      ],
+      "conditions": [
+        "客户端在 B2，实际收到 GROUP CALL BROADCAST，消息的 Call identifier 与本端已存呼叫标识相同。"
+      ],
+      "conclusion": "须重启 TFB1（最大时长），保持 B2。此处是接收触发，不是发起端因 TFB2 到期而重发；本条未列重新建立媒体或取得话权。"
+    },
+    {
+      "id": "offnetwork-broadcast-matching-messages-announcement-b4",
+      "clause": "10.3.2.4.10 opening and items 1–2",
+      "printed_pages": [
+        413
+      ],
+      "conditions": [
+        "客户端在 B4，实际收到 GROUP CALL BROADCAST，消息的 Call identifier 与本端已存呼叫标识相同。"
+      ],
+      "conclusion": "须重启 TFB1（最大时长），保持 B4。忽略同 Call ID 的状态名不表示丢掉公告且无任何动作；没有转回 B2。"
+    },
+    {
+      "id": "offnetwork-broadcast-matching-messages-end-b2-or-b4",
+      "clause": "10.3.2.4.8 opening and items 1–5",
+      "printed_pages": [
+        412
+      ],
+      "conditions": [
+        "客户端在 B2 或 B4，实际收到 GROUP CALL BROADCAST END，其 Call identifier IE 与本端已存呼叫标识相同。"
+      ],
+      "conclusion": "须释放媒体会话，停止 TFB1（最大时长），清除已存呼叫标识；仅在话权控制仍在运行时停止它，随后进入 B1。释放媒体这一项原文未给相同的条件，也不证明进入 B4 前已建媒体或规定媒体不存在时的处理结果。"
+    },
+    {
+      "id": "offnetwork-broadcast-matching-messages-end-b3",
+      "clause": "10.3.2.4.13 opening and items 1–3",
+      "printed_pages": [
+        413
+      ],
+      "conditions": [
+        "客户端在 B3，实际收到 GROUP CALL BROADCAST END，其 Call identifier IE 与本端已存呼叫标识相同。"
+      ],
+      "conclusion": "须清除已存呼叫标识，停止 TFB3（等用户），进入 B1。此条没有列释放媒体、停止话权控制或停止 TFB1，不能沿用 B2/B4 的清理步骤。"
+    }
+  ],
+  "limitations": [
+    "本页不补不匹配消息、组 ID 或发起者 ID 是否另经其他校验、计时器并发顺序或具体默认值；同 Call identifier 是所列分支的匹配条件。",
+    "发起端 TFB2 重发、TFB1 到期、终接用户主动退出和 B3 本地用户动作分别看各自条款；不由本端动作推断发送保证、实际媒体、话权或全组成员退出。"
+  ],
+  "related": [
+    "offnetwork-broadcast-start.md",
+    "offnetwork-broadcast-b3-outcomes.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
