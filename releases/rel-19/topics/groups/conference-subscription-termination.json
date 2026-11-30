@@ -1,0 +1,120 @@
+{
+  "topic_id": "r19-groups-conference-subscription-termination",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3 的 MCPTT conference 会议状态订阅。仅覆盖 §10.1.3 中的明确退订、订阅计时器到期、CF/NCF 后续终止和客户端取快照对照。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "conference-cf-explicit-termination-response-and-fanout-guard",
+      "clause": "10.1.3.4.4 opening and steps 1–2",
+      "printed_pages": [
+        361
+      ],
+      "conditions": [
+        "CF 收到按 RFC 6665 终止已有 conference 事件包订阅的那条 SIP SUBSCRIBE 请求。"
+      ],
+      "conclusion": "CF 须对此请求发送 SIP 200 (OK)。只有对应临时组会话中的 MCPTT 通话仍在进行且在 CF 已无该事件包剩余订阅时，本条才要求 CF 按 RFC 6665 终止它在该会话中所有 NCF 的 conference 订阅。尚有订阅时，后续动作的守卫不成立，但对收到的终止请求仍须发送 200。"
+    },
+    {
+      "id": "conference-cf-timer-expiry-and-fanout-guard",
+      "clause": "10.1.3.4.4 paragraph beginning Upon expiry of the subscription timer",
+      "printed_pages": [
+        361
+      ],
+      "conditions": [
+        "CF 的订阅计时器到期；检查对应通话是否仍在临时组会话中进行，以及该通话是否还有 conference 事件包订阅。"
+      ],
+      "conclusion": "计时器到期且该临时组通话仍在进行、CF 已无剩余订阅时，CF 须终止自己在该会话所有 NCF 中的 conference 订阅。任一条件不成立时，该到期段不触发这项终止动作。此段没有要求为到期发 SIP 200 (OK)；收到明确退订请求是另一入口。"
+    },
+    {
+      "id": "conference-ncf-explicit-termination-response-and-cf-exclusion",
+      "clause": "10.1.3.5.4 opening and steps 1–2",
+      "printed_pages": [
+        363
+      ],
+      "conditions": [
+        "NCF 收到按 RFC 6665 终止已有 conference 事件包订阅的那条 SIP SUBSCRIBE 请求。"
+      ],
+      "conclusion": "NCF 须对此请求发送 SIP 200 (OK)。计算同一事件包的剩余订阅时不计 CF 发起的订阅；若排除后没有剩余订阅，NCF 须按 RFC 6665 终止它在 CF 中的 conference 订阅。若仍有其他订阅，这里的后续动作不触发，不影响对本次请求发 200。"
+    },
+    {
+      "id": "conference-ncf-timer-expiry-and-cf-exclusion",
+      "clause": "10.1.3.5.4 paragraph beginning Upon expiry of the subscription timer",
+      "printed_pages": [
+        363
+      ],
+      "conditions": [
+        "NCF 的订阅计时器到期；检查排除 CF 发起项后的 conference 事件包剩余订阅。"
+      ],
+      "conclusion": "到期时，排除 CF 发起项后已无剩余订阅，NCF 须终止自己在 CF 中的 conference 订阅；还有非 CF 发起的订阅时，这一到期分支不触发后续终止。本段未要求为到期发 SIP 200 (OK)，也未把 CF 的临时组通话守卫写成 NCF 的同一前提。"
+    },
+    {
+      "id": "conference-two-directions-and-cf-ownership-note",
+      "clause": "10.1.3.1 non-controlling-function connection model paragraph; 10.1.3.4.4; 10.1.3.5.4 NOTE",
+      "printed_pages": [
+        357,
+        361,
+        363
+      ],
+      "conditions": [
+        "采用非控制 MCPTT 功能连接方式，对照 CF 与 NCF 互相订阅后的两个方向及终止责任。"
+      ],
+      "conclusion": "CF 在 NCF 中的订阅与 NCF 在 CF 中的订阅是两段。NCF 的剩余订阅守卫排除 CF 发起项，NCF 的动作不终止 CF 发起项。§10.1.3.5.4 的注把 CF 发起项的终止交给 CF：等 CF 处最后一条该事件包订阅终止，再按控制侧对应条件执行。不能把一次已发的 200 或终止一段理解为另一段已经结束。"
+    },
+    {
+      "id": "conference-expires-zero-fetch-vs-existing-dialog-termination",
+      "clause": "10.1.3.2 opening and steps 1, 6, 9; RFC 6665 §§4.1.2.2–4.1.2.3",
+      "printed_pages": [
+        357
+      ],
+      "conditions": [
+        "比较进行中、非广播组呼的客户端只取当前状态的初始 SUBSCRIBE 与终止一条已有状态订阅的 SUBSCRIBE。"
+      ],
+      "conclusion": "按 §10.1.3.2 只取当前状态时，客户端在新对话用 Expires=0。RFC 6665 中退订采用刷新已有订阅的做法，在同一订阅对话发 Expires=0。零期限本身不区分这两个入口；两者都不表示组呼退出。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "10.1.3.2 opening and steps 1, 6, 9"
+          ],
+          "printed_pages": [
+            357
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "ietf-rfc6665",
+          "clauses": [
+            "4.1.2.2 Refreshing of Subscriptions",
+            "4.1.2.3 Unsubscribing"
+          ],
+          "printed_pages": [
+            12,
+            13
+          ],
+          "usage": "dependency"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "不把收件应答或本端终止动作视作跨端已收件、最终 NOTIFY 已处理或整条 SIP 对话结束；不从订阅退订推组呼释放、退出、退归属或媒体状态。",
+    "不规定应用如何实现计数、并发、新旧订阅竞争、重试和定时器精度；不展开 RFC 6665 其余过程、组文档订阅或其他业务的事件包。"
+  ],
+  "related": [
+    "conference-state.md",
+    "conference-state-merge.md",
+    "noncontrolling-call-entry.md",
+    "../calls/group-participant-leave.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

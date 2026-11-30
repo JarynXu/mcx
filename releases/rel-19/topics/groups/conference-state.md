@@ -63,7 +63,7 @@ Event为conference，conference-info的entity为组ID；每个参与者的user.e
 ## 证据边界
 
 - RFC4575的全量/增量合并及版本断档按关联页读取；RFC6665完整对话生命周期未展开。不能把每次NOTIFY都当完整名单快照。
-- 临时组与非控制功能的聚合路径另有10.1.3.4.3–.5条件，未纳入本页；其中发送侧calling-group-id与接收入口calling-user-id的关系未在本页解决。
+- 临时组与非控制功能的聚合路径另有10.1.3.4.3–.5条件，未纳入本页；其中发送侧calling-group-id与接收入口calling-user-id的关系未在本页解决。 退订和到期的两侧判断见[会议状态退订](conference-subscription-termination.md)。
 - 缺失功能别名不能推导无绑定；通知也不证明话权或媒体已可用。
 
 ## 按需继续
