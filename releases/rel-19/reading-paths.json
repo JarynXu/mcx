@@ -2541,6 +2541,10 @@
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
         },
         {
+          "condition": "本机在紧急 Q2，实际收到同标识的建呼 ACCEPT，查 TFP1 应否停、TFP8 应否启动。",
+          "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
+        },
+        {
           "condition": "紧急状态由用户取消，客户端已在 Q1；查 TFP6 重传、到限或收到取消确认的处理。",
           "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
         },
@@ -2622,6 +2626,10 @@
           "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
         },
         {
+          "condition": "本机在紧急 Q2，收到响应同呼叫标识 SETUP REQUEST 的 ACCEPT；另查保存应答、ACK、计时器和媒体条件。",
+          "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
+        },
+        {
           "condition": "Q2 的事件是 TFP8 到期，问是否转普通私呼而非结束。",
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
         },
@@ -2643,6 +2651,29 @@
         }
       ],
       "boundary": "同是 RELEASE、ACCEPT 或 ACK 字样，先选消息全名，再核本端 P 或 Q 状态与匹配条件。不能由 Q0 推定媒体和另一端已结束。"
+    },
+    {
+      "id": "mcptt-offnetwork-private-q2-matching-accept",
+      "question": "离网紧急私呼在 Q2 收到匹配 ACCEPT，为什么仍要回 ACK，却不总是重启计时或重建媒体？",
+      "select_one_by_question": [
+        {
+          "condition": "本机 Q2 收到响应同一呼叫标识的 SETUP REQUEST 的 ACCEPT；查应答 IE、ACK、TFP1/TFP8 和媒体条件。",
+          "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
+        },
+        {
+          "condition": "本机 Q1 收到匹配 ACCEPT，或 Q2 遇到释放事件；按各自的类型控制入口查。",
+          "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        },
+        {
+          "condition": "本机 Q2 的事实是 TFP8 到期，不是收到 ACCEPT。",
+          "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "查在基本控制中收到初始自动建呼 SETUP REQUEST 的 offer 与 I_MESSAGE 处理。",
+          "read": "topics/calls/offnetwork-private-auto-control.md"
+        }
+      ],
+      "boundary": "仅 Q2 的特定入站 ACCEPT。重复收到并不能证明媒体已按该正文建立；本条不替代 Q1、P、隐式降级或安全校验。"
     },
     {
       "id": "mcptt-offnetwork-private-basic-unhandled-events",
@@ -2678,6 +2709,10 @@
         {
           "condition": "已命中 Q1 同标识且对应 SETUP REQUEST 的 ACCEPT，或 Q2 收到释放指示/RELEASE，按专门分支处理。",
           "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        },
+        {
+          "condition": "本机在 Q2，已命中同呼叫标识且对应 SETUP REQUEST 的 ACCEPT；按已规定的紧急私呼接受分支处理。",
+          "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
         },
         {
           "condition": "当前 Q2，实际事件是 TFP8 到期，按隐式降级处理。",
