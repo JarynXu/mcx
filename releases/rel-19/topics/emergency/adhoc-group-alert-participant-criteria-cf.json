@@ -1,0 +1,121 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-participant-criteria-cf",
+  "title": "MCPTT 临时组告警：CF 修改参与者条件，200 和结果 MESSAGE 各确认什么？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网 MCPTT 控制功能（CF）收到 §12.1A.3.7 所述的临时组紧急告警参与者条件修改 SIP MESSAGE。各 claim 叠加自己的分支或当前步骤。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-resource-gate",
+      "clause": "12.1A.3.7 opening, item 1 and NOTE 1",
+      "printed_pages": [
+        567,
+        568
+      ],
+      "conditions": [
+        "资源不足导致不能处理，或存在拥塞风险。"
+      ],
+      "conclusion": "CF 可回 SIP 500 (Server Internal Error)，可按 RFC 3261 附 Retry-After；未在此步拒绝才继续。注 1 只写告警指示为 true 时 CF 可按本地策略接收；不是必须放行，也不豁免第 2 项检查。",
+      "normative_strength": "may reject with 500; may include Retry-After; NOTE allows policy acceptance for a true alert indication"
+    },
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-accept-contact-icsi-required",
+      "clause": "12.1A.3.7 item 2",
+      "printed_pages": [
+        568
+      ],
+      "conditions": [
+        "CF 未在第 1 项拒绝，入站 Accept-Contact 未带包含指定 MCPTT ICSI 值的 g.3gpp.icsi-ref 媒体特征标签。"
+      ],
+      "conclusion": "指定值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。CF 须回 SIP 403 (Forbidden) 并停止余下步骤。这是 CF 的 ICSI 检查；本项没有另写 require/explicit 入站检查或 PF 权限失败码。",
+      "normative_strength": "shall reject with 403 and stop on the specified Accept-Contact ICSI condition"
+    },
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-criteria-and-alert-determine",
+      "clause": "12.1A.3.7 item 3, NOTE 2 and item 3(a); 12.1A.3.4 (referenced interface)",
+      "printed_pages": [
+        567,
+        568
+      ],
+      "conditions": [
+        "已继续通过 §12.1A.3.7 第 1–2 项；未在资源、拥塞或所列 MCPTT ICSI 检查拒绝。"
+      ],
+      "conclusion": "CF 须按收到的 application/vnd.3gpp.mcptt-info+xml 正文 mcpttinfo/mcptt-Params/anyExt/call-participants-criterias 确定符合条件的 MCPTT 用户；匹配交实现，可用 CF 的预定义存储数据。第 3(a) 项须按 §12.1A.3.4 确定临时组紧急告警参与者并发送告警。§12.1A.3.4 指向 §17.4.6.1，不在本 claim 重写对应的获名单流程。",
+      "normative_strength": "shall determine users and follow the participant-determination and alert interface; matching is implementation-specific"
+    },
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-transaction-200-precedes-cache",
+      "clause": "12.1A.3.7 items 3(a)–3(d)",
+      "printed_pages": [
+        568
+      ],
+      "conditions": [
+        "已继续通过 §12.1A.3.7 第 1–2 项；未在资源、拥塞或所列 MCPTT ICSI 检查拒绝。",
+        "第 3(a) 项确定参与者和发送告警后。"
+      ],
+      "conclusion": "CF 须按 TS 24.229 生成并发送 SIP 200 (OK) 应答收到的修改请求；条文随后要求缓存该 MCPTT 用户已发起临时组紧急告警的信息。此 200 不是独立结果 MESSAGE，也不是全员收到的证明。",
+      "normative_strength": "shall generate and send 200; shall then cache the initiation information"
+    },
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-result-message-addresses-and-headers",
+      "clause": "12.1A.3.7 items 3(e) and 4; 6.3.3.1.20 items 1–6 (referenced SIP MESSAGE construction)",
+      "printed_pages": [
+        144,
+        568
+      ],
+      "conditions": [
+        "已继续通过 §12.1A.3.7 第 1–2 项；未在资源、拥塞或所列 MCPTT ICSI 检查拒绝。",
+        "CF 已按第 3(b)–(d) 项应答并缓存，按第 3(e) 项另建用于告知发起者成功收件的 SIP MESSAGE。"
+      ],
+      "conclusion": "按 §6.3.3.1.20 依 TS 24.229 和 RFC 3428 生成出站 MESSAGE；Request-URI 为与目标 MCPTT 用户 ID 关联的终接 PF PSI，P-Asserted-Identity 为 CF PSI。Accept-Contact 中 g.3gpp.mcptt 与带 MCPTT ICSI 值的 g.3gpp.icsi-ref 各带 require 和 explicit。application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-Params/mcptt-request-uri 写目标用户的 MCPTT ID。第 4 项须按 TS 24.229 发往 PF。",
+      "normative_strength": "shall construct and address per the referenced helper; shall send towards the participating function"
+    },
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-result-message-client-group-and-criteria",
+      "clause": "12.1A.3.7 item 3(e)(i–iii)",
+      "printed_pages": [
+        568
+      ],
+      "conditions": [
+        "已继续通过 §12.1A.3.7 第 1–2 项；未在资源、拥塞或所列 MCPTT ICSI 检查拒绝。",
+        "CF 正在构造给发起者的独立结果 MESSAGE。"
+      ],
+      "conclusion": "application/vnd.3gpp.mcptt-info+xml 正文 mcpttinfo/mcptt-Params 内，mcptt-client-id 写收到的 MCPTT 客户端 ID，mcptt-calling-group-id 写临时组身份。anyExt 须带 resp-type=ad-hoc-emergency-alert-participant-criteria-modification、adhoc-alert-ind-rcvd=true、call-participants-criterias；这里只规定带条件元素，未明写它的值来源或逐字复制规则。",
+      "normative_strength": "shall include the incoming client ID, ad hoc group identity, fixed response type, received flag and the criteria element"
+    },
+    {
+      "id": "adhoc-group-alert-participant-criteria-cf-continues-membership-against-incoming-criteria",
+      "clause": "12.1A.3.7 item 5; 12.1A.3.3 (referenced interface)",
+      "printed_pages": [
+        566,
+        567,
+        568
+      ],
+      "conditions": [
+        "已继续通过 §12.1A.3.7 第 1–2 项；未在资源、拥塞或所列 MCPTT ICSI 检查拒绝。",
+        "CF 进入第 5 项的持续判断。"
+      ],
+      "conclusion": "CF 须继续纳入符合入站请求条件的 MCPTT 用户，移除不再符合的 MCPTT 用户，并按 §12.1A.3.3 处理。输入明确指本次入站条件；不拿出站结果里的条件元素替代，不引入 §12.1A.3.6 的另一流程。",
+      "normative_strength": "shall continue inclusion or removal against criteria received in the original request"
+    }
+  ],
+  "limitations": [
+    "只整理 §12.1A.3.7 的 CF 条件修改请求；§12.1A.3.3/.4 只作为明确调用入口，§12.1A.3.6 的 PF 发起成员修改不在本页。示例中的阶段顺序取自条文动作，不推出全体响应屏障、业务送达、用户已读或通话建立。",
+    "第 3(e) 项的条件元素与第 5 项用于选人的入站条件分开；未明写给发起者的条件元素取值来源。不额外规定无匹配用户、条件缺失、多个 Accept-Contact 或异常报文处理。",
+    "§12.1A.3.4 引用 §17.4.6.1；后者第 5(b)(i) 项（印刷页 680）写的是收到的 SIP INVITE 值或按本地策略修改，而 .3.7 是收到 SIP MESSAGE。保留接口措辞差异，不推出下层一定向 PF 发名单请求或替规范补值。"
+  ],
+  "related": [
+    "adhoc-group-alert-participant-criteria-pf.md",
+    "adhoc-group-alert-participant-criteria-client.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

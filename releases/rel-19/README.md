@@ -36,6 +36,7 @@
 - **收到临时组告警撤销通知，会清我自己的告警吗？** 查[临时组告警通知](topics/emergency/adhoc-group-alert-notification-client.md)：区分显示的原发起者、改变本地状态的身份条件，以及回给服务器的 200。
 - **临时组告警要改参与者条件，客户端从哪条消息保存结果？** 查[条件修改](topics/emergency/adhoc-group-alert-participant-criteria-client.md)：区分发出去的请求、PF 发回的 MESSAGE 和对它的 200。
 - **修改条件时，PF 在哪边查申请人、在哪边查结果收件人？** 查[参与功能转发](topics/emergency/adhoc-group-alert-participant-criteria-pf.md)，分清两个方向的用户绑定、404 和 SIP 响应。
+- **临时组告警修改条件，CF 的 200 与结果 MESSAGE 怎么分？** 查[控制功能处理](topics/emergency/adhoc-group-alert-participant-criteria-cf.md)：先看 ICSI 检查，再看选人、应答和结果地址。
 - **客户端刚归属或恢复覆盖，谁补送已有告警？** 查[未结紧急告警补通知](topics/emergency/late-emergency-alert-notification.md)。CF 只在收到对应通知、且有未结告警的关联组没有进行中通话时按本条发送。
 - **会议状态的功能别名放哪？为什么印刷 XSD 会报错？** 查[别名扩展和组呼类型](topics/groups/conference-functional-alias-xml.md)。
 - **会议状态的跨侧订阅由谁先发？** 查[控制侧和非控制侧的触发与寻址](topics/groups/conference-peer-subscription-setup.md)。

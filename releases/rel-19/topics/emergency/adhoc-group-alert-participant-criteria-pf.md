@@ -17,4 +17,6 @@ PF 从 CF 发来的结果 MESSAGE 的 **XML 正文** `mcptt-request-uri` 取目�
 
 **两条消息都允许因负荷拒绝。** 若资源不足导致无法处理，或存在拥塞风险，PF **可**回 500，**可**带 `Retry-After`，走拒绝分支后不再执行余下步骤。若紧急指示或告警指示为 `true`，也可选择接收，不是必须放行：§12.1A.2.7 注 1 说按本地策略，§12.1A.2.8 注把选择办法留在规范范围外。
 
+要查 CF 怎样选人、回原请求 200 和另发结果，见[CF 的条件修改处理](adhoc-group-alert-participant-criteria-cf.md)。
+
 依据：TS 24.379 V19.4.0 [§12.1A.2.7，修改转给 CF](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=563)（印刷页 562–563）、[§12.1A.2.8，修改结果转给客户端](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=564)（印刷页 563）。[§6.3.2.2.11](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=126)（印刷页 125–126）是后一方向引用的构造条款。这里不涉及 CF 怎样决定最终条件或重新确定成员。[结构化条件](adhoc-group-alert-participant-criteria-pf.json)。
