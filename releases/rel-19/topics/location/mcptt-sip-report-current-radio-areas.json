@@ -77,11 +77,62 @@
         "对照 Report 的字段清单与不要求保密保护时对已包含字段的说明。"
       ],
       "conclusion": "第 3(c) 项和 XSD 的直接序列均将 MbmsSaId 列在 CurrentLocation 下。保护规则 1(a)(iii) 在直接字段中说明 SaId；1(c) 和 1(c)(iii) 又在 CurrentLocation/anyExt 的语境下提到 MbmsSaId 及其 SaId。保留这处表述差异，不推定第 3(f) 项另列了一个字段、两处都须填或扩展写法会被拒绝。CurrentLocation 下的内容可受保护，外层字段名不证明其值为明文。"
+    },
+    {
+      "id": "report-radio-normal-direct-inner-values",
+      "clause": "F.3.3 CurrentLocation protection introduction and 1(a)(i–iv)",
+      "printed_pages": [
+        765
+      ],
+      "conditions": [
+        "判断报告的直接无线字段何时用 Normal，或定位各直接字段承载明文值的元素。"
+      ],
+      "conclusion": "仅在不要求保密保护且相应字段已包含时，CurrentServingEcgi、NeighbouringEcgi、MbmsSaId、MbsfnArea 各自在外层字段上写 type=\"Normal\"。前两项用各自的 Ecgi 子元素给服务、邻区 ECGI；后两项分别用 SaId 给 MBMS 服务区 ID、用 MbsfnAreaId 给 MBSFN 区域的明文。字段可省时不用补；不把 type 放到内层值元素或 CurrentLocation 容器。"
+    },
+    {
+      "id": "report-radio-normal-extension-inner-values",
+      "clause": "F.3.3 CurrentLocation protection introduction and 1(c)(i–iv); F.3.3 Report 3(c), 3(f)(iv–vi)",
+      "printed_pages": [
+        764,
+        765
+      ],
+      "conditions": [
+        "判断 CurrentLocation/anyExt 在不要求保密时的标记和明文值，包括 1(c) 又提 MbmsSaId 的位置差异。"
+      ],
+      "conclusion": "正文 1(c) 对其列出的已包含字段要求外层 type=\"Normal\"。CurrentServingNcgi、CL_NeighbouringNcgi 的 Ncgi 分别含服务、邻区 NCGI 明文；CL_5GMbsfsaArea 的 NR5GMbsfsaAreaId 含 5G MBSFSA 明文。1(c) 还列 MbmsSaId 的 Normal 和其 SaId 明文，与 3(c) 及 1(a)(iii) 的直接层次写法并存；不能当成 3(f) 另列了一个字段或要求双写。此处是正文所点名的子元素，实际对照印刷 XSD 要另看内层扩展。"
+    },
+    {
+      "id": "report-radio-shared-xsd-inner-choice-and-extension",
+      "clause": "F.3.2 tCurrentLocationType, global CurrentServingNcgi/CL_NeighbouringNcgi/CL_5GMbsfsaArea, protectionType, tLocationType, global Ncgi/NR5GMbsfsaAreaId and anyExtType; F.3.3 CurrentLocation protection 1(c)(i–iv)",
+      "printed_pages": [
+        753,
+        754,
+        756,
+        765
+      ],
+      "conditions": [
+        "比较明文正文写的子元素与印刷 XSD 能匹配的同命名空间元素，或判断验证能否替代按字段核对。"
+      ],
+      "conclusion": "七个外层字段复用 tLocationType。其 xs:choice 含 Ecgi、SaId、MbsfnAreaId、##other 通配符和 anyExt，不直接列 Ncgi、NR5GMbsfsaAreaId。后两者是全局声明；要在对应的 NR／5G 字段内匹配同命名空间的声明，经该字段自己的 anyExt（##any、lax），不是直接 ##other。三条路径的相对形式为 anyExt/CurrentServingNcgi/anyExt/Ncgi、anyExt/CL_NeighbouringNcgi/anyExt/Ncgi 和 anyExt/CL_5GMbsfsaArea/anyExt/NR5GMbsfsaAreaId。正文 1(c) 点名子元素但未写第二层 anyExt。通配符允许未知名称不表示它们等价于大小写准确的声明。XSD 的 type 未标必填，只列 Normal、Encrypted，不按外层名或 type 值选择内容；通过结构校验不能证明满足正文的逐字段明文约束。"
+    },
+    {
+      "id": "report-radio-area-value-xsd-trigger-id-attribute",
+      "clause": "F.3.2 tMbmsSaIdentity, tMbsfnAreaIdentity, t5GMbsfsaAreaIdentity, tLocationType and NR5GMbsfsaAreaId; F.3.3 Report 1 and CurrentLocation protection 1(a)(iii–iv), 1(c)(iii–iv)",
+      "printed_pages": [
+        752,
+        754,
+        764,
+        765
+      ],
+      "conditions": [
+        "核对 SaId、MbsfnAreaId、NR5GMbsfsaAreaId 在印刷 XSD 中携带的属性，及该属性与报告层触发标识的关系。"
+      ],
+      "conclusion": "SaId、MbsfnAreaId、NR5GMbsfsaAreaId 分别使用 tMbmsSaIdentity、tMbsfnAreaIdentity、t5GMbsfsaAreaIdentity；三种值类型均要求 xs:string 的 TriggerId 属性，写在值元素上。1(a)、1(c) 的明文说明未写这个属性要求；Report/TriggerId 是另一层用来列出已触发规则的元素。不能由这两处推出区域值属性应从 Report/TriggerId 复制，或由此规定设备如何处理。"
     }
   ],
   "limitations": [
     "不根据字段缺省推断无线覆盖、实际测量或探测结果；不据此判断报告何时触发、何时送达。",
-    "不展开值的加密处理、设备行为或完整报文校验；本页不定义 LMS HTTP 字段。"
+    "不展开值的标量编码、加密处理或设备行为；印刷 XSD 的结构结论不代替正文，也不定义 LMS HTTP 字段。"
   ],
   "related": [
     "mcptt-client-send-location-report.md",
