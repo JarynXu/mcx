@@ -2005,3 +2005,13 @@ TS 22.280 V20.2.0 §5.12 R-5.12-014（印刷页 26）。表 B.1（MCVideo，页 
 不要求两处同时保存，不指定协议、算法或存储方式；不把 R-5.12-008 对特定管理交换的限定套到配置档本身。
 
 [MCX 用户配置档在传输和保存时分别要怎样保护？](topics/identity/mcx-user-profile-transfer-and-storage-protection.md)
+
+## MCPTT 和 MCVideo：能用不同编解码器，是否等于每通都要转码？
+
+查能使用不同编解码器是怎样的业务能力，MCPTT 和 MCVideo 是否适用，以及 MCData 的 NA 限在哪。
+
+TS 22.280 V20.2.0 §5.13 R-5.13-001（印刷页 26）为在网与离网共用范围；规范性表 A.1 页 71、B.1 页 82 列编号，C.1 页 93 的 §5.13 标 NA。TS 22.179 的 Void 指针见 MCPTT 话音质量主题。
+
+不规定编解码器清单、终端最少支持数量、实际选用、协商或转码，也不把业务适用表中的 NA 当成禁止。
+
+[MCPTT 和 MCVideo：能用不同编解码器，是否等于每通都要转码？](topics/calls/mcx-service-codec-flexibility.md)
