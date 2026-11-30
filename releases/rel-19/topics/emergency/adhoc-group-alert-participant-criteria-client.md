@@ -24,4 +24,6 @@ PF 发来的业务消息虽叫 *participant criteria modification response*，�
 
 客户端**可**把存下的这两项告知用户，**须**按 TS 24.229 生成 SIP 200 (OK) 并发给 PF。这个 200 应答的是 **PF 刚发来的 MESSAGE**。若抓包只看到最初发出的修改请求得到 2xx，不能用它替代后续 MESSAGE 的组身份和条件，也不能据此断言哪些人被选中。这里没有定义先前 `mcptt-client-id` 的匹配条件，不把[撤销请求关联结果](adhoc-group-alert-cancellation.md)的条件搬进来。
 
+要看中间的 PF 怎样查申请人、转给 CF，或把结果送回来，查[PF 的两个方向](adhoc-group-alert-participant-criteria-pf.md)。
+
 依据：TS 24.379 V19.4.0 [§12.1A.1.5，发送](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=559)（印刷页 558）、[§12.1A.1.6，接收](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=560)（印刷页 559）。若收到的是告警/撤销通知而不是修改响应，查[通知处理](adhoc-group-alert-notification-client.md)。[结构化条件](adhoc-group-alert-participant-criteria-client.json)。
