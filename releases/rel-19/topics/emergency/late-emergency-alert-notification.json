@@ -1,0 +1,75 @@
+{
+  "topic_id": "r19-emergency-late-emergency-alert-notification",
+  "title": "MCPTT 紧急告警补通知：新归属或恢复覆盖后 CF 何时发送？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网控制 MCPTT 功能（CF）按 §12.1.3.4，为新归属或从失去覆盖恢复的客户端补发尚未结束的组紧急告警通知。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "late-emergency-alert-cf-notice-and-no-ongoing-call-guard",
+      "clause": "12.1.3.4 opening, item 1 and NOTE",
+      "printed_pages": [
+        553,
+        554
+      ],
+      "conditions": [
+        "CF 收到某 MCPTT 客户端新归属或从失去覆盖恢复的通知，两者是替代入口。",
+        "该用户所归属的 MCPTT 组有未结紧急告警，且有该告警的这个关联组没有进行中的通话。"
+      ],
+      "conclusion": "通知入口、未结告警与无进行中通话都满足时，CF 为该客户端补送这条告警的通知；后两项针对同一关联组。注说明恢复覆盖后如何通知 CF 不在本规范范围。",
+      "normative_strength": "conditional procedure; NOTE is a scope boundary"
+    },
+    {
+      "id": "late-emergency-alert-cf-target-group-and-original-initiator-identities",
+      "clause": "12.1.3.4 item 1(a–b); 6.3.3.1.11 items 4, 7–8 (invoked routing and body); 6.3.3.1.12 item 1 (invoked alert clarification)",
+      "printed_pages": [
+        135,
+        136,
+        554
+      ],
+      "conditions": [
+        "CF 收到某 MCPTT 客户端新归属或从失去覆盖恢复的通知，两者是替代入口。",
+        "该用户所归属的 MCPTT 组有未结紧急告警，且有该告警的这个关联组没有进行中的通话。"
+      ],
+      "conclusion": "CF 按 §6.3.3.1.11 及 §6.3.3.1.12 构造用于通知该客户端的 SIP MESSAGE。请求行 Request-URI 是通知目标用户关联的终接参与 MCPTT 功能（T-PF）的 PSI；application/vnd.3gpp.mcptt-info+xml 正文 mcpttinfo/mcptt-Params 中的 mcptt-request-uri 是目标用户的 MCPTT ID，正文 mcptt-calling-group-id 是该关联组的组 ID。mcpttinfo/mcptt-Params 中的 mcptt-calling-user-id 须填写发起这条未结告警的原 MCPTT 用户的 MCPTT ID，不是通知收件者。§6.3.3.1.12 将 alert-ind 置为 true。",
+      "normative_strength": "construct per referenced procedures; shall for the original initiator ID and cited message fields"
+    },
+    {
+      "id": "late-emergency-alert-cf-send-not-evidence-of-delivery",
+      "clause": "12.1.3.4 item 1(c)",
+      "printed_pages": [
+        554
+      ],
+      "conditions": [
+        "CF 收到某 MCPTT 客户端新归属或从失去覆盖恢复的通知，两者是替代入口。",
+        "该用户所归属的 MCPTT 组有未结紧急告警，且有该告警的这个关联组没有进行中的通话。",
+        "CF 已为该客户端构造这笔告警通知。"
+      ],
+      "conclusion": "CF 按 3GPP TS 24.229 发送该 SIP MESSAGE。这一步不证明终端收件或显示，不等同于重新发起告警、建立通话，或清除未结告警。",
+      "normative_strength": "send in the conditional procedure; TS 24.229 is a referenced dependency"
+    }
+  ],
+  "limitations": [
+    "恢复覆盖时 CF 如何获知该客户端返回，原文注说明不在本规范范围。一次无线重连、客户端重注册或登录不证明 CF 已收到该通知。",
+    "关联组无进行中通话，是 §12.1.3.4 的额外守卫。§9.2.2.3.3 第 14 项只说明已存在未结告警时的归属侧调用，不能替代被调用条款的发送条件。该条第 15 项的重组通知是另一分支。",
+    "§6.3.3.1.11 与 §6.3.3.1.12 只作此处明确调用的构造依赖。不从通知触发推断原告警 SIP 请求随之到来，或必须重发旧位置／重新取得位置。实际有来向 SIP 请求且带位置正文时才有 §6.3.3.1.12 第 4 项的复制条件。",
+    "补通知的 Request-URI、目标用户、关联组和原告警发起者是不同身份。不用发起者替换收件用户，不从构造条款推导如何发现 PSI、跨域网关实现或终端已收到。",
+    "§12.1.3.4 不是客户端新发告警、地理区域进出、取消告警或会话内紧急状态变化；不定义收到响应后改变终端状态、清告警缓存，或多条告警的排序和去重。"
+  ],
+  "related": [
+    "standalone-group-alert.md",
+    "emergency-alert-area-notification.md",
+    "standalone-alert-cancellation.md",
+    "../groups/explicit-affiliation-server-state.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -89,4 +89,6 @@ CF 可因资源或拥塞风险以 500 拒绝。Accept-Contact 缺 MCPTT ICSI 的
 - [紧急告警区域通知何时调用告警发起](emergency-alert-area-notification.md)
 
 
+- [CF 给新归属或恢复覆盖的客户端补告警](late-emergency-alert-notification.md)
+
 [ETSI TS124379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，对应 3GPP TS24.379 Rel19。
