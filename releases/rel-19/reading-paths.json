@@ -2545,6 +2545,10 @@
           "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
         },
         {
+          "condition": "本机呼叫类型在紧急 Q2，收到匹配的建呼 REJECT，或 TFP1 到期且 CFP1 等于上限。",
+          "read": "topics/calls/offnetwork-private-emergency-upgrade-failure.md"
+        },
+        {
           "condition": "紧急状态由用户取消，客户端已在 Q1；查 TFP6 重传、到限或收到取消确认的处理。",
           "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
         },
@@ -2661,6 +2665,10 @@
           "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
         },
         {
+          "condition": "本机 Q2 收到与本次建呼请求匹配的 REJECT，或 TFP1 到期且 CFP1 等于上限。",
+          "read": "topics/calls/offnetwork-private-emergency-upgrade-failure.md"
+        },
+        {
           "condition": "本机 Q1 收到匹配 ACCEPT，或 Q2 遇到释放事件；按各自的类型控制入口查。",
           "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
         },
@@ -2674,6 +2682,33 @@
         }
       ],
       "boundary": "仅 Q2 的特定入站 ACCEPT。重复收到并不能证明媒体已按该正文建立；本条不替代 Q1、P、隐式降级或安全校验。"
+    },
+    {
+      "id": "mcptt-offnetwork-private-emergency-upgrade-failure",
+      "question": "离网紧急私呼升级失败：收到 REJECT、TFP1 到期达上限、接收侧媒体不可建，分别如何处理？",
+      "select_one_by_question": [
+        {
+          "condition": "本机 Q2 收到匹配 REJECT，或 TFP1 到期且 CFP1 等于上限；或本机 Q1/Q2 收到匹配紧急请求但媒体不可建。按角色和条件查。",
+          "read": "topics/calls/offnetwork-private-emergency-upgrade-failure.md"
+        },
+        {
+          "condition": "本机 Q2 收到匹配 ACCEPT，不是收到 REJECT。",
+          "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
+        },
+        {
+          "condition": "实际是普通离网私呼基本控制 P2 中的 TFP1 到期或匹配拒绝。",
+          "read": "topics/calls/offnetwork-private-auto-setup-exits.md"
+        },
+        {
+          "condition": "需要查 TFP1 的默认时长和配置出处，不是呼叫类型的退出条件。",
+          "read": "topics/calls/offnetwork-private-timer-values.md"
+        },
+        {
+          "condition": "本机 Q2 的实际事件是 TFP8 到期，不是 TFP1。",
+          "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        }
+      ],
+      "boundary": "匹配 REJECT 进入 Q1，到期且计数等于上限进入 Q0；收到请求一端保持自己的 Q 状态。实际 P 状态和双方结果不能从该对照推定。"
     },
     {
       "id": "mcptt-offnetwork-private-basic-unhandled-events",
@@ -2713,6 +2748,10 @@
         {
           "condition": "本机在 Q2，已命中同呼叫标识且对应 SETUP REQUEST 的 ACCEPT；按已规定的紧急私呼接受分支处理。",
           "read": "topics/calls/offnetwork-private-q2-matching-accept.md"
+        },
+        {
+          "condition": "已命中紧急私呼升级的匹配 REJECT、TFP1 到期且 CFP1 等于上限，或接收端媒体不可建的受守卫拒绝分支。",
+          "read": "topics/calls/offnetwork-private-emergency-upgrade-failure.md"
         },
         {
           "condition": "当前 Q2，实际事件是 TFP8 到期，按隐式降级处理。",

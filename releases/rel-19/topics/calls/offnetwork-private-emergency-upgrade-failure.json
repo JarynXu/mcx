@@ -1,0 +1,126 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-emergency-upgrade-failure",
+  "title": "离网 MCPTT 紧急私呼升级失败：收到拒绝和重传到限有什么不同？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，3GPP TS 24.379 V19.4.0 Stage 3；离网 MCPTT 私呼，本机客户端的呼叫类型控制（Q）。",
+    "在 §11.2.3.4.5 紧急升级相关流程内，区分请求端收到 REJECT、请求端的计时器到期和请求接收端的媒体拒绝。"
+  ],
+  "condition_rule": "Inherit common_conditions; each claim sets the local role, state, event and guards. Do not infer symmetry or transfer the receiver’s guards to the requester.",
+  "claims": [
+    {
+      "id": "offnetwork-private-emergency-upgrade-failure-matching-reject",
+      "title": "Q2 收到匹配 REJECT，改为普通类型并进入 Q1",
+      "conditions": [
+        "本机呼叫类型控制处于 Q2（in-progress emergency private call）。",
+        "收到响应 PRIVATE CALL SETUP REQUEST 的 PRIVATE CALL REJECT，其 Call identifier IE 与本机保存的呼叫标识相同。"
+      ],
+      "conclusion": "若 TFP1 正在运行则停止；将 ProSe 每包优先级设为 TS 24.483 规定的离网普通 MCPTT 私呼对应值；把保存的当前类型设为 PRIVATE CALL，进入 Q1。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.4",
+      "printed_pages": [
+        532
+      ]
+    },
+    {
+      "id": "offnetwork-private-emergency-upgrade-failure-retry-limit",
+      "title": "Q2 的 TFP1 到期且 CFP1 等于上限，进入 Q0",
+      "conditions": [
+        "本机呼叫类型控制处于 Q2（in-progress emergency private call）。",
+        "TFP1（建呼请求重传）到期，且 CFP1 等于上限。"
+      ],
+      "conclusion": "清除保存的当前呼叫类型，清除保存的 ProSe 每包优先级，进入 Q0（等待呼叫建立）。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.5",
+      "printed_pages": [
+        532,
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-emergency-upgrade-failure-build-media-reject",
+      "title": "接收端媒体不可建立：三项标识取自 SETUP REQUEST",
+      "conditions": [
+        "本机呼叫类型控制处于 Q1（in-progress private call）或 Q2（in-progress emergency private call）。",
+        "收到 Call identifier IE 与该通呼叫本机保存值相同、Call type IE 为 EMERGENCY PRIVATE CALL 的 PRIVATE CALL SETUP REQUEST。",
+        "该请求 SDP 正文声明的媒体会话无法建立。"
+      ],
+      "conclusion": "按 §15.1.8 生成 PRIVATE CALL REJECT；呼叫标识、主叫 MCPTT 用户 ID 和被叫 MCPTT 用户 ID 都取收到的 SETUP REQUEST 对应字段。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 2(a–d)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-emergency-upgrade-failure-restrict-media-reason",
+      "title": "限制通知已请求且配置为 true：填 FAILED",
+      "conditions": [
+        "本机呼叫类型控制处于 Q1（in-progress private call）或 Q2（in-progress emergency private call）。",
+        "收到 Call identifier IE 与该通呼叫本机保存值相同、Call type IE 为 EMERGENCY PRIVATE CALL 的 PRIVATE CALL SETUP REQUEST。",
+        "该请求 SDP 正文声明的媒体会话无法建立。",
+        "有要求限制呼叫失败通知，且 TS 24.483 用户配置的 /<x>/<x>/Common/PrivateCall/FailRestrict 为 true。"
+      ],
+      "conclusion": "该 PRIVATE CALL REJECT 的 Reason IE 须填 FAILED。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 2(e)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-emergency-upgrade-failure-other-media-reason",
+      "title": "不满足上述两个限制条件：填 MEDIA FAILURE",
+      "conditions": [
+        "本机呼叫类型控制处于 Q1（in-progress private call）或 Q2（in-progress emergency private call）。",
+        "收到 Call identifier IE 与该通呼叫本机保存值相同、Call type IE 为 EMERGENCY PRIVATE CALL 的 PRIVATE CALL SETUP REQUEST。",
+        "该请求 SDP 正文声明的媒体会话无法建立。",
+        "未同时满足“有要求限制呼叫失败通知”与“用户配置 /<x>/<x>/Common/PrivateCall/FailRestrict 为 true”。"
+      ],
+      "conclusion": "该 PRIVATE CALL REJECT 的 Reason IE 须填 MEDIA FAILURE。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 2(e)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-emergency-upgrade-failure-send-media-reject",
+      "title": "接收端回 REJECT 并保持原 Q1 或 Q2",
+      "conditions": [
+        "本机呼叫类型控制处于 Q1（in-progress private call）或 Q2（in-progress emergency private call）。",
+        "收到 Call identifier IE 与该通呼叫本机保存值相同、Call type IE 为 EMERGENCY PRIVATE CALL 的 PRIVATE CALL SETUP REQUEST。",
+        "该请求 SDP 正文声明的媒体会话无法建立。"
+      ],
+      "conclusion": "按 §11.2.1.1.1 回送 PRIVATE CALL REJECT，保持该客户端当前的呼叫类型状态 Q1 或 Q2。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 2(f–g)",
+      "printed_pages": [
+        533
+      ]
+    }
+  ],
+  "limitations": [
+    "§11.2.3.4.5.4 正在运行只限制停止 TFP1；不以收到的 Reason 决定 Q 转换。此条未规定停止 TFP8 或重建普通媒体。标识错的 REJECT 不满足该分支，不就此推出通用丢弃。",
+    "§11.2.3.4.5.5 把上限条件印作 equal to the upper（p532）。§11.2.3.4.5.2（pp531–532）和表 C.2.2-1（p719）给出 CFP1 的上限语境；不扩大成大于或等于，不省略 TFP1 到期。",
+    "接收侧 .5.6 第 2 项双条件只决定 Reason；不规定限制通知请求的字段或配置缺项默认。第 1 项的媒体可建支路不在本主题；回 REJECT 并保持接收侧 Q 状态，不证明消息送达或对端进入 Q1。",
+    "§11.2.3.1（p528）规定 P 与 Q 并行；在 P4 的同一 TFP1/CFP1 条件另查 §11.2.2.4.5.8（p527）。本页不据 Q0 推定基本机状态、两机调度、旧媒体是否终止或发送其他信令。"
+  ],
+  "related": [
+    "offnetwork-private-q2-matching-accept.md",
+    "offnetwork-private-timer-values.md",
+    "offnetwork-private-monp-and-sdp.md",
+    "offnetwork-private-auto-setup-exits.md",
+    "offnetwork-private-implicit-downgrade.md",
+    "offnetwork-private-type-unhandled-events.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}
