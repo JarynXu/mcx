@@ -1,0 +1,67 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-setup-media-failure",
+  "title": "离网 MCPTT 私呼：新建呼叫的媒体无法建立，被叫怎样拒绝？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 私呼自动开始章节中的被叫客户端。",
+    "基本呼叫控制在 P0 或 P1；收到 PRIVATE CALL SETUP REQUEST，其 Call identifier IE 与本机之前保存的呼叫标识不同；请求 SDP 正文声明的媒体会话无法建立。"
+  ],
+  "condition_rule": "Each claim inherits all common_conditions. The condition and the otherwise branch for the Reason IE apply only to that field.",
+  "claims": [
+    {
+      "id": "offnetwork-private-setup-media-failure-identifiers",
+      "title": "先保存新呼叫的三个标识，再组拒绝报文",
+      "conditions": [],
+      "conclusion": "保存本次请求的 Call identifier IE、请求中的主叫 MCPTT 用户 ID 和本机自己的 MCPTT 用户 ID（作为被叫 ID）。按 §15.1.8 生成 PRIVATE CALL REJECT，分别用缓存的呼叫标识、保存的主叫和被叫 ID 填入对应字段。",
+      "normative_strength": "shall",
+      "clause": "11.2.2.4.3.1, items 1–3 and 4(a–c)",
+      "printed_pages": [
+        518,
+        519
+      ]
+    },
+    {
+      "id": "offnetwork-private-setup-media-failure-reason",
+      "title": "两个限制条件共同决定 Reason IE",
+      "conditions": [],
+      "conclusion": "有要求限制呼叫失败通知，且用户配置档的 /<x>/<x>/Common/PrivateCall/FailRestrict 为 true 时，PRIVATE CALL REJECT 的 Reason IE 必须为 FAILED；其他情况必须为 MEDIA FAILURE。",
+      "normative_strength": "shall",
+      "clause": "11.2.2.4.3.1, item 4(d)",
+      "printed_pages": [
+        519
+      ]
+    },
+    {
+      "id": "offnetwork-private-setup-media-failure-response-and-state",
+      "title": "回送 REJECT，两种入口都启动 TFP7，只有 P0 要进入 P1",
+      "conditions": [],
+      "conclusion": "按 §11.2.1.1.1 回送 PRIVATE CALL REJECT。启动等待同一呼叫标识消息的 TFP7；若当前是 P0 则进入 P1。原在 P1 时，本条未列另一项状态转换。",
+      "normative_strength": "shall",
+      "clause": "11.2.2.4.3.1, items 5–7",
+      "printed_pages": [
+        519
+      ]
+    }
+  ],
+  "limitations": [
+    "§11.2.2.4.3.1 位于自动开始章节。入口句未像 §11.2.2.4.3.2 那样另列 Commencement mode IE 值；不据此扩展到全部模式、媒体可建或相同呼叫标识的请求。",
+    "第 2 项印作 PRIVATE CALL SETUP，入口句印作 PRIVATE CALL SETUP REQUEST。主叫 ID 来自收到的请求，被叫 ID 来自本机。不能借用进行中紧急升级的回复字段来源。",
+    "本条引用 TS 24.483 的用户配置叶节点，并未在此指定由哪个消息字段提出限制通知，不给该配置补默认值。",
+    "启动 TFP7 不等于指定已在运行时的底层复位方式。本条未列立即清标识、创建或释放类型控制状态机、进入目标 Q 状态或对端收妥。"
+  ],
+  "related": [
+    "offnetwork-private-auto-control.md",
+    "offnetwork-private-emergency-upgrade-failure.md",
+    "offnetwork-private-monp-and-sdp.md",
+    "offnetwork-private-timer-values.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}

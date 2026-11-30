@@ -24,7 +24,7 @@
 
 终接端保存call identifier，创建call-type状态机，保存请求中的caller ID及自己的callee ID。指定I_MESSAGE路径先提取IDRi中的发起MCPTT ID、转为UID并验证签名；失败时用所存call identifier及双方ID发REJECT，Reason仅在请求限制失败通知且FailRestrict=true时为FAILED，否则为E2E SECURITY CONTEXT FAILURE；释放call-type状态机并保持原状态。验签成功且解封PCK、提取PCK-ID后，或offer完全无a=key-mgmt属性时，生成并保存answer SDP，发送携所存call identifier、双方ID及answer的ACCEPT，按answer建立媒体，CFP4置1、启动TFP4；若原在P1则停止TFP7，再进入P5。
 
-验签失败走REJECT并释放call-type状态机的分支，不进入验签成功或无a=key-mgmt属性的接受路径。 P5概述称等待用户，但此自动分支已发ACCEPT后仍进P5；不推定还须点击接受。媒体不能建立的§11.2.2.4.3.1另有入口，本主题不展开其拒绝链。
+验签失败走REJECT并释放call-type状态机的分支，不进入验签成功或无a=key-mgmt属性的接受路径。 P5概述称等待用户，但此自动分支已发ACCEPT后仍进P5；不推定还须点击接受。若请求的媒体本身建不起来，查[新呼叫的媒体失败拒绝](offnetwork-private-setup-media-failure.md)（§11.2.2.4.3.1）。
 
 依据：TS24.379 V19.4.0 §11.2.2.4.3.2，印刷页519,520,521。
 

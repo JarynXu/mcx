@@ -2831,6 +2831,10 @@
         {
           "condition": "查本机基本控制 P4 中 TFP1 到期且 CFP1 等于上限后的动作。",
           "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
+        },
+        {
+          "condition": "基本控制 P0 或 P1 收到与本机所存标识不同的 SETUP REQUEST，请求 SDP 声明的媒体会话无法建立。",
+          "read": "topics/calls/offnetwork-private-setup-media-failure.md"
         }
       ],
       "boundary": "匹配 REJECT 进入 Q1，到期且计数等于上限进入 Q0；收到同一紧急请求且媒体不可建的一端保持自己的 Q 状态。实际 P 状态和双方结果不能从该对照推定。"
@@ -2937,8 +2941,35 @@
         {
           "condition": "普通自动终接端已发ACCEPT并在P5，判断TFP4一般重传及等于上限失败；不得借P2小于上限守卫",
           "read": "topics/calls/offnetwork-private-auto-accept-wait.md"
+        },
+        {
+          "condition": "基本控制 P0 或 P1 收到与本机所存标识不同的 SETUP REQUEST，请求 SDP 声明的媒体会话无法建立。",
+          "read": "topics/calls/offnetwork-private-setup-media-failure.md"
         }
       ]
+    },
+    {
+      "id": "mcptt-offnetwork-private-setup-media-failure",
+      "question": "离网 MCPTT 建呼媒体无法建立，何时回 FAILED 而非 MEDIA FAILURE？回复后是否进 P1？",
+      "select_one_by_question": [
+        {
+          "condition": "基本控制 P0 或 P1 收到与本机所存标识不同的 SETUP REQUEST，请求 SDP 声明的媒体会话无法建立。",
+          "read": "topics/calls/offnetwork-private-setup-media-failure.md"
+        },
+        {
+          "condition": "P0 或 P1、新呼叫标识且媒体可建；实际失败的是自动开始分支的签名验证。",
+          "read": "topics/calls/offnetwork-private-auto-control.md"
+        },
+        {
+          "condition": "呼叫类型控制在 Q1/Q2，同标识的紧急升级请求因其 SDP 中的媒体不可建立而被拒绝。",
+          "read": "topics/calls/offnetwork-private-emergency-upgrade-failure.md"
+        },
+        {
+          "condition": "要查 PRIVATE CALL REJECT 所引用的 MONP 共用发送规则。",
+          "read": "topics/calls/offnetwork-private-monp-and-sdp.md"
+        }
+      ],
+      "boundary": "先查基本控制状态、呼叫标识是否不同及 SDP 媒体是否可建。FAILED 本身不能区分媒体失败与验签失败。"
     },
     {
       "id": "mcvideo-offnetwork-local-emergency-upgrade",
