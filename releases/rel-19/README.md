@@ -66,6 +66,7 @@
 - **SIP 报告中的时间是谁的时间，别名和切换字段分别说明什么？** 查[测量时刻、功能别名变化和四种切换方向](topics/location/mcptt-sip-report-measurement-context.md)。
 - **SIP 报告一定带经纬度吗？高度、水平误差、垂直误差在哪里？** 查[当前坐标、明文和受保护字段](topics/location/mcptt-sip-report-current-coordinate.md)。
 - **参与功能收到 SIP 位置报告，是验权还是转发？** 先看[报告来自客户端还是另一服务器](topics/location/mcptt-report-reception.md)。
+- **位置 XML 要忽略未知字段，为什么还会校验失败？** 查[这类正文的接收规则和印刷 XSD](topics/location/mcptt-sip-location-unknown-xml.md)。
 - **组呼邀请从哪取位置？** 看[发起参与功能收到 INVITE 或 REFER 后怎样复制或补入报告](topics/groups/originating-location-forwarding.md)。
 - **组呼 INVITE 里有位置报告，是否必须存？** 查[客户端带报告与控制端记下位置的区别](topics/groups/invite-location-report.md)；向 LMS 上报是另一笔事务。
 - **预安排组呼写了紧急优先级，什么情况下仍须回 403？** 查[控制侧的授权拒绝和 Resource-Priority 检查](topics/groups/prearranged-priority-invite-rejection.md)，分清来话中缺指示与响应中明确写 `false`。
