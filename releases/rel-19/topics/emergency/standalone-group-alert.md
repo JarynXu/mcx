@@ -86,5 +86,7 @@ CF 可因资源或拥塞风险以 500 拒绝。Accept-Contact 缺 MCPTT ICSI 的
 - [group-inprogress-upgrade](group-inprogress-upgrade.md)
 - [../identity/mcptt-publish-service-authorization](../identity/mcptt-publish-service-authorization.md)
 - [../groups/implicit-affiliation-eligibility](../groups/implicit-affiliation-eligibility.md)
+- [紧急告警区域通知何时调用告警发起](emergency-alert-area-notification.md)
+
 
 [ETSI TS124379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，对应 3GPP TS24.379 Rel19。

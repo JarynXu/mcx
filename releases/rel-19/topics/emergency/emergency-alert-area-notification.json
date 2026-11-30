@@ -1,0 +1,80 @@
+{
+  "topic_id": "r19-emergency-alert-area-notification",
+  "title": "进出 MCPTT 紧急告警区域：何时发告警，离开会不会清状态",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网 MCPTT 客户端实际收到 §12.1.1.6 命名的紧急告警区域进出 SIP MESSAGE 通知。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "emergency-alert-area-client-notification-200",
+      "clause": "12.1.1.6 opening and items 2–3",
+      "printed_pages": [
+        544
+      ],
+      "conditions": [
+        "客户端已进入本条命名的紧急告警区域通知处理。"
+      ],
+      "conclusion": "客户端须按 3GPP TS 24.229 生成 SIP 200 (OK)，并按该规范把它发向 MCPTT 服务器。这两项不以第 1 项的 MIME 正文、区域标记值、告警发起或用户紧急状态为守卫。",
+      "normative_strength": "shall"
+    },
+    {
+      "id": "emergency-alert-area-client-entry-alert-origination",
+      "clause": "12.1.1.6 item 1(a)(ii)",
+      "printed_pages": [
+        544
+      ],
+      "conditions": [
+        "收到的 MESSAGE 含 application/vnd.3gpp.mcptt-info+xml 正文，其中 emergency-alert-area-ind 为 true。",
+        "MCPTT 用户不处于 emergency state。"
+      ],
+      "conclusion": "客户端须启动 §12.1.1.1 的紧急告警发起过程。若用户已处于 emergency state，本项不要求再发起。",
+      "normative_strength": "shall"
+    },
+    {
+      "id": "emergency-alert-area-client-entry-exit-display",
+      "clause": "12.1.1.6 items 1(a)(i) and 1(b)(i)",
+      "printed_pages": [
+        544
+      ],
+      "conditions": [
+        "收到的 MESSAGE 含 application/vnd.3gpp.mcptt-info+xml 正文，其中 emergency-alert-area-ind 为 true 或 false。"
+      ],
+      "conclusion": "true 时可向用户显示客户端已进入预定义紧急告警区域；false 时可显示已退出。两种显示都不是必做动作；true 的界面提示不受用户是否已处于 emergency state 限制。",
+      "normative_strength": "may"
+    },
+    {
+      "id": "emergency-alert-area-client-exit-retains-existing-state",
+      "clause": "12.1.1.6 item 1(b) and NOTE",
+      "printed_pages": [
+        544
+      ],
+      "conditions": [
+        "收到的 MESSAGE 含 application/vnd.3gpp.mcptt-info+xml 正文，其中 emergency-alert-area-ind 为 false。"
+      ],
+      "conclusion": "退出分支只列可显示退出。注说明已设置的 MCPTT 紧急状态保持，不因退出自动清除；用户需要时可以手动清除。若此前没有设置，本分支也没有设置状态的动作。",
+      "normative_strength": "NOTE for state retention and manual clearing; may for display"
+    }
+  ],
+  "limitations": [
+    "第 2、3 项适用于已进入本条的通知处理，不受第 1 项 MIME、区域标记值或用户紧急状态守卫限制。缺正文或值不明确，不据第 1 项触发动作，也不把任意或格式错误的 SIP MESSAGE 归类成本条通知。",
+    "200 是这笔区域通知的回执，不证明界面已提示、另起的紧急告警已获准或已送达。§12.1.1.6 仅调用 §12.1.1.1，不在收件条内定义后续目标组、许可和请求构造；不加入 DedicatedGroup 或目标组无进行中通话等其他路径范围。",
+    "§12.1.1.5 另以用户要求取消无进行中通话的预安排组的 in-progress emergency 状态为入口（印刷页 542）；区域退出不走这个组状态取消入口。§12.1.1.2 的告警取消也是独立过程，不由区域 false 触发。",
+    "本主题不定义地理判定、服务器构造、其他 SIP 事务、组归属改变或紧急通话建立、释放。"
+  ],
+  "related": [
+    "standalone-group-alert.md",
+    "standalone-alert-cancellation.md",
+    "group-inprogress-cancel.md",
+    "../groups/group-geographic-area-notification.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

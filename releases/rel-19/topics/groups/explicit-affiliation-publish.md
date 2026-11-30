@@ -70,3 +70,5 @@ presence/entity 标识 MCPTT 用户；每个客户端一个 tuple，tuple/id 标
 [ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页206、207、235；仅本版本。
 
 - [减少兴趣组或全部退组](explicit-deaffiliation-request.md)
+
+- [组地理区域通知怎样触发归属或撤销归属](group-geographic-area-notification.md)
