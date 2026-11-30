@@ -2610,12 +2610,35 @@
       "boundary": "同是 RELEASE、ACCEPT 或 ACK 字样，先选消息全名，再核本端 P 或 Q 状态与匹配条件。不能由 Q0 推定媒体和另一端已结束。"
     },
     {
+      "id": "mcptt-offnetwork-private-basic-unhandled-events",
+      "question": "离网 MCPTT 私呼的基本控制 P 收到消息、用户指示或计时器到期，什么情况下才丢弃或忽略？",
+      "select_one_by_question": [
+        {
+          "condition": "要判本机 P 当前状态下的具体事件；核对规范后没有规定处理，按事件类别决定处置。",
+          "read": "topics/calls/offnetwork-private-basic-unhandled-events.md"
+        },
+        {
+          "condition": "普通自动离网私呼发起端在 P2，实际遇到 TFP1 到期、匹配的 REJECT 或用户取消，查已规定的处理。",
+          "read": "topics/calls/offnetwork-private-auto-setup-exits.md"
+        },
+        {
+          "condition": "处理的是并行的 Q 呼叫类型控制，而非 P 基本呼叫控制。",
+          "read": "topics/calls/offnetwork-private-type-unhandled-events.md"
+        }
+      ],
+      "boundary": "本版 TS 24.379 §11.2.2.4.6 以当前 P 对具体事件没有规定处理为前提；明确要求留在原状态不算没有处理。一条分支未命中不是丢弃依据。"
+    },
+    {
       "id": "mcptt-offnetwork-private-type-unhandled-events",
       "question": "离网 MCPTT 私呼的 Q 没有处理当前事件的规则，应丢弃还是忽略？",
       "select_one_by_question": [
         {
           "condition": "核对当前 Q 与具体事件，确认类型控制没有规定处理；区分 MONP、用户指示、计时器到期。",
           "read": "topics/calls/offnetwork-private-type-unhandled-events.md"
+        },
+        {
+          "condition": "实际问题是 P 基本呼叫控制，对其当前状态没有规定的事件另按 P 的三条规则。",
+          "read": "topics/calls/offnetwork-private-basic-unhandled-events.md"
         },
         {
           "condition": "已命中 Q1 同标识且对应 SETUP REQUEST 的 ACCEPT，或 Q2 收到释放指示/RELEASE，按专门分支处理。",
