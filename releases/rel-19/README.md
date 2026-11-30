@@ -32,6 +32,7 @@
 - **归属、会话名单和通话接受有什么区别？**MCPTT 查[归属结果观察](topics/groups/explicit-affiliation-observation.md)及[会议通知合并](topics/groups/conference-state-merge.md)；MCData、MCVideo 在本业务域中查“归属”和“conference/group dynamic”。PUBLISH 200 或一份成员名单不证明已经参加通话。
 - **收到进出区域通知，要改归属还是发告警？** [组地理区域](topics/groups/group-geographic-area-notification.md)按进出发起归属或撤销归属；[紧急告警区域](topics/emergency/emergency-alert-area-notification.md)在进入且用户不处于紧急状态时须启动告警，退出不清除已有状态。两者的 200 都只应答这笔通知。
 - **没有组 ID 能发临时组紧急告警吗？** 查[临时组告警发起](topics/emergency/adhoc-group-alert-origination.md)：如何核发起权限、把参与者条件交给服务 PF，以及收到 2xx 后何时改变告警状态。
+- **如何撤销自己或别人发起的临时组紧急告警？** 查[临时组告警撤销](topics/emergency/adhoc-group-alert-cancellation.md)：核撤销权限，区分对 SIP 请求的响应和能改变本地状态的结果消息。
 - **客户端刚归属或恢复覆盖，谁补送已有告警？** 查[未结紧急告警补通知](topics/emergency/late-emergency-alert-notification.md)。CF 只在收到对应通知、且有未结告警的关联组没有进行中通话时按本条发送。
 - **会议状态的功能别名放哪？为什么印刷 XSD 会报错？** 查[别名扩展和组呼类型](topics/groups/conference-functional-alias-xml.md)。
 - **会议状态的跨侧订阅由谁先发？** 查[控制侧和非控制侧的触发与寻址](topics/groups/conference-peer-subscription-setup.md)。

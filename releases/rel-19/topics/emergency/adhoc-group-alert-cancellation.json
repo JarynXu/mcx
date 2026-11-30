@@ -1,0 +1,133 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-cancellation",
+  "title": "MCPTT 临时组紧急告警：谁能撤销，什么消息才会改变客户端状态？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网 MCPTT 客户端处理临时组紧急告警撤销，或在发出撤销请求后处理本条指定的后续消息。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-cancellation-user-profile-cancel-permission",
+      "clause": "12.1A.1.2 opening, unauthorised items 1–2 and NOTE 2; 6.2.8.1.19 cancellation branch",
+      "printed_pages": [
+        85,
+        555,
+        556
+      ],
+      "conditions": [
+        "客户端收到 MCPTT 用户要求撤销某个临时组紧急告警的请求。"
+      ],
+      "conclusion": "须按发起这次撤销请求的用户的 MCPTT ID 找到其 MCPTT 用户配置档。仅当 ruleset/rule/actions/allow-cancel-adhoc-group-emergency-alert 为 true 才授权，其余情况未授权。未授权时，宜告知用户不允许撤销，且必须跳过本过程余下步骤。NOTE 2 说明用户可能获准发起告警而无权清除，包括其自己发起的告警。",
+      "normative_strength": "shall determine; should indicate; shall skip; explanatory NOTE"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-service-and-sip-target",
+      "clause": "12.1A.1.2 authorised opening, NOTE 1, items 1–3 and 6, 8",
+      "printed_pages": [
+        555,
+        556
+      ],
+      "conditions": [
+        "客户端收到 MCPTT 用户要求撤销某个临时组紧急告警的请求。",
+        "用户的撤销请求已按 §6.2.8.1.19 授权。"
+      ],
+      "conclusion": "须依 TS 24.229 和 RFC 3428 生成 SIP MESSAGE；P-Preferred-Service 须携带 MCPTT ICSI（urn:urn-7:3gpp-service.ims.icsi.mcptt），Accept-Contact 须用 g.3gpp.icsi-ref 携同一 ICSI，并含 require 与 explicit 两个头参数。可用 P-Preferred-Identity 携带发起者的公共用户身份。Request-URI 须为服务该用户的参与 MCPTT 功能的公共服务身份（PSI），并按 TS 24.229 发送。NOTE 1 假定这是对话外请求。",
+      "normative_strength": "shall construct/address/send and include both service headers; may for preferred identity; NOTE assumption"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-group-client-and-conditional-body-fields",
+      "clause": "12.1A.1.2 item 4(a–e,g) and NOTE 1A",
+      "printed_pages": [
+        556
+      ],
+      "conditions": [
+        "客户端收到 MCPTT 用户要求撤销某个临时组紧急告警的请求。",
+        "用户的撤销请求已按 §6.2.8.1.19 授权。"
+      ],
+      "conclusion": "须带 application/vnd.3gpp.mcptt-info+xml。在 mcpttinfo/mcptt-Params 下，mcptt-request-uri 写临时组标识，mcptt-client-id 写发起这次撤销的客户端 ID，anyExt/adhoc-alert-ind 为 false。撤其他用户发起的告警时，须在 mcptt-Params 的 originated-by 写原告警用户的 MCPTT ID。若客户端需要带已激活的功能别名，在 anyExt/functional-alias-URI 写所用别名的 URI（NOTE 1A 引 §9A.2.1.3）；用户要求附加信息时，在 anyExt/adhoc-additional-information 写用户给的值。",
+      "normative_strength": "shall include group, client and false indicator; conditional inclusions; NOTE for alias discovery"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-pending-state-send-rules",
+      "clause": "12.1A.1.2 items 4(f) and 7",
+      "printed_pages": [
+        556
+      ],
+      "conditions": [
+        "客户端收到 MCPTT 用户要求撤销某个临时组紧急告警的请求。",
+        "用户的撤销请求已按 §6.2.8.1.19 授权。"
+      ],
+      "conclusion": "第 4(f) 项指示客户端将临时组告警状态设为 AH-MEA 4: adhoc-emergency-alert-cancel-pending，本项未附 originated-by 条件。这是本地状态，不是 XML 字段。第 7 项又规定，生成的撤销请求不含 originated-by 时必须置同一状态。不能将两项合并成“只有不含 originated-by 才置位”。",
+      "normative_strength": "set in 4(f); shall again when the condition in item 7 holds"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-reported-false-two-distinct-states",
+      "clause": "12.1A.1.2 on receipt of a SIP MESSAGE, item 1(a–b)",
+      "printed_pages": [
+        556
+      ],
+      "conditions": [
+        "客户端已发出这次临时组告警撤销 SIP MESSAGE。",
+        "收到另一个 SIP MESSAGE，其 MCPTT 正文中 adhoc-alert-ind-rcvd=true，且 mcptt-client-id 与已发撤销请求携带的客户端 ID 匹配。",
+        "已发请求的 MCPTT 正文没有 originated-by 元素。",
+        "收到的 MCPTT 正文中 adhoc-alert-ind=false。",
+        "条文在本分支把当前临时组告警前态写作 MEA 4: Emergency-alert-cancel-pending。"
+      ],
+      "conclusion": "须将临时组紧急告警状态置为 AH-MEA 1: no-adhoc-alert；整体 MCPTT emergency state 若尚未清除，也须清除。这个分支要求另一个匹配的 MESSAGE，不是本请求收到 2xx。前态字样与相邻分支的 AH-MEA 4: adhoc-emergency-alert-cancel-pending 不一致，本版此处不擅自等同。",
+      "normative_strength": "shall for both state actions under all listed guards; source label retained verbatim"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-reported-true-alert-still-initiated",
+      "clause": "12.1A.1.2 on receipt of a SIP MESSAGE, item 2 and NOTE 2",
+      "printed_pages": [
+        556
+      ],
+      "conditions": [
+        "客户端已发出这次临时组告警撤销 SIP MESSAGE。",
+        "收到另一个 SIP MESSAGE，其 MCPTT 正文中 adhoc-alert-ind-rcvd=true，且 mcptt-client-id 与已发撤销请求携带的客户端 ID 匹配。",
+        "已发请求的 MCPTT 正文没有 originated-by 元素。",
+        "收到的 MCPTT 正文中 adhoc-alert-ind=true。",
+        "本地临时组告警当前为 AH-MEA 4: adhoc-emergency-alert-cancel-pending。"
+      ],
+      "conclusion": "须把临时组告警状态设回 AH-MEA 3: adhoc-emergency-alert-initiated；该分支没有要求同时清除整体 MCPTT emergency state。两个指示位用途不同：adhoc-alert-ind-rcvd 用来判别收到的消息，adhoc-alert-ind 的值决定适用哪个结果分支。",
+      "normative_strength": "shall reset ad hoc alert state subject to all guards"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-sip-error-with-true-or-without-indicator",
+      "clause": "12.1A.1.2 on SIP 4xx/5xx/6xx response, items 1–2",
+      "printed_pages": [
+        556,
+        557
+      ],
+      "conditions": [
+        "客户端已发出这次临时组告警撤销 SIP MESSAGE。",
+        "收到对已发撤销 MESSAGE 的 SIP 4xx、5xx 或 6xx 响应。",
+        "已发请求的 MCPTT 正文没有 originated-by 元素。",
+        "本地临时组告警当前为 AH-MEA 4: adhoc-emergency-alert-cancel-pending。"
+      ],
+      "conclusion": "以下任一情况须回到 AH-MEA 3: adhoc-emergency-alert-initiated：错误响应的 application/vnd.3gpp.mcptt-info+xml 正文在 mcpttinfo/mcptt-Params/anyExt/adhoc-alert-ind 明示 true；或响应不含带 adhoc-alert-ind 的这类正文（含无该正文或其中无该元素）。明示 false 不是缺元素，这两个错误响应分支没有给它规定同样的转换。单凭 4xx/5xx/6xx 状态码不足以断定本地状态。",
+      "normative_strength": "shall for each specified error response branch; no transition inferred for explicit false"
+    }
+  ],
+  "limitations": [
+    "这里撤销的是临时组紧急告警，不是在取消进行中的紧急组呼或组紧急状态。发起告警的权限不蕴含撤销权限。",
+    "本撤销条款第 5 项为 void（印刷页 556），没有沿用 §12.1A.1.1 第 5 项按 §6.2.9.1 携带指定位置的要求（印刷页 555）；这不是禁止携带位置。§12.1.1.2 第 5 项涉及普通组另行请求且获准撤销进行中的组紧急状态时的 emergency-ind=false（印刷页 539），不能照搬到本撤销过程。",
+    "发出请求后的结果要区分另一个 SIP MESSAGE 和本请求的 SIP 响应。本条未规定单凭 SIP 2xx、超时或任一错误响应就清除告警。",
+    "第 4(f) 项写置为 AH-MEA 4，未附 originated-by 条件；第 7 项对请求不含 originated-by 时又要求置该状态。两处并列保留，不由后者反推含该元素时必不置位。",
+    "收到结果 MESSAGE 且 adhoc-alert-ind=false 的分支把前态写成 MEA 4: Emergency-alert-cancel-pending，其他分支写 AH-MEA 4: adhoc-emergency-alert-cancel-pending。本页不替该版本改字，不断言两标签等价，也不据此断言任何设备无法撤销。",
+    "所列结果状态分支都检查已发请求不含 originated-by；代他人撤销时，本条不据这些分支要求清除代办者自己的状态。没有结果分支不等于代撤请求被拒。"
+  ],
+  "related": [
+    "adhoc-group-alert-origination.md",
+    "standalone-alert-cancellation.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
