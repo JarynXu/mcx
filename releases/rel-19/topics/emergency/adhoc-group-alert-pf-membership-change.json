@@ -1,0 +1,115 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-pf-membership-change",
+  "title": "MCPTT 临时组告警：符合条件的用户变了，PF 怎样通知 CF？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网临时组紧急告警中 PF 发起的参与者变化。PF 判定、CF 收件和 CF 各条件分支分别按各 claim 的触发事件适用，不假定已有或新建组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-pf-membership-change-trigger",
+      "clause": "12.1A.2.6; 12.1A.3.6; 12.1A.2.7–2.8 and 12.1A.3.7 (different entry points)",
+      "printed_pages": [
+        562,
+        563,
+        567,
+        568
+      ],
+      "conditions": [
+        "PF 判定有新的 MCPTT 用户符合指定条件，或有原来符合的用户不再符合。"
+      ],
+      "conclusion": "这项变化触发 §12.1A.2.6：参与 MCPTT 功能（PF）须按 §17.3.5.2.1 报告符合情况的变化。控制 MCPTT 功能（CF）在 §12.1A.3.6 须按 §17.4.5.2.1 处理 PF 发起的成员修改。触发点是符合情况变化，不要求客户端重发条件，也不要求条件从未改过；§12.1A.2.7/.8、§12.1A.3.7 是传递和处理条件修改请求或结果的另一条路径。",
+      "normative_strength": "shall follow the specified originating and terminating procedures, each at its own entry point"
+    },
+    {
+      "id": "adhoc-group-alert-pf-membership-change-wire-identities-and-list",
+      "clause": "12.1A.2.6 → 17.3.5.2.1 items 1–4(c), NOTES 1–6",
+      "printed_pages": [
+        562,
+        665,
+        666
+      ],
+      "conditions": [
+        "PF 已判定符合情况有变化，正在生成给 CF 的增员或减员通知。"
+      ],
+      "conclusion": "PF 须按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE。Request-URI 写 CF 的公共服务身份（PSI），P-Asserted-Identity 写 PF 的 PSI；application/vnd.3gpp.mcptt-info+xml 的 mcpttinfo/mcptt-Params/mcptt-request-uri 写所存临时组身份。application/resource-lists+xml 按 RFC 5366 列本次待增或待减用户的 MCPTT ID；若适用并符合本地策略，还带用于确定相应用户的功能别名。anyExt/req-type 按所列用户分别取 adhoc-group-call-add-participants-request 或 adhoc-group-call-remove-participants-request。告警入口没有把这两个值改名。不同信任域时，目的 PSI 可标识伙伴系统的入口网关（注 2），不保证直达 CF。",
+      "normative_strength": "shall address and construct the request; aliases conditional on applicability and local policy"
+    },
+    {
+      "id": "adhoc-group-alert-pf-membership-change-pf-store-before-send",
+      "clause": "12.1A.2.6 → 17.3.5.2.1 items 4(d), 5 and final paragraph",
+      "printed_pages": [
+        562,
+        666
+      ],
+      "conditions": [
+        "PF 已准备增员或减员通知；2xx 的处理只在收到时适用。"
+      ],
+      "conclusion": "PF 须在所存信息中加入新确定的用户或移除不再符合者，随后按 TS 24.229 发送 MESSAGE。收到出站请求的 SIP 2xx 时依 TS 24.229 处理。PF 的本地更新在发送之前，不等于 CF 已修改成员或终端已收到告警。",
+      "normative_strength": "shall update stored information and send; shall follow TS 24.229 on receipt of SIP 2xx"
+    },
+    {
+      "id": "adhoc-group-alert-pf-membership-change-cf-gates-and-200",
+      "clause": "12.1A.3.6 → 17.4.5.2.1 opening and items 1–3",
+      "printed_pages": [
+        567,
+        678
+      ],
+      "conditions": [
+        "CF 收到被调用条款命名的临时组呼增员或减员通知 MESSAGE。"
+      ],
+      "conclusion": "先查是否带 application/resource-lists+xml，缺正文须回 SIP 403 (Forbidden) 并带 Warning 187，停止。通过后按 mcptt-request-uri 中的临时组身份查找有进行中会话的组；无法确定须回 403 并带 Warning 195，停止。两步通过后，CF 须先给收到的 MESSAGE 生成并发送 200 (OK)，之后才列出按类型处理增减的步骤。有独立告警不证明存在所查的会话；这里未规定另建会话。",
+      "normative_strength": "shall reject and stop on each distinct failure; shall send 200 before the type-specific actions"
+    },
+    {
+      "id": "adhoc-group-alert-pf-membership-change-field-mismatch",
+      "clause": "6.3.1.3 (add/remove notification classification); 12.1A.2.6 → 17.3.5.2.1 item 4(b); 12.1A.3.6 → 17.4.5.2.1 items 3–5",
+      "printed_pages": [
+        101,
+        562,
+        567,
+        665,
+        678,
+        679
+      ],
+      "conditions": [
+        "核对同一增员或减员通知的构造、分类与 CF 分支判据。"
+      ],
+      "conclusion": "PF 构造和 SIP MESSAGE 分类都用 req-type；CF 在 200 之后判断增减时，两个分支写的都是 resp-type，比较的值还是 adhoc-group-call-add-participants-request 或 adhoc-group-call-remove-participants-request。仅知入站含指定 req-type，不能推出它也满足相应 resp-type 判据。规范在这两处没有要求补写双字段或允许互相替代。",
+      "normative_strength": "distinct literal fields in construction/classification and conditional terminating branches; no inferred substitution"
+    },
+    {
+      "id": "adhoc-group-alert-pf-membership-change-cf-conditional-actions",
+      "clause": "12.1A.3.6 → 17.4.5.2.1 items 4(a–d), 5(a–c); 12.1A.3.3 (distinct alert notification entry)",
+      "printed_pages": [
+        566,
+        567,
+        678,
+        679
+      ],
+      "conditions": [
+        "CF 已通过名单及进行中会话所属组检查、已答 200；入站正文实际满足相应 resp-type 和该分支所述用户列表条件。"
+      ],
+      "conclusion": "增员分支：对新符合用户，仅把尚未邀请且（未被手动移除 或 未自行离开）者列作待邀；将待邀者纳入组，会话仍进行时按 §17.4.2.1.1 邀请，将已邀请成员视为隐式归属。减员分支：对不再符合用户，仅将未被手动邀请者列作待移除；从组中移除，会话仍进行时按 §17.4.3.1.2 移出会话。上述是 §17.4.5.2.1 明写的会话动作；§12.1A.3.3 另规定 CF 获知客户端符合情况变化时给相关用户发告警指示：新符合者的 adhoc-alert-ind 为 true，不再符合者为 false。回 200 不证明终端已收到告警，也不是组呼已经建立。",
+      "normative_strength": "shall consider entries under the specified history tests; group actions and ongoing-session actions as qualified; invited members implicitly affiliated"
+    }
+  ],
+  "limitations": [
+    "§12.1A.2.6/.3.6 引用一般临时组呼的收发程序；这两条没有改写下层正在进行的会话条件，也没有把下层邀请或移出改写为终端告警送达。§12.1A.3.3 只用于区分告警指示的入口，这里不重写其完整通知和缓存程序。",
+    "既不把 req-type 与 resp-type 当作同义字段，也不从二者的差异推断所有实现都会失败。未规定的兜底、采样周期、全名单同步或事务回滚不在本页。"
+  ],
+  "related": [
+    "adhoc-group-alert-participant-criteria-pf.md",
+    "adhoc-group-alert-participant-criteria-cf.md",
+    "../groups/adhoc-criteria-membership-lifecycle.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
