@@ -1,0 +1,82 @@
+{
+  "topic_id": "r19-location-mcptt-sip-non-emergency-call-and-functional-alias-triggers",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。限定 MCPTT SIP 位置配置的非紧急 Configuration/TriggeringCriteria/McpttSignallingEvent，以及其中的非紧急通话和功能别名事件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "normal-sip-group-and-private-call-trigger-placement",
+      "clause": "F.3.2 tConfigurationType, TriggeringCriteriaType and tSignallingEventType; F.3.3 Configuration 3 opening and 3(h) opening, (II) and (III)",
+      "printed_pages": [
+        748,
+        749,
+        753,
+        757,
+        758,
+        759
+      ],
+      "conditions": [
+        "为非紧急组呼或非紧急私呼选择相应上报触发。"
+      ],
+      "conclusion": "非紧急 TriggeringCriteria 可包含 McpttSignallingEvent。其直接命名子元素 GroupCallNonEmergency 对应非紧急组呼，PrivateCallNonEmergency 对应非紧急私呼；采用的项将相应通话设为触发。二者都可选，局部序列中的每项各为 0..1，不要求两项配齐。这些条文未将通话事件映射到特定 SIP 方法、响应或呼叫阶段。"
+    },
+    {
+      "id": "normal-sip-alias-activation-trigger-in-signal-anyext",
+      "clause": "F.3.2 tSignallingEventType with global FunctionalAliasActivation and anyExtType; F.3.3 Configuration 3(h)(V) and (A)",
+      "printed_pages": [
+        753,
+        756,
+        759
+      ],
+      "conditions": [
+        "要用功能别名激活触发非紧急位置上报。"
+      ],
+      "conclusion": "McpttSignallingEvent 可带自己的 anyExt；在该 anyExt 内可使用全局声明的 FunctionalAliasActivation。采用时，功能别名激活是上报触发。这不是 McpttSignallingEvent 的直接命名子元素，也不是授予激活别名的权限。"
+    },
+    {
+      "id": "normal-sip-alias-deactivation-trigger-in-signal-anyext",
+      "clause": "F.3.2 tSignallingEventType with global FunctionalAliasDeactivation and anyExtType; F.3.3 Configuration 3(h)(V) and (B)",
+      "printed_pages": [
+        753,
+        756,
+        759
+      ],
+      "conditions": [
+        "要用功能别名停用触发非紧急位置上报。"
+      ],
+      "conclusion": "在 McpttSignallingEvent 自己的可选 anyExt 内可使用全局声明的 FunctionalAliasDeactivation。采用时，功能别名停用是上报触发。它与激活项分别可选；仅配置激活项不会让停用命中激活规则。"
+    },
+    {
+      "id": "normal-sip-call-and-alias-empty-markers-and-trigger-id",
+      "clause": "F.3.2 tEmptyType/tEmptyTypeAttribute and tSignallingEventType local/global declarations; F.3.3 Configuration 3(h)(II), (III), (V)(A) and (V)(B)",
+      "printed_pages": [
+        750,
+        753,
+        759
+      ],
+      "conditions": [
+        "检查四类事件中任一实际采用的 XML 元素。"
+      ],
+      "conclusion": "四项都使用 tEmptyTypeAttribute，扩展空 tEmptyType，元素没有内容；每个元素须有自己的 TriggerId 字符串属性。XSD 声明 type=xs:string、use=required；正文对每一项要求该属性设为唯一字符串，未在这些条款规定唯一性的分配范围或算法。"
+    }
+  ],
+  "limitations": [
+    "配置标记不是事件日志、SIP 报文或已发送报告的证据。此处不决定计时器状态或报告发送时间。",
+    "不把非紧急 SIP 信令触发套用于紧急配置或 LMS HTTP，不由别名触发项推出操作权限。"
+  ],
+  "related": [
+    "mcptt-sip-initial-logon-and-configuration-received-triggers.md",
+    "mcptt-target-location-request-and-report-trigger.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -48,6 +48,7 @@
 - **MCPTT SIP 位置配置要删旧项，ConfigScope 填 Full 还是 Update？** 查[XML 结构和取值语义](topics/location/mcptt-sip-location-configscope.md)。
 - **MCPTT SIP 自适应位置上报怎样判距离和时间？** 查[两次距离比较、定时分支和 RRC_INACTIVE](topics/location/mcptt-sip-adaptive-location-trigger.md)。
 - **MCPTT SIP 位置上报的周期和距离怎么配？** 查[秒、米和 TriggerId 的 XML 声明](topics/location/mcptt-sip-periodic-report-and-travelled-distance.md)。
+- **哪些通话和别名事件能触发 MCPTT SIP 非紧急位置上报？** 查[四个事件及其 XML 层级](topics/location/mcptt-sip-non-emergency-call-and-functional-alias-triggers.md)。
 - **初次登录和收到位置配置，何时是 MCPTT SIP 上报的触发？** 查[两个信令事件和 TriggerId](topics/location/mcptt-sip-initial-logon-and-configuration-received-triggers.md)。
 - **MCPTT 位置配置是在 IMS 注册还是业务授权后发？** 查[发送的触发和客户端收件条件](topics/location/mcptt-location-configuration-trigger-and-reception.md)。
 - **参与功能向 MCPTT 客户端发位置配置，地址写谁，TriggerId 能沿用吗？** 查[出站配置的字段、发送和保存](topics/location/mcptt-location-reporting-configuration-to-client.md)。
