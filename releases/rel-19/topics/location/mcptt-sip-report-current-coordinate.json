@@ -1,0 +1,106 @@
+{
+  "topic_id": "r19-location-mcptt-sip-report-current-coordinate",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3；限 MCPTT SIP Report/CurrentLocation 的 CurrentCoordinate、坐标点扩展及其明文／受保护内容结构。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "report-coordinate-optional-pair",
+      "clause": "F.3.2 tCurrentLocationType and tPointCoordinate; F.3.3 Report 3 and 3(e)(i)",
+      "printed_pages": [
+        753,
+        754,
+        764
+      ],
+      "conditions": [
+        "判断报告是否必须给坐标，以及给出时经纬度怎样排列。"
+      ],
+      "conclusion": "Report 必须有 CurrentLocation；其 CurrentCoordinate 可省，缺失不代表零度。若有 CurrentCoordinate，tPointCoordinate 的序列要求 longitude 后接 latitude，各一次，不是任选一项。两者的编码都参照 TS 23.032 §6.1。"
+    },
+    {
+      "id": "report-point-extension-altitude-uncertainties",
+      "clause": "F.3.2 tPointCoordinate, global altitude/horizontalaccuracy/verticalaccuracy and anyExtType; F.3.3 Report 3(e)(ii)(A–C) and 3(f)",
+      "printed_pages": [
+        754,
+        755,
+        756,
+        764
+      ],
+      "conditions": [
+        "确定坐标是否需要高度或不确定度，以及该去哪个扩展查。"
+      ],
+      "conclusion": "Report/CurrentLocation/CurrentCoordinate/anyExt 可省；高度并非每个坐标点必有。若包含该扩展，正文 A 项写 altitude，B、C 项分别明确 horizontalaccuracy、verticalaccuracy 可选。horizontalaccuracy 描述经纬度不确定度，verticalaccuracy 描述高度不确定度；缺失不表示零误差。三项是全局声明，印刷 XSD 的 anyExtType 用 ##any 通配符，并未逐名要求 altitude。这不是 CurrentLocation 自己放测量时间的 anyExt。"
+    },
+    {
+      "id": "report-coordinate-plain-coded-values",
+      "clause": "F.3.2 tCoordinateType, tCoordinateType2Bytes, tCoordinateType1Byte and integer restrictions; F.3.3 Report 3(e)(i–ii)",
+      "printed_pages": [
+        755,
+        764
+      ],
+      "conditions": [
+        "区分明文坐标字段的子元素名、XSD 整数范围，以及正文所引编码。"
+      ],
+      "conclusion": "longitude、latitude 各用 threebytes（0 至 16777215），对应 TS 23.032 §6.1；altitude 用 twobytes（−32768 至 32767），对应 §6.3。horizontalaccuracy、verticalaccuracy 均用 onebyteunsignedhalfrange（0 至 127），分别对应 §6.2、§6.4。范围均含两端，是编码整数，不是以度或米计的物理量；此处不提供解码算法。"
+    },
+    {
+      "id": "report-coordinate-normal-literal-spelling",
+      "clause": "F.3.2 tCoordinateType; F.3.3 CurrentLocation protection 1(d)",
+      "printed_pages": [
+        755,
+        765,
+        766
+      ],
+      "conditions": [
+        "判断无需保密保护时，各个已包含的坐标字段怎样放明文，及经纬度名字为何不同。"
+      ],
+      "conclusion": "正文 1(d) 要求上述各个已包含字段的 type=\"Normal\"，明文在各自的子元素；longitude、latitude 的子元素在此段拼作 three-bytes，印刷 XSD 宣告 threebytes。两种字面不同，并非 XSD 中两个等效名字；不据此推断收端兼容行为。"
+    },
+    {
+      "id": "report-coordinate-protected-per-field",
+      "clause": "F.3.3 CurrentLocation protection introduction and 2(b), 2(c)(i–iv)",
+      "printed_pages": [
+        765,
+        766
+      ],
+      "conditions": [
+        "判断需要保密保护时保护标记和加密内容属于哪一层，以及可选字段是否必须新增。"
+      ],
+      "conclusion": "仅对已包含的 longitude、latitude、altitude、horizontalaccuracy、verticalaccuracy，分别设置 type=\"Encrypted\" 并在各自字段内包含 xenc:EncryptedData（命名空间 http://www.w3.org/2001/04/xmlenc#）。每个 EncryptedData 必须包含 CipherData/CipherValue 承载密文；只有空外壳不够。Type 属性、EncryptionMethod 和 KeyInfo 可选；不是给整个 CurrentCoordinate 加一个总开关。此分支不要求把可选项补齐，不说明实际发送、加解密成功或对端处理。"
+    },
+    {
+      "id": "report-coordinate-schema-choice-vs-semantics",
+      "clause": "F.3.2 protectionType, tCoordinateType, tCoordinateType2Bytes and tCoordinateType1Byte; F.3.3 CurrentLocation protection 1(d) and 2(b–c)",
+      "printed_pages": [
+        754,
+        755,
+        765,
+        766
+      ],
+      "conditions": [
+        "比较只做印刷 XSD 验证与按正文解释带或不带子元素、type 属性的坐标字段。"
+      ],
+      "conclusion": "三种坐标类型的 xs:choice 在具名明文子元素、##other 外部元素和 anyExt 三个分支间选择，明文子元素及 anyExt 分支各标 minOccurs=\"0\"。type : protectionType 只列 Normal、Encrypted 且属性未标必填；XSD 不校验 type 值与所选分支是否匹配。结构可过不证明正文要求的明文或密文已经给出，也不能推出设备会接收。"
+    }
+  ],
+  "limitations": [
+    "TS 23.032 的条款号是本版 F.3.3 所引；不由本页给出坐标解码公式、单位换算或加解密流程。",
+    "不从印刷 XSD 推断设备接收结果，不把 SIP 结构套到 LMS HTTP JSON；所述坐标点是报告值，不是地理区域触发配置。"
+  ],
+  "related": [
+    "mcptt-sip-report-measurement-context.md",
+    "mcptt-sip-report-bearing-and-speed.md",
+    "mcptt-sip-geographical-area-change.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
