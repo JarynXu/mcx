@@ -9,7 +9,7 @@
 | 收到对 `PRIVATE CALL SETUP REQUEST` 的 `PRIVATE CALL REJECT`，且收到的 Call identifier IE 与本机保存的标识相同。 | TFP1 正在运行才停止它。将 ProSe 每包优先级设为 TS 24.483 所述离网普通 MCPTT 私呼的值；把保存的当前呼叫类型设为 `PRIVATE CALL`，进入 Q1（普通私呼进行中）。见 §11.2.3.4.5.4。 |
 | 建呼请求重传计时器 TFP1 到期，且重传计数器 CFP1 **等于**上限。 | 清除保存的当前呼叫类型和 ProSe 每包优先级，进入 Q0（等待呼叫建立）。见 §11.2.3.4.5.5。 |
 
-收到匹配 REJECT 时，TFP1 没运行只影响停表，仍执行改优先级和类型、进入 Q1。§11.2.3.4.5.4 不按 Reason 选择 Q 状态，也未规定重建普通私呼媒体或停止 TFP8。呼叫标识不同只说明本条不适用。确认当前 Q 没有其他处理规定后，才按[未规定事件的规则](offnetwork-private-type-unhandled-events.md)处理。计时分支需要 **TFP1 到期**；计数等于上限不等于已到期。
+收到匹配 REJECT 时，TFP1 没运行只影响停表，仍执行改优先级和类型、进入 Q1。§11.2.3.4.5.4 不按 Reason 选择 Q 状态，也未规定重建普通私呼媒体或停止 TFP8。呼叫标识不同只说明本条不适用。确认当前 Q 没有其他处理规定后，才按[未规定事件的规则](offnetwork-private-type-unhandled-events.md)处理。计时分支需要 **TFP1 到期**；计数等于上限不等于已到期。若 TFP1 到期且 CFP1 仍小于上限，查[紧急建呼的重传](offnetwork-private-outgoing-emergency-upgrade.md)，不走到限出口。
 
 §11.2.3.4.5.5 印作 `equal to the upper`。同组重传入口 §11.2.3.4.5.2 用 CFP1 的上限做“小于”判断，[表 C.2.2-1，页 719](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=720)也标明 CFP1 的上限与对应的 TFP1。这里按“等于上限”读，不扩大为“大于或等于”。这也不是普通发起端 P2 的[模式分支](offnetwork-private-auto-setup-exits.md)。
 

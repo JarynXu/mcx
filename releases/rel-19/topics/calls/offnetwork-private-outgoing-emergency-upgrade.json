@@ -1,0 +1,166 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-outgoing-emergency-upgrade",
+  "title": "离网 MCPTT 私呼：本机怎样发起紧急升级，何时重发？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，TS 24.379 V19.4.0，Stage 3。离网 MCPTT 私呼的本机呼叫类型控制（Q），已有一通呼叫；本页只查本机发送紧急升级建呼请求或该请求的重传。"
+  ],
+  "condition_rule": "Each claim inherits all common conditions. Its own branch lists state, event and authorization or retry guard; do not transfer guards between branches.",
+  "claims": [
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-prepare",
+      "title": "首发前生成并保存 offer，重置主被叫身份，保存位置和当前类型",
+      "conditions": [
+        "本机呼叫类型控制在 Q1（普通私呼进行中）。",
+        "收到 MCPTT 用户要求把该通私呼升级为紧急私呼的指示。",
+        "按 TS 24.483 所列用户配置叶节点 /<x>/<x>/Common/PrivateCall/EmergencyCall/Authorised 为 true。"
+      ],
+      "conclusion": "按 §11.2.1.1.2 生成并保存紧急 SDP offer；保存的主叫 ID 改为本机用户的 MCPTT 用户 ID，被叫 ID 改为另一方用户的 MCPTT 用户 ID；保存当前用户位置，把保存的当前呼叫类型设为 EMERGENCY PRIVATE CALL。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.1, items 1–5",
+      "printed_pages": [
+        531
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-set-required-ies",
+      "title": "首发消息沿用呼叫标识，模式填自动",
+      "conditions": [
+        "本机呼叫类型控制在 Q1（普通私呼进行中）。",
+        "收到 MCPTT 用户要求把该通私呼升级为紧急私呼的指示。",
+        "按 TS 24.483 所列用户配置叶节点 /<x>/<x>/Common/PrivateCall/EmergencyCall/Authorised 为 true。"
+      ],
+      "conclusion": "按 §15.1.5 生成 PRIVATE CALL SETUP REQUEST。Call identifier、主被叫 MCPTT 用户 ID、Call type 取本机已保存值；Commencement mode 为 AUTOMATIC COMMENCEMENT MODE；SDP offer 使用本次生成并保存的紧急 SDP offer。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.1, item 6(a–f)",
+      "printed_pages": [
+        531
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-include-location",
+      "title": "首发可带已保存的用户位置",
+      "conditions": [
+        "本机呼叫类型控制在 Q1（普通私呼进行中）。",
+        "收到 MCPTT 用户要求把该通私呼升级为紧急私呼的指示。",
+        "按 TS 24.483 所列用户配置叶节点 /<x>/<x>/Common/PrivateCall/EmergencyCall/Authorised 为 true。"
+      ],
+      "conclusion": "可将 User location IE 设为所保存的用户位置。该字段可不带；不改变第 4 项保存当前位置的要求。",
+      "normative_strength": "may",
+      "clause": "11.2.3.4.5.1, item 6(g)",
+      "printed_pages": [
+        531
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-prioritize-send",
+      "title": "发送首发请求之前设紧急每包优先级",
+      "conditions": [
+        "本机呼叫类型控制在 Q1（普通私呼进行中）。",
+        "收到 MCPTT 用户要求把该通私呼升级为紧急私呼的指示。",
+        "按 TS 24.483 所列用户配置叶节点 /<x>/<x>/Common/PrivateCall/EmergencyCall/Authorised 为 true。"
+      ],
+      "conclusion": "将 ProSe 每包优先级设为 TS 24.483 所述离网紧急 MCPTT 私呼对应值，然后按 §11.2.1.1.1 向另一端 MCPTT 客户端发送 PRIVATE CALL SETUP REQUEST。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.1, items 7–8",
+      "printed_pages": [
+        531
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-first-start-timers",
+      "title": "首发后 CFP1 置 1，启动 TFP1，原来运行的 TFP6 才停止",
+      "conditions": [
+        "本机呼叫类型控制在 Q1（普通私呼进行中）。",
+        "收到 MCPTT 用户要求把该通私呼升级为紧急私呼的指示。",
+        "按 TS 24.483 所列用户配置叶节点 /<x>/<x>/Common/PrivateCall/EmergencyCall/Authorised 为 true。"
+      ],
+      "conclusion": "将 CFP1 初始化为 1，启动 TFP1。若 TFP6（取消紧急状态重传）仍在运行，则停止 TFP6。进入 Q2（紧急私呼进行中）。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.1, items 9–12",
+      "printed_pages": [
+        531
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-refresh-location",
+      "title": "重传可更新保存位置",
+      "conditions": [
+        "本机呼叫类型控制在 Q2（紧急私呼进行中）。",
+        "TFP1（私呼请求重传）已到期；加一前的 CFP1 小于 CFP1 上限。"
+      ],
+      "conclusion": "可用当前用户位置更新本机保存的用户位置。",
+      "normative_strength": "may",
+      "clause": "11.2.3.4.5.2, item 1",
+      "printed_pages": [
+        531
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-increment-build",
+      "title": "重传时 CFP1 加 1，重新组包并使用保存的 offer",
+      "conditions": [
+        "本机呼叫类型控制在 Q2（紧急私呼进行中）。",
+        "TFP1（私呼请求重传）已到期；加一前的 CFP1 小于 CFP1 上限。"
+      ],
+      "conclusion": "将 CFP1 加 1，再按 §15.1.5 生成 PRIVATE CALL SETUP REQUEST。Call identifier、主被叫 MCPTT 用户 ID、Call type 取本机已保存值；Commencement mode 为 AUTOMATIC COMMENCEMENT MODE；SDP offer 使用保存的紧急 SDP offer。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.2, items 2–3(f)",
+      "printed_pages": [
+        531,
+        532
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-retry-include-location",
+      "title": "重传可带保存位置，不以本次刷新为条件",
+      "conditions": [
+        "本机呼叫类型控制在 Q2（紧急私呼进行中）。",
+        "TFP1（私呼请求重传）已到期；加一前的 CFP1 小于 CFP1 上限。"
+      ],
+      "conclusion": "可将 User location IE 设为本机保存的用户位置；第 1 项的可选位置更新不等于本字段必须发送。",
+      "normative_strength": "may",
+      "clause": "11.2.3.4.5.2, item 3(g)",
+      "printed_pages": [
+        532
+      ]
+    },
+    {
+      "id": "offnetwork-private-outgoing-emergency-upgrade-send-retry",
+      "title": "重传后启动 TFP1 并留在 Q2",
+      "conditions": [
+        "本机呼叫类型控制在 Q2（紧急私呼进行中）。",
+        "TFP1（私呼请求重传）已到期；加一前的 CFP1 小于 CFP1 上限。"
+      ],
+      "conclusion": "按 §11.2.1.1.1 向另一端 MCPTT 客户端发送 PRIVATE CALL SETUP REQUEST，启动 TFP1，保持 Q2（紧急私呼进行中）。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.2, items 4–6",
+      "printed_pages": [
+        532
+      ]
+    }
+  ],
+  "limitations": [
+    "§11.2.3.4.5.1 没有要求用户必须是旧通话的主叫；本次请求的主被叫 ID 按本机和另一方重新保存。该条没有规定配置缺项、值不是 true 或请求未授权时的完整处置。",
+    "首次保存当前用户位置是必做；重传时刷新保存位置和填 User location IE 分开，均为可选。本页不规定如何采集位置、更新时效或隐私配置。",
+    "§11.2.3.4.5.2 用 TFP1 到期时的 CFP1 值比较；等于上限时另见 §11.2.3.4.5.5。未在本页规定比上限更大的值、确切计时器配置或重传总次数。TS 24.483 仅作授权和优先级的引用。",
+    "§11.2.3.4.5.1 不规定启动 TFP8；§11.2.3.4.5.3 的 ACCEPT 后处理、§11.2.3.4.5.6 的接收请求和 P 的基本私呼控制另查。进入本机 Q2 或发出 SETUP REQUEST 不证明对端已经升级或媒体已经建立。"
+  ],
+  "related": [
+    "offnetwork-private-q2-matching-accept.md",
+    "offnetwork-private-emergency-upgrade-failure.md",
+    "offnetwork-private-incoming-emergency-upgrade.md",
+    "offnetwork-private-timer-values.md",
+    "offnetwork-private-monp-and-sdp.md",
+    "offnetwork-private-auto-setup-exits.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}
