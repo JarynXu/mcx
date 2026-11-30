@@ -14,6 +14,7 @@
 - [位置报告](topics-location.json)：[位置信息的精度、隐私与最近取得](topics/location/location-information-quality-and-control.md)查共用要求。[在网与离网的位置报告](topics/location/on-off-network-location-reporting.md)查提供、范围、激活与停用。[功能别名关联用户的位置报告](topics/location/functional-alias-location-report-coverage.md)查同一别名的报告覆盖对象。[位置更新触发](topics/location/location-update-trigger-configuration.md)查条件的配置、在网修改与发送。[紧急位置更新](topics/location/emergency-location-update-triggers.md)区分发起事件、状态、时长和触发条件。[一条周期位置消息适用于哪些业务或组？](topics/location/periodic-message-scope.md) 先看谁要求周期位置，再按全部业务、全部已归属组、全部已归属共用组或相应的单项范围分查。依据 TS 22.280 V20.2.0 Stage 1，不是 XCAP 取档或呼叫触发位置更新。
 - [离网 MCX 业务的运行与用户授权](topics/calls/off-network-service-operation-and-authorization.md)：查无固定基础设施时的运行能力、用户资格及管理员授权。
 - [MCX 终端的在网离网并用和离网通知](topics/calls/off-network-ue-concurrency-and-departure.md)：查同一终端能否并用、离网时何时宜通知业务及尝试中继。
+- [网关终端与按业务选择网关](topics/calls/gateway-mcx-ue-access-and-service-selection.md)：查用户流量独立处理、单设备多网关及三份业务适用表。
 - [ProSe 中继的两条路径](topics/calls/prose-relay-requirements.md)：终端无法从 3GPP 网络取得服务时宜怎样尝试，离网终端之间要支持什么，机器人中的终端有什么要求。
 - [离网终端经 ProSe 中继使用在网业务](topics/calls/prose-coverage-extension.md)：查中继通告、按业务组搜索、归属后的双向转发和私用通信。
 - [ProSe 终端到网络中继](topics/calls/prose-ue-to-network-relay.md)：查实时数据收发、转发授权与选节点的能力要求。
