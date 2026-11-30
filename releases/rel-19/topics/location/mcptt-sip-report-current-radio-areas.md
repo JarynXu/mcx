@@ -36,4 +36,15 @@
 
 按印刷 XSD，`SaId`、`MbsfnAreaId`、`NR5GMbsfsaAreaId` 使用的三种区域值类型都要求在**值元素上**写字符串属性 `TriggerId`；第 1(a)、1(c) 项的正文未把这条属性要求写进明文说明。它也不同于 `Report/TriggerId`：后者是报告层用来列出已触发规则的元素。不能据此指定值元素属性的取值来源，或补一条设备处理规则。[F.3.2 区域值类型，印刷页 752](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=753)；[值元素声明，页 754](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=755)；[F.3.3 Report 第 1 项，页 764](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=765)；[明文规则，页 765](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=766)。
 
+## 三个区域标识的值能写什么？
+
+同一个值 `256`，放进 `SaId` 在范围内，放进 `MbsfnAreaId` 就越界。两者都是 `xs:integer`，上下限都包含在内：
+
+| 报告的明文值元素 | 印刷 XSD 的取值范围 |
+| --- | --- |
+| `SaId`（MBMS 服务区） | `0` 至 `65535`；`65536` 越界 |
+| `MbsfnAreaId`（MBSFN 区域） | `0` 至 `255`；`256` 越界 |
+
+`NR5GMbsfsaAreaId` 则是字符串。印刷 XSD 的模式是 `^[A-Fa-f0-9]{6}$`。按 [W3C XML Schema Part 2 附录 F](https://www.w3.org/TR/2004/REC-xmlschema-2-20041028/#regexs)，模式匹配整个字符串；在这里，字符组之外的 `^` 和 `$` 代表字符本身。用本版印刷 XSD 校验，`A1b2C3` 不通过，`^A1b2C3$` 通过。这个例子说明的是模式的实际效果。F.3.3 第 1(c)(iv) 项只说该元素装明文区域值，没有要求发送方给区域 ID 添上这两个符号。[F.3.2 三种值格式，印刷页 752](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=753)；[三个值元素的类型，页 754](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=755)；[F.3.3 明文值，页 765](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=766)。
+
 [客户端如何发送报告](mcptt-client-send-location-report.md)、[小区变化怎样触发报告](mcptt-sip-cell-and-rat-change.md)和 [LMS HTTP 位置上报](lms-location-report-publish.md)分别查各自过程。

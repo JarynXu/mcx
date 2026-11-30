@@ -61,7 +61,7 @@
 - **跨服务器查位置，200 代表目标同意了吗？** 查[逐目标授权、更新位置和返回报告](topics/location/mcptt-cross-server-location-request.md)。
 - **目标客户端收到查询，还是上报条件触发？计时器什么时候等、什么时候重置？** 查[两种发送位置报告的入口](topics/location/mcptt-target-location-request-and-report-trigger.md)。
 - **客户端把位置报告附在哪条 SIP 请求，单发目的地址从哪取？** 查[附带或单独发送报告](topics/location/mcptt-client-send-location-report.md)。
-- **MCPTT SIP 报告的无线标识放哪层？明文值和 `Normal` 写在哪？** 查[CurrentLocation 的无线字段与内层扩展](topics/location/mcptt-sip-report-current-radio-areas.md)。
+- **MCPTT SIP 报告的无线标识放哪层？明文值和 `Normal` 写在哪？三个区域标识能取什么值？** 查[CurrentLocation 的无线字段、内层扩展和值格式](topics/location/mcptt-sip-report-current-radio-areas.md)。
 - **MCPTT SIP 报告的方位和速度放在哪，印刷 XSD 为什么不收 14 位十六进制？** 查[报告值、保护分支和字面模式](topics/location/mcptt-sip-report-bearing-and-speed.md)。
 - **SIP 报告中的时间是谁的时间，别名和切换字段分别说明什么？** 查[测量时刻、功能别名变化和四种切换方向](topics/location/mcptt-sip-report-measurement-context.md)。
 - **SIP 报告一定带经纬度吗？高度、水平误差、垂直误差在哪里？** 查[当前坐标、明文和受保护字段](topics/location/mcptt-sip-report-current-coordinate.md)。

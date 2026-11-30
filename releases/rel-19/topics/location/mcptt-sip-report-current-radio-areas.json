@@ -128,11 +128,72 @@
         "核对 SaId、MbsfnAreaId、NR5GMbsfsaAreaId 在印刷 XSD 中携带的属性，及该属性与报告层触发标识的关系。"
       ],
       "conclusion": "SaId、MbsfnAreaId、NR5GMbsfsaAreaId 分别使用 tMbmsSaIdentity、tMbsfnAreaIdentity、t5GMbsfsaAreaIdentity；三种值类型均要求 xs:string 的 TriggerId 属性，写在值元素上。1(a)、1(c) 的明文说明未写这个属性要求；Report/TriggerId 是另一层用来列出已触发规则的元素。不能由这两处推出区域值属性应从 Report/TriggerId 复制，或由此规定设备如何处理。"
+    },
+    {
+      "id": "report-radio-mbms-service-area-integer-range",
+      "clause": "F.3.2 tMbmsSaIdentityFormat, tMbmsSaIdentity and tLocationType/SaId; F.3.3 CurrentLocation protection 1(a)(iii), 1(c)(iii)",
+      "printed_pages": [
+        752,
+        754,
+        765
+      ],
+      "conditions": [
+        "核对报告中已包含的明文 MBMS 服务区值 SaId 的标量内容。"
+      ],
+      "conclusion": "SaId 的值类型扩展 tMbmsSaIdentityFormat。该格式将 xs:integer 限为 0 至 65535，含两端：256、65535 在范围内，−1、65536 越界。这是值元素内容的约束，不是 TriggerId 的取值范围。"
+    },
+    {
+      "id": "report-radio-mbsfn-area-integer-range",
+      "clause": "F.3.2 tMbsfnAreaIdentityFormat, tMbsfnAreaIdentity and tLocationType/MbsfnAreaId; F.3.3 CurrentLocation protection 1(a)(iv)",
+      "printed_pages": [
+        752,
+        754,
+        765
+      ],
+      "conditions": [
+        "核对报告中已包含的明文 MBSFN 区域值 MbsfnAreaId 的标量内容。"
+      ],
+      "conclusion": "MbsfnAreaId 的值类型扩展 tMbsfnAreaIdentityFormat。该格式将 xs:integer 限为 0 至 255，含两端：255 在范围内，−1、256 越界。不能套用 MBMS 服务区 SaId 的较大上限。"
+    },
+    {
+      "id": "report-radio-5g-mbsfsa-area-literal-pattern",
+      "clause": "F.3.2 t5GMbsfsaAreaIdentityFormat, t5GMbsfsaAreaIdentity and global NR5GMbsfsaAreaId; F.3.3 CurrentLocation protection 1(c)(iv); W3C XML Schema Part 2 Appendix F",
+      "printed_pages": [
+        752,
+        754,
+        765
+      ],
+      "conditions": [
+        "对照印刷 XSD 的 NR5GMbsfsaAreaId 字符串模式与 F.3.3 对明文内容的说明。"
+      ],
+      "conclusion": "NR5GMbsfsaAreaId 的值类型扩展 t5GMbsfsaAreaIdentityFormat，底层是 xs:string，印刷模式为 ^[A-Fa-f0-9]{6}$。XML Schema Part 2 附录 F 按整串匹配；此模式的 ^、$ 位于字符组之外，是普通字符。A1b2C3 不匹配，^A1b2C3$ 匹配，中间须恰有六个所列十六进制字符。正文只说明该元素载有 5G MBSFSA 明文值；不能从模式对照推出应改写发送值或接收设备的行为。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "F.3.2 t5GMbsfsaAreaIdentityFormat, t5GMbsfsaAreaIdentity and NR5GMbsfsaAreaId",
+            "F.3.3 CurrentLocation protection 1(c)(iv)"
+          ],
+          "printed_pages": [
+            752,
+            754,
+            765
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "w3c-xmlschema-2-20041028",
+          "clauses": [
+            "Appendix F Regular Expressions, whole-literal matching and grammar [9]–[10]"
+          ],
+          "usage": "dependency"
+        }
+      ]
     }
   ],
   "limitations": [
     "不根据字段缺省推断无线覆盖、实际测量或探测结果；不据此判断报告何时触发、何时送达。",
-    "不展开值的标量编码、加密处理或设备行为；印刷 XSD 的结构结论不代替正文，也不定义 LMS HTTP 字段。"
+    "标量格式限于上述三个区域值，不展开小区标识的编码、加密处理或设备行为；印刷 XSD 的结构结论不代替正文，也不定义 LMS HTTP 字段。"
   ],
   "related": [
     "mcptt-client-send-location-report.md",
