@@ -46,6 +46,7 @@
 - **MCPTT SIP 跟踪区或 PLMN 变化，怎么分别配置进入和退出？** 查[三组触发、5G 扩展与身份字段](topics/location/mcptt-sip-tracking-area-and-plmn-change.md)。
 - **MCPTT SIP 的非紧急地理区域什么时候算进入或退出？** 查[区域触发、印刷 XSD 和内外宽度](topics/location/mcptt-sip-geographical-area-change.md)。
 - **MCPTT SIP 位置配置要删旧项，ConfigScope 填 Full 还是 Update？** 查[XML 结构和取值语义](topics/location/mcptt-sip-location-configscope.md)。
+- **MCPTT SIP 紧急上报触发放在哪，配置的 anyExt 必填吗？** 查[紧急规则的路径和 XSD 与正文的区别](topics/location/mcptt-sip-emergency-triggering-criteria.md)。
 - **MCPTT SIP 自适应位置上报怎样判距离和时间？** 查[两次距离比较、定时分支和 RRC_INACTIVE](topics/location/mcptt-sip-adaptive-location-trigger.md)。
 - **MCPTT SIP 位置上报的周期和距离怎么配？** 查[秒、米和 TriggerId 的 XML 声明](topics/location/mcptt-sip-periodic-report-and-travelled-distance.md)。
 - **哪些通话和别名事件能触发 MCPTT SIP 非紧急位置上报？** 查[四个事件及其 XML 层级](topics/location/mcptt-sip-non-emergency-call-and-functional-alias-triggers.md)。

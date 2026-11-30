@@ -1,0 +1,78 @@
+{
+  "topic_id": "r19-location-mcptt-sip-emergency-triggering-criteria",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3。仅核对附录 F.3 中 MCPTT SIP 位置 XML 的 Configuration 分支，区分配置结构、正文要求和所请求的位置信息。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "configuration-normal-criteria-and-extension-occupancy",
+      "clause": "F.3.2 tConfigurationType sequence; F.3.3 Configuration item 3 opening",
+      "printed_pages": [
+        748,
+        757
+      ],
+      "conditions": [
+        "查 Configuration 下的非紧急触发及同层扩展容器的 XSD 出现次数。"
+      ],
+      "conclusion": "TriggeringCriteria 是 tConfigurationType 必有的直接子元素；F.3.3 第 3 项说它定义非紧急状态下的上报触发。同层 anyExt 在 XSD 中 minOccurs=0、未写 maxOccurs，直接声明的出现次数为 0..1。这里的 anyExt 是 Configuration 自己的扩展，不是 TriggeringCriteria 内层的扩展。"
+    },
+    {
+      "id": "configuration-emergency-criteria-extension-path-and-global-type",
+      "clause": "F.3.2 tConfigurationType, anyExtType and the global EmergencyTriggeringCriteria declaration; F.3.3 Configuration items 4 and 4(a)",
+      "printed_pages": [
+        748,
+        756,
+        761
+      ],
+      "conditions": [
+        "定位 Configuration 中紧急状态下的上报触发规则及其类型。"
+      ],
+      "conclusion": "正文的路径是 Configuration/anyExt/EmergencyTriggeringCriteria。XSD 在 Configuration 扩展段全局声明 EmergencyTriggeringCriteria，类型为 mcpttloc:TriggeringCriteriaType。它不在 Configuration 的直接命名子元素序列，也不放在非紧急 TriggeringCriteria 的内部。anyExtType 用通配符，没有单独命名必有的 EmergencyTriggeringCriteria 子元素。"
+    },
+    {
+      "id": "configuration-emergency-extension-prose-and-xsd-divergence",
+      "clause": "F.3.2 tConfigurationType and global EmergencyTriggeringCriteria declaration; F.3.3 Configuration items 4 and 4(a)",
+      "printed_pages": [
+        748,
+        756,
+        761
+      ],
+      "conditions": [
+        "核对是否必须出现紧急触发配置，以及正文的未声明说法。"
+      ],
+      "conclusion": "F.3.3 第 4 项要求 Configuration 包含 anyExt，第 4(a) 项将其中的 EmergencyTriggeringCriteria 列为必填，并说明它指定紧急状态下的上报触发。第 4 项还称其中元素 not declared in the XML schema；同版 F.3.2 确实有该全局声明，但配置层 anyExt 的局部声明可省略。保留这两处出入，不把其中一处改写为另一处的要求。"
+    },
+    {
+      "id": "configuration-emergency-location-information-is-optional-not-trigger-criteria",
+      "clause": "F.3.2 tConfigurationType; F.3.3 Configuration item 2 opening and item 4(a) opening",
+      "printed_pages": [
+        748,
+        757,
+        761
+      ],
+      "conditions": [
+        "判断可选的紧急位置请求信息块能否当作紧急触发配置。"
+      ],
+      "conclusion": "EmergencyLocationInformation 是 Configuration 的可选直接子元素，XSD 类型为 mcpttloc:tRequestedLocationType，正文用它指定紧急情况下请求哪些位置信息。它不同于扩展中的 EmergencyTriggeringCriteria；有信息块不代表已配置紧急触发，整个块可选也不使正文要求的紧急触发块变成可选。"
+    }
+  ],
+  "limitations": [
+    "这几项不裁定真实报文校验或收件结果，不解释客户端何时进入紧急状态、触发何时生效或报告何时发送。",
+    "不推定勘误，不替原文选边修正可选性或全局声明；不展开触发子项或借用 LMS HTTP 的 JSON。"
+  ],
+  "related": [
+    "mcptt-sip-location-configscope.md",
+    "mcptt-target-location-request-and-report-trigger.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
