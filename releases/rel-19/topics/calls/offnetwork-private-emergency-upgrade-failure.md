@@ -23,4 +23,4 @@
 
 媒体可建时按[第 1 项回 ACCEPT](offnetwork-private-incoming-emergency-upgrade.md)，不走本页的拒绝分支。发出 REJECT 不证明对端已收到或已经进入 Q1；不把接收侧的 FailRestrict 或媒体判据加到发起侧的 REJECT 处理上。
 
-匹配的 `PRIVATE CALL ACCEPT` 走 [Q2 接受分支](offnetwork-private-q2-matching-accept.md)，TFP8 到期另查[隐式降级](offnetwork-private-implicit-downgrade.md)。[§11.2.3.1，页 528](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=529)规定 Q 与基本控制 P 并行。若本机基本控制在 P4，同一 TFP1 到期、CFP1 到限事件另查 [§11.2.2.4.5.8，页 527](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=528)，不能从 Q0 补推 P 的转换、跨机执行顺序或媒体已清理。
+匹配的 `PRIVATE CALL ACCEPT` 走 [Q2 接受分支](offnetwork-private-q2-matching-accept.md)，TFP8 到期另查[隐式降级](offnetwork-private-implicit-downgrade.md)。[§11.2.3.1，页 528](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=529)规定 Q 与基本控制 P 并行。若本机基本控制在 P4，同一 TFP1 到期、CFP1 到限事件另查 [§11.2.2.4.5.8，页 527](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=528)，P 的四项动作见[基本控制 P4 的紧急请求到限出口](offnetwork-private-p4-emergency-no-response.md)，不能从 Q0 补推 P 的转换、跨机执行顺序或媒体已清理。

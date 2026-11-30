@@ -2571,6 +2571,10 @@
         {
           "condition": "判断已建普通自动私呼收到释放请求或确认后的本地清理。",
           "read": "topics/calls/offnetwork-private-release.md"
+        },
+        {
+          "condition": "基本控制在 P4；紧急建呼 TFP1 到期且 CFP1 等于上限，或取消紧急状态 TFP6 到期且 CFP6 等于上限。",
+          "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
         }
       ],
       "boundary": "表 B.3.2-1 的参数和事件概要不是完整状态机；计数上限并非时长上限，空白不是禁止处理。"
@@ -2621,6 +2625,10 @@
         {
           "condition": "要结束呼叫，或 Q2 收到 PRIVATE CALL RELEASE，不是取消紧急状态。",
           "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        },
+        {
+          "condition": "查本机基本控制 P4 中 TFP6 到期且 CFP6 等于上限后的动作。",
+          "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
         }
       ],
       "boundary": "主动取消后本机 Q1 先于匹配 ACK；ACK 与 CANCEL 接收分支的守卫和字段来源分别核对。Q0 不证明 P 或媒体已释放。"
@@ -2727,6 +2735,33 @@
       "boundary": "仅 Q2 的特定入站 ACCEPT。重复收到并不能证明媒体已按该正文建立；本条不替代 Q1、P、隐式降级或安全校验。"
     },
     {
+      "id": "mcptt-offnetwork-private-p4-emergency-no-response",
+      "question": "离网紧急私呼没有得到预期响应，基本控制从 P4 去哪？是否终止媒体？",
+      "select_one_by_question": [
+        {
+          "condition": "查本机 P4：紧急建呼请求的 TFP1 到期且 CFP1 等于上限，或取消紧急状态的 TFP6 到期且 CFP6 等于上限。",
+          "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
+        },
+        {
+          "condition": "查类型控制 Q2 中 TFP1 到期且 CFP1 等于上限时保存的类型、每包优先级和 Q 状态。",
+          "read": "topics/calls/offnetwork-private-emergency-upgrade-failure.md"
+        },
+        {
+          "condition": "查类型控制 Q1 中 TFP6 到期且 CFP6 等于上限时保存的类型、每包优先级和 Q 状态。",
+          "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
+        },
+        {
+          "condition": "实际是普通已建自动私呼的用户释放、收到 RELEASE 或释放确认，查信令和媒体清理。",
+          "read": "topics/calls/offnetwork-private-release.md"
+        },
+        {
+          "condition": "查 TFP1、TFP5、TFP6、TFP7 的时长或配置项。",
+          "read": "topics/calls/offnetwork-private-timer-values.md"
+        }
+      ],
+      "boundary": "两条 P4 到限出口均进入 P1，不能从 P1 推断媒体已停止或 Q 已同步进入 Q0。"
+    },
+    {
       "id": "mcptt-offnetwork-private-emergency-upgrade-failure",
       "question": "离网紧急私呼升级失败：收到 REJECT、TFP1 到期达上限、接收侧媒体不可建，分别如何处理？",
       "select_one_by_question": [
@@ -2757,6 +2792,10 @@
         {
           "condition": "本机 Q2 的实际事件是 TFP8 到期，不是 TFP1。",
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "查本机基本控制 P4 中 TFP1 到期且 CFP1 等于上限后的动作。",
+          "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
         }
       ],
       "boundary": "匹配 REJECT 进入 Q1，到期且计数等于上限进入 Q0；收到同一紧急请求且媒体不可建的一端保持自己的 Q 状态。实际 P 状态和双方结果不能从该对照推定。"

@@ -1,0 +1,58 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-p4-emergency-no-response",
+  "title": "离网 MCPTT 私呼：紧急建呼请求或取消紧急状态未获响应，P4 何时退出？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 私呼，本机 MCPTT 客户端的基本呼叫控制处于 P4（参与进行中的通话）。"
+  ],
+  "condition_rule": "Each claim inherits all common conditions and adds only its own timer/counter pair. The two branches are alternatives.",
+  "claims": [
+    {
+      "id": "offnetwork-private-p4-emergency-no-response-setup-limit",
+      "title": "紧急建呼请求：TFP1 到期且 CFP1 等于上限时，基本控制退出 P4",
+      "conditions": [
+        "紧急私呼建呼请求的重传计时器 TFP1 到期，且此时建呼请求重传计数器 CFP1 等于其上限。"
+      ],
+      "conclusion": "启动 TFP7（等待同一呼叫标识的消息），停止 TFP5（最大通话时长），释放呼叫类型控制状态机，进入 P1（忽略同一呼叫标识）。",
+      "normative_strength": "shall",
+      "clause": "11.2.2.4.5.8, items 1–4",
+      "printed_pages": [
+        527
+      ]
+    },
+    {
+      "id": "offnetwork-private-p4-emergency-no-response-cancel-limit",
+      "title": "取消紧急状态：TFP6 到期且 CFP6 等于上限时，基本控制退出 P4",
+      "conditions": [
+        "取消紧急状态的重传计时器 TFP6 到期，且此时取消重传计数器 CFP6 等于其上限。"
+      ],
+      "conclusion": "启动 TFP7（等待同一呼叫标识的消息），停止 TFP5（最大通话时长），释放呼叫类型控制状态机，进入 P1（忽略同一呼叫标识）。",
+      "normative_strength": "shall",
+      "clause": "11.2.2.4.5.9, items 1–4",
+      "printed_pages": [
+        527,
+        528
+      ]
+    }
+  ],
+  "limitations": [
+    "等于上限而尚未到期、到期而未达上限、错配 TFP/CFP 均不满足对应入口。条款没有为计数大于上限规定这两个出口。",
+    "这两条均未列终止或维持媒体、发送 RELEASE/ACK、向用户通知失败或立即清除呼叫标识。不是禁止其他适用条款处理这些事项。TFP5 到期的媒体终止与 P1 中 TFP7 到期的标识清除分别见 §11.2.2.4.5.6、.7（p527）。",
+    "§11.2.3.1（p528）规定本机 P 和 Q 并行。Q2 中的建呼到限（§11.2.3.4.5.5，pp532–533）和 Q1 中的取消到限（§11.2.3.4.6.4，p535）是两个 Q 入口；P 分支不指定 Q 的先后或原子同步，不证明对端已退出或媒体状态。"
+  ],
+  "related": [
+    "offnetwork-private-emergency-upgrade-failure.md",
+    "offnetwork-private-explicit-downgrade.md",
+    "offnetwork-private-release.md",
+    "offnetwork-private-timer-values.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}
