@@ -1,0 +1,60 @@
+{
+  "topic_id": "r19-groups-offnetwork-broadcast-b3-outcomes",
+  "title": "离网 MCPTT 广播组呼：等用户时，接受、拒绝和超时分别去哪里？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3；离网 MCPTT 广播组呼的终接 UE，客户端已在 B3 等待本地用户动作，只核 §10.3.2.4.3–.5 的事件至首次后继入态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-broadcast-b3-outcomes-accept",
+      "clause": "10.3.2.4.3 opening and items 1–5",
+      "printed_pages": [
+        411
+      ],
+      "conditions": [
+        "终接客户端在 B3，收到本地 MCPTT 用户接受这通来话的指示。"
+      ],
+      "conclusion": "须按已存 SDP 建立媒体会话，按 TS 24.380 §7.2 以终接话权参与者身份启动话权控制，停止 TFB3（等用户），启动 TFB1（最大时长），进入 B2。原条未列发送接受回执，入态不证明发起端收到确认、已获话权或已收音。"
+    },
+    {
+      "id": "offnetwork-broadcast-b3-outcomes-reject",
+      "clause": "10.3.2.4.4 opening and items 1–3",
+      "printed_pages": [
+        411
+      ],
+      "conditions": [
+        "终接客户端在 B3，收到本地 MCPTT 用户拒绝这通来话的指示。"
+      ],
+      "conclusion": "须停止 TFB3，启动 TFB1，进入 B4。原条未列本端建立媒体会话、启动话权控制或向发起端发送拒绝回执。不将这条局部入态当成已经建立呼叫的释放。"
+    },
+    {
+      "id": "offnetwork-broadcast-b3-outcomes-wait-expiry",
+      "clause": "10.3.2.4.5 opening and items 1–2",
+      "printed_pages": [
+        411
+      ],
+      "conditions": [
+        "终接客户端仍在 B3，等待用户的 TFB3 到期。"
+      ],
+      "conclusion": "须启动 TFB1，进入 B4。与用户拒绝同为 B4，但原条未另列停止 TFB3，也未列本端建立媒体会话、启动话权控制或发送超时回执。"
+    }
+  ],
+  "limitations": [
+    "三条都启动 TFB1；计时启动本身不能区分用户接受、拒绝或等待到期。不由条文未列回执推出其他状态、事件或协议都没有应答。",
+    "这三条不是 B3 的全部出口。B3 中收到与已存呼叫标识匹配的 GROUP CALL BROADCAST END 另查 §10.3.2.4.13（印刷页 413），本页不定义其动作。",
+    "不定义 B4 内的同 ID 处理或退出、B2 中终接用户释放、计时器参数、用户动作与超时的争用优先级、话权内部结果、实际收音或跨端状态同步。"
+  ],
+  "related": [
+    "offnetwork-broadcast-start.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
