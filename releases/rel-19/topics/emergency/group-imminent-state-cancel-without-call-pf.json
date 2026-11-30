@@ -1,0 +1,121 @@
+{
+  "topic_id": "r19-emergency-group-imminent-state-cancel-without-call-pf",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3；在网且目标组没有进行中会话的组迫近危险状态取消，只核发起及终接参与 MCPTT 功能各自的命名入站、下一跳发送和实际响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "without-call-imminent-cancel-pf-named-entry-destination-and-mime",
+      "clause": "10.1.6.1; 6.3.1.3 originating and terminating participating-function imminent peril message classifiers",
+      "printed_pages": [
+        102,
+        377
+      ],
+      "conditions": [
+        "在网目标组无进行中会话的状态取消；区分头域和正文是否先满足某一命名的 SIP MESSAGE 入口。"
+      ],
+      "conclusion": "O-PF 请求与 T-PF 通知都是本侧 PSI 为 Request-URI 的 SIP MESSAGE，Content-Type 为 application/vnd.3gpp.mcptt-info+xml，mcpttinfo/mcptt-Params 下须出现 imminentperil-ind。所引两条命名条件只要求元素出现，不把值为 false 当作这一命名的必要条件；不据缺字段判断拒绝代码。"
+    },
+    {
+      "id": "without-call-imminent-cancel-pf-optional-500-and-retry-after",
+      "clause": "10.1.6.3.1.1 item 1; 10.1.6.3.2.1 item 1 (across page break)",
+      "printed_pages": [
+        378,
+        379,
+        380
+      ],
+      "conditions": [
+        "各角色已收到对应命名 MESSAGE；因资源不足不能处理，或存在拥塞风险。"
+      ],
+      "conclusion": "O-PF 与 T-PF 均可拒绝该请求并回 SIP 500；可附 Retry-After。该步骤同时写跳过其余步骤，不把可选头域是否存在当成额外停止条件，也不将 MAY 变为必须回 500。"
+    },
+    {
+      "id": "without-call-imminent-cancel-o-pf-caller-binding-and-affiliation",
+      "clause": "10.1.6.3.1.1 items 2–4 and NOTE 1",
+      "printed_pages": [
+        378
+      ],
+      "conditions": [
+        "O-PF 已收到发起侧命名请求，正在检查主叫身份绑定和组归属。"
+      ],
+      "conclusion": "由入站 P-Asserted-Identity 中的 PUI 确定主叫 MCPTT ID，注 1 指向服务授权建立的绑定。找不到绑定或现存绑定有效期已过，须 404、Warning 141，并明确不继续余项。按 §9.2.2.2.11 判定未归属目标组时须 403 拒绝；第 4 项未写第 3 项的显式停步语，不由该差异推断拒绝后仍向 CF 发送。"
+    },
+    {
+      "id": "without-call-imminent-cancel-o-pf-cf-request-and-mime-copy",
+      "clause": "10.1.6.3.1.1 items 5–14 and NOTES 2–6",
+      "printed_pages": [
+        378,
+        379
+      ],
+      "conditions": [
+        "O-PF 进入向 CF 发送的分支，已有可用的组身份和主叫 MCPTT ID。"
+      ],
+      "conclusion": "从入站 MIME 正文 mcptt-request-uri 取组身份，查对应 CF PSI；地址可在主系统或伙伴系统，注也列跨信任域入口情形，查找和网关路由算法不在本段。另按 TS 24.229 和 RFC 3428 生成 MESSAGE，Request-URI 用该 PSI，复制入站 mcptt-info+xml 正文后把 mcptt-calling-user-id 设为查到的主叫 MCPTT ID；P-Asserted-Identity 用 O-PF PSI。Accept-Contact 的 g.3gpp.mcptt 与 g.3gpp.icsi-ref 要求各带 require/explicit，后者取 MCPTT ICSI；P-Asserted-Service 亦取 urn:urn-7:3gpp-service.ims.icsi.mcptt，随后发往 CF。"
+    },
+    {
+      "id": "without-call-imminent-cancel-t-pf-target-binding-404",
+      "clause": "10.1.6.3.2.1 items 2–3",
+      "printed_pages": [
+        380
+      ],
+      "conditions": [
+        "T-PF 已收到终接侧命名通知，正在找被通知的目标用户。"
+      ],
+      "conclusion": "以入站 application/vnd.3gpp.mcptt-info+xml 正文中 mcptt-request-uri 所载的目标 MCPTT ID 查与 PUI 的绑定。这里不是 O-PF 反向从 PAI 查主叫。无绑定须回 404；否则继续；该分支没有另列 Warning 141 或绑定过期条件，不补与 O-PF 同样的写法。"
+    },
+    {
+      "id": "without-call-imminent-cancel-t-pf-client-notification-helper",
+      "clause": "10.1.6.3.2.1 items 4–6; 6.3.2.2.11 selected MESSAGE generation steps 1–4",
+      "printed_pages": [
+        125,
+        126,
+        380
+      ],
+      "conditions": [
+        "T-PF 查到目标 MCPTT ID 与公共用户身份的绑定，正向终接客户端构造通知。"
+      ],
+      "conclusion": "按 §6.3.2.2.11 生成 MESSAGE，请求行取绑定的目标 PUI，PAI 取 T-PF PSI。若来话带 Accept-Contact 或 Reject-Contact，按 helper 带上各标记、值及参数；MIME 处理引用 §6.3.2.2.9，不把它补成 O-PF 正文复制/写主叫 ID。业务条款另要求 P-Asserted-Service 的 MCPTT ICSI 为 urn:urn-7:3gpp-service.ims.icsi.mcptt 并向客户端发送。"
+    },
+    {
+      "id": "without-call-imminent-cancel-o-pf-correlated-response",
+      "clause": "10.1.6.3.1.1 post-send 2xx and 4xx/5xx/6xx paragraphs",
+      "printed_pages": [
+        379
+      ],
+      "conditions": [
+        "O-PF 实际收到对应其发往 CF 的这一笔 MESSAGE 的 SIP 响应。"
+      ],
+      "conclusion": "若收到 2xx，须另生成 200 (OK)，以 O-PF PSI 作为 P-Asserted-Identity，送给发起客户端；不是原样回传收到的非 200 2xx。若收到 4xx、5xx 或 6xx，则转发错误到发起客户端。不能拿终端通知事务的响应代用，未列 3xx、无响应或全员状态结果。"
+    },
+    {
+      "id": "without-call-imminent-cancel-t-pf-correlated-response",
+      "clause": "10.1.6.3.2.1 post-send 2xx and 4xx/5xx/6xx paragraphs",
+      "printed_pages": [
+        380
+      ],
+      "conditions": [
+        "T-PF 实际收到对其发往终接客户端的通知 MESSAGE 的 SIP 响应。"
+      ],
+      "conclusion": "若收到 2xx，须另生成 200 (OK) 送给 CF；本段未像 O-PF 那条 200 一样另规定 PAI 字段。若收到 4xx、5xx 或 6xx，则转发该响应给 CF。只证明本方向本次响应处理，不证明所有客户端已收到或状态已改、原发起请求已经应答，或某个呼叫被释放。"
+    }
+  ],
+  "limitations": [
+    "不同角色的 PUI、PSI、MCPTT ID、组身份和两次 200 不能互换。没有根据 Warning 141 补终接过期检查，也不由 403 缺少停步语补转发行为。",
+    "不覆盖 CF 调度、全员通知、MIME helper 6.3.2.2.9 细节、逐跳路由、3xx/超时/重试、并发或新版行为；发送与实际收到分开。"
+  ],
+  "related": [
+    "group-imminent-state-cancel-without-call-client.md",
+    "group-imminent-request-feedback.md",
+    "standalone-alert-cancellation.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

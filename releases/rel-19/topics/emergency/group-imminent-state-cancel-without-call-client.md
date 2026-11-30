@@ -26,4 +26,4 @@
 
 第 2、3 项另要求生成 SIP `200 OK` 并向 PF 发送，不把第 1 项的正文和 `false` 条件写作回 200 的条件。若已进入本条但第 1 项条件不成立，不能由本条认定已显示提示或已改状态；这也不是让客户端给任意缺正文或无关的 `MESSAGE` 回 200 的判定规则。[§10.1.6.2.2 第 1–3 项，印刷页 378](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=379)。
 
-发起端收到自己这笔请求的 2xx，和终接客户端对通知回 200，是两件事；前者不证明后者已发生，也不证明所有人已更新。这里只核客户端；PF 与 CF 的处理另读其各自程序。若实际有进行中的通话，查[已有组呼的迫近危险取消](group-imminent-request-feedback.md)；若取消的是紧急告警，查[独立 MESSAGE 告警取消](standalone-alert-cancellation.md)。
+发起端收到自己这笔请求的 2xx，和终接客户端对通知回 200，是两件事；前者不证明后者已发生，也不证明所有人已更新。这里只核客户端；PF 与 CF 的处理另读其各自程序。 发起和终接 PF 的逐段处理见[参与功能处理](group-imminent-state-cancel-without-call-pf.md)。若实际有进行中的通话，查[已有组呼的迫近危险取消](group-imminent-request-feedback.md)；若取消的是紧急告警，查[独立 MESSAGE 告警取消](standalone-alert-cancellation.md)。
