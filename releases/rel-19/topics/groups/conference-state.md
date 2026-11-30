@@ -48,7 +48,7 @@ TS24.379 V19.4.0；在网进行中组呼的conference状态，客户端已参与
 
 适用条件：控制功能生成conference状态NOTIFY；此处按普通预安排或chat组呼解释别名。
 
-Event为conference，conference-info的entity为组ID；每个参与者的user.entity为MCPTT ID，其单一endpoint含entity和RFC4575会话status。可选功能别名是用户与本组绑定的别名；可选roles仅供人阅读，不能作为程序授权依据。endpoint状态不能被简化为所有列出用户都已接听。
+Event为conference，conference-info的entity为组ID；每个参与者的user.entity为MCPTT ID，其单一endpoint含entity和RFC4575会话status。可选功能别名是用户与本组绑定的别名；可选roles仅供人阅读，不能作为程序授权依据。endpoint状态不能被简化为所有列出用户都已接听。 别名的命名空间、ad hoc 来源和印刷 XSD 见[会议状态功能别名](conference-functional-alias-xml.md)。
 
 依据：§6.3.3.4。
 

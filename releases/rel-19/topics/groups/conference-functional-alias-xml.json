@@ -1,0 +1,146 @@
+{
+  "topic_id": "r19-groups-conference-functional-alias-xml",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3 的 MCPTT conference-info 功能别名；限该版印刷 schema、命名空间表与 CF 通知生成正文。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "conference-functional-alias-endpoint-and-namespaces",
+      "clause": "10.1.3.6.1.1–.2, table 10.1.3.6.1.2-1 and NOTE; 6.3.3.4 conference-info item 2(b)",
+      "printed_pages": [
+        152,
+        363,
+        364
+      ],
+      "conditions": [
+        "在 MCPTT 的 application/conference-info+xml 正文中定位用户对该组的功能别名扩展。"
+      ],
+      "conclusion": "功能别名是 user 的 endpoint 下的子元素 functional-alias，不是 user 属性。表列扩展前缀 mcpttConfInfo、命名空间 urn:3gpp:ns:mcpttConfInfo:1.0，基础会议正文默认命名空间为 urn:ietf:params:xml:ns:conference-info。该扩展关联每个用户与相应 MCPTT 组的功能别名，不使用默认命名空间来识别扩展元素。"
+    },
+    {
+      "id": "conference-functional-alias-optional-prearranged-or-chat",
+      "clause": "6.3.3.4 conference-info item 2(b)(iii); 10.1.3.6.1.1",
+      "printed_pages": [
+        152,
+        363
+      ],
+      "conditions": [
+        "CF 正在生成预安排或 chat 组呼的会议状态 NOTIFY，核对该用户的 endpoint。"
+      ],
+      "conclusion": "正文允许包括一个 functional-alias，表示用户和该通知所针对的 MCPTT 组所绑定的别名。未带该项不证明无绑定，带该项也不执行业务绑定。此处的可选性来自生成正文，不由印刷 xs:element 的 use 属性产生。"
+    },
+    {
+      "id": "conference-functional-alias-ad-hoc-value-origins-and-local-selection",
+      "clause": "6.3.3.4 conference-info item 2(b)(iv)(A–B), (B)(I–II) and NOTE 1",
+      "printed_pages": [
+        152
+      ],
+      "conditions": [
+        "CF 正在生成 ad hoc 组呼状态通知，并按本条选择填可选功能别名。"
+      ],
+      "conclusion": "对发起、加入或重入的参与者，控制功能取条文所指 SIP INVITE 中与其 MCPTT ID 对应的 functional-alias-URI。对受邀参与者，控制功能按可得性取与 MCPTT ID 一同存储的受邀别名，或取受邀客户端入站 SIP 200 (OK) 所带 connected-functional-alias-URI 对应的参与别名；若两项都有，CF 依本地策略选一个，无固定优先次序。描述的是来源，不断言两种信令元素同时出现在通知里。"
+    },
+    {
+      "id": "conference-functional-alias-printed-xsd-use-schema-compile",
+      "clause": "10.1.3.6.1.2 global xs:element; W3C XML Schema Part 1 §3.3.2",
+      "printed_pages": [
+        363
+      ],
+      "conditions": [
+        "把 V19.4.0 从 XML 声明到结束标签的原印刷 schema 片段原样加载，不校验真实 SIP 报文。"
+      ],
+      "conclusion": "印刷全局 xs:element 声明 functional-alias、type=xs:anyURI，并保留 use=\"optional\"。W3C XML Schema Part 1 §3.3.2 的 xs:element 属性列表不允许这个属性。libxml2 2.14.6 与 OpenJDK 21.0.13.1 自带的 Xerces 均能把片段解析成 XML，但编译 XSD 时都报告 use 不允许。是原样 schema 片段的构建问题，不是对实际 NOTIFY 实例的校验结论，也不证明设备会拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "10.1.3.6.1.2 printed extension schema"
+          ],
+          "printed_pages": [
+            363
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "w3c-xmlschema-1-20041028",
+          "clauses": [
+            "§3.3.2 XML Representation of Element Declaration Schema Components"
+          ],
+          "usage": "dependency"
+        }
+      ]
+    },
+    {
+      "id": "conference-functional-alias-printed-simple-value-vs-adhoc-wording",
+      "clause": "6.3.3.4 conference-info item 2(b)(iv); 10.1.3.6.1.2 type=xs:anyURI; W3C XML Schema Part 1 §3.3.4 and Part 2 §3.2.17",
+      "printed_pages": [
+        152,
+        363
+      ],
+      "conditions": [
+        "比较 ad hoc 组呼生成正文所点名的 URI 元素来源与印刷 alias 声明的简单类型。"
+      ],
+      "conclusion": "ad hoc 正文用“包含”措辞指向 URI 元素。印刷类型 xs:anyURI 是简单类型，描述 URI 值，不能建立允许 XML 子元素的模型。保留这处形状差异；不能据此许可把 functional-alias-URI 或 connected-functional-alias-URI 原样作为子标签、也不替规范解歧或提供更改 schema 的方案。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.3.3.4 conference-info item 2(b)(iv)",
+            "10.1.3.6.1.2 type declaration"
+          ],
+          "printed_pages": [
+            152,
+            363
+          ],
+          "usage": "primary"
+        },
+        {
+          "source_id": "w3c-xmlschema-1-20041028",
+          "clauses": [
+            "§3.3.4 Element Locally Valid (Type), item 3.1.2"
+          ],
+          "usage": "dependency"
+        },
+        {
+          "source_id": "w3c-xmlschema-2-20041028",
+          "clauses": [
+            "§3.2.17 anyURI"
+          ],
+          "usage": "dependency"
+        }
+      ]
+    },
+    {
+      "id": "conference-functional-alias-printed-pidf-table-caption-scope",
+      "clause": "10.1.3.6.1 title and 10.1.3.6.1.1; table 10.1.3.6.1.2-1 title, surrounding text and NOTE; 6.3.3.4 conference-info paragraph",
+      "printed_pages": [
+        152,
+        363,
+        364
+      ],
+      "conditions": [
+        "对照该版命名空间表题与本节说明、会议信息的生成正文。"
+      ],
+      "conclusion": "p364 表题实际写 application/pidf+xml；§10.1.3.6.1 的标题和 §6.3.3.4 的生成正文则指定 application/conference-info+xml，表前说明与注也指 conference-info。保留表题差异，不把命名空间表解释成改变通知 MIME 类型、要求 PIDF 或已证实由某个版本勘误。"
+    }
+  ],
+  "limitations": [
+    "不由可选功能别名或消息显示推断授权、实际绑定/激活、呼叫接通或数据交付。",
+    "两种引擎只编译原样印刷片段，未验证实际 SIP 实例、对端容错、互通或较新版本，也不提供修订的 schema 或业务编码裁决。"
+  ],
+  "related": [
+    "conference-state.md",
+    "conference-state-merge.md",
+    "conference-peer-notify-forwarding.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
