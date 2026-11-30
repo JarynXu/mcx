@@ -2541,6 +2541,10 @@
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
         },
         {
+          "condition": "紧急状态由用户取消，客户端已在 Q1；查 TFP6 重传、到限或收到取消确认的处理。",
+          "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
+        },
+        {
           "condition": "普通自动私呼的发起端在 P2 等建呼响应，需判断 TFP1 到期时重传还是退出。",
           "read": "topics/calls/offnetwork-private-auto-setup-exits.md"
         },
@@ -2564,8 +2568,12 @@
       "question": "离网紧急私呼转为普通私呼，是用户取消、TFP8 到期，还是把电话挂了？",
       "select_one_by_question": [
         {
-          "condition": "区分 Q2 中 TFP8 到期、用户取消和 Q1 收到匹配取消确认；看媒体、每包优先级及类型状态各自改变的条件。",
+          "condition": "类型控制在 Q2，实际事件是 TFP8 到期；查建立媒体、每包优先级和进入 Q1。",
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "本机用户主动取消紧急状态，或出现取消消息、确认和 TFP6 到期；查显式取消分支。",
+          "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
         },
         {
           "condition": "查 TFP8 取值或它的配置出处，而不是判断降级动作。",
@@ -2583,6 +2591,29 @@
       "boundary": "Q1 只表示本机的普通私呼进行态。单凭这个终态不能识别触发事件，也不能证明对端同步改变。"
     },
     {
+      "id": "mcptt-offnetwork-private-explicit-downgrade",
+      "question": "主动取消离网 MCPTT 紧急私呼的紧急状态：两端怎样转为普通私呼，TFP6 到期怎么处理？",
+      "select_one_by_question": [
+        {
+          "condition": "本机用户要求取消紧急状态、收到本呼叫的 CANCEL/ACK，或观察到 TFP6 到期；按本机角色、Q 状态和具体事件选读。",
+          "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
+        },
+        {
+          "condition": "本机 Q2 的事件是 TFP8 到期，不需要先走显式取消。",
+          "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "查 TFP6 的默认时长和配置叶，而不是 Q 状态动作。",
+          "read": "topics/calls/offnetwork-private-timer-values.md"
+        },
+        {
+          "condition": "要结束呼叫，或 Q2 收到 PRIVATE CALL RELEASE，不是取消紧急状态。",
+          "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        }
+      ],
+      "boundary": "主动取消后本机 Q1 先于匹配 ACK；ACK 与 CANCEL 接收分支的守卫和字段来源分别核对。Q0 不证明 P 或媒体已释放。"
+    },
+    {
       "id": "mcptt-offnetwork-private-type-release-and-accept-ack",
       "question": "离网私呼里，Q2 的挂断和 Q1 收到同一呼叫的 ACCEPT 怎样处理？",
       "select_one_by_question": [
@@ -2593,6 +2624,10 @@
         {
           "condition": "Q2 的事件是 TFP8 到期，问是否转普通私呼而非结束。",
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "问题是取消紧急状态而非挂断；事件为用户取消、应答或 TFP6 到期。",
+          "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
         },
         {
           "condition": "已建普通自动私呼：按 P 状态找 RELEASE/RELEASE ACK 和本地媒体清理，或按 Q1 找普通类型控制释放。",
@@ -2647,6 +2682,10 @@
         {
           "condition": "当前 Q2，实际事件是 TFP8 到期，按隐式降级处理。",
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "已命中用户主动取消、匹配 CANCEL/ACK 或 TFP6 到期的 Q 状态及条件，走已规定的显式取消分支。",
+          "read": "topics/calls/offnetwork-private-explicit-downgrade.md"
         },
         {
           "condition": "讨论的是离网广播组呼 B 状态机，不是离网私呼的 Q。",

@@ -66,7 +66,7 @@
       "conditions": [
         "呼叫类型控制处于 Q2；主叫用户要求取消紧急私呼，或接收该呼叫的用户在用户配置中 /<x>/<x>/Common/PrivateCall/EmergencyCall/CancelPriority 设为 true 时要求取消。"
       ],
-      "distinction": "这是由用户触发的取消分支。客户端发送 PRIVATE CALL EMERGENCY CANCEL，停止 TFP8，并将保存的当前呼叫类型设为 PRIVATE CALL，进入 Q1。此处只列与区分两条路径有关的动作。"
+      "distinction": "这是用户主动取消的入口，触发不是 TFP8 到期；请求端在取消确认之前进入 Q1。详细权限、消息字段和停表见显式取消主题。"
     },
     {
       "clause": "11.2.3.4.6.3",
@@ -76,7 +76,7 @@
       "conditions": [
         "客户端在 Q1 收到对 PRIVATE CALL EMERGENCY CANCEL 的 PRIVATE CALL EMERGENCY CANCEL ACK 响应，呼叫标识相同。"
       ],
-      "distinction": "该客户端须停止仍在运行的 TFP6，依据保存的 answer SDP 的正文建立媒体会话，设置普通离网私呼的 ProSe 每包优先级并保持 Q1。ACK 不是 §11.2.3.4.6A 的前提。"
+      "distinction": "匹配取消确认是单独触发媒体和每包优先级调整的入口；不是 §11.2.3.4.6A 的前提。"
     }
   ],
   "limitations": [
@@ -85,6 +85,7 @@
     "主动取消及其确认仅供区分触发事件，不代替 §11.2.3.4.6 的完整取消、重传和接收端流程；TFP8 时长和配置由计时器主题维护。"
   ],
   "related": [
+    "offnetwork-private-explicit-downgrade.md",
     "offnetwork-private-timer-values.md",
     "offnetwork-private-type-release-and-accept-ack.md"
   ],

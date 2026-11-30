@@ -1,0 +1,148 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-explicit-downgrade",
+  "title": "离网 MCPTT 紧急私呼：主动取消紧急状态后，两端各怎么处理？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，3GPP TS 24.379 V19.4.0 Stage 3；对象为离网 MCPTT 私呼本机客户端的呼叫类型控制（Q），不是基本控制 P。",
+    "明确取消紧急状态的本机用户指示、CANCEL / CANCEL ACK 或 TFP6 到期；各条按自身 Q 状态、事件及条件判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add each claim’s conditions. Q1 is local to the processing client; state changes and actor-specific guards do not transfer between peers.",
+  "claims": [
+    {
+      "id": "offnetwork-private-explicit-downgrade-user-cancel",
+      "title": "用户取消：发 CANCEL、停表与进入 Q1",
+      "conditions": [
+        "本机 Q2；紧急私呼主叫指示取消，或该紧急私呼的被叫用户指示取消且其用户配置的 /<x>/<x>/Common/PrivateCall/EmergencyCall/CancelPriority 为 true（TS 24.483）。"
+      ],
+      "conclusion": "按 §15.1.12 生成 PRIVATE CALL EMERGENCY CANCEL；呼叫标识、主叫 MCPTT 用户 ID、被叫 MCPTT 用户 ID 均取本机保存值，按 §11.2.1.1.1 发送。TFP1 正在运行才停止；停止 TFP8，把 CFP6 设为 1，启动 TFP6；保存当前呼叫类型为 PRIVATE CALL，进入 Q1。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.1",
+      "printed_pages": [
+        534
+      ]
+    },
+    {
+      "id": "offnetwork-private-explicit-downgrade-retry-cancel",
+      "title": "CFP6 未达上限：重发取消，保持 Q1",
+      "conditions": [
+        "本机 Q1；TFP6 到期且 CFP6 小于上限。"
+      ],
+      "conclusion": "按 §15.1.12 生成 PRIVATE CALL EMERGENCY CANCEL；呼叫标识、主叫 MCPTT 用户 ID、被叫 MCPTT 用户 ID 均取本机保存值，按 §11.2.1.1.1 发送。CFP6 加 1，启动 TFP6，保持 Q1。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.2",
+      "printed_pages": [
+        534
+      ]
+    },
+    {
+      "id": "offnetwork-private-explicit-downgrade-matched-cancel-ack",
+      "title": "同标识的取消确认：普通私呼媒体和每包优先级",
+      "conditions": [
+        "本机 Q1；收到对 PRIVATE CALL EMERGENCY CANCEL 的 PRIVATE CALL EMERGENCY CANCEL ACK 应答，且呼叫标识相同。"
+      ],
+      "conclusion": "TFP6 正在运行才停止；须按已保存的 answer SDP 正文建立媒体会话，并把 ProSe 每包优先级设为 TS 24.483 所述 MCPTT 离网普通私呼对应的值，保持 Q1。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.3",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-explicit-downgrade-cancel-retries-exhausted",
+      "title": "TFP6 到期且等于上限：清类型和优先级，进入 Q0",
+      "conditions": [
+        "本机 Q1；TFP6 到期且 CFP6 等于上限。"
+      ],
+      "conclusion": "清除保存的当前呼叫类型，清除保存的 ProSe 每包优先级，进入 Q0（等待呼叫建立）。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.4",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-explicit-downgrade-incoming-cancel-ack",
+      "title": "收到匹配取消：按三项字段来源回 ACK",
+      "conditions": [
+        "本机 Q1 或 Q2；收到同一呼叫标识的 PRIVATE CALL EMERGENCY CANCEL。"
+      ],
+      "conclusion": "按 §15.1.13 生成 PRIVATE CALL EMERGENCY CANCEL ACK：呼叫标识取本机保存值，主叫 MCPTT 用户 ID 取收到的 CANCEL 的主叫字段，被叫 MCPTT 用户 ID 填本机用户的 MCPTT ID；按 §11.2.1.1.1 回送。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.5, items 1–2",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-explicit-downgrade-incoming-cancel-media",
+      "title": "收到匹配取消：普通私呼媒体与每包优先级",
+      "conditions": [
+        "本机 Q1 或 Q2；收到同一呼叫标识的 PRIVATE CALL EMERGENCY CANCEL。"
+      ],
+      "conclusion": "发送取消 ACK 后，须按已保存的 answer SDP 正文建立媒体会话，并把 ProSe 每包优先级设为 TS 24.483 所述 MCPTT 离网普通私呼对应的值。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.5, items 4–5",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-explicit-downgrade-incoming-cancel-q2",
+      "title": "Q2 接收方停 TFP8 并改到普通私呼",
+      "conditions": [
+        "本机 Q2；收到同一呼叫标识的 PRIVATE CALL EMERGENCY CANCEL。"
+      ],
+      "conclusion": "发送取消 ACK 后停止 TFP8；完成建立媒体和设置每包优先级的步骤后进入 Q1，将保存的当前呼叫类型设为 PRIVATE CALL。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6.5, items 3 and 6",
+      "printed_pages": [
+        535
+      ]
+    }
+  ],
+  "boundary_comparisons": [
+    {
+      "clause": "11.2.3.4.6A",
+      "printed_pages": [
+        535
+      ],
+      "distinction": "Q2 中 TFP8 到期是隐式降级，不依赖 CANCEL / CANCEL ACK。"
+    },
+    {
+      "clause": "11.2.3.4.7",
+      "printed_pages": [
+        536
+      ],
+      "distinction": "Q2 中释放呼叫事件按另一条处理，不替代取消紧急状态。"
+    },
+    {
+      "clause": "15.1.12.1 and 15.1.13.1, tables 15.1.12.1-1 and 15.1.13.1-1",
+      "printed_pages": [
+        609
+      ],
+      "distinction": "定义 UE 对 UE 的取消和取消确认消息；接收端发送确认所用字段来源以 §11.2.3.4.6.5 为准。"
+    }
+  ],
+  "limitations": [
+    "Q 是本机呼叫类型控制，与 P 基本控制并行（§11.2.3.1，p528）。在 P4，TFP6 到期且 CFP6 等于上限另见 §11.2.2.4.5.9（pp527–528）；这里不从 Q0 推定媒体终止、对端离开或跨状态机处理顺序。",
+    "本机发出 CANCEL 后进入 Q1，不证明已收到匹配 ACK；接收端回 ACK 也不证明媒体已传到对端。§11.2.3.4.6.3 的仍在运行只限定停 TFP6，不是媒体和优先级动作的条件。",
+    "§11.2.3.4.6.5 按 Q1/Q2 与收到同呼叫标识的 CANCEL 判断；不追加用户发起取消的 CancelPriority 守卫。仅 Q2 新增停 TFP8、进入 Q1 和设定所存类型，Q1 仍执行 ACK、媒体及每包优先级动作。本条不另规定停止 TFP6。",
+    "不把取消紧急状态当成释放整通呼叫，也不把 Q2 的 TFP8 到期（§11.2.3.4.6A）并进显式取消。优先级具体数值仍依 TS 24.483；不由保存的应答推定重新协商或远端媒体送达。",
+    "§11.2.3.4.6.2 第 3 项印作「timer CFP6」；同一入口和表 C.2.2-1 把 CFP6 列为计数器，TFP6 才是与它对应的计时器。 附录表 B.3.2-1（p715）与 C.2.2-1（p719）对达上限的通知描述用词不同；不拼成 §11.2.3.4.6.4 的用户通知或其他 Q 动作。"
+  ],
+  "related": [
+    "offnetwork-private-implicit-downgrade.md",
+    "offnetwork-private-timer-values.md",
+    "offnetwork-private-monp-and-sdp.md",
+    "offnetwork-private-type-release-and-accept-ack.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}
