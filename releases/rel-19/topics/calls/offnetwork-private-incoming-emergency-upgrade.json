@@ -1,0 +1,118 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-incoming-emergency-upgrade",
+  "title": "离网 MCPTT 私呼：通话中收到紧急升级请求，怎样回 ACCEPT？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 私呼，本机是正在参与本次呼叫、收到请求的一端。",
+    "本机呼叫类型控制原在 Q1（普通私呼进行中）或 Q2（紧急私呼进行中）。",
+    "本机收到 PRIVATE CALL SETUP REQUEST；其 Call identifier IE 与本机保存的该通呼叫标识相同，Call type IE 为 EMERGENCY PRIVATE CALL。",
+    "请求 SDP 正文声明的媒体会话可以建立。"
+  ],
+  "condition_rule": "Each claim inherits all common conditions. Conditions marked Q1 or Q2 use the local state on receipt of the matching request.",
+  "claims": [
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-answer",
+      "title": "从收到的 offer 生成并保存紧急 SDP 应答",
+      "conditions": [],
+      "conclusion": "按 §11.2.1.1.2，以本次请求的 SDP offer IE 生成并保存紧急 SDP 应答。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(a)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-user-ids",
+      "title": "更新本机保存的主叫和被叫 ID",
+      "conditions": [],
+      "conclusion": "保存的主叫 ID 更新为收到的请求中主叫 MCPTT 用户 ID；保存的被叫 ID 更新为本机自己的 MCPTT 用户 ID。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(b–c)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-build-accept",
+      "title": "用本机保存的值生成 ACCEPT",
+      "conditions": [],
+      "conclusion": "按 §15.1.7 生成 PRIVATE CALL ACCEPT。Call identifier IE 填本机保存的呼叫标识；被叫及主叫 MCPTT 用户 ID 字段分别填更新后保存的被叫和主叫 ID；SDP answer IE 填已保存的紧急 SDP 应答。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(d)(i–iv)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-priority-timers",
+      "title": "原在 Q1：改每包优先级，处理 TFP6、TFP8",
+      "conditions": [
+        "收到本次请求时，本机呼叫类型控制处于 Q1。"
+      ],
+      "conclusion": "将 ProSe 每包优先级设为 TS 24.483 所述离网 MCPTT 紧急私呼对应值；若 TFP6 正在运行则停止；启动 TFP8。TFP6 用于紧急取消重传，TFP8 用于隐式降级。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(e–g)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-send-accept",
+      "title": "两种起始状态都回送 ACCEPT",
+      "conditions": [],
+      "conclusion": "按 §11.2.1.1.1 的规则和程序，向请求方回送 PRIVATE CALL ACCEPT。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(h)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-enter-q2",
+      "title": "原在 Q1：回送后更新当前类型并进入 Q2",
+      "conditions": [
+        "收到本次请求时，本机呼叫类型控制处于 Q1。"
+      ],
+      "conclusion": "把本机保存的当前呼叫类型设为 EMERGENCY PRIVATE CALL，进入 Q2（紧急私呼进行中）。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(i–j)",
+      "printed_pages": [
+        533
+      ]
+    },
+    {
+      "id": "offnetwork-private-incoming-emergency-upgrade-remain-q2",
+      "title": "原在 Q2：回送后保持 Q2",
+      "conditions": [
+        "收到本次请求时，本机呼叫类型控制处于 Q2。"
+      ],
+      "conclusion": "保持 Q2（紧急私呼进行中）。此分支不继承第 1(e–g)、1(i) 项仅在 Q1 时执行的动作。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.5.6, item 1(j)",
+      "printed_pages": [
+        533
+      ]
+    }
+  ],
+  "limitations": [
+    "本节判断请求 SDP 声明的媒体会话可以建立；不能由生成应答或发出 ACCEPT 推出媒体已建立、对端已收到或已回 ACK。",
+    "本机原在 Q2 仍须生成并保存应答、更新 ID、组包并回送。Q1 的启动 TFP8 没有“仅在未运行时”的条件；不把 §11.2.3.4.5.3 收到 ACCEPT 时的 TFP1、TFP8、回 ACK 或建媒体动作搬入。",
+    "相同呼叫标识和紧急类型是入口条件，不为其他标识或类型规定处置。媒体不能建立时另按第 2 项。TS 24.483 在此用于每包优先级取值；本页不指定数值。"
+  ],
+  "related": [
+    "offnetwork-private-emergency-upgrade-failure.md",
+    "offnetwork-private-q2-matching-accept.md",
+    "offnetwork-private-type-release-and-accept-ack.md",
+    "offnetwork-private-monp-and-sdp.md",
+    "offnetwork-private-timer-values.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}
