@@ -1,0 +1,152 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-ongoing-notifications",
+  "title": "MCPTT 临时组告警：谁收到变化通知，谁能看名单？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；§12.1A.3.3 在网临时组紧急告警持续期间的 CF 行为。通知、收到通知事务的 2xx、向获准者送名单是不同事件，按各 claim 条件判断，不继承其他入口的会话前提。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-change-notifications",
+      "title": "CF 获知符合情况变化，按每位变化用户通知",
+      "clause": "12.1A.3.3 opening and items 1–2; 6.3.3.1.23 opening and item 1; 12.1A.3.1 item 4 and 12.1A.3.7 item 5 (caller context)",
+      "printed_pages": [
+        144,
+        145,
+        565,
+        566,
+        567,
+        568
+      ],
+      "conditions": [
+        "控制 MCPTT 功能（CF）获知有新客户端符合条件，或原来符合的客户端已不再符合。"
+      ],
+      "conclusion": "对每名新符合用户，CF 须按 §6.3.3.1.11 并依 §6.3.3.1.23 的补充构造 SIP MESSAGE，正文有 application/vnd.3gpp.mcptt-info+xml，adhoc-alert-ind=true；对每名不再符合用户，按同样的构造引用，随后按 §12.1A.3.3 第 2(b) 项明确设为 false。两支都带条件元素并按 TS 24.229 发送。发起告警后的持续纳入/移出（§12.1A.3.1 第 4 项）和修改条件后的持续纳入/移出（§12.1A.3.7 第 5 项）均指向本条；本条按符合情况变化触发，未写先有运行中的组呼或先收到 §12.1A.3.6 的事务 200。false 针对此次不再符合者，不表示整组告警已撤销。",
+      "normative_strength": "shall construct and send a per-user notification with the caller-specific true/false value"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-addressing",
+      "title": "两类出站 MESSAGE 均区分路由对象、目标用户和组",
+      "clause": "12.1A.3.3 items 1(a), 2(a) and response block item 3(a); 6.3.3.1.11 items 1–8 and NOTE 2; 6.3.3.1.24 items 1–6 and NOTE 2",
+      "printed_pages": [
+        135,
+        136,
+        145,
+        146,
+        566,
+        567
+      ],
+      "conditions": [
+        "CF 正按本条生成给符合情况变化用户的告警通知，或已进入回执后的名单发送步骤并正生成名单 MESSAGE；各自采用所引构造条款。"
+      ],
+      "conclusion": "两类 MESSAGE 的 Request-URI 都是目标用户关联的终接 PF 的公共服务身份（PSI），跨信任域时可标识伙伴系统的入口网关；P-Asserted-Identity 是 CF PSI；MCPTT 正文 mcptt-request-uri 是目标用户的 MCPTT ID，mcptt-calling-group-id 是对应临时组身份。两者均有 Accept-Contact 的 g.3gpp.mcptt 和携 MCPTT ICSI 的 g.3gpp.icsi-ref，各有 require、explicit 参数。告警通知的 §6.3.3.1.11 第 6 项另写 P-Asserted-Service 携相同 ICSI；名单构造 §6.3.3.1.24 未另列这一头。§6.3.3.1.11 的概述提到已归属但未参与者，§12.1A.3.3 则单列本次符合情况变化的用户，不是向全组广播。",
+      "normative_strength": "shall construct the message according to the invoked procedure; the gateway identity is possible, not mandatory"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-alert-initiator-fields",
+      "title": "通知目标不是告警发起者",
+      "clause": "12.1A.3.3 items 1(a), 2(a); 6.3.3.1.23 opening and items 2(b)–5",
+      "printed_pages": [
+        144,
+        145,
+        566,
+        567
+      ],
+      "conditions": [
+        "CF 为符合情况已变化的目标用户按 §6.3.3.1.23 填告警通知。"
+      ],
+      "conclusion": "mcptt-calling-user-id 写发起当前告警者的 MCPTT ID，不是接通知的人；构造条款还要求读取用户档中的 MissionCriticalOrganization 并填 mc-org。该构造条款第 5 项写从收到的 SIP 请求复制位置正文。持续变化条款没有另外指定此处哪条入站请求提供位置，不推出每次都要向终端重取位置或重发缓存位置。",
+      "normative_strength": "shall include the originating user identity and organization, preserving the location-input reference boundary"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-criteria-field-reference",
+      "title": "两种通知都带条件，原文回指不能补成取值规则",
+      "clause": "12.1A.3.3 items 1(c), 2(c); 12.1A.3.4; 17.4.6.1 opening and item 5(b)(i); 6.3.3.1.24 item 5(c)(iii) (comparison to direct reference)",
+      "printed_pages": [
+        146,
+        567,
+        679,
+        680
+      ],
+      "conditions": [
+        "CF 正写新符合或不再符合者的告警通知正文。"
+      ],
+      "conclusion": "两种通知均须在 mcpttinfo/mcptt-Params/anyExt 中带 call-participants-criterias。V19.4.0 两处写按 §12.1A.3.4 第 5(b) 项所得值；§12.1A.3.4 本身没有这一步，只转引 §17.4.6.1。后者 5(b)(i) 在给 PF 的查询构造里说取收到的 SIP INVITE 值，或按本地策略修改。名单 MESSAGE 的 §6.3.3.1.24 则直接引 §17.4.6.1；不能把持续通知的回指静默改成直接复制本次 SIP MESSAGE，也不能要求此告警场景先收到 INVITE。",
+      "normative_strength": "shall include the criteria element; reported wording of an incomplete/unaligned value-source reference"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-matching-users-cache",
+      "title": "第一份缓存记当前符合者，不等回执",
+      "clause": "12.1A.3.3 main block item 3",
+      "printed_pages": [
+        567
+      ],
+      "conditions": [
+        "CF 处理符合情况变化，执行发送条款后的主流程第 3 项。"
+      ],
+      "conclusion": "CF 须缓存临时组身份及符合条件的 MCPTT 用户名单，保存期为该临时组紧急告警持续期间。条文把这项缓存单列在收到 2xx 后的动作之前，不限于已回应的用户。",
+      "normative_strength": "shall cache the ad hoc group identity and qualifying users for the alert duration"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-no-2xx-cache",
+      "title": "第二份缓存只收录符合条件但未回应 2xx 者",
+      "clause": "12.1A.3.3 response block opening and item 1",
+      "printed_pages": [
+        567
+      ],
+      "conditions": [
+        "CF 收到对前述出站告警通知 SIP MESSAGE 的 SIP 2xx 响应，执行回执段。"
+      ],
+      "conclusion": "CF 须缓存临时组身份和一份单独名单：仍符合条件、但未对前述告警通知回应 SIP 2xx 的 MCPTT 用户。保存期也是这次告警持续期间。这里收到的 2xx 属于 CF 发的告警通知事务，不是 PF 向 CF 报成员变化的事务；按 SIP 2xx 区分，不是按终端用户是否点击确认。条款没规定必须等齐响应、等多久算未回或如何补发。",
+      "normative_strength": "shall cache a separate qualifying-without-2xx list for the alert duration on the specified response event"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-participant-info-permission",
+      "title": "名单接收另查该用户档的许可",
+      "clause": "12.1A.3.3 response block items 2–3; 6.3.3.1.13.10 opening and items 1–2",
+      "printed_pages": [
+        140,
+        567
+      ],
+      "conditions": [
+        "CF 进入前述告警通知的 SIP 2xx 回执段；对所引授权规则须保留其前提：CF 已收到 mcptt-info 正文中 adhoc-alert-ind=true 的 SIP 请求。"
+      ],
+      "conclusion": "CF 须按 §6.3.3.1.13.10 确定谁获准接收参与者信息。在它的请求前提下，按被检查用户自己的 MCPTT ID 查 MCPTT 用户档 ruleset 中的 allow-to-recv-adhoc-group-emergency-alert-participants-info：true 才授权，false 或缺该元素均不授权。不能拿一条 SIP 2xx 作这个请求前提，也未规定要为本次变化再发一条新告警启动请求。符合参与者条件或回应 2xx 不代替许可；确定获准的每位新用户才是本段名单 MESSAGE 的发送对象，本段不规定给所有老接收者重发。",
+      "normative_strength": "shall determine authorized recipients per the referenced guarded test and send a list MESSAGE to each new user determined to be authorized"
+    },
+    {
+      "id": "adhoc-group-alert-ongoing-notifications-lists-in-a-separate-message",
+      "title": "符合发送条件后，CF 另发一条带两份名单的 MESSAGE",
+      "clause": "12.1A.3.3 response block items 2–3(a–b); 6.3.3.1.24 items 1, 5 and NOTE 6",
+      "printed_pages": [
+        145,
+        146,
+        567
+      ],
+      "conditions": [
+        "CF 进入告警通知 SIP 2xx 回执段，已经确定某位新用户按 §6.3.3.1.13.10 获准接收名单。"
+      ],
+      "conclusion": "CF 须按 §6.3.3.1.24 生成并依 TS 24.229 发送 SIP MESSAGE，不把名单写入告警通知的 2xx。MCPTT 正文 anyExt/adhoc-alert-participant-list 是属于该临时组的 MC service 用户总名单，含未确认者；anyExt/adhoc-alert-participant-not-ack-list 是同组中未确认者的名单；同处还有 call-participants-criterias，按 §17.4.6.1 所确定的该告警条件。注 6 指两份名单使用 §12.1A.3.1 和 §12.1A.3.3 的缓存；不把这个字段名解释为人的确认，也不把未回的用户从总表扣掉。",
+      "normative_strength": "shall generate and send a distinct authorized-recipient MESSAGE with the total list, the unacknowledged subset and the criteria"
+    }
+  ],
+  "limitations": [
+    "§12.1A.3.1 第 4 项和 §12.1A.3.7 第 5 项只作持续处理的入口；不覆盖它们的准入、初始请求 200 或修改结果。§12.1A.3.6 的 PF 增减员处理不属于本通知流程，§12.1A.3.5 的停止确定另有入口。",
+    "§12.1A.3.3 第 1(c)、2(c) 项对 §12.1A.3.4 第 5(b) 项的回指不闭合；保留 §17.4.6.1 写 SIP INVITE 的语境，不补造条件取值、匹配时钟或缺字段处理。",
+    "不从 SIP 2xx 推出人已阅、告警已同步或会话已建立。本条没有说明无 2xx 的后续、等待边界、原子名单快照、失败补偿或名单终端处理。"
+  ],
+  "related": [
+    "adhoc-group-alert-pf-membership-change.md",
+    "adhoc-group-alert-participant-criteria-cf.md",
+    "adhoc-group-alert-notification-client.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

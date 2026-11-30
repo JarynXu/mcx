@@ -25,6 +25,6 @@
 
 在同一份 `application/vnd.3gpp.mcptt-info+xml` 正文，`mcptt-Params/mcptt-client-id` 取入站请求里的值；`mcptt-Params/anyExt` 须带 `resp-type=ad-hoc-emergency-alert-participant-criteria-modification`、`adhoc-alert-ind-rcvd=true` 和 `call-participants-criterias`。第 3(e) 项要求带条件元素，没说它的值必须逐字复制入站内容。回到终端后，参见[客户端从哪两个字段保存结果](adhoc-group-alert-participant-criteria-client.md)。
 
-第 5 项另要求按**入站**条件持续纳入符合的用户、移除不再符合的用户，调用 §12.1A.3.3。本页只指出两个引用入口：本次确定参与者和发告警调用 §12.1A.3.4，持续增删调用 §12.1A.3.3。前者继续引用 §17.4.6.1；其第 5(b)(i) 项描述的是从收到的 **SIP INVITE** 取得值或依策略修改，而本页入口是 **SIP MESSAGE**，不能自行把下层回指改成 MESSAGE。这里也不套用 §12.1A.3.6 的 PF 发起成员修改流程。
+第 5 项另要求按**入站**条件持续纳入符合的用户、移除不再符合的用户，调用 §12.1A.3.3。本页只指出两个引用入口：本次确定参与者和发告警调用 §12.1A.3.4，持续增删调用 §12.1A.3.3。后者见[持续告警通知与名单](adhoc-group-alert-ongoing-notifications.md)。前者继续引用 §17.4.6.1；其第 5(b)(i) 项描述的是从收到的 **SIP INVITE** 取得值或依策略修改，而本页入口是 **SIP MESSAGE**，不能自行把下层回指改成 MESSAGE。这里也不套用 §12.1A.3.6 的 PF 发起成员修改流程。
 
 依据：TS 24.379 V19.4.0 [§12.1A.3.7](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=568)（印刷页 567–568）；[§6.3.3.1.20](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=145)（印刷页 144，结果构造）；[§17.4.6.1 第 5(b)(i) 项](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=681)（印刷页 680，仅核对回指措辞）。[结构化条件](adhoc-group-alert-participant-criteria-cf.json)。
