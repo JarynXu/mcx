@@ -35,4 +35,6 @@
 
 已发告警要撤销，读[临时组告警撤销](adhoc-group-alert-cancellation.md)：发起权限不能代替撤销权限，撤销结果也不是凭 SIP 2xx 判断。
 
+用户要改参与者条件时，读[条件修改的发送与接收](adhoc-group-alert-participant-criteria-client.md)：修改请求要标明 req-type，指定位置从必带变为可带。
+
 依据：[TS 24.379 V19.4.0 §12.1A.1.1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=555)，印刷页 554–555。[结构化条件](adhoc-group-alert-origination.json)。
