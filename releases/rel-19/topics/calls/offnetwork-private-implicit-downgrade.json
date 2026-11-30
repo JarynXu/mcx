@@ -1,0 +1,94 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-implicit-downgrade",
+  "title": "离网紧急私呼：TFP8 到期后，客户端怎样转为普通私呼？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，3GPP TS 24.379 V19.4.0 Stage 3；对象为离网 MCPTT 私呼的本地 MCPTT 客户端。",
+    "四条声明同时要求：本机呼叫类型控制处于 Q2（in-progress emergency private call），且本机 TFP8（implicit downgrade）到期。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions. Comparison branches have their own guards and are not implicit-downgrade steps.",
+  "claims": [
+    {
+      "id": "offnetwork-private-implicit-downgrade-media",
+      "title": "以已存应答为依据建立媒体会话",
+      "conditions": [],
+      "conclusion": "客户端必须以先前保存的 answer SDP 的正文为依据建立媒体会话。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6A, item 1",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-implicit-downgrade-priority",
+      "title": "改用离网普通私呼的每包优先级",
+      "conditions": [],
+      "conclusion": "客户端必须将 ProSe 每包优先级设为 TS 24.483 所述 MCPTT 离网普通私呼对应的值。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6A, item 2",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-implicit-downgrade-stored-type",
+      "title": "改写保存的当前呼叫类型",
+      "conditions": [],
+      "conclusion": "客户端必须将保存的当前呼叫类型设为 PRIVATE CALL。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6A, item 3",
+      "printed_pages": [
+        535
+      ]
+    },
+    {
+      "id": "offnetwork-private-implicit-downgrade-state",
+      "title": "进入普通私呼进行态",
+      "conditions": [],
+      "conclusion": "客户端必须进入呼叫类型控制的 Q1（in-progress private call）状态；这是仍在进行的普通私呼。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.6A, item 4",
+      "printed_pages": [
+        535
+      ]
+    }
+  ],
+  "boundary_comparisons": [
+    {
+      "clause": "11.2.3.4.6.1",
+      "printed_pages": [
+        534
+      ],
+      "conditions": [
+        "呼叫类型控制处于 Q2；主叫用户要求取消紧急私呼，或接收该呼叫的用户在用户配置中 /<x>/<x>/Common/PrivateCall/EmergencyCall/CancelPriority 设为 true 时要求取消。"
+      ],
+      "distinction": "这是由用户触发的取消分支。客户端发送 PRIVATE CALL EMERGENCY CANCEL，停止 TFP8，并将保存的当前呼叫类型设为 PRIVATE CALL，进入 Q1。此处只列与区分两条路径有关的动作。"
+    },
+    {
+      "clause": "11.2.3.4.6.3",
+      "printed_pages": [
+        535
+      ],
+      "conditions": [
+        "客户端在 Q1 收到对 PRIVATE CALL EMERGENCY CANCEL 的 PRIVATE CALL EMERGENCY CANCEL ACK 响应，呼叫标识相同。"
+      ],
+      "distinction": "该客户端须停止仍在运行的 TFP6，依据保存的 answer SDP 的正文建立媒体会话，设置普通离网私呼的 ProSe 每包优先级并保持 Q1。ACK 不是 §11.2.3.4.6A 的前提。"
+    }
+  ],
+  "limitations": [
+    "§11.2.3.4.6A 未列用户取消指示、发送 CANCEL、等待 ACK 或重新协商 SDP 作为前提；这不禁止其他独立过程发生。",
+    "本条没有给出优先级的数值或底层映射，也没有说明另一端何时改变、媒体包是否送达。Q 状态属于呼叫类型控制，不推定另一套基本呼叫控制状态转换。",
+    "主动取消及其确认仅供区分触发事件，不代替 §11.2.3.4.6 的完整取消、重传和接收端流程；TFP8 时长和配置由计时器主题维护。"
+  ],
+  "related": [
+    "offnetwork-private-timer-values.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
