@@ -14,7 +14,7 @@
 | `TFP8`（隐式降级） | 180 秒 | 未列 | 业务配置：`/<x>/OffNetwork/PrivateCall/CancelTimeout` |
 | `TFP9`（等对端的建呼响应） | 30 秒 | 60 秒 | UE 初始配置：`/<x>/OffNetwork/Timers/TFP9` |
 
-TFP1、TFP3、TFP4、TFP6 的取值还取决于 D2D 特性（sidelink 周期）。表中“未列”既不等于零，也不等于没有限制。TFP5 虽名为“最大时长”，表里给的是设置这个时长的配置项，没有给出时长数值；TFP8 的 180 秒是默认值，不是上限。表中数字不证明某台设备当前用了什么值。
+TFP1、TFP3、TFP4、TFP6 的取值还取决于 D2D 特性（sidelink 周期）。表中“未列”既不等于零，也不等于没有限制。 查 TFP5 在本机 P4 到期后的完整动作，见[最大通话时长出口](offnetwork-private-p4-max-duration.md)。TFP5 虽名为“最大时长”，表里给的是设置这个时长的配置项，没有给出时长数值；TFP8 的 180 秒是默认值，不是上限。表中数字不证明某台设备当前用了什么值。
 
 依据：Rel‑19 Stage 3，[TS 24.379 V19.4.0 规范性附录 B §B.3.2 表 B.3.2-1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=714)，标题在印刷页 713，[TFP1–TFP5 在页 714](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=715)，[TFP6–TFP9 在页 715](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=716)。配置路径按该表所引 TS 24.483；本表未规定节点缺失或无效时如何取值。
 

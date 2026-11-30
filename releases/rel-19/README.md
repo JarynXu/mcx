@@ -85,6 +85,7 @@
 - **离网 MCPTT 私呼的 MONP 发往哪里，SDP 怎么写？** 查[共用发送和 SDP 规则](topics/calls/offnetwork-private-monp-and-sdp.md)。发送口不替代接收项，实际建立、应答和释放另按下面的分支。
 - **离网私呼设置多少毫秒或秒？** 查 [TFP1–TFP9 的取值与配置来源](topics/calls/offnetwork-private-timer-values.md)；计时器到期分支要按状态和模式判断。
 - **普通离网私呼正在进行，本机怎样请求升级？** 查[紧急升级的授权、首发和 TFP1 重传](topics/calls/offnetwork-private-outgoing-emergency-upgrade.md)。到期时看 CFP1 是小于还是等于上限。
+- **离网私呼达到最大通话时长，要先发释放消息吗？** 查[基本控制 P4 中 TFP5 到期后的四项动作](topics/calls/offnetwork-private-p4-max-duration.md)。
 - **紧急建呼或取消紧急状态重传到限，通话就没有媒体了吗？** 查[基本控制 P4 的两个到限分支](topics/calls/offnetwork-private-p4-emergency-no-response.md)，区分停 TFP5 和 TFP5 自己到期。
 - **离网紧急私呼怎样转为普通私呼？** 用户要求取消紧急状态、收到取消消息或确认时查[显式取消与 TFP6 重传](topics/calls/offnetwork-private-explicit-downgrade.md)；Q2 中 TFP8 到期查[隐式降级](topics/calls/offnetwork-private-implicit-downgrade.md)。
 - **离网私呼要丢弃消息，还是忽略指示或计时器到期？** 先分[基本呼叫控制 P](topics/calls/offnetwork-private-basic-unhandled-events.md) 和[呼叫类型控制 Q](topics/calls/offnetwork-private-type-unhandled-events.md)：分别核对本机当前状态是否规定了这条事件的处理。

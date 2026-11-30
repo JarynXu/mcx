@@ -2537,6 +2537,10 @@
           "read": "topics/calls/offnetwork-private-timer-values.md"
         },
         {
+          "condition": "本机基本呼叫控制在 P4，实际到期的是限制通话时长的 TFP5。",
+          "read": "topics/calls/offnetwork-private-p4-max-duration.md"
+        },
+        {
           "condition": "已知客户端类型控制在 Q2，问 TFP8 到期对媒体、ProSe 每包优先级和本地类型的影响。",
           "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
         },
@@ -2735,12 +2739,43 @@
       "boundary": "仅 Q2 的特定入站 ACCEPT。重复收到并不能证明媒体已按该正文建立；本条不替代 Q1、P、隐式降级或安全校验。"
     },
     {
+      "id": "mcptt-offnetwork-private-p4-max-duration",
+      "question": "离网 MCPTT 私呼达到最大通话时长，本机先终止媒体还是先发释放消息？",
+      "select_one_by_question": [
+        {
+          "condition": "本机基本呼叫控制在 P4，且 TFP5 到期。",
+          "read": "topics/calls/offnetwork-private-p4-max-duration.md"
+        },
+        {
+          "condition": "本机在 P4，TFP1 或 TFP6 到期且各自计数器等于上限；日志里是停止 TFP5。",
+          "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
+        },
+        {
+          "condition": "实际是普通已建自动私呼的用户释放、收到 RELEASE 或释放确认，或查进入 P1 后何时清除呼叫标识。",
+          "read": "topics/calls/offnetwork-private-release.md"
+        },
+        {
+          "condition": "实际在类型控制 Q2，隐式降级计时器 TFP8 到期。",
+          "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "只查 TFP5 的取值、MaxDuration 配置出处或 TFP7 的等待时长。",
+          "read": "topics/calls/offnetwork-private-timer-values.md"
+        }
+      ],
+      "boundary": "本机 P4 中 TFP5 到期时明确终止媒体；别的分支也可能进入 P1，不能从状态反推触发事件或对端已退出。"
+    },
+    {
       "id": "mcptt-offnetwork-private-p4-emergency-no-response",
       "question": "离网紧急私呼没有得到预期响应，基本控制从 P4 去哪？是否终止媒体？",
       "select_one_by_question": [
         {
           "condition": "查本机 P4：紧急建呼请求的 TFP1 到期且 CFP1 等于上限，或取消紧急状态的 TFP6 到期且 CFP6 等于上限。",
           "read": "topics/calls/offnetwork-private-p4-emergency-no-response.md"
+        },
+        {
+          "condition": "本机基本呼叫控制在 P4，实际到期的是限制通话时长的 TFP5。",
+          "read": "topics/calls/offnetwork-private-p4-max-duration.md"
         },
         {
           "condition": "查类型控制 Q2 中 TFP1 到期且 CFP1 等于上限时保存的类型、每包优先级和 Q 状态。",
