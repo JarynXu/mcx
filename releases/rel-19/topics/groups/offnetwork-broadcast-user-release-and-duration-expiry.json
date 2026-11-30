@@ -1,0 +1,72 @@
+{
+  "topic_id": "r19-groups-offnetwork-broadcast-user-release-and-duration-expiry",
+  "title": "离网 MCPTT 广播组呼：用户退出或最大时长到期，谁发送结束消息？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 广播组呼。按本端角色、当前状态以及用户释放指示或 TFB1 到期选分支。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-broadcast-user-release-and-duration-expiry-terminating-user",
+      "clause": "10.3.2.4.6 opening and items 1–3",
+      "printed_pages": [
+        411
+      ],
+      "conditions": [
+        "处于 B2，客户端收到终接 MCPTT 用户释放正在进行的广播组呼的指示。"
+      ],
+      "conclusion": "须释放媒体会话、停止话权控制、进入 B4（ignoring same call ID）。本条没有生成或发送结束消息、清除已存呼叫标识或停止 TFB1 的步骤。"
+    },
+    {
+      "id": "offnetwork-broadcast-user-release-and-duration-expiry-originating-user",
+      "clause": "10.3.2.4.7 opening and items 1–8, including 2(a–c)",
+      "printed_pages": [
+        412
+      ],
+      "conditions": [
+        "处于 B2，客户端收到发起 MCPTT 用户释放正在进行的广播组呼的指示。"
+      ],
+      "conclusion": "须先释放媒体会话，按 §15.1.21 生成 GROUP CALL BROADCAST END，将已存的呼叫标识、发起 MCPTT 用户 ID、MCPTT 组 ID 分别写入相应 IE，按 §10.2.1.1.1 发送；随后须停止 TFB2，再停止 TFB1，清除已存呼叫标识，停止话权控制，进入 B1。"
+    },
+    {
+      "id": "offnetwork-broadcast-user-release-and-duration-expiry-terminating-tfb1",
+      "clause": "10.3.2.4.11 terminating UE opening and items 1–4",
+      "printed_pages": [
+        413
+      ],
+      "conditions": [
+        "终接 UE 处于 B2 或 B4，本地 TFB1（最大时长）到期。"
+      ],
+      "conclusion": "须释放媒体会话、清除已存呼叫标识，若话权控制仍在运行则停止，进入 B1。停止话权控制的条件不修饰释放媒体；本分支没有发送结束消息的步骤。"
+    },
+    {
+      "id": "offnetwork-broadcast-user-release-and-duration-expiry-originating-tfb1",
+      "clause": "10.3.2.4.11 originating UE opening and items 1–7, including 2(a–c)",
+      "printed_pages": [
+        413
+      ],
+      "conditions": [
+        "发起 UE 处于 B2，本地 TFB1（最大时长）到期。"
+      ],
+      "conclusion": "须先释放媒体会话，按 §15.1.21 生成 GROUP CALL BROADCAST END，将已存的呼叫标识、发起 MCPTT 用户 ID、MCPTT 组 ID 分别写入相应 IE，按 §10.2.1.1.1 发送；随后须停止 TFB2，清除已存呼叫标识，停止话权控制，进入 B1。与发起用户主动释放不同，此分支未另列停止 TFB1。"
+    }
+  ],
+  "limitations": [
+    "只说明本端规定动作；发出结束消息不证明其他 UE 收件或全组退出。",
+    "发起端两个分支列出的 END 字段赋值不代替一般消息格式；不推定媒体不存在时的 API 行为、竞态处理或其他计时器动作。",
+    "收到匹配公告或结束消息、B3 等用户、TFB2 到期重发各有其它入口，不能替代本地触发条件。"
+  ],
+  "related": [
+    "offnetwork-broadcast-matching-messages.md",
+    "offnetwork-broadcast-b3-outcomes.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
