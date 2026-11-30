@@ -2601,9 +2601,36 @@
         {
           "condition": "查普通自动私呼首次建呼响应中 P 或 Q0 的入口，不是已经处于 Q1 的同标识 ACCEPT。",
           "read": "topics/calls/offnetwork-private-auto-control.md"
+        },
+        {
+          "condition": "核对规范后确认当前 Q 状态对这条具体消息、用户指示或计时器到期没有处理规则。",
+          "read": "topics/calls/offnetwork-private-type-unhandled-events.md"
         }
       ],
       "boundary": "同是 RELEASE、ACCEPT 或 ACK 字样，先选消息全名，再核本端 P 或 Q 状态与匹配条件。不能由 Q0 推定媒体和另一端已结束。"
+    },
+    {
+      "id": "mcptt-offnetwork-private-type-unhandled-events",
+      "question": "离网 MCPTT 私呼的 Q 没有处理当前事件的规则，应丢弃还是忽略？",
+      "select_one_by_question": [
+        {
+          "condition": "核对当前 Q 与具体事件，确认类型控制没有规定处理；区分 MONP、用户指示、计时器到期。",
+          "read": "topics/calls/offnetwork-private-type-unhandled-events.md"
+        },
+        {
+          "condition": "已命中 Q1 同标识且对应 SETUP REQUEST 的 ACCEPT，或 Q2 收到释放指示/RELEASE，按专门分支处理。",
+          "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        },
+        {
+          "condition": "当前 Q2，实际事件是 TFP8 到期，按隐式降级处理。",
+          "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "讨论的是离网广播组呼 B 状态机，不是离网私呼的 Q。",
+          "read": "topics/groups/offnetwork-broadcast-unhandled-events.md"
+        }
+      ],
+      "boundary": "检查的是规范是否为这个 Q 与事件的组合给出处理，不是本库有没有收录。错标识、异常格式及一条条件未命中不自动适用兜底；P 与 Q 分开判断。"
     },
     {
       "id": "mcptt-offnetwork-auto-private",

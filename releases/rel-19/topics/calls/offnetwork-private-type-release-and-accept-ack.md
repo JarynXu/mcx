@@ -23,4 +23,4 @@
 
 该条的注说明，每次收到符合这个入口的 ACCEPT 都回 ACK，不用等 ACK 超时，也不因已经回过一次就跳过。这不是 `PRIVATE CALL RELEASE ACK`，不是进入 Q1 的动作，也不是初次建呼的基本控制步骤。初次建呼应答查 [P2 发起端和 Q0 类型控制](offnetwork-private-auto-control.md)；若此时处在紧急私呼 Q2，匹配的 ACCEPT 有自己的 [§11.2.3.4.5.3，页 532](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=533)，不能因为 §11.2.3.4.7A 只写 Q1 就断言 Q2 不回 ACK。
 
-以上限于 Release 19 Stage 3 的本地状态、计时器与消息动作。收到不同呼叫标识的 ACCEPT 不满足本条条件；本页不判断它在其他分支如何处理。
+以上限于 Release 19 Stage 3 的本地状态、计时器与消息动作。收到不同呼叫标识的 ACCEPT 不满足本条条件；本页不判断它在其他分支如何处理。 只有确认当前 Q 对这条事件没有处理规则，才进入 [Q 的未规定事件兜底](offnetwork-private-type-unhandled-events.md)。
