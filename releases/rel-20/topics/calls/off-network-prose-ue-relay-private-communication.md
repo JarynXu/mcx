@@ -11,6 +11,6 @@
 
 规范性表 A.1（MCPTT，印刷页 78）、B.1（MCVideo，页 89）、C.1（MCData，页 100）各直接列出 R-7.15.1-001 至 -003。§7.15 总标题对应的 NA 不代替这三项。
 
-能收发哪些流、怎样约束切换时的中断，查 [终端间中继的流与切换](off-network-prose-ue-relay-transition.md)。[终端到网络中继](prose-ue-to-network-relay.md)是另一类路径。组通信的中继要求另见 §7.15.2。
+能收发哪些流、怎样约束切换时的中断，查 [终端间中继的流与切换](off-network-prose-ue-relay-transition.md)。[终端到网络中继](prose-ue-to-network-relay.md)是另一类路径。组通信另查[授权配置、双路包排序和重复识别](off-network-prose-ue-relay-group-communication.md)。
 
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) §7.15.1，印刷页 64 · [来源记录](../../sources.json) · [结构化记录](off-network-prose-ue-relay-private-communication.json)
