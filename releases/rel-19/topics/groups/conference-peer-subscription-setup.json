@@ -1,0 +1,104 @@
+{
+  "topic_id": "r19-groups-conference-peer-subscription-setup",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3；MCPTT conference 会议状态订阅中 CF 与 NCF 的跨侧出站建立和指定接收入口的字面对照。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "conference-cf-peer-subscribe-two-trigger-events",
+      "clause": "10.1.3.4.3 opening numbered triggers 1–2; 10.1.3.4.1 step 5; 10.1.3.4.3 last NOTE (participant scope)",
+      "printed_pages": [
+        359,
+        360,
+        361
+      ],
+      "conditions": [
+        "核对 CF 发起跨侧 conference 订阅时，是哪个事件启动 §10.1.3.4.3。"
+      ],
+      "conclusion": "有两条独立入口。① 收到 NCF 专用 INVITE 的 SIP 200 (OK)，且至少一名参与者已在 CF 按 §10.1.3.4.1 订阅 conference 事件包。② 收到按 §10.1.3.4.1 处理的首个 SIP SUBSCRIBE，且会话中至少一名参与者是 NCF。§10.1.3.4.1 第 5 项关联临时组会话参与者的首次请求；§10.1.3.4.3 的注把 NCF 视作临时组会话参与者。不把第一条入口改成只看专用 INVITE 200，也不把第二条入口改成先已有一条订阅。"
+    },
+    {
+      "id": "conference-cf-peer-subscribe-per-ncf-send-guard",
+      "clause": "10.1.3.4.3 paragraph immediately before numbered sending steps, steps 1 and 9",
+      "printed_pages": [
+        360
+      ],
+      "conditions": [
+        "CF 的两条发起入口之一已满足，现逐个检查组会话中的 NCF。"
+      ],
+      "conclusion": "对每个目标 NCF 单独要求：已经从该目标收到其专用 INVITE 的 SIP 200 (OK)，而且尚未对该目标发出这一 SIP SUBSCRIBE。两条件都成立才为该目标开新 SIP 对话送出请求。另一个 NCF 的 200 不代替这个目标自己的 200；已发送但未获订阅应答不等于尚未发送。本条不裁决失败后的重试策略。"
+    },
+    {
+      "id": "conference-cf-peer-subscribe-outgoing-destination-and-fields",
+      "clause": "10.1.3.4.3 sending steps 1–9 and Expires NOTE",
+      "printed_pages": [
+        360
+      ],
+      "conditions": [
+        "CF 对某一 NCF 的发起入口和逐目标守卫均成立，正在构造该出站订阅请求。"
+      ],
+      "conclusion": "CF 在新 SIP 对话发 SUBSCRIBE：Request-URI 是服务伙伴系统拥有的目标组的 NCF PSI；P-Asserted-Identity 填 CF PSI。P-Preferred-Service 携 MCPTT ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt；Accept-Contact 含 g.3gpp.mcptt 及 require、explicit。Expires 请求值为 4294967295；Accept 为 application/conference-info+xml。application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-request-uri 为组成组 ID，mcptt-calling-group-id 为临时组 ID。不由请求值认定对端授予时长。"
+    },
+    {
+      "id": "conference-ncf-peer-subscribe-first-client-entry",
+      "clause": "10.1.3.5.1 step 5; 10.1.3.5.3 opening; 10.1.1.5.2.3 after ACK item 3 (separate caller comparison)",
+      "printed_pages": [
+        314,
+        362
+      ],
+      "conditions": [
+        "核对 §10.1.3.5.3 写出的 NCF 收到第一份客户端会议状态订阅这一直接入口。"
+      ],
+      "conclusion": "NCF 收到 MCPTT 客户端的第一份 conference 订阅时，须在新 SIP 对话向控制侧发起订阅。§10.1.3.5.1 的入站处理第 5 项引用此过程。CF 发来的订阅不是本入口所指客户端订阅。有其他条款调用该过程，例如已有预安排组呼收到 ACK 的条件分支，不能把客户端首订说成整个规范中唯一入口。"
+    },
+    {
+      "id": "conference-ncf-peer-subscribe-outgoing-destination-and-fields",
+      "clause": "10.1.3.5.3 sending steps 1–8, NOTE and NOTE 2",
+      "printed_pages": [
+        362,
+        363
+      ],
+      "conditions": [
+        "NCF 正在按 §10.1.3.5.3 构造发往控制侧的 SUBSCRIBE。"
+      ],
+      "conclusion": "新 SIP 对话的 Request-URI 取临时 MCPTT 会话身份，来自此前收到的专用 INVITE 请求的 Contact；NCF 面向客户端另用本地生成的会话身份。P-Asserted-Service 携 MCPTT ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt；Accept-Contact 含取该 ICSI 值的 g.3gpp.icsi-ref 及 require、explicit。Expires 请求值为 4294967295；Accept 为 application/conference-info+xml。application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-request-uri 为临时组 ID，mcptt-calling-group-id 为组成组 ID。"
+    },
+    {
+      "id": "conference-peer-subscribe-sending-vs-receiving-field-spelling",
+      "clause": "10.1.3.4.3 steps 4 and 8; 10.1.3.5.3 steps 3 and 7; 10.1.3.4.1 opening items 1–3; 10.1.3.5.1 opening items 1–3",
+      "printed_pages": [
+        359,
+        360,
+        361,
+        362,
+        363
+      ],
+      "conditions": [
+        "对照两个发送条款与各自对侧收件入口中与会议状态订阅有关的精确字段。"
+      ],
+      "conclusion": "两条发端规则均规定 mcptt-calling-group-id，两条接收入口均检查 mcptt-calling-user-id。CF 入口检查参与者 MCPTT ID 或临时组会话的 NCF 组成组 ID；NCF 入口列会话参与者或临时组 ID。两处接收入口检查 P-Asserted-Service，CF 发端明写 P-Preferred-Service、NCF 发端明写 P-Asserted-Service。按不同条款保留，不假定 XML 字段互为别名、途中转换、缺字段时的处理结果或实际互通。"
+    }
+  ],
+  "limitations": [
+    "两个角色各有发送入口与字段，不从其中一方向的发送、200 或请求期限推知对侧收到、许可、订阅已生效或会议状态送达。",
+    "不裁定 mcptt-calling-group-id 与 mcptt-calling-user-id 如何转换或兼容，不由已列收件入口推缺失字段时必拒绝或出现某个状态码。",
+    "不展开 2xx、NOTIFY 后续处理、续订、计时器竞争与实际网络流程；订阅终止和组呼重入另查其负责主题。"
+  ],
+  "related": [
+    "conference-state.md",
+    "noncontrolling-call-entry.md",
+    "../calls/partner-group-invite-ok-and-floor-info.md",
+    "../calls/ongoing-group-controller-invite.md",
+    "conference-subscription-termination.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
