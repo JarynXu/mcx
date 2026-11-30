@@ -16,4 +16,4 @@
 
 按 §10.2.1.1.1 发送公告，然后重启 `TFB2`。这一分支没有重启 `TFB1`、重新建立媒体、重新启动话权控制或发送结束消息的步骤，也没有等待其他 UE 确认的步骤。上表只列本条要求赋值的字段，不替代完整消息格式，也不能据此认定两次发出的公告逐字节相同。
 
-排查时先分清是哪一端的事件。发起端重传不证明另一端收到了公告。若另一端在 `B2` 或 `B4` **实际收到同一呼叫标识的公告**，转查[匹配公告的收件规则](offnetwork-broadcast-matching-messages.md)，那是该端重启 `TFB1` 的入口。若本端 `TFB1` 到期或用户要求释放，转查[释放规则](offnetwork-broadcast-user-release-and-duration-expiry.md)。`TFB2` 怎样首次启动见[发起与首次接收](offnetwork-broadcast-start.md)。若规范未规定当前状态如何处理该计时器的到期，另查[兜底规则](offnetwork-broadcast-unhandled-events.md)。
+排查时先分清是哪一端的事件。发起端重传不证明另一端收到了公告。若另一端在 `B2` 或 `B4` **实际收到同一呼叫标识的公告**，转查[匹配公告的收件规则](offnetwork-broadcast-matching-messages.md)，那是该端重启 `TFB1` 的入口。若本端 `TFB1` 到期或用户要求释放，转查[释放规则](offnetwork-broadcast-user-release-and-duration-expiry.md)。`TFB2` 怎样首次启动见[发起与首次接收](offnetwork-broadcast-start.md)。若规范未规定当前状态如何处理该计时器的到期，另查[兜底规则](offnetwork-broadcast-unhandled-events.md)。重传等待多长，看 [`TFB2` 的默认值、上限和配置路径](offnetwork-broadcast-timer-values.md)。
