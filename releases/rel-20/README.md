@@ -14,6 +14,7 @@
 - [位置报告](topics-location.json)：[一条周期位置消息适用于哪些业务或组？](topics/location/periodic-message-scope.md) 先看谁要求周期位置，再按全部业务、全部已归属组、全部已归属共用组或相应的单项范围分查。依据 TS 22.280 V20.2.0 Stage 1，不是 XCAP 取档或呼叫触发位置更新。
 - [ProSe 终端到网络中继](topics/calls/prose-ue-to-network-relay.md)：查实时数据收发、转发授权与选节点的能力要求。
 - [离网 ProSe 终端间中继与通信切换](topics/calls/off-network-prose-ue-relay-transition.md)：查两台离网终端的收发能力及两组切换方向。
+- [离网 ProSe 中继私用通信](topics/calls/off-network-prose-ue-relay-private-communication.md)：区分用户的直通范围查询与终端的发现条件。
 - [阅读路径](reading-paths.json)：先选问题，再查对应条款。查标准不需要先提供日志。
 - [覆盖范围](coverage.md) · [来源与版本](sources.json) · [收录状态](status.json)
 
