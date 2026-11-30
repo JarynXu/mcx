@@ -50,6 +50,8 @@
 
 ## 范围与来源
 
+已在 Q1 时收到匹配的建呼 ACCEPT，查[回送 ACK 并留在 Q1 的规则](offnetwork-private-type-release-and-accept-ack.md#q1匹配的建呼应答到了就回-ack)，不要重走 P2/Q0 的建呼步骤。
+
 传输和状态机背景见§11.2.1.1.1（p513）、§11.2.2.1–.3（pp514–515）。[在网模式选择](commencement-selection.md)与[在网被叫应答](private-client-acceptance.md)是不同场景，不能替换本页MONP和P/Q控制。
 
 来源：[ETSI TS124379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)。内部话权、安全和完整媒体行为未核。

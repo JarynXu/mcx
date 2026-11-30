@@ -9,4 +9,4 @@
 
 **怎么和用户主动取消紧急状态区分？** 看触发事件。隐式降级由 Q2 中的 TFP8 到期触发，条款不要求先发送 `PRIVATE CALL EMERGENCY CANCEL` 或等到确认。主动取消则不同：在 Q2，主叫提出取消，或被叫的用户配置 `CancelPriority` 为 `true` 并提出取消，客户端发送取消消息、停止 TFP8 并进入 Q1。它在 Q1 收到同一呼叫标识的取消确认后，才按该确认分支建立媒体、设置普通私呼的每包优先级，并保持 Q1。所以，仅看到 Q1 和普通优先级，分不出是哪条路径。见 [§11.2.3.4.6.1，页 534](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=535) 和 [§11.2.3.4.6.3，页 535](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=536)。
 
-TFP8 的默认时长、配置项及如何读附录里的空白事件栏，见[离网私呼计时器表](offnetwork-private-timer-values.md)。本页依据是 Release 19 Stage 3，不以 Q1 推定媒体已经到达对端。
+TFP8 的默认时长、配置项及如何读附录里的空白事件栏，见[离网私呼计时器表](offnetwork-private-timer-values.md)。本页依据是 Release 19 Stage 3，不以 Q1 推定媒体已经到达对端。若事件不是 TFP8 到期，而是用户要求释放呼叫或收到 RELEASE，见 [Q2 的呼叫释放](offnetwork-private-type-release-and-accept-ack.md#q2结束呼叫清除本机保存的类型和优先级)。

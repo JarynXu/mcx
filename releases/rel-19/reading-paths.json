@@ -2572,11 +2572,38 @@
           "read": "topics/calls/offnetwork-private-timer-values.md"
         },
         {
+          "condition": "紧急 Q2 收到用户释放指示或 PRIVATE CALL RELEASE，查退出 Q2 后的类型状态，不是 TFP8 到期。",
+          "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        },
+        {
           "condition": "问题是已建立的普通自动私呼主动释放及正常确认，不是紧急类型转回普通类型。",
           "read": "topics/calls/offnetwork-private-release.md"
         }
       ],
       "boundary": "Q1 只表示本机的普通私呼进行态。单凭这个终态不能识别触发事件，也不能证明对端同步改变。"
+    },
+    {
+      "id": "mcptt-offnetwork-private-type-release-and-accept-ack",
+      "question": "离网私呼里，Q2 的挂断和 Q1 收到同一呼叫的 ACCEPT 怎样处理？",
+      "select_one_by_question": [
+        {
+          "condition": "Q2 的紧急私呼遇到用户释放或 RELEASE，或 Q1 收到同标识的建呼 ACCEPT；查停表、已存值、ACK 字段和 Q 终态。",
+          "read": "topics/calls/offnetwork-private-type-release-and-accept-ack.md"
+        },
+        {
+          "condition": "Q2 的事件是 TFP8 到期，问是否转普通私呼而非结束。",
+          "read": "topics/calls/offnetwork-private-implicit-downgrade.md"
+        },
+        {
+          "condition": "已建普通自动私呼：按 P 状态找 RELEASE/RELEASE ACK 和本地媒体清理，或按 Q1 找普通类型控制释放。",
+          "read": "topics/calls/offnetwork-private-release.md"
+        },
+        {
+          "condition": "查普通自动私呼首次建呼响应中 P 或 Q0 的入口，不是已经处于 Q1 的同标识 ACCEPT。",
+          "read": "topics/calls/offnetwork-private-auto-control.md"
+        }
+      ],
+      "boundary": "同是 RELEASE、ACCEPT 或 ACK 字样，先选消息全名，再核本端 P 或 Q 状态与匹配条件。不能由 Q0 推定媒体和另一端已结束。"
     },
     {
       "id": "mcptt-offnetwork-auto-private",

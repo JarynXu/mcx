@@ -1,0 +1,96 @@
+{
+  "topic_id": "r19-calls-offnetwork-private-type-release-and-accept-ack",
+  "title": "离网 MCPTT 私呼：Q2 怎样处理呼叫释放，Q1 何时回 ACCEPT ACK？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "common_conditions": [
+    "Release 19，3GPP TS 24.379 V19.4.0 Stage 3；对象为离网 MCPTT 私呼客户端的本地呼叫类型控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions. Q1 and Q2 are distinct branches; neither supplies the other branch’s guards.",
+  "claims": [
+    {
+      "id": "offnetwork-private-type-release-and-accept-ack-q2-release-values-and-state",
+      "title": "Q2 释放清除保存的类型与优先级，进入 Q0",
+      "conditions": [
+        "呼叫类型控制当前处在 Q2（in-progress emergency private call）。",
+        "客户端收到本机 MCPTT 用户释放这通呼叫的指示，或收到 PRIVATE CALL RELEASE。"
+      ],
+      "conclusion": "客户端须释放保存的当前呼叫类型和 ProSe 每包优先级，并进入 Q0（waiting for the call to be established）。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.7, items 1, 5 and 6",
+      "printed_pages": [
+        536
+      ]
+    },
+    {
+      "id": "offnetwork-private-type-release-and-accept-ack-q2-release-timers",
+      "title": "TFP1 有运行条件，TFP8 没有该限定",
+      "conditions": [
+        "呼叫类型控制当前处在 Q2（in-progress emergency private call）。",
+        "客户端收到本机 MCPTT 用户释放这通呼叫的指示，或收到 PRIVATE CALL RELEASE。"
+      ],
+      "conclusion": "客户端须在 TFP1 正在运行时才停止它，也须停止 TFP8。该条没有给停止 TFP8 加上“如果正在运行”的条件；不要把 Q1 的 TFP6 规则套到 Q2。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.7, items 2 and 4",
+      "printed_pages": [
+        536
+      ]
+    },
+    {
+      "id": "offnetwork-private-type-release-and-accept-ack-q1-accept-ack-fields",
+      "title": "Q1 收到匹配 ACCEPT 后，用已存三项值构造 ACK",
+      "conditions": [
+        "呼叫类型控制当前处在 Q1（in-progress private call）。",
+        "收到响应 PRIVATE CALL SETUP REQUEST、且呼叫标识相同的 PRIVATE CALL ACCEPT。"
+      ],
+      "conclusion": "客户端须按 §15.1.11 生成 PRIVATE CALL ACCEPT ACK，呼叫标识、主叫 MCPTT 用户 ID、被叫 MCPTT 用户 ID 三个信息元素均取本机所存对应值。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.7A, item 1",
+      "printed_pages": [
+        536
+      ]
+    },
+    {
+      "id": "offnetwork-private-type-release-and-accept-ack-q1-accept-ack-send-and-stay",
+      "title": "回送建呼 ACCEPT ACK，保持 Q1",
+      "conditions": [
+        "呼叫类型控制当前处在 Q1（in-progress private call）。",
+        "收到响应 PRIVATE CALL SETUP REQUEST、且呼叫标识相同的 PRIVATE CALL ACCEPT。"
+      ],
+      "conclusion": "客户端须按 §11.2.1.1.1 的共用发送规则回送 PRIVATE CALL ACCEPT ACK，并保持在 Q1。",
+      "normative_strength": "shall",
+      "clause": "11.2.3.4.7A, items 2–3",
+      "printed_pages": [
+        536
+      ],
+      "note": {
+        "clause": "11.2.3.4.7A NOTE",
+        "printed_pages": [
+          536
+        ],
+        "interpretation": "每次收到满足该分支条件的 ACCEPT 都回 ACCEPT ACK；不是由等待 ACK 或某个计时器到期触发的重发。"
+      }
+    }
+  ],
+  "limitations": [
+    "§11.2.3.1（p528）：Q 呼叫类型控制和 P 基本呼叫控制并行。本页不由 Q0 证明媒体已终止、P 已确认释放、对端已完成或两机的调度顺序。",
+    "§11.2.3.4.7（p536）：RELEASE ACK 不是这里的释放触发；Q2 停表不适用于普通 Q1 释放，后者另见相关页。TFP8 到期的隐式降级不是释放。",
+    "§11.2.3.4.7A（p536）不以收到 ACCEPT ACK 或 RTP 为入口，只处理与原请求匹配的 ACCEPT。错标识不命中本条；其他分支如何处理不在这里裁定。",
+    "Q1 的回 ACK 不是 Q0 的初次类型转换或 P2 的基本建呼完成，也不排除紧急 Q2 下另有 §11.2.3.4.5.3（p532）的匹配 ACCEPT 分支。"
+  ],
+  "related": [
+    "offnetwork-private-release.md",
+    "offnetwork-private-manual-answer.md",
+    "offnetwork-private-implicit-downgrade.md",
+    "offnetwork-private-auto-control.md",
+    "offnetwork-private-monp-and-sdp.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_source_review": false,
+    "independent_usage_acceptance": false
+  }
+}

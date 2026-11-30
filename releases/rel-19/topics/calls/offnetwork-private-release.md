@@ -38,6 +38,8 @@ P4收RELEASE时，先生成ACK并以所存call identifier、caller ID、callee I
 
 ## 边界与关联
 
+若实际类型状态为紧急 Q2，使用[Q2 释放和 Q1 回建呼 ACK 的独立入口](offnetwork-private-type-release-and-accept-ack.md)，不要沿用上面的 Q1 停表条件。
+
 TFP3到期重传及达上限失败、TFP5最大时长出口另有条款，不属于本页正常确认分支；不承诺释放请求一定送达或最终双方一致结束。
 
 本页列媒体终止的控制要求，不展开TS24.380内部话权清理；也不以旧版本普通组话权说明补全私呼。
