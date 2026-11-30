@@ -15,4 +15,4 @@
 
 查 `TFB1` 被刷新，先核本端收件和保存的标识，不能只看发起者有没有重发。发起端 `TFB2` 到期另见[重传公告](offnetwork-broadcast-tfb2-retransmission.md)（§10.3.2.4.9）；[本端 `TFB1` 到期或用户主动释放](offnetwork-broadcast-user-release-and-duration-expiry.md)另见 §10.3.2.4.6/.7/.11。这里只说明匹配消息的本地规定动作，不补不匹配时的处理、计时器竞态，也不据一端收到结束消息断定其他终端已退出。
 
-若本端还未进入这些状态，查[发起与首次接收](offnetwork-broadcast-start.md)。若触发 `B3` 流程的是本地用户指示或等待计时到期，查[三种本地事件](offnetwork-broadcast-b3-outcomes.md)。
+若本端还未进入这些状态，查[发起与首次接收](offnetwork-broadcast-start.md)。若触发 `B3` 流程的是本地用户指示或等待计时到期，查[三种本地事件](offnetwork-broadcast-b3-outcomes.md)。若要查当前状态对实际事件没有处理规定的情况，见[兜底规则](offnetwork-broadcast-unhandled-events.md)。
