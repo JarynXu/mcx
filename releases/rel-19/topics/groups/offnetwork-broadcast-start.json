@@ -1,0 +1,102 @@
+{
+  "topic_id": "r19-groups-offnetwork-broadcast-start",
+  "title": "离网 MCPTT 广播组呼：怎样发起，收件后要等人确认吗？",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0 Stage 3；仅离网 MCPTT 广播组呼的 B1 发起、首次接收及首个本地分支入态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-broadcast-start-local-states",
+      "clause": "10.3.2.2 and figure 10.3.2.2-1; 10.3.2.3.1–.3",
+      "printed_pages": [
+        408,
+        409
+      ],
+      "conditions": [
+        "核对离网广播组呼在 UE 上的 B1/B2/B3，不从状态总图补后续事件。"
+      ],
+      "conclusion": "B1 是本 UE 未参与进行中的广播组呼；B2 是已参与；B3 是已提示接到公告的用户、正在等用户动作且不预期发送确认指示。都是各 UE 的本地状态，不是全组状态。"
+    },
+    {
+      "id": "offnetwork-broadcast-start-origin-fields",
+      "clause": "10.3.2.4.1 opening and items 1–5; 10.2.1.1.2 call SDP entry; table 15.1.20.1-1",
+      "printed_pages": [
+        381,
+        410,
+        612
+      ],
+      "conditions": [
+        "发起客户端在 B1，收到本地 MCPTT 用户的广播组呼发起指示。"
+      ],
+      "conclusion": "生成并保存 SDP，生成并保存 0 与 65535 之间均匀分布的随机呼叫标识，保存自身 MCPTT 用户 ID 为发起者 ID、BROADCAST GROUP CALL 为当前呼叫类型。公告把呼叫标识、当前呼叫类型、发起者 MCPTT ID、MCPTT 组 ID 与 SDP 设为对应已存值。消息表另有必带的消息类型标识，方向为 UE 至其他 UE。随机标识不证明全网唯一。"
+    },
+    {
+      "id": "offnetwork-broadcast-start-origin-send-and-b2",
+      "clause": "10.3.2.4.1 items 6–12; 10.2.1.1.1 item 1 and UDP payload",
+      "printed_pages": [
+        381,
+        410
+      ],
+      "conditions": [
+        "发起客户端在 B1 收到发起指示，已按本条生成 GROUP CALL BROADCAST。"
+      ],
+      "conclusion": "设置该广播类型的 ProSe 逐包优先级，按 TS 24.380 §7.2 以发起话权参与者身份启动话权控制，然后发送公告。发送项指定整个 MONP 消息是发往该组组播 IP、UDP 8809、IP TTL 255 的 UDP 负载。发送后按已存 SDP 建立本地媒体会话，启动 TFB2（广播重传）和 TFB1（最大时长），进 B2。本条未列先发普通组呼 PROBE 或等待终接用户确认的步骤。"
+    },
+    {
+      "id": "offnetwork-broadcast-start-terminating-receive-store",
+      "clause": "10.3.2.4.2 opening and items 1–5",
+      "printed_pages": [
+        410
+      ],
+      "conditions": [
+        "终接客户端在 B1，收到 GROUP CALL BROADCAST；其 Call identifier IE 不匹配任何进行中的广播组呼。"
+      ],
+      "conclusion": "先从公告保存呼叫标识、收到的当前呼叫类型、SDP、发起者 MCPTT 用户 ID、MCPTT 组 ID，再走本地终接配置分支。此处只核首次入态，不推 B1 之外或收到匹配标识时的行为。"
+    },
+    {
+      "id": "offnetwork-broadcast-start-terminating-confirm-b3",
+      "clause": "10.3.2.4.2 opening and item 6; 10.3.2.3.3",
+      "printed_pages": [
+        409,
+        410,
+        411
+      ],
+      "conditions": [
+        "终接客户端在 B1，收到呼叫标识不匹配任何进行中的广播组呼的 GROUP CALL BROADCAST；终接 UE 配置为需要本地终接用户确认。"
+      ],
+      "conclusion": "启动 TFB3（等用户），提示该用户，进 B3。§10.3.2.3.3 写该状态不预期发送确认指示；第 6 项未列建立媒体、启动话权控制或回发确认消息的步骤。终接用户确认不是 SIP ACK，也不能套普通离网组呼的 Confirm mode 或 GROUP CALL ACCEPT。"
+    },
+    {
+      "id": "offnetwork-broadcast-start-terminating-no-confirm-b2",
+      "clause": "10.3.2.4.2 opening and item 7; 10.3.2.3.2",
+      "printed_pages": [
+        409,
+        410,
+        411
+      ],
+      "conditions": [
+        "终接客户端在 B1，收到呼叫标识不匹配任何进行中的广播组呼的 GROUP CALL BROADCAST；终接 UE 配置为不要求本地终接用户确认。"
+      ],
+      "conclusion": "按已存 SDP 建立本地媒体会话，按 TS 24.380 §7.2 以终接话权参与者身份启动话权控制，启动 TFB1（最大时长），进 B2。第 7 项未列等待用户或启动 TFB3 的步骤；不能把本地 B2 当实际收音或话权许可。"
+    }
+  ],
+  "limitations": [
+    "终接是否要求确认是已知配置；不推缺省值，不把本地用户动作当对端收到的确认。",
+    "已进 B3 后的接受、拒绝或等待到期另读 §10.3.2.4.3–.5。未覆盖重传、重复公告、释放、TS 24.483 优先级数值、完整 SDP 或 TS 24.380 内部流程，不证明实际到达、话权或收音。"
+  ],
+  "related": [
+    "broadcast-ondemand-signalling.md",
+    "../calls/offnetwork-group-probe-and-start.md",
+    "../calls/offnetwork-group-acceptance-and-announcement.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

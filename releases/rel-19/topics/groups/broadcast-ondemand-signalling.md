@@ -22,7 +22,7 @@
 
 客户端先检查组文档：preconfigured-group-use-only 存在且为 true 时 SHOULD 告知不允许呼叫，SHALL 停止。否则按 §10.1.1.2.1.1 形成初始 INVITE，调用 §6.2.8.2 在 mcptt-info+xml 中置 broadcast-ind=true；session-type 仍为 prearranged。Request-URI 指向服务该用户的 O-PF PSI，mcptt-request-uri 是目标组 ID，mcptt-client-id 是发起客户端 ID；主叫 MCPTT ID 留给 O-PF 加入。
 
-上述仅列决定业务入口和身份的字段；其余 SIP/SDP 要求仍适用。不能把 Request-URI 换成目标组 ID，也不能用离网 GROUP CALL BROADCAST 消息替代本入口。
+上述仅列决定业务入口和身份的字段；其余 SIP/SDP 要求仍适用。不能把 Request-URI 换成目标组 ID，也不能用离网 GROUP CALL BROADCAST 消息替代本入口。 若实际收到该 MONP 公告，另查[离网广播发起与首次接收](offnetwork-broadcast-start.md)。
 
 依据：TS 24.379 V19.4.0 §10.1.1.2.1.1 opening, steps 3,10,14(a-c), NOTE 2，印刷页 268,269；TS 24.379 V19.4.0 §6.2.8.2 step 1，印刷页 88。
 
