@@ -1,0 +1,79 @@
+{
+  "topic_id": "r19-location-mcptt-sip-report-measurement-context",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19，TS 24.379 V19.4.0，Stage 3；只解释 MCPTT SIP XML 的 Report/CurrentLocation/anyExt 在 F.3.3 Report 3(f)(i–iii) 列出的三个字段。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "report-measurement-context-extension",
+      "clause": "F.3.2 tCurrentLocationType, current-location extension declarations and anyExtType; F.3.3 Report 1, 3 and 3(f)(i–iii)",
+      "printed_pages": [
+        753,
+        754,
+        756,
+        764,
+        765
+      ],
+      "conditions": [
+        "在 MCPTT SIP Report 中定位时间、功能别名状态变化及跨系统切换类型。"
+      ],
+      "conclusion": "正文把 locTimestamp、FunctionalAlias 和 InterRatType 分别列为可选字段，路径同为 Report/CurrentLocation/anyExt，不是 Report 自己的 anyExt。XSD 为这三个元素作全局声明，CurrentLocation 的扩展通过通配符容纳它们；通配符的上限不是每个字段的次数规定。Report/TriggerId 用于列已触发规则的标识，是另一项。"
+    },
+    {
+      "id": "report-location-measurement-instant",
+      "clause": "F.3.2 locTimestamp; F.3.3 Report 3(f)(i)",
+      "printed_pages": [
+        754,
+        764
+      ],
+      "conditions": [
+        "需要确定某份报告给出的测量时刻。"
+      ],
+      "conclusion": "locTimestamp 为 xs:dateTime，表达位置测量发生的日期与时间，不是报告发出或收到的时刻。缺少它不能用消息时间补值；这一项也不给出位置有效期。"
+    },
+    {
+      "id": "report-functional-alias-change-and-uri",
+      "clause": "F.3.2 FunctionalAlias; F.3.3 Report 3(f)(ii)",
+      "printed_pages": [
+        754,
+        764
+      ],
+      "conditions": [
+        "需要识别报告中的 FunctionalAlias 与本次位置测量的关系。"
+      ],
+      "conclusion": "正文说 FunctionalAlias 表达触发这次测量的功能别名状态变化，印刷 XSD 将值声明为 xs:anyURI；这两处没有规定激活和停用到 URI 的编码对应关系。字段不是别名清单，不能仅凭一个 URI 判断激活还是停用。"
+    },
+    {
+      "id": "report-inter-rat-transition-directions",
+      "clause": "F.3.2 InterRatType and tInterRatType; F.3.3 Report 3(f)(iii)(A–D)",
+      "printed_pages": [
+        754,
+        765
+      ],
+      "conditions": [
+        "要判断报告是否给出了跨系统切换类型，或解释已给出的切换方向及承载。"
+      ],
+      "conclusion": "InterRatType 使用 mcpttloc:tInterRatType。5G-MBS-to-LTE-MBMS、5G-MBS-to-LTE-unicast 都从 5G MBS 会话出发，分别到 LTE MBMS 承载和 LTE 单播承载；LTE-MBMS-to-5G-MBS、LTE-MBMS-to-5G-unicast 都从 LTE MBMS 出发，分别到 5G MBS 会话和 5G 单播 PDU 会话。这是跨系统切换类型，不是当前服务小区标识；字段可选，缺失不足以否定切换。"
+    }
+  ],
+  "limitations": [
+    "不从报告字段推断设备当前别名状态、位置是否仍然有效或切换流程是否完成。",
+    "配置事件、服务小区和 LMS HTTP 位置报告由各自主题说明。"
+  ],
+  "related": [
+    "mcptt-sip-non-emergency-call-and-functional-alias-triggers.md",
+    "mcptt-sip-cell-and-rat-change.md",
+    "mcptt-sip-report-current-radio-areas.md",
+    "lms-location-report-publish.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

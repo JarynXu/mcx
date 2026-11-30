@@ -63,6 +63,7 @@
 - **客户端把位置报告附在哪条 SIP 请求，单发目的地址从哪取？** 查[附带或单独发送报告](topics/location/mcptt-client-send-location-report.md)。
 - **MCPTT SIP 报告里怎样找服务小区、多个邻区和广播区域？** 查[CurrentLocation 的直接字段与扩展](topics/location/mcptt-sip-report-current-radio-areas.md)。
 - **MCPTT SIP 报告的方位和速度放在哪，印刷 XSD 为什么不收 14 位十六进制？** 查[报告值、保护分支和字面模式](topics/location/mcptt-sip-report-bearing-and-speed.md)。
+- **SIP 报告中的时间是谁的时间，别名和切换字段分别说明什么？** 查[测量时刻、功能别名变化和四种切换方向](topics/location/mcptt-sip-report-measurement-context.md)。
 - **参与功能收到 SIP 位置报告，是验权还是转发？** 先看[报告来自客户端还是另一服务器](topics/location/mcptt-report-reception.md)。
 - **组呼邀请从哪取位置？** 看[发起参与功能收到 INVITE 或 REFER 后怎样复制或补入报告](topics/groups/originating-location-forwarding.md)。
 - **组呼 INVITE 里有位置报告，是否必须存？** 查[客户端带报告与控制端记下位置的区别](topics/groups/invite-location-report.md)；向 LMS 上报是另一笔事务。
