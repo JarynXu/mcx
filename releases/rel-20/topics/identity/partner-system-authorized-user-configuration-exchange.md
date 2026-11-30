@@ -15,7 +15,7 @@
 
 这一节以相连系统交换管理配置、使来访用户能接入伙伴系统为背景。原文注举了来访用户到达前交换、事件期间动态交换的例子，不规定必须在哪个时点交换。-006 后的注以设备操作等能力为例，不是必传字段清单。
 
-若两个组织共用**同一套系统**，而不是两个相连的系统，另查[同系统的组织管理与参数共享](shared-system-organization-management.md)。若要查终端迁入伙伴系统时[用哪份配置档](partner-migration-profile.md)，那是另一份规范的 Stage 3 流程。本页只整理 -001 至 -006，不把章节后续的系统级要求计入这六项。
+若两个组织共用**同一套系统**，而不是两个相连的系统，另查[同系统的组织管理与参数共享](shared-system-organization-management.md)。若要查终端迁入伙伴系统时[用哪份配置档](partner-migration-profile.md)，那是另一份规范的 Stage 3 流程。本页只整理 -001 至 -006；-007 和 -008 另见[系统间交换须满足的保护要求](interconnected-system-exchange-safeguards.md)。
 
 ## 适用范围与依据
 
