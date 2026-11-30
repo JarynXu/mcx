@@ -42,6 +42,7 @@
 - **预安排组呼尚未进行，为什么可信互助也可能回 403？** 查[控制侧 INVITE 的拒绝与归属名单](topics/calls/prearranged-group-trusted-refusal.md)。同一条 Warning 128 对应两种原因。
 - **终端还没回 200，非控制功能能先回 183 或 200 吗？** 查[预安排组呼发起时的上行应答](topics/calls/prearranged-group-upstream-response.md)：组文档、首个 18x、媒体缓冲和必需成员各起什么作用。
 - **预安排组呼的 INVITE 涉及重组，为什么回 403/148 或 404/163？** 查[控制侧的三种重组相关拒绝](topics/groups/prearranged-regroup-invite-rejection.md)，包括缺组成组标识和何时发送通知副本。
+- **组呼没在进行，客户端怎样取消组迫近危险状态？** 查[独立 MESSAGE、MIG 和通知回执](topics/emergency/group-imminent-state-cancel-without-call-client.md)。
 - **加入已有预安排组呼时，紧急与迫近危险指示怎样改变组状态？** 查[缓存、TNG2 和发给成员的消息](topics/groups/ongoing-group-priority-state.md)。
 - **已有预安排组呼回 200，哪些 ACK 才触发后续处理？** 查[200 的两种 Warning、通知收件方及匹配 ACK](topics/groups/ongoing-group-response-warnings.md)，区分已有会话的 123 与有条件的 149。
 - **MCPTT SIP 的小区进出和跨 RAT 变化怎么触发上报？** 查[ECGI／NCGI、扩展位置与 TriggerId](topics/location/mcptt-sip-cell-and-rat-change.md)。
