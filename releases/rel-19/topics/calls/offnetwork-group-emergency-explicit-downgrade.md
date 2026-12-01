@@ -19,3 +19,5 @@ T1 是紧急组呼进行中；T2 是普通组呼仍在进行。显式结束的�
 消息字段另见 [MONP 字段表](offnetwork-group-monp-message-contents.md)。
 
 依据：TS 24.379 V19.4.0 [§10.2.3.4.8.1–.2，印刷页 403](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=404)、[§10.2.3.4.8.2–.3，印刷页 404](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=405)。[结构化记录](offnetwork-group-emergency-explicit-downgrade.json)
+
+迫近危险模式的 T3 降级走独立分支，见[显式结束迫近危险模式](offnetwork-group-imminent-peril-explicit-downgrade.md)。

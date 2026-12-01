@@ -1,0 +1,60 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-imminent-peril-explicit-downgrade",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0、Rel-19 Stage 3，仅离网 MCPTT 组呼呼叫类型控制的显式迫近危险降级。.7 为 Void，.8 和 .9 的隐式入口不在本主题。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "init",
+      "clause": "10.2.3.4.8.4",
+      "printed_pages": [
+        404,
+        405
+      ],
+      "conditions": [
+        "本端处于 T3（迫近危险组呼进行中），收到显式降级指示。",
+        "指示来自将这通呼叫升级的 MCPTT 用户，或来自有授权且用户配置中 ImminentPerilCall/Cancel 叶节点存在并为 true 的用户。"
+      ],
+      "conclusion": "客户端保存普通组呼类型和对应的离网 ProSe 每包优先级，把当前 UTC 和本端 MCPTT 用户 ID 记录为最后类型变更时间和用户。客户端发出迫近危险模式结束通知，停止 TFG14，初始化并启动重发控制，进入 T2。本条不要求升级者是原组呼发起人。"
+    },
+    {
+      "id": "retransmit",
+      "clause": "10.2.3.4.8.5",
+      "printed_pages": [
+        405
+      ],
+      "conditions": [
+        "本端处于 T2，迫近危险模式结束通知的重发计时器到期。"
+      ],
+      "conclusion": "客户端使用已存呼叫和类型变更记录重发通知，随后递增重发计数。递增后的计数仍小于上限，才重启计时器。上限判断不决定本轮是否发送。本端保持 T2。"
+    },
+    {
+      "id": "receive",
+      "clause": "10.2.3.4.8.6",
+      "printed_pages": [
+        405
+      ],
+      "conditions": [
+        "本端处于 T3，收到本分支处理的 GROUP CALL IMMINENT PERIL END。"
+      ],
+      "conclusion": "客户端保存通知所载最后类型变更时间和用户，把本地类型和相应离网每包优先级改为普通组呼，停止 TFG14，进入 T2。本分支未列回 ACK 或启动重发控制。"
+    }
+  ],
+  "related": [
+    "offnetwork-group-emergency-explicit-downgrade.md",
+    "offnetwork-group-monp-message-contents.md"
+  ],
+  "limitations": [
+    "这是本端呼叫类型控制，不证明整通组呼结束、告警撤销或其他 UE 已降级。本文不规定编码、接收校验或重发间隔与上限的具体值，不覆盖紧急模式、在网或 MCVideo。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
