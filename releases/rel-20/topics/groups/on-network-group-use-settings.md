@@ -8,7 +8,7 @@
 | 组的首选编解码器（preferred codecs） | 为这个组设置首选编解码器。只看组配置，不能断定某次通信实际选用了哪个。 | R-6.4.9-005 |
 | 组使用的地理范围 | 把这个组的使用限于身处某一地理区域内的组成员。无成员身份的人进了区域，不满足这项限制；有成员身份但不在区内，也不满足。 | R-6.4.9-006 |
 
-地理限制没规定定位办法、检查时点或成员出区后如何处理。查[按位置把通信或告警路由到调度员](on-network-group-and-user-administration.md)，用 §6.1 的另一项要求；查[通信的终止条件、最大持续时长或人数](on-network-communication-termination-criteria.md)，用 §6.4.9 的 -001 至 -003。
+地理限制没规定定位办法、检查时点或成员出区后如何处理。 若问能否向动态划定的区域发送广播组通信，见[在网广播组的接收范围](on-network-broadcast-group-recipients-and-area.md)。查[按位置把通信或告警路由到调度员](on-network-group-and-user-administration.md)，用 §6.1 的另一项要求；查[通信的终止条件、最大持续时长或人数](on-network-communication-termination-criteria.md)，用 §6.4.9 的 -001 至 -003。
 
 ## MCData 三项都列了吗？
 
