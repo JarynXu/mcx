@@ -24,6 +24,6 @@
 
 例：甲发来 A 组的告警，乙已经因自己的告警处在 A 组的 `E2`。乙的名单没有甲时，ACK 写组 A、发送者乙、发起者甲，启动甲的 `TFE1`，乙仍在 `E2`。之后再收到甲的告警且甲还在名单里，乙走重启甲的 `TFE1` 的分支。两次动作都不能证明其他成员已收到，也不把乙自己的紧急状态切换成甲的状态。
 
-本页只讲终接收件。自己怎样首发或按 `TFE2` 重发，查[发起端的首发和重发](offnetwork-group-alert-origination-and-retransmission.md)；[收到显式撤销](offnetwork-group-alert-explicit-cancellation.md)和 `TFE1` 到期后的名单处理是另外的事件。
+本页只讲终接收件。自己怎样首发或按 `TFE2` 重发，查[发起端的首发和重发](offnetwork-group-alert-origination-and-retransmission.md)；[收到显式撤销](offnetwork-group-alert-explicit-cancellation.md)和 [TFE1 到期后的名单处理](offnetwork-group-alert-implicit-cancellation-and-timers.md)是另外的事件。
 
 依据：3GPP TS 24.379 V19.4.0，[§12.2.3.3–.4](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=571)，印刷页 570–571；相关状态机、消息表及载体见正文。[结构化条件](offnetwork-group-alert-reception.json)。

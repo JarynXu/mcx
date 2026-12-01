@@ -1,0 +1,110 @@
+{
+  "topic_id": "r19-emergency-offnetwork-group-alert-implicit-cancellation-and-timers",
+  "title": "MCPTT 离网组紧急告警：TFE1 到期清谁，TFE2 到期发什么？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 组紧急告警，状态机按组（§12.2.2.2，印刷页 569）。发送端和接收端各看自己的事件与状态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-group-alert-implicit-cancellation-and-timers-remove-associated-entry",
+      "title": "仅移除到期 TFE1 所指的用户名单项和位置",
+      "clause": "12.2.3.7 opening and item 1; B.3.4, Table B.3.4-1 TFE1 (on expiry)",
+      "printed_pages": [
+        571,
+        717
+      ],
+      "conditions": [
+        "本组告警状态机在 E1 或 E2；与本端紧急用户名单中某个已存 MCPTT 用户 ID 关联的 TFE1 到期。"
+      ],
+      "conclusion": "客户端须从紧急用户名单移除该 ID 及关联位置信息。表中的 assume end 是本端对这条记录的处理，不是远端实际退出紧急状态的确认。",
+      "normative_strength": "shall remove the associated user ID and location from the stored list"
+    },
+    {
+      "id": "offnetwork-group-alert-implicit-cancellation-and-timers-keep-local-state",
+      "title": "本地保持当前 E 状态；到期不是收到 CANCEL",
+      "clause": "12.2.3.7 opening and items 1–2",
+      "printed_pages": [
+        571
+      ],
+      "conditions": [
+        "本组告警状态机在 E1 或 E2；与本端紧急用户名单中某个已存 MCPTT 用户 ID 关联的 TFE1 到期。"
+      ],
+      "conclusion": "客户端须保持当前 E1 或 E2。该分支未列生成或发送 CANCEL 或 ACK 的步骤；不要套用收到显式 CANCEL 的响应，也不清全组状态。",
+      "normative_strength": "shall remain in the current state; no outbound message step specified by this branch"
+    },
+    {
+      "id": "offnetwork-group-alert-implicit-cancellation-and-timers-tfe1-config",
+      "title": "TFE1 默认 30 秒、最大 60 秒，来源是 UE 初始配置",
+      "clause": "B.3.4, Table B.3.4-1 TFE1 (timer value)",
+      "printed_pages": [
+        717
+      ],
+      "conditions": [
+        "查接收端紧急告警计时 TFE1 的配置参数。"
+      ],
+      "conclusion": "默认 30 秒、最大 60 秒，可配置；按表取 TS 24.483 所指 UE 初始配置的 /<x>/OffNetwork/Timers/TFE1 叶节点值。默认值不是特定 UE 的实配值。",
+      "normative_strength": "tabulated default, maximum and configurable value with referenced leaf path"
+    },
+    {
+      "id": "offnetwork-group-alert-implicit-cancellation-and-timers-tfe1-events",
+      "title": "收 ALERT 启动，收到已存发起者的 CANCEL 正常停止",
+      "clause": "B.3.4, Table B.3.4-1 TFE1 (cause of start, normal stop, on expiry); 12.2.3.3 items 4–5 and NOTE; 12.2.3.4 item 2; 12.2.3.6 opening and item 4; 12.2.3.7",
+      "printed_pages": [
+        570,
+        571,
+        717
+      ],
+      "conditions": [
+        "查终接客户端处理本组的紧急告警、显式撤销或关联 TFE1 到期；各事件分别按其入口条件处理。"
+      ],
+      "conclusion": "表列收到 GROUP EMERGENCY ALERT 为启动、收到 GROUP EMERGENCY ALERT CANCEL 为正常停止。TFE1 按 MCPTT 用户 ID：在 E1/E2，收到名单未存发起者的告警时启动，收到已存发起者的告警时重启关联实例，收到已存发起者的撤销时停止关联实例；该实例到期走 §12.2.3.7 的本地名单清理。",
+      "normative_strength": "tabulated timer events; detailed procedures distinguish initial receipt, known originator, explicit cancellation and expiry"
+    },
+    {
+      "id": "offnetwork-group-alert-implicit-cancellation-and-timers-tfe2-config",
+      "title": "TFE2 默认 5 秒、最大 10 秒，来源是 UE 初始配置",
+      "clause": "B.3.4, Table B.3.4-1 TFE2 (timer value)",
+      "printed_pages": [
+        717
+      ],
+      "conditions": [
+        "查告警发起端重发计时 TFE2 的配置参数。"
+      ],
+      "conclusion": "默认 5 秒、最大 10 秒，可配置；按表取 TS 24.483 所指 UE 初始配置的 /<x>/OffNetwork/Timers/TFE2 叶节点值。10 秒是计时最大值，不是重发次数。",
+      "normative_strength": "tabulated default, maximum and configurable value with referenced leaf path"
+    },
+    {
+      "id": "offnetwork-group-alert-implicit-cancellation-and-timers-tfe2-events",
+      "title": "发 ALERT 启动，发 CANCEL 正常停止，E2 到期触发重发",
+      "clause": "B.3.4, Table B.3.4-1 TFE2 (cause of start, normal stop, on expiry); 12.2.3.2 opening and items 1–4",
+      "printed_pages": [
+        570,
+        717
+      ],
+      "conditions": [
+        "查本组紧急告警发起端的 TFE2；到期重发的入口是本端在 E2 且其 TFE2 到期。"
+      ],
+      "conclusion": "表列发送 GROUP EMERGENCY ALERT 为启动、发送 GROUP EMERGENCY ALERT CANCEL 为正常停止；到期发送 GROUP EMERGENCY ALERT。按 §12.2.3.2，客户端在该入口重新生成并发送告警，再启动 TFE2，保持 E2。不能从 TFE1 和 TFE2 的时长比推出固定重发次数。",
+      "normative_strength": "tabulated send-side timer events; under the E2 expiry guard shall regenerate and send, start TFE2 and remain in E2"
+    }
+  ],
+  "limitations": [
+    "隐式撤销只说明本地名单记录如何失效，不能确认远端用户实际撤销、其他接收端同步清理或组呼结束。",
+    "两个叶节点按表 B.3.4-1 对 TS 24.483 的引用登记，不另行推定配置格式、已部署值或重发次数。"
+  ],
+  "related": [
+    "offnetwork-group-alert-reception.md",
+    "offnetwork-group-alert-explicit-cancellation.md",
+    "offnetwork-group-alert-origination-and-retransmission.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

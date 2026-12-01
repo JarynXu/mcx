@@ -36,6 +36,7 @@
 - **离网 MCPTT 怎样首发组紧急告警，TFE2 到期发哪一组？** 查[首发的两项许可与本组重发](topics/emergency/offnetwork-group-alert-origination-and-retransmission.md)。
 - **离网 MCPTT 收到组紧急告警，何时发 ACK、何时只重启 TFE1？** 查[终接端的两个收件分支](topics/emergency/offnetwork-group-alert-reception.md)。
 - **离网 MCPTT 撤销组紧急告警，哪端停 TFE2、哪端停 TFE1？** 查[显式撤销和 CANCEL ACK](topics/emergency/offnetwork-group-alert-explicit-cancellation.md)。
+- **没收到离网组紧急告警的撤销报文，什么时候删名单记录？** 查[TFE1 隐式撤销和 TFE2 重发计时](topics/emergency/offnetwork-group-alert-implicit-cancellation-and-timers.md)。
 - **撤销请求到了 CF，查谁的权限、清谁的告警？** 查[CF 撤销处理与两类回执](topics/emergency/adhoc-group-alert-cancellation-cf.md)，另区分逐成员通知和组缓存。
 - **收到临时组告警撤销通知，会清我自己的告警吗？** 查[临时组告警通知](topics/emergency/adhoc-group-alert-notification-client.md)：区分显示的原发起者、改变本地状态的身份条件，以及回给服务器的 200。
 - **临时组紧急告警到了 CF，哪种 403 要带正文？** 查[发起准入、原请求 200 和独立收件通知](topics/emergency/adhoc-group-alert-initial-authorization-cf.md)。

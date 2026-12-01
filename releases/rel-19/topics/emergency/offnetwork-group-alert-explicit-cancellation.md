@@ -26,6 +26,6 @@
 
 **两个报文都是 UE 发往其他 UE 的 MONP 消息。** [表 15.1.18.1-1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=612)和[表 15.1.19.1-1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=613)各有必带的消息类型标识、组 ID 和两个用户 ID。两条流程都引用[§10.2.1.1.1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=382)：整个 MONP 消息作 UDP 负载，发往该组的组播 IP，目的端口 `8809`，IP TTL 为 `255`。
 
-区别于[收到告警或重发告警](offnetwork-group-alert-reception.md)，本页处理的是撤销报文；区别于[§12.2.3.7 隐式撤销](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=572)，第 .6 项的入口是收 CANCEL，不是本地 `TFE1` 到期。发起时如何保存组 ID、何时启动 `TFE2`，见[首发和重发](offnetwork-group-alert-origination-and-retransmission.md)。
+区别于[收到告警或重发告警](offnetwork-group-alert-reception.md)，本页处理的是撤销报文；区别于[§12.2.3.7 隐式撤销](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=572)，第 .6 项的入口是收 CANCEL，不是本地 [TFE1 到期](offnetwork-group-alert-implicit-cancellation-and-timers.md)。发起时如何保存组 ID、何时启动 `TFE2`，见[首发和重发](offnetwork-group-alert-origination-and-retransmission.md)。
 
 依据：3GPP TS 24.379 V19.4.0，[§12.2.3.5–.6](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=572)，印刷页 571；构造与传输依上文同版条款。[结构化条件](offnetwork-group-alert-explicit-cancellation.json)。
