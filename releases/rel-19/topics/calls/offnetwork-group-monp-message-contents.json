@@ -1,0 +1,69 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-monp-message-contents",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §15.1.2.1–§15.1.4.1 的离网 MCPTT MONP 消息定义与信息元素表；每条只按对应消息类型判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "ue-to-ues-and-purpose",
+      "clause": "15.1.2.1; 15.1.3.1; 15.1.4.1",
+      "printed_pages": [
+        604,
+        605
+      ],
+      "conditions": [],
+      "conclusion": "三种 MONP 消息方向均为 UE 发往其他 UE：PROBE 查询是否有正在进行的组呼，ANNOUNCEMENT 公告正在进行的组呼，ACCEPT 表示发件 UE 接受组呼。消息表的 M/O 约束该消息中的信息元素，不决定各 UE 何时发送整条消息。"
+    },
+    {
+      "id": "probe-mandatory-elements",
+      "clause": "15.1.2.1 Table 15.1.2.1-1",
+      "printed_pages": [
+        604
+      ],
+      "conditions": [
+        "消息类型为 GROUP CALL PROBE。"
+      ],
+      "conclusion": "表列两个必带信息元素：Group call probe message identity、MCPTT group ID。本表无可选元素，也没有 Call identifier；不据此推断对端一定回应。"
+    },
+    {
+      "id": "announcement-mandatory-and-optional-elements",
+      "clause": "15.1.3.1 Table 15.1.3.1-1",
+      "printed_pages": [
+        604,
+        605
+      ],
+      "conditions": [
+        "消息类型为 GROUP CALL ANNOUNCEMENT。"
+      ],
+      "conclusion": "必带：Group call announcement message identity、Call identifier、Call type、Refresh interval、Call start time、Last call type change time、MCPTT group ID、SDP、Originating MCPTT user ID、Last user to change call type。表列 Confirm mode indication 和 Probe response 为可选元素。两项可选性不规定发送条件、缺失默认值或对端必回 ACCEPT；原发起用户与最后改变类型的用户分别是不同字段。"
+    },
+    {
+      "id": "accept-mandatory-elements",
+      "clause": "15.1.4.1 Table 15.1.4.1-1",
+      "printed_pages": [
+        605
+      ],
+      "conditions": [
+        "消息类型为 GROUP CALL ACCEPT。"
+      ],
+      "conclusion": "必带：Group call accept message identity、Call identifier、Call type、MCPTT group ID、Sending MCPTT user ID。本表无可选元素。发送方用户 ID 不能当成组呼原发起方字段；一台 UE 的确认不证明其余 UE 都接受、媒体已送达或话权已获准。"
+    }
+  ],
+  "related": [
+    "offnetwork-group-probe-and-start.md",
+    "offnetwork-group-acceptance-and-announcement.md"
+  ],
+  "limitations": [
+    "不展开编码或收发时机，不单凭表中的 O 判断是否需要发确认，也不据一条消息证明其他 UE 已收到或通过话权。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

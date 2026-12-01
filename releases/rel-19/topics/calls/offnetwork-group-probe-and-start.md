@@ -76,3 +76,5 @@ S1保存组ID、创建call-type状态机并发送该组PROBE，进入S2。S2中T
 - [组呼建立门槛：归属、required应答与最少人数](group-acknowledged-start.md)
 
 [3GPP TS24.379 V19.4.0 / ETSI TS124379 V19.4.0 (2026-01)](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)；仅所列版本和条款。
+
+查 [PROBE、ANNOUNCEMENT、ACCEPT 各自的必带和可选字段](offnetwork-group-monp-message-contents.md)，见 §15.1 的消息表。
