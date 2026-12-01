@@ -11,3 +11,5 @@
 [类型控制释放](offnetwork-group-type-release-and-unhandled-events.md)另查四项记录的清理和 T0；隐式优先级结束进入 T2。
 
 依据：TS 24.379 V19.4.0 [§10.2.3.4.8.8–.9，印刷页 406](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=407)；同页 .7 仅作范围边界。[结构化记录](offnetwork-group-implicit-downgrade.json)
+
+到期前的 [TFG13/TFG14 时长计算](offnetwork-group-implicit-downgrade-timer-calculation.md)另查；用最后类型变更时间，不用呼叫开始时间。
