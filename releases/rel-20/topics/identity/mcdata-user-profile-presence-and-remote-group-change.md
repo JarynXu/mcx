@@ -25,7 +25,7 @@
 
 ## 配置字段不能代替一次操作的证据
 
-只查条文不必先有消息记录。读某份档，应分清它属于谁、是不是在网部分、是哪个名单及是否读到了目标 ID。只见对端档、名称、空名单或片段，不能推出本侧许可、默认拒绝、默认允许或双向许可。讨论实际获取、订阅、选组请求和结果，需要独立的运行证据；配置本身不证明这些动作发生。
+只查条文不必先有消息记录。读某份档，应分清它属于谁、是不是在网部分、是哪个名单及是否读到了目标 ID。只见对端档、名称、空名单或片段，不能推出本侧许可、默认拒绝、默认允许或双向许可。讨论实际获取、订阅、选组请求和结果，需要独立的运行证据；配置本身不证明这些动作发生。要查[在网信息能否披露、谁能查](../calls/private-communication-presence-and-capability-queries.md)，另见 TS 22.280 V20.2.0 的 Stage 1 要求。
 
 §10.3.2.6 要求用户档符合 Schema，未为这两个名字单列专用 409；[XCAP 具名校验](mcvideo-mcdata-user-profile-xcap-validation.md)另查。 [会话管理的处置通知名单](mcdata-user-profile-conversation-management.md)和[Common 的请求释放名单](mcdata-user-profile-tx-rx-control.md)是别的对象。[MCPTT 的远程请求许可](remote-mcptt-request-permissions.md)也不是这两份 MCData 名单的授权规则。
 

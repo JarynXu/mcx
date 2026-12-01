@@ -18,6 +18,7 @@
 - [在网发话请求队列](topics/calls/on-network-transmit-request-queue.md)：查排序因素、撤销、按需问位置及组通信继续提示。
 - [MCX 在网组通信确认和缺人通知](topics/calls/on-network-group-communication-notification-and-acknowledgement.md)：按 TS 22.280 分查接收确认、给请求者的缺人提示和给被排除者的容量通知。
 - [远程发起和终止 MCX 通信](topics/calls/remote-mcx-communication-initiation-and-termination.md)：区分远程发起、组通信访问决定和下行拉取的方向，查各业务的适用要求。
+- [私用通信的在网与参与能力查询](topics/calls/private-communication-presence-and-capability-queries.md)：区分两类查询、目标信息是否可供查知，以及谁有资格查。
 - [实时通信接收通知](topics/calls/real-time-communication-receipt-notification.md)：查发送方能获知的接收或显示状态，区别于已读与建呼确认。
 - [收到媒体后的转发](topics/calls/received-media-forwarding.md)：查组或用户来源、转发目标、两组成员条件和实时通信转入组广播组。
 - [外部应用访问 MCX 业务](topics/identity/external-application-open-interface-access.md)：查开放接口、安全访问、授权限制、通信优先级、用户认证及适用业务。
