@@ -1,0 +1,64 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-probe-response-type-control",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0，Rel-19 Stage 3，离网 MCPTT 组呼类型控制。MCPTT 客户端处于 T0，已收到作为 GROUP CALL PROBE 回复的 GROUP CALL ANNOUNCEMENT。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "probe-response-emergency-t0-to-t1",
+      "clause": "10.2.3.4.3",
+      "printed_pages": [
+        397
+      ],
+      "normative_strength": "shall",
+      "conditions": [
+        "公告的 Call type IE 为 EMERGENCY GROUP CALL；本分支不另要求已保存类型。"
+      ],
+      "conclusion": "将已保存的当前类型设为紧急组呼，再将已保存的 ProSe 每包优先级设为 TS 24.483 对应该离网组呼类型的值。先从同一公告的 Last call type change time IE 更新已保存的变更时间，再从 Last user to change call type IE 更新已保存的最后变更者。按 §10.2.3.4.1.1 的值启动 TFG13，再进入 T1。"
+    },
+    {
+      "id": "probe-response-imminent-peril-t0-to-t3",
+      "clause": "10.2.3.4.3",
+      "printed_pages": [
+        397,
+        398
+      ],
+      "normative_strength": "shall",
+      "conditions": [
+        "公告的 Call type IE 为 IMMINENT PERIL GROUP CALL。",
+        "已保存的当前类型不是 EMERGENCY GROUP CALL。"
+      ],
+      "conclusion": "将已保存的当前类型设为迫近危险组呼，再将已保存的 ProSe 每包优先级设为 TS 24.483 对应该离网组呼类型的值。先从同一公告的 Last call type change time IE 更新已保存的变更时间，再从 Last user to change call type IE 更新已保存的最后变更者。按 §10.2.3.4.1.2 的值启动 TFG14，再进入 T3。"
+    },
+    {
+      "id": "probe-response-basic-t0-to-t2",
+      "clause": "10.2.3.4.3",
+      "printed_pages": [
+        398
+      ],
+      "normative_strength": "shall",
+      "conditions": [
+        "公告的 Call type IE 为 BASIC GROUP CALL。",
+        "已保存的当前类型也是 BASIC GROUP CALL。"
+      ],
+      "conclusion": "先从同一公告的 Last call type change time IE 更新已保存的变更时间，再从 Last user to change call type IE 更新已保存的最后变更者。再进入 T2。本分支没有要求重设类型或优先级，也没有要求启动计时器。"
+    }
+  ],
+  "related": [
+    "offnetwork-group-type-selection-on-user-probe.md",
+    "offnetwork-group-implicit-downgrade-timer-calculation.md"
+  ],
+  "limitations": [
+    "本条不规定未命中三项条件如何处理，不判定 S 状态、整组呼叫是否建立或媒体是否已接通。公告需要或不需要用户确认时另查 §10.2.3.4.4/.5。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
