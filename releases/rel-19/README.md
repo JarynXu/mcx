@@ -33,6 +33,7 @@
 - **收到进出区域通知，要改归属还是发告警？** [组地理区域](topics/groups/group-geographic-area-notification.md)按进出发起归属或撤销归属；[紧急告警区域](topics/emergency/emergency-alert-area-notification.md)在进入且用户不处于紧急状态时须启动告警，退出不清除已有状态。两者的 200 都只应答这笔通知。
 - **没有组 ID 能发临时组紧急告警吗？** 查[临时组告警发起](topics/emergency/adhoc-group-alert-origination.md)：如何核发起权限、把参与者条件交给服务 PF，以及收到 2xx 后何时改变告警状态。
 - **如何撤销自己或别人发起的临时组紧急告警？** 查[临时组告警撤销](topics/emergency/adhoc-group-alert-cancellation.md)：核撤销权限，区分对 SIP 请求的响应和能改变本地状态的结果消息。
+- **撤销请求到了 CF，查谁的权限、清谁的告警？** 查[CF 撤销处理与两类回执](topics/emergency/adhoc-group-alert-cancellation-cf.md)，另区分逐成员通知和组缓存。
 - **收到临时组告警撤销通知，会清我自己的告警吗？** 查[临时组告警通知](topics/emergency/adhoc-group-alert-notification-client.md)：区分显示的原发起者、改变本地状态的身份条件，以及回给服务器的 200。
 - **临时组紧急告警到了 CF，哪种 403 要带正文？** 查[发起准入、原请求 200 和独立收件通知](topics/emergency/adhoc-group-alert-initial-authorization-cf.md)。
 - **原告警发起者的送达报告经过哪个 PF？** 查[报告转发、身份绑定和出站寻址](topics/emergency/adhoc-group-alert-delivery-report-pf.md)。

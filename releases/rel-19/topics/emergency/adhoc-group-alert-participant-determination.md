@@ -28,6 +28,6 @@ CF 收到某 PF 对查询的 4xx、5xx 或 6xx，按 §17.4.6.1 视该 PF 服务
 1. **CF 停查询。** 按 [§17.4.6.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=681) 给已建列表中的终接 PF 发 SIP MESSAGE，`mcptt-request-uri` 写临时组身份，`anyExt/req-type=adhoc-group-call-release-notification-request`。第 7 项在发送之后要求删除所建 PF 查询列表，没要求等齐停止请求的 2xx。之前只在本地选人，条文没有要求为停止再向所有 PF 广播。
 2. **PF 停匹配。** 收到这个停止请求，按 [§17.3.6.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=668) 停止判断哪些用户符合或不再符合条件，清除所存组 ID、条件和已确定用户的 MCPTT ID 列表，再回 SIP 200。虽然请求类型带 `release`，这条 SIP MESSAGE 不是 SIP BYE，回 200 也不是组呼结束或终端已收到撤警的证据。
 
-这里只说明确定和停确定的入口。PF 判断出有用户增减，要通知 CF 时，见[PF 发起的成员变化](adhoc-group-alert-pf-membership-change.md)；CF 获知变化后怎样给终端发告警，则见[变化通知和回执](adhoc-group-alert-ongoing-notifications.md)。
+这里只说明确定和停确定的入口。撤销的验权、逐成员通知、两类回执和组缓存另见[CF 受理撤销](adhoc-group-alert-cancellation-cf.md)。PF 判断出有用户增减，要通知 CF 时，见[PF 发起的成员变化](adhoc-group-alert-pf-membership-change.md)；CF 获知变化后怎样给终端发告警，则见[变化通知和回执](adhoc-group-alert-ongoing-notifications.md)。
 
 依据：3GPP TS 24.379 V19.4.0，印刷页 561、564–568、666–667、679–681。[结构化条件](adhoc-group-alert-participant-determination.json)。

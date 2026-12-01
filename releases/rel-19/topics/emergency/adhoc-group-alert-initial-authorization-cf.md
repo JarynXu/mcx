@@ -10,7 +10,7 @@
 | --- | --- |
 | 资源不足导致无法处理，或存在拥塞风险 | **可**拒绝并回 500，可按 RFC 3261 加 `Retry-After`。没在此拒绝才继续。告警指示为 `true` 时，注 1 允许按本地策略接收，并不强制放行或免去后面的检查。 |
 | 某个 `Accept-Contact` 头字段不含条文要求的 `g.3gpp.icsi-ref=urn:urn-7:3gpp-service.ims.icsi.mcptt` | **须**回 403 并停止。第 2 项未单列整个 `Accept-Contact` 头缺失的情形，也没规定给这笔 403 填下面的告警正文。 |
-| 通过前面的检查，正文 `adhoc-alert-ind=false` | 按 §12.1A.3.2 处理撤销，跳过本页剩余步骤；不是发起被拒。 |
+| 通过前面的检查，正文 `adhoc-alert-ind=false` | 按 [§12.1A.3.2 处理撤销](adhoc-group-alert-cancellation-cf.md)，跳过本页剩余步骤；不是发起被拒。 |
 | 通过前面的检查，正文 `adhoc-alert-ind=true`，但发起未获授权 | **须**回 403，按 TS 24.229 发送并停止。响应还须带附录 F.1 所规定类型的 MCPTT 信息正文，其中 `mcpttinfo/mcptt-Params/anyExt/adhoc-alert-ind=false`。 |
 
 发起授权查**发起用户的 MCPTT ID 对应的用户档**。按 [§6.3.3.1.13.8](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=140)，`ruleset/rule/actions/allow-activate-adhoc-group-emergency-alert` 为 `true` 才把请求判为获授权；为 `false` 或缺少该元素则判未获授权。本页面不补写多条规则冲突时如何裁决，也不拿发起权限代替撤销权限。

@@ -37,6 +37,8 @@
 
 带 `adhoc-alert-ind-rcvd` 的报告如何经终接 PF 发往原告警发起者，见[送达报告转发](adhoc-group-alert-delivery-report-pf.md)；PF 的转发条件与上表的客户端匹配条件不同。
 
+要分清撤销请求到了服务器以后查哪个用户档、回 403 还是发收件消息，见[CF 受理撤销](adhoc-group-alert-cancellation-cf.md)。
+
 收的是临时组告警通知，而不是查自己发出的撤销请求结果？读[接收通知时的显示、状态与回复](adhoc-group-alert-notification-client.md)（§12.1A.1.3）。
 
 依据：[TS 24.379 V19.4.0 §12.1A.1.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=556)，印刷页 555–557；[结构化条件](adhoc-group-alert-cancellation.json)。比较：[临时组告警的发起](adhoc-group-alert-origination.md)、[非临时组的独立告警撤销](standalone-alert-cancellation.md)。

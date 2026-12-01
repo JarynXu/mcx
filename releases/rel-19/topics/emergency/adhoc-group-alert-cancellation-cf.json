@@ -1,0 +1,197 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-cancellation-cf",
+  "title": "临时组紧急告警撤销：CF 查谁的权限、清谁的告警、回几条消息？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0 §12.1A.3.2，Stage 3；CF 收到 §6.3.1.3 所指、Request-URI 为其 PSI 的临时组紧急告警 SIP MESSAGE，Content-Type 为 application/vnd.3gpp.mcptt-info+xml，正文 mcpttinfo/mcptt-Params/anyExt/adhoc-alert-ind=false。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-cancellation-cf-overload",
+      "title": "资源或拥塞可拒绝；本地接收不豁免后续",
+      "clause": "12.1A.3.2 item 1 and NOTE",
+      "printed_pages": [
+        565
+      ],
+      "conditions": [
+        "资源不足导致 CF 无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "CF 可回 SIP 500 (Server Internal Error) 拒绝，可按 RFC 3261 在该 500 中带 Retry-After；否则继续。NOTE 允许对告警指示为 false 的请求按本地策略接收，不要求一定收，也不豁免随后检查。",
+      "normative_strength": "may reject; may add Retry-After; otherwise continue; local-policy acceptance permitted"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-contact-403",
+      "title": "某个 Accept-Contact 头没有指定标签和值，403 停止",
+      "clause": "12.1A.3.2 item 2",
+      "printed_pages": [
+        565
+      ],
+      "conditions": [
+        "没因资源或拥塞拒绝；某个入站 Accept-Contact 头字段不含带指定值的 g.3gpp.icsi-ref。"
+      ],
+      "conclusion": "CF 须回 SIP 403 并停止，要求的值是 urn:urn-7:3gpp-service.ims.icsi.mcptt。本项未单列整个头都缺失的情形，也未要求这笔 403 带授权失败分支的 F.1 正文。",
+      "normative_strength": "shall reject with 403 and stop on the individually worded header guard"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-authorization",
+      "title": "撤销看申请人用户档，不用被撤告警人的档",
+      "clause": "12.1A.3.2 items 3–4; 6.3.3.1.13.9 (predicate)",
+      "printed_pages": [
+        140,
+        565
+      ],
+      "conditions": [
+        "没走前置拒绝，处理告警位为 false 的撤销。"
+      ],
+      "conclusion": "按申请撤销用户的 MCPTT ID 查其用户档。§6.3.3.1.13.9 将 allow-cancel-adhoc-group-emergency-alert 写作 ruleset 的元素：值为 true 判已授权，为 false 或没有元素判未授权。这是 TS 24.379 的原文关系，不是已经核对的 TS 24.484 XML 路径。不用 originated-by 目标的用户档替代。",
+      "normative_strength": "true authorizes, false or absent is unauthorized under the named caller-profile rule"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-authorization-403",
+      "title": "未授权撤销的 403 正文告警位为 true",
+      "clause": "12.1A.3.2 items 3, 3(a–b) (Annex F.1 reference)",
+      "printed_pages": [
+        565
+      ],
+      "conditions": [
+        "没走前置拒绝，§6.3.3.1.13.9 判未授权。"
+      ],
+      "conclusion": "CF 须拒绝并按 TS 24.229 发送该请求的 SIP 403，带附录 F.1 所述 application/vnd.3gpp.mcptt-info+xml 正文，mcpttinfo/mcptt-Params/anyExt/adhoc-alert-ind=true；然后停止。不同于入站撤销位的 false，也不移作第 2 项的响应正文。",
+      "normative_strength": "shall send a body-bearing 403 with the stated true indicator and skip the remaining steps"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-stop-determination",
+      "title": "获授权后停确定，不把正在通话设为阻碍",
+      "clause": "12.1A.3.2 item 4(a) (invocation of 12.1A.3.5)",
+      "printed_pages": [
+        565
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。"
+      ],
+      "conclusion": "CF 须按 §12.1A.3.5 停止确定参与者。这里只记录调用条件，不另建停止流程；第 4(h) 项对组缓存的通话条件不是停确定的前提。",
+      "normative_strength": "shall stop determination through the invoked procedure"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-alert-cache-key",
+      "title": "未决告警记录按 originated-by 或原请求发送者分支清除",
+      "clause": "12.1A.3.2 items 4(b–c)",
+      "printed_pages": [
+        565
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。"
+      ],
+      "conclusion": "入站 MCPTT 信息正文有 originated-by 时，须按该元素指明的 MCPTT 用户 ID 清其未决临时组紧急告警记录；没有时按入站 SIP MESSAGE 发送者的 MCPTT ID 清其对应记录。不是删用户身份本身，不是按组 ID 清全组缓存，也不把 PF PSI 当用户 MCPTT ID。",
+      "normative_strength": "clear the cached outstanding-alert fact for the indicated originator or request sender, as specified by element presence"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-member-construction",
+      "title": "按每个临时组成员构造撤销通知",
+      "clause": "12.1A.3.2 items 4(d)(i),(vi); 6.3.3.1.11 items 1–8 and NOTES 1–5",
+      "printed_pages": [
+        135,
+        136,
+        565,
+        566
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。",
+        "为对应临时组成员构造撤销通知。"
+      ],
+      "conclusion": "第 4(d) 项对每个临时组成员按 §6.3.3.1.11 构造 SIP MESSAGE 并依 TS 24.229 发向终接客户端。构造条款的概述提及已归属但未参加者，主条写每个临时组成员，不将该概述附加为本段筛选。构造按 TS 24.229、RFC 3428；请求行是目标用户关联终接 PF 的 PSI，P-Asserted-Identity 是 CF PSI，P-Asserted-Service 带 MCPTT ICSI；正文 mcptt-request-uri 是该用户 MCPTT ID，mcptt-calling-group-id 是状态涉及的组 ID；Accept-Contact 的 g.3gpp.mcptt 和带 MCPTT ICSI 的 g.3gpp.icsi-ref 各带 require 与 explicit。",
+      "normative_strength": "per-member generate and send with the named builder; retain local recipient wording and exact construction dependencies"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-member-fields",
+      "title": "成员通知保留来件 calling-user-id 和有条件的字段，告警位置 false",
+      "clause": "12.1A.3.2 items 4(d)(ii–vi)",
+      "printed_pages": [
+        566
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。",
+        "正在构造发向终接客户端的逐成员撤销通知。"
+      ],
+      "conclusion": "MCPTT 信息正文 mcptt-calling-user-id 取入站同名字段；收到 originated-by 才复制其内容，收到 anyExt/adhoc-additional-information 才复制其内容到出站对应层级。出站 anyExt/adhoc-alert-ind=false；按 TS 24.229 发送。",
+      "normative_strength": "shall set the caller field and false indication; copy each conditional element when received"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-request-200",
+      "title": "原事务 SIP 200 朝撤销请求的发起客户端",
+      "clause": "12.1A.3.2 items 4(e–f)",
+      "printed_pages": [
+        566
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。"
+      ],
+      "conclusion": "CF 须按 TS 24.229 生成对收到 SIP MESSAGE 的 SIP 200 (OK)，并朝发起客户端发送。第 4(e–f) 项不另规定第 4(g) 项的业务正文，未列等待成员响应的条件，也不指定绕过 PF 的直接跳数。",
+      "normative_strength": "shall generate and send 200 for the received request towards the originator, not a separate business message"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-receipt-request",
+      "title": "另发成功收件 MESSAGE，向发起 PF",
+      "clause": "12.1A.3.2 items 4(g)(i–ii); 6.3.3.1.20 items 1–6 and NOTES 1–5; 12.1A.2.3 opening and item 5 (separate entry, scope limit)",
+      "printed_pages": [
+        144,
+        561,
+        566
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。"
+      ],
+      "conclusion": "CF 须另按 §6.3.3.1.20 构造成功收件 SIP MESSAGE，依 TS 24.229 发往发起 PF。构造条款按报告方向将其写为目标用户关联的终接 PF，请求行填该 PF 的 PSI；P-Asserted-Identity 填 CF PSI，正文 mcptt-request-uri 填目标用户的 MCPTT ID；Accept-Contact 分别按文列 g.3gpp.mcptt 和带 MCPTT ICSI 的 g.3gpp.icsi-ref，各带 require、explicit。这不是对原请求的另一个 SIP 响应或逐成员撤销通知。 §12.1A.2.3 所述另一个入口是终接 PF 收到寻址至其 PSI、MCPTT 信息正文含 adhoc-alert-ind-rcvd 的请求；其第 5 项写的是朝原告警发起客户端发送。不据此认定代人撤销时最终收件者是撤销请求发起客户端，也不从 originated-by 推断。",
+      "normative_strength": "shall generate and send a distinct receipt request per the referenced SIP construction and direction"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-receipt-fields",
+      "title": "收件通知同时带 false、received true、来件客户端及组 ID",
+      "clause": "12.1A.3.2 item 4(g)(i)(A–D)",
+      "printed_pages": [
+        566
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。",
+        "CF 正构造发给原撤销发起方的成功收件 MESSAGE。"
+      ],
+      "conclusion": "MCPTT 信息正文须有 anyExt/adhoc-alert-ind=false 与 anyExt/adhoc-alert-ind-rcvd=true，mcptt-client-id 沿用入站请求的客户端 ID，mcptt-calling-group-id 写收到的临时组身份。成功收件不证明终接成员收到撤销。",
+      "normative_strength": "shall include the specified flag values and incoming client and ad hoc group identities"
+    },
+    {
+      "id": "adhoc-group-alert-cancellation-cf-group-cache",
+      "title": "组缓存按通话有无与终止时点另清",
+      "clause": "12.1A.3.2 item 4(h), compared to items 4(a–c)",
+      "printed_pages": [
+        565,
+        566
+      ],
+      "conditions": [
+        "前置检查通过，§6.3.3.1.13.9 判撤销已授权。",
+        "临时组没有正在进行的呼叫，或正在进行的临时组呼已终止。"
+      ],
+      "conclusion": "清除临时组缓存信息。这个组缓存的条件与停止确定、清某人的未决告警记录不同。本项不命令终止正在进行的组呼，不以 SIP 200、收件通知或全员应答作为清理条件。",
+      "normative_strength": "group cache cleared under the two call-presence alternatives, distinct from the immediate cancel processing"
+    }
+  ],
+  "limitations": [
+    "清个人未决告警不等于清临时组缓存、终止组呼或本地紧急状态。原 200、独立成功收件通知及逐成员撤销通知均按本条各自的消息方向和条件理解。",
+    "这里只跟到停止确定与生成通知的受引接口。PF 转发和客户端匹配各有独立入口；代人撤销不从 §12.1A.2.3 的原告警发起客户端或 originated-by 反推出撤销收件通知的最终目标。组呼实际终止不在本条中证明。"
+  ],
+  "related": [
+    "adhoc-group-alert-initial-authorization-cf.md",
+    "adhoc-group-alert-cancellation.md",
+    "adhoc-group-alert-participant-determination.md",
+    "adhoc-group-alert-delivery-report-pf.md",
+    "adhoc-group-alert-notification-client.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
