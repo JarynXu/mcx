@@ -1,0 +1,105 @@
+{
+  "topic_id": "r19-calls-mbs-listening-status-client-report",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §14B.3.3.1/.2：MCPTT 客户端判断是否报告 MBS 会话监听状态；不涵盖撤公告状态的发送条件或构造。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "listening-on-mapped-group-session",
+      "clause": "14B.3.3.1 first condition block 1(a)–(c)",
+      "printed_pages": [
+        600,
+        601
+      ],
+      "conditions": [
+        "客户端在通用 MBS 信道收到 Map Group To Session Stream。",
+        "客户端参加该消息标识的组会话。",
+        "尚未报告 listening。"
+      ],
+      "conclusion": "满足该完整入口后，须按 §14B.3.3.2 上报正在监听 MBS 会话。组会话标识不是撤销条件下比较的 MBS 会话 ID。"
+    },
+    {
+      "id": "listening-on-announcement-service-area",
+      "clause": "14B.3.3.1 first condition block 2(a)–(d)",
+      "printed_pages": [
+        601
+      ],
+      "conditions": [
+        "客户端收到 §14B.3.2 公告。",
+        "客户端进入有特定 MBS 会话流可用的 MBS 服务区，且无线条件良好。",
+        "仅对组播 MBS 会话，客户端还已按 §14B.3.5 发出 UE session join 通知。"
+      ],
+      "conclusion": "满足该完整入口后，须按 §14B.3.3.2 上报正在监听 MBS 会话。本入口未列尚未报告 listening；发出组播加入通知不等于已经完成无线加入。"
+    },
+    {
+      "id": "not-listening-on-cancellation-matched-in-conversation",
+      "clause": "14B.3.3.1 second condition block 1(a)–(c)",
+      "printed_pages": [
+        601
+      ],
+      "conditions": [
+        "客户端收到 §14B.3.2 公告，其中撤销项的 MBS 会话 ID 与进行中的 conversation 里从 Map Group To Session Stream 收到的 ID 相同。",
+        "尚未报告 not-listening。"
+      ],
+      "conclusion": "满足该完整入口后，须按 §14B.3.3.2 上报未在监听 MBS 会话流。不能用组会话标识替代 MBS 会话 ID 匹配。"
+    },
+    {
+      "id": "not-listening-on-prior-general-purpose-announcement",
+      "clause": "14B.3.3.1 second condition block 2(a)–(e)",
+      "printed_pages": [
+        601
+      ],
+      "conditions": [
+        "客户端收到 §14B.3.2 公告，其中含撤销公告项。",
+        "客户端未参加进行中的 conversation。",
+        "客户端曾因该公告项的通用 MBS 子信道可用而报告 listening，且尚未报告 not-listening。"
+      ],
+      "conclusion": "满足该完整入口后，须按 §14B.3.3.2 上报未在监听 MBS 会话流。不能用任意已报 listening 代替当前公告项的来源条件。"
+    },
+    {
+      "id": "not-listening-on-poor-radio",
+      "clause": "14B.3.3.1 second condition block 3(a)",
+      "printed_pages": [
+        601
+      ],
+      "conditions": [
+        "客户端遭遇该 MBS 会话的差无线条件。"
+      ],
+      "conclusion": "须按 §14B.3.3.2 上报未在监听 MBS 会话流。本入口未列撤销、曾报 listening 或尚未报 not-listening 条件，也未定义无线阈值。"
+    },
+    {
+      "id": "mapped-listening-report-construction",
+      "clause": "14B.3.3.2 first paragraph; 14.3.3.2 listening report; L.3.4",
+      "printed_pages": [
+        591,
+        592,
+        602,
+        814,
+        815
+      ],
+      "conditions": [
+        "MCPTT 客户端要报告 MBS 会话监听状态。"
+      ],
+      "conclusion": "须按 §14.3.3.2 的 MBMS 承载监听状态构造 SIP MESSAGE，按 §L.3.4 作术语映射；未回引旧 MBMS 暂停报告分支。本条只定位构造流程，不另补字段或推断 PF 收到报告。"
+    }
+  ],
+  "related": [
+    "mbs-session-announcement-reception.md",
+    "mbs-multicast-reception-intention.md",
+    "mbs-listening-and-de-announcement-reception.md",
+    "mbs-de-announcement-client-report.md"
+  ],
+  "limitations": [
+    "不补无线阈值或通用状态去重，不据发报告证明无线加入、服务端接收或媒体到达。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

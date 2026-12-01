@@ -26,4 +26,6 @@
 - **数量和类型：** §F.2A.2 的 XSD 中，`deleted-mbs-session-id` 可缺失且最多一个；构造条文要求每个匹配会话一项。XSD 将计数字段写为 `xs:integer`，§F.2A.3 的语义段称 `hex binary`。
 - **接收侧字段名：** 构造流程和 XSD 写 `deleted-mbs-session-id`；PF 接收流程写 `de-announcement-mbs-session-id`。这些差异不定义别名、兼容编码或优先级。
 
+查[客户端何时上报正在监听或未在监听](mbs-listening-status-client-report.md)，见 §14B.3.3.1 的前两个条件块。
+
 依据：TS 24.379 V19.4.0 [§14B.3.3.1/.2，印刷页 601–602](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=602)、[§14.2.2.2 第 1 步，页 583](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=584)、[§14.3.3.2，页 592–593](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=593)、[§L.3.4，页 814–815](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=815)、[§F.2A.2，页 736](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=737)、[§F.2A.3，页 739](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=740)。[结构化记录](mbs-de-announcement-client-report.json)

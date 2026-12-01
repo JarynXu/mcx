@@ -819,6 +819,14 @@
 
 入口：[MCPTT 5G MBS：客户端何时发 deleting 和 not-deleting？](topics/calls/mbs-de-announcement-client-report.md)。
 
+### MCPTT 客户端上报 5G MBS 监听状态
+
+- **能回答：**查两种正在监听、三种未在监听的上报入口及 SIP MESSAGE 构造指向。
+- **只到条件或接口：**按 §14B.3.3.1 两个条件块分支判断。进入服务区的组播加入通知、各分支的历史状态及公告撤销条件不能互换。
+- **尚未建立的结论：**不补无线阈值或通用状态去重，不据发报告证明无线加入、服务端接收或媒体到达。
+
+入口：[MCPTT 5G MBS：客户端何时上报正在监听或未在监听？](topics/calls/mbs-listening-status-client-report.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。
