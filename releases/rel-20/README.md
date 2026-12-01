@@ -20,6 +20,7 @@
 - [远程发起和终止 MCX 通信](topics/calls/remote-mcx-communication-initiation-and-termination.md)：区分远程发起、组通信访问决定和下行拉取的方向，查各业务的适用要求。
 - [私用通信的在网与参与能力查询](topics/calls/private-communication-presence-and-capability-queries.md)：区分两类查询、目标信息是否可供查知，以及谁有资格查。
 - [私用通信的本地调度员与接收终端](topics/calls/private-communication-local-dispatcher-and-multiple-ues.md)：分查发起用户位置、接收用户多终端及管理员能力。
+- [私用通信的管理授权与时长](topics/calls/private-communication-administrative-permissions-and-duration.md)：分查无话权发起授权、出向和入向名单、最大时长。
 - [实时通信接收通知](topics/calls/real-time-communication-receipt-notification.md)：查发送方能获知的接收或显示状态，区别于已读与建呼确认。
 - [收到媒体后的转发](topics/calls/received-media-forwarding.md)：查组或用户来源、转发目标、两组成员条件和实时通信转入组广播组。
 - [外部应用访问 MCX 业务](topics/identity/external-application-open-interface-access.md)：查开放接口、安全访问、授权限制、通信优先级、用户认证及适用业务。
