@@ -11,7 +11,7 @@
 | 已是一项现有按组重组一部分的 MCX 组 | 须阻止获授权用户把它纳入另一项按组重组。 | -012 |
 | 处于紧急状态的 MCX 组 | 须可配置为禁止所有获授权用户纳入，也须可配置为允许所有获授权用户纳入。本条不设默认值；允许不解除 -011、-012 的限制。 | -013 |
 
-例如，业务须支持把广播组作为输入；若看中的广播组同时是临时组，业务仍须阻止将它纳入。临时组建成之后由谁管理、何时解散，见[动态重组的临时组规则](./dynamic-regrouping-temporary-group-management.md)。
+例如，业务须支持把广播组作为输入；若该广播组是[临时广播组](temporary-broadcast-group-creation-and-transmission.md)，业务仍须阻止将它纳入。按组重组形成的临时组由谁管理、何时解散，见[动态重组的临时组规则](./dynamic-regrouping-temporary-group-management.md)。
 
 ## 两类通知的对象不同
 

@@ -25,6 +25,8 @@
 
 **有两处原文多一个空格。** MCPTT §8.3.2.1 第 11(b)(xxxvi) 项、MCVideo 表 9.3.2.7-31 的表前说明都印为 `allow-create-group-broadcast- group`。各业务 Schema 和这三张组广播组表的表题用的是无空格的 `allow-create-group-broadcast-group`，不是两个不同的 XML 字段。
 
+若要查在网业务对[临时广播组的创建与发送](../groups/temporary-broadcast-group-creation-and-transmission.md)有什么要求，另按 TS 22.280 V20.2.0 §6.6.3。
+
 要查 MCPTT 广播组分几层，见[组广播与用户广播的层级数](mcptt-common-broadcast-hierarchy-config.md)；层级数不是用户的建组请求权限。
 
 依据：[3GPP TS 24.484 V20.1.0（Release 20，Stage 3）](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源记录](../../sources.json) · [结构化记录](user-profile-broadcast-group-creation-requests.json)
