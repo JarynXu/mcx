@@ -1,0 +1,162 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-pf-forwarding",
+  "title": "MCPTT 临时组告警：PF 怎样转给 CF，又怎样找到接收终端？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；§12.1A.2.1 和 §12.1A.2.2 在网临时组紧急告警中参与 MCPTT 功能的两段转发。发起侧、终接侧及各事务的响应分别适用，不要求两段动作同时发生。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-pf-forwarding-entry-directions",
+      "title": "按收件角色分两段，不按告警位 true/false 分方向",
+      "clause": "6.3.1.3 (originating and terminating ad hoc alert notification MESSAGE classifications); 12.1A.2.1 opening; 12.1A.2.2 definition and opening; 12.1A.2.3 opening (separate message)",
+      "printed_pages": [
+        101,
+        102,
+        559,
+        560,
+        561
+      ],
+      "conditions": [
+        "PF 实际收到送往发起侧或终接侧 PF 的指定临时组告警 SIP MESSAGE。"
+      ],
+      "conclusion": "这两类消息的 Request-URI 各为目标 PF 的公共服务身份（PSI），MCPTT 正文 mcpttinfo/mcptt-Params/anyExt 含 adhoc-alert-ind；分类不要求该位必须为 true。§12.1A.2.1 是从服务的客户端收请求并送 CF；§12.1A.2.2 是终接 PF 收到给终端的通知。带 adhoc-alert-ind-rcvd 的发起侧结果另读 §12.1A.2.3；带指定 req-type 或 resp-type 的条件修改与结果另有入口，不能用这些消息的回执步骤代替本页。",
+      "normative_strength": "apply the named receiver procedure to its actual classified request and role"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-overload",
+      "title": "两个方向都可按所列负荷条件拒绝，但不是必拒",
+      "clause": "12.1A.2.1 item 1 and NOTE 1; 12.1A.2.2 item 1 and NOTE 1",
+      "printed_pages": [
+        559,
+        560
+      ],
+      "conditions": [
+        "资源不足导致 PF 无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "PF 可回 SIP 500 (Server Internal Error)，可按 RFC 3261 带 Retry-After；采用拒绝分支时停止后续。紧急指示或告警指示为 true 时，发起侧的注 1 允许按本地策略接收，终接侧的注 1 留下规范范围外的选择办法。两个注都不要求一定放行或跳过后续身份绑定检查。",
+      "normative_strength": "may reject under the load conditions and may include Retry-After; notes permit acceptance, not mandatory override"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-lookup-and-404",
+      "title": "发起侧查谁发，终接侧查发给谁",
+      "clause": "12.1A.2.1 items 2–3 and NOTE 2; 12.1A.2.2 items 2–3",
+      "printed_pages": [
+        559,
+        560
+      ],
+      "conditions": [
+        "该段 PF 未因负荷拒绝，进入相应方向的身份绑定检查。"
+      ],
+      "conclusion": "发起 PF 从已收到的 SIP P-Asserted-Identity 取公共用户身份（PUI），确定发起用户的 MCPTT ID；注 2 写这项绑定在业务授权时建立。找不到绑定或绑定过期须回 404，带 Warning 141 user unknown to the participating function，停止。终接 PF 从 XML 正文 mcptt-request-uri 取接收用户的 MCPTT ID，查它与 PUI 的绑定；找不到须回 404。终接条款没有单列绑定过期，也没要求带 Warning 141。不能把终接侧的目标用户当成发起者或临时组身份。",
+      "normative_strength": "shall resolve identity by the respective input and reject under the distinct stated conditions"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-originating-address",
+      "title": "向 CF 的寻址以发起用户为线索",
+      "clause": "12.1A.2.1 items 4–6 and NOTE 3, items 11–12",
+      "printed_pages": [
+        559,
+        560
+      ],
+      "conditions": [
+        "发起 PF 查得发起用户的有效绑定，正在生成并发送给 CF 的请求。"
+      ],
+      "conclusion": "PF 须确定与发起用户 MCPTT ID 对应的临时组紧急告警服务的 CF PSI；如何找到该 PSI 不在本规范范围内。按 TS 24.229 和 RFC 3428 新建 SIP MESSAGE，请求行 Request-URI 为 CF PSI，出站 P-Asserted-Identity 为发起 PF 自己的 PSI，而不是发起用户的 PUI。按 TS 24.229 发送。",
+      "normative_strength": "shall determine the CF PSI, construct the outgoing request using distinct identities, and send"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-originating-contents",
+      "title": "发起 PF 复制正文，并按字段核对或改写",
+      "clause": "12.1A.2.1 items 7–10 including 7A",
+      "printed_pages": [
+        560
+      ],
+      "conditions": [
+        "发起 PF 正构造要转给 CF 的临时组紧急告警 MESSAGE。"
+      ],
+      "conclusion": "须复制入站 application/vnd.3gpp.mcptt-info+xml；可按本地策略改 anyExt/call-participants-criterias。收到 functional-alias-URI 才查该发起用户的别名状态：已激活则保留收到的值，否则出站不带该元素。mcptt-calling-user-id 须写绑定查得的 MCPTT ID。收到附录 F.3 所述 application/vnd.3gpp.mcptt-location-info+xml 正文时须复制；本条没有要求 PF 在入站缺位置正文时自行补位置。",
+      "normative_strength": "shall copy and set the verified calling-user identity; criteria modification is optional; alias and location handling conditional on the stated presence"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-originating-2xx",
+      "title": "发起侧 2xx 段另生成 200，保留发送步骤的编号差异",
+      "clause": "12.1A.2.1 items 10–12 and response paragraph items 1–2; 12.1A.2.7 final response paragraph (different procedure)",
+      "printed_pages": [
+        560,
+        563
+      ],
+      "conditions": [
+        "发起 PF 在条文的 SIP 2xx 响应段处理向 CF 发出的告警通知事务。"
+      ],
+      "conclusion": "该段要求 PF 另生成并向原 MCPTT 客户端发送 200 (OK)，P-Asserted-Identity 写 PF PSI，不是逐字转发 2xx。原文把所应答的出站 MESSAGE 回指到第 10 项；第 10 项实为条件性复制位置，第 12 项才写发送。保留这一编号差异，不把携带位置当作应答前提。§12.1A.2.1 不像 §12.1A.2.7 另列 4xx/5xx/6xx 转发；不借用后一条作为这里的明确要求。该 200 不是给发起者的独立收件结果，也不证明终端全员收到。",
+      "normative_strength": "shall generate and send a new 200 on the specified 2xx branch; literal cross-reference caveat retained"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-terminating-send",
+      "title": "终接 PF 把正文中的目标用户转换为请求行 PUI",
+      "clause": "12.1A.2.2 items 2–6; 6.3.2.2.11 opening and items 1–4",
+      "printed_pages": [
+        125,
+        126,
+        560,
+        561
+      ],
+      "conditions": [
+        "终接 PF 未因负荷拒绝，已找到告警接收用户的 MCPTT ID 与 PUI 的绑定。"
+      ],
+      "conclusion": "终接 PF 须复制入站 application/vnd.3gpp.mcptt-info+xml，依 §6.3.2.2.11 新建 SIP MESSAGE 后发给终端。Request-URI 写目标用户绑定的 PUI；P-Asserted-Identity 写终接 PF 自己的 PSI。入站如有 Accept-Contact 或 Reject-Contact，按构造条款带上所有这些头字段及所收特征标签、对应值和参数。不是把入站请求行的 PF PSI 原样作为出站终端地址，也不套用发起侧改 calling-user-id 的步骤。",
+      "normative_strength": "shall copy the MCPTT information and construct and send to the resolved terminating public user identity"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-terminating-mime-boundary",
+      "title": "终接的通用正文构造不等于复用发起侧位置规则",
+      "clause": "12.1A.2.1 item 10 (comparison); 12.1A.2.2 items 4–5; 6.3.2.2.11 item 3; 6.3.2.2.9",
+      "printed_pages": [
+        125,
+        126,
+        560,
+        561
+      ],
+      "conditions": [
+        "终接 PF 处理出站 SIP MESSAGE 的 MIME 正文。"
+      ],
+      "conclusion": "主条第 4 项已规定复制 mcptt-info；构造条款第 3 项再指向 §6.3.2.2.9，补写对应正文有入站存在且“尚未复制”条件；收到的 application/resource-lists+xml 亦按该条件复制，且其中首次复制 mcptt-info 分支不复制 MKFC-GKTP。不能由这处接口判断已复制字段的全部安全处理。该构造条款的位置入口写 application/vnd.3gpp.location-info+xml，复制对象却写 application/vnd.3gpp.mcptt-location-info+xml；保留两处拼写，不替它们判定等价，也不搬用 §12.1A.2.1 第 10 项保证终接位置正文被复制。",
+      "normative_strength": "shall apply the referenced conditional body processing; location type wording is preserved, no full security or MIME equivalence assertion"
+    },
+    {
+      "id": "adhoc-group-alert-pf-forwarding-terminating-2xx",
+      "title": "终接侧没有另设把 2xx 变成业务结果的步骤",
+      "clause": "12.1A.2.2 final response paragraph; 12.1A.2.1 response paragraph and 12.1A.2.3 opening (comparisons)",
+      "printed_pages": [
+        560,
+        561
+      ],
+      "conditions": [
+        "终接 PF 收到向终端发出的告警通知 MESSAGE 的 SIP 2xx。"
+      ],
+      "conclusion": "本条要求 PF 按 TS 24.229 处理，未另列“新建一个 200 发回 CF”的附加步骤，也没有把这个响应规定为发给告警发起者的结果 MESSAGE。不从本条未列步骤推导 SIP 层不回包、终端用户已读或组呼已建立。",
+      "normative_strength": "shall follow referenced SIP procedures on the applicable terminating 2xx event"
+    }
+  ],
+  "limitations": [
+    "不覆盖 §12.1A.2.3 的发起者收件结果，不覆盖 §12.1A.2.7/.2.8 的条件修改收发，或 CF 发起/撤销授权、选号算法和终端处理。",
+    "保留 §12.1A.2.1 的响应回指第 10 项与实际发送第 12 项的差异；不从前者虚构位置依赖或通用失败响应处理。",
+    "§6.3.2.2.11/.9 只作终接构造依赖。位置 MIME 类型措辞和已经复制后的完整处理边界不在此补齐；不推出端到端密钥处理、全部告警送达、终端已读或组呼建立。"
+  ],
+  "related": [
+    "adhoc-group-alert-origination.md",
+    "adhoc-group-alert-cancellation.md",
+    "adhoc-group-alert-notification-client.md",
+    "adhoc-group-alert-participant-criteria-pf.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

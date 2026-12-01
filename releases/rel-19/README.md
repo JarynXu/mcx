@@ -34,6 +34,7 @@
 - **没有组 ID 能发临时组紧急告警吗？** 查[临时组告警发起](topics/emergency/adhoc-group-alert-origination.md)：如何核发起权限、把参与者条件交给服务 PF，以及收到 2xx 后何时改变告警状态。
 - **如何撤销自己或别人发起的临时组紧急告警？** 查[临时组告警撤销](topics/emergency/adhoc-group-alert-cancellation.md)：核撤销权限，区分对 SIP 请求的响应和能改变本地状态的结果消息。
 - **收到临时组告警撤销通知，会清我自己的告警吗？** 查[临时组告警通知](topics/emergency/adhoc-group-alert-notification-client.md)：区分显示的原发起者、改变本地状态的身份条件，以及回给服务器的 200。
+- **临时组告警转给 CF、再送向终端，两边的地址和 404 怎么分？** 查[PF 的发起侧与终接侧](topics/emergency/adhoc-group-alert-pf-forwarding.md)：找谁、填哪项身份、回哪笔事务。
 - **临时组告警要改参与者条件，客户端从哪条消息保存结果？** 查[条件修改](topics/emergency/adhoc-group-alert-participant-criteria-client.md)：区分发出去的请求、PF 发回的 MESSAGE 和对它的 200。
 - **修改条件时，PF 在哪边查申请人、在哪边查结果收件人？** 查[参与功能转发](topics/emergency/adhoc-group-alert-participant-criteria-pf.md)，分清两个方向的用户绑定、404 和 SIP 响应。
 - **临时组告警修改条件，CF 的 200 与结果 MESSAGE 怎么分？** 查[控制功能处理](topics/emergency/adhoc-group-alert-participant-criteria-cf.md)：先看 ICSI 检查，再看选人、应答和结果地址。

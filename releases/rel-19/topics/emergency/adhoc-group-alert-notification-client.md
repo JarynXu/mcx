@@ -23,4 +23,6 @@
 
 若你要判断自己刚发出的撤销请求是不是得到结果，看[撤销请求后的关联结果](adhoc-group-alert-cancellation.md)（§12.1A.1.2）：检查 `adhoc-alert-ind-rcvd=true` 和客户端 ID 是否匹配等条件。不要把这些条件搬进本页的通知处理，也不要拿本页回给服务器的 200 (OK) 代替撤销结果。
 
+通知怎样从终接 PF 到达这个用户，见[PF 转发临时组告警](adhoc-group-alert-pf-forwarding.md)。
+
 依据：[TS 24.379 V19.4.0 §12.1A.1.3](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=558)，印刷页 557–558。本条第 3、4 项是 `void`；紧接的[§12.1A.1.4](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=559)也是 `Void`，不是另一段接收步骤。[结构化条件](adhoc-group-alert-notification-client.json)。
