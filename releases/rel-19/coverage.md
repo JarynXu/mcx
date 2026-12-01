@@ -581,6 +581,14 @@
 
 所列入口的来源：3GPP TS 24.379 V19.4.0。
 
+### 离网 MCPTT 私呼的三种建呼 MONP 消息字段
+
+- **能回答：**查 SETUP REQUEST 的 7 个必带和 1 个可选字段，ACCEPT 与 REJECT 各 5 个必带字段；辨别 SDP offer、SDP answer 和 Reason 各在哪张表。
+- **只到条件或接口：**限 TS 24.379 V19.4.0 §§15.1.5.1、15.1.7.1、15.1.8.1 的消息定义和表列字段。
+- **尚未建立的结论：**不决定何时发送、位置元素的发送守卫、拒绝原因的具体值或媒体结果；不覆盖 RINGING、字节布局、SDP 内部内容或密钥材料。
+
+入口：[离网 MCPTT 私呼：SETUP REQUEST、ACCEPT、REJECT 各带什么？](topics/calls/offnetwork-private-monp-message-contents.md)。
+
 ### 离网 MCPTT 私呼的九个计时器取值
 
 - **能回答：**查 TFP1–TFP9 的单位、默认值、表列上限、UE 初始或业务配置叶节点，以及各行列出的事件。

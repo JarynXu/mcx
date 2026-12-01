@@ -26,3 +26,5 @@ MCPTT 客户端把 MONP 消息作为 UDP 消息发往 MCPTT 用户的本地 IP �
 **仅在本端已生成 MIKEY-SAKKE `I_MESSAGE` 时**，按 RFC 4567 在 SDP **offer** 的 `a=key-mgmt` 属性中以 `mikey` 携带它。本条不要求每次都生成，也不把这个动作规定给 answer。
 
 SDP 有这些字段，不代表终接端可建媒体或本端获准发言。要判断实际建呼或应答，按[自动私呼](offnetwork-private-auto-control.md)或[手动私呼](offnetwork-private-manual-answer.md)进入；已建自动私呼的清理见[释放](offnetwork-private-release.md)。密钥生成、分发和验证另见[离网私呼密钥](../security/offnetwork-private-key-protection.md)。
+
+查 SETUP REQUEST、ACCEPT 和 REJECT 的必带与可选字段，见[三种私呼 MONP 消息](offnetwork-private-monp-message-contents.md)；此处仍负责承载与 SDP 规则。
