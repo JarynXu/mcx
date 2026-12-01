@@ -11,6 +11,10 @@
 
 单独发送这一支没有写从查询的 PAI 取地址，也没有给未收到配置时的其他寻址办法。附带报告的分支不套用这行的单独 MESSAGE 头字段。
 
+## 位置只写在 `P-Access-Network-Info` 头里行不行？
+
+不行。客户端用 SIP MESSAGE 发送位置报告时，报告放在附录 F.3 定义的 `application/vnd.3gpp.mcptt-location-info+xml` 正文里，元素按客户端的上报配置填写。`P-Access-Network-Info` 头字段**可以另带**位置信息：本条不要求每份报告都在这个头里写位置。反过来，如果只在头里写了位置，就缺了报告正文。[TS 24.379 V19.4.0 §13.3.1 第二段，印刷页 579](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=580)
+
 ## 两条分支怎样填报告？
 
 - 两条分支的 `application/vnd.3gpp.mcptt-location-info+xml` 正文都以 `<location-info>` 为根，带 `<Report>`。**由位置请求触发这份报告时**，这一节印的是用入站 `Request` 的 **`RequestID`** 值填报告的 **`ReportID`**。发起查询处的 `RequestId` 等拼写见[客户端发送位置查询的对照](mcptt-client-send-location-query.md)；不在这里改写大小写。
