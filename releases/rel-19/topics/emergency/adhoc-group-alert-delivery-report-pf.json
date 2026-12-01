@@ -1,0 +1,105 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-delivery-report-pf",
+  "title": "临时组紧急告警：PF 怎样把送达报告转给原发起客户端？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0 §12.1A.2.3，Stage 3，在网临时组紧急告警。终接参与 MCPTT 功能（PF）收到送往自身公共服务身份（PSI）的 SIP MESSAGE，且其 application/vnd.3gpp.mcptt-info+xml 正文含 adhoc-alert-ind-rcvd。响应分支另要求收到针对此处出站请求的 2xx。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-delivery-report-pf-entry",
+      "title": "收到的是报告请求，检查元素存在",
+      "clause": "12.1A.2.3 opening and item 5",
+      "printed_pages": [
+        561
+      ],
+      "conditions": [
+        "终接 PF 收到送往自身 PSI 的 SIP MESSAGE，application/vnd.3gpp.mcptt-info+xml 正文含 adhoc-alert-ind-rcvd。"
+      ],
+      "conclusion": "处理对象是发往原告警发起客户端的送达报告请求；PF 的入口条件只写该元素存在，不附加值须为 true、客户端 ID 匹配或用户已阅读的条件。",
+      "normative_strength": "receiver procedure for the stated request and element presence; no additional value test in this opening"
+    },
+    {
+      "id": "adhoc-group-alert-delivery-report-pf-overload",
+      "title": "何时可回 500 并停止",
+      "clause": "12.1A.2.3 item 1",
+      "printed_pages": [
+        561
+      ],
+      "conditions": [
+        "资源不足使终接 PF 无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "PF 可回 SIP 500 (Server Internal Error) 拒绝，可按 RFC 3261 在 500 中带 Retry-After；选择拒绝就跳过后续步骤。",
+      "normative_strength": "may reject; may include Retry-After in that response; skip remaining processing on rejection"
+    },
+    {
+      "id": "adhoc-group-alert-delivery-report-pf-lookup",
+      "title": "从 XML 取用户 ID，查不到绑定回 404",
+      "clause": "12.1A.2.3 items 2–3",
+      "printed_pages": [
+        561
+      ],
+      "conditions": [
+        "终接 PF 继续处理该报告请求。"
+      ],
+      "conclusion": "须用入站 MCPTT 信息正文 mcptt-request-uri 中的 MCPTT ID 查询它和公共用户身份（PUI）的绑定。不存在须回 SIP 404 (Not Found) 拒绝，存在才继续。本条没有另列绑定过期或要求 Warning 141。",
+      "normative_strength": "shall retrieve by the XML MCPTT ID; shall reject if the binding is absent, otherwise continue"
+    },
+    {
+      "id": "adhoc-group-alert-delivery-report-pf-request-uri",
+      "title": "出站填 PUI，但源用户 ID 的位置存在文字冲突",
+      "clause": "12.1A.2.3 opening; items 2, 3 and 4(b)",
+      "printed_pages": [
+        561
+      ],
+      "conditions": [
+        "绑定存在，终接 PF 正在生成出站 SIP MESSAGE。"
+      ],
+      "conclusion": "第 4(b) 项要求出站 Request-URI 填用户的 PUI，写出的关联 MCPTT ID 来源是入站 SIP Request-URI。开头却要求入站 Request-URI 为 PF PSI，第 2 项查绑定的 MCPTT ID 来自 XML mcptt-request-uri。原文没有调和这些位置，不将其中一个改成另一个。",
+      "normative_strength": "shall set outgoing Request-URI to the associated PUI; literal source-field mismatch retained, no inferred substitution"
+    },
+    {
+      "id": "adhoc-group-alert-delivery-report-pf-forward",
+      "title": "保留联系人选择头和正文，以自己的 PSI 标识 PF",
+      "clause": "12.1A.2.3 items 4, 4(a), 4(c–d) and 5",
+      "printed_pages": [
+        561
+      ],
+      "conditions": [
+        "绑定存在，PF 继续生成和发送报告。"
+      ],
+      "conclusion": "PF 须按 TS 24.229 和 RFC 3428 生成出站 SIP MESSAGE，按 RFC 3841 保留入站收到的所有 Accept-Contact 和 Reject-Contact 头及其特征标签、对应值和参数（如有），复制入站 application/vnd.3gpp.mcptt-info+xml 正文内容，并将出站 P-Asserted-Identity 设为 PF 自己的 PSI；须按 TS 24.229 发往临时组紧急告警的原发起客户端。",
+      "normative_strength": "shall generate, preserve all indicated headers if received, copy the MCPTT body, assert the PF PSI and send towards the originating client"
+    },
+    {
+      "id": "adhoc-group-alert-delivery-report-pf-response",
+      "title": "出站报告的事务响应按 TS 24.229 处理",
+      "clause": "12.1A.2.3 final response paragraph",
+      "printed_pages": [
+        561
+      ],
+      "conditions": [
+        "终接 PF 收到针对本条出站 SIP MESSAGE 的 SIP 2xx。"
+      ],
+      "conclusion": "PF 须按 TS 24.229 处理。这是报告请求的事务响应，不能用原告警事务的 2xx 替代报告请求，也不能从发送动作或一个响应得出全组已送达或用户已读。",
+      "normative_strength": "shall follow the referenced procedures on receipt of 2xx; no independent end-to-end delivery or read guarantee specified here"
+    }
+  ],
+  "limitations": [
+    "只述终接 PF 把成功送达报告发往原告警发起客户端的步骤，不覆盖报告由谁在什么业务条件下产生，也不据此改变客户端告警状态。",
+    "保留第 4(b) 项关于入站 SIP Request-URI 的原文字样，不自行修正为 XML mcptt-request-uri，也不把 PF PSI 等同用户 MCPTT ID。"
+  ],
+  "related": [
+    "adhoc-group-alert-pf-forwarding.md",
+    "adhoc-group-alert-cancellation.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

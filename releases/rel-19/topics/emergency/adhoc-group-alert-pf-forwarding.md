@@ -36,6 +36,6 @@
 
 终接 PF 收到向终端发出这条 MESSAGE 的 2xx，**按 TS 24.229 处理**。这里没另写让 PF 新建 200 发给 CF，也没把这次 2xx 当成给发起者的收件结果。终端收到通知后如何显示和处理，见[客户端处理告警通知](adhoc-group-alert-notification-client.md)。
 
-**给发起者的收件结果另查。** 带 `adhoc-alert-ind-rcvd` 的结果 MESSAGE 是 [§12.1A.2.3](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=562) 的入口；改参与者条件则走[条件修改和结果转发](adhoc-group-alert-participant-criteria-pf.md)。两种都不是发起事务的 200，也不能拿同一条 200 证明全组已收件。
+**给发起者的收件结果另查。** 带 `adhoc-alert-ind-rcvd` 的结果 MESSAGE 由[终接 PF 转给原告警发起客户端](adhoc-group-alert-delivery-report-pf.md)，见 [§12.1A.2.3](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=562)；改参与者条件则走[条件修改和结果转发](adhoc-group-alert-participant-criteria-pf.md)。两种都不是发起事务的 200，也不能拿同一条 200 证明全组已收件。
 
 依据：3GPP TS 24.379 V19.4.0，[§12.1A.2.1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=560)（印刷页 559–560），[§12.1A.2.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=561)（印刷页 560–561）。[结构化条件](adhoc-group-alert-pf-forwarding.json)。
