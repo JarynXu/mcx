@@ -18,7 +18,7 @@
 ## 从另一位用户查组：归属还是选中？
 
 - **R-6.4.2-006：**业务须让获授权的 MCX 用户确定**另一位用户已归属哪些组**。
-- **R-6.4.2-007：**业务须让获授权的 MCX 用户确定**另一位用户选中了哪些组**。§3.1（页 11）把选中组（Selected MCX Service Group）定义为特定归属成员用于发送的组。不能拿对方的归属列表代替，也不能说选中就已在发话。
+- **R-6.4.2-007：**业务须让获授权的 MCX 用户确定**另一位用户选中了哪些组**。§3.1（页 11）把选中组（Selected MCX Service Group）定义为特定归属成员用于发送的组。不能拿对方的归属列表代替，也不能说选中就已在发话。若要查用户或业务的[自动归属和自动选组能力](dynamic-group-participation-automatic-affiliation-and-selection.md)，另见 §6.6.5.2。
 
 这两项是从用户找组。若问从一个组找[当前已归属成员名单](affiliated-member-roster-and-functional-aliases.md)，按 §6.4.5 的权限和名单规则查。本节不规定上述查询的协议、返回结构或刷新频率。若是[远程强制更改他人的组](on-network-mandatory-remote-group-change.md)，查 §6.4.6.1；查询结果不是变更操作。
 
