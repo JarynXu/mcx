@@ -2483,3 +2483,7 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 ## 离网 MCPTT 终端至少要支持同时进行多少通离网呼叫？
 
 [离网 MCPTT 终端的 N8 并发下限](topics/calls/off-network-mcptt-concurrent-call-minimum.md)对应 TS 22.179 V20.0.0 R-7.13-004；资料性表 A.1 未填数值。
+
+## 离网 MCPTT：业务交给 ProSe 的优先级属性有哪些？
+
+[离网 MCPTT 业务给 ProSe 的属性](topics/calls/off-network-mcptt-priority-attributes-to-prose.md)：本条有传递义务，没有具体属性清单。
