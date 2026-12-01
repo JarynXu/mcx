@@ -2479,3 +2479,7 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 ## 在网 MCPTT：KPI 对架构和协议设计提出什么要求？
 
 [架构与协议设计要求](topics/calls/mcptt-kpi-design-obligation.md)给出 §6.15.2 R-6.15.2-001 的两个 KPI 目标条款；计时和实测另查。
+
+## 离网 MCPTT 终端至少要支持同时进行多少通离网呼叫？
+
+[离网 MCPTT 终端的 N8 并发下限](topics/calls/off-network-mcptt-concurrent-call-minimum.md)对应 TS 22.179 V20.0.0 R-7.13-004；资料性表 A.1 未填数值。

@@ -17,3 +17,5 @@ R-003 明文列出的公共安全 ProSe 终端和运营商策略及／或网络�
 规范性表 A.1（MCPTT，印刷页 78）、B.1（MCVideo，页 89）、C.1（MCData，页 100）都直接列出上述五项。本页讲切换及进行中通信；要查 MCPTT 离网时用户流量走哪里、覆盖内直通时是否还能收到网侧信令、离网前需要准备什么，读[TS 22.179 V20.0.0 的直通与终端预配](off-network-direct-path.md)。
 
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](off-network-prose-transition.json)
+
+TS 22.179 V20.0.0 同号 R-7.13-004 另查[离网终端的并发下限 N8](off-network-mcptt-concurrent-call-minimum.md)，不是本页使用的切换要求。
