@@ -27,3 +27,5 @@
 依据：TS 24.379 V19.4.0 [§10.2.3.4.10–.11，印刷页 407](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=408)、[§10.2.3.4.12.1–.3，印刷页 408](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=409)。[结构化记录](offnetwork-group-type-release-and-unhandled-events.json)
 
 如果查的是并行的基本呼叫控制 S，另读[基本控制未规定的事件](offnetwork-group-basic-unhandled-events.md)，不要把本页 T 状态条件套到 S。
+
+T0–T3 的含义、记录和平行的基本控制 S，另见[呼叫类型状态机 T](offnetwork-group-call-type-control.md)。
