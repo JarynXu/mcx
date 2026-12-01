@@ -1,0 +1,103 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-type-selection-on-user-probe",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0，Rel-19 Stage 3。离网组呼类型控制处于 T0，客户端收到本地 MCPTT 用户为一个 MCPTT 组发起呼叫探测的指示。",
+    "紧急状态指与 §12.2.2.2 告警状态机关联的已保存状态；优先级类别以本段所引 TS 24.483 为准。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "existing-emergency-state-and-group-allows",
+      "clause": "10.2.3.4.2",
+      "printed_pages": [
+        396
+      ],
+      "steps": [
+        "1"
+      ],
+      "conditions": [
+        "保存的紧急告警状态为真，且组配置 `/<x>/<x>/Common/AllowedEmergencyCall` 为真。"
+      ],
+      "conclusion": "客户端须保存当前呼叫类型为紧急组呼，并保存该离网类型对应的 ProSe 每包优先级。",
+      "normative_strength": "shall"
+    },
+    {
+      "id": "user-emergency-request-enabled-and-allowed",
+      "clause": "10.2.3.4.2",
+      "printed_pages": [
+        396,
+        397
+      ],
+      "steps": [
+        "2(a)"
+      ],
+      "conditions": [
+        "保存的紧急告警状态为假，用户发起紧急呼叫，且用户档案 `/<x>/<x>/Common/MCPTTGroupCall/EmergencyCall/Enabled`、组配置 `/<x>/<x>/Common/AllowedEmergencyCall` 均为真。"
+      ],
+      "conclusion": "客户端须保存当前呼叫类型为紧急组呼，并保存该离网类型对应的 ProSe 每包优先级。",
+      "normative_strength": "shall"
+    },
+    {
+      "id": "user-imminent-peril-request-authorised-and-allowed",
+      "clause": "10.2.3.4.2",
+      "printed_pages": [
+        397
+      ],
+      "steps": [
+        "2(b)"
+      ],
+      "conditions": [
+        "保存的紧急告警状态为假，用户发起迫近危险组呼，且用户档案 `/<x>/<x>/Common/MCPTTGroupCall/ImminentPerilCall/Authorised`、组配置 `/<x>/<x>/Common/AllowedImminentPerilCall` 均为真。"
+      ],
+      "conclusion": "客户端须保存当前呼叫类型为迫近危险组呼，并保存该离网类型对应的 ProSe 每包优先级。",
+      "normative_strength": "shall"
+    },
+    {
+      "id": "user-basic-call-neither-special-category",
+      "clause": "10.2.3.4.2",
+      "printed_pages": [
+        397
+      ],
+      "steps": [
+        "2(c)"
+      ],
+      "conditions": [
+        "保存的紧急告警状态为假，用户发起的组呼既不是紧急呼叫，也不是迫近危险组呼。"
+      ],
+      "conclusion": "客户端须保存当前呼叫类型为普通组呼，并保存该离网类型对应的 ProSe 每包优先级。",
+      "normative_strength": "shall"
+    },
+    {
+      "id": "record-local-user-and-time-remain-t0",
+      "clause": "10.2.3.4.2",
+      "printed_pages": [
+        397
+      ],
+      "steps": [
+        "3",
+        "4",
+        "5"
+      ],
+      "conditions": [],
+      "conclusion": "客户端须把当前 UTC 存为最后类型变更时间，把自己的 MCPTT 用户 ID 存为最后类型变更用户，并留在 T0。",
+      "normative_strength": "shall"
+    }
+  ],
+  "related": [
+    "offnetwork-group-call-type-control.md",
+    "offnetwork-group-probe-and-start.md"
+  ],
+  "limitations": [
+    "只写本端 T 的记录。未满足某条特殊呼叫前提不等于自动选普通呼叫；未规定配置缺失后的默认、优先级数值、探测是否已发送、基本控制 S 转移或呼叫已建立。",
+    "步骤 2(b) 原文在两个配置条件之间缺连接词，组配置叶名末尾有空格；不把排版当作另一个叶名，也不扩展为缺项处置。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

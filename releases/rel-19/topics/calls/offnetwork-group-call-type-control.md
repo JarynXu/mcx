@@ -14,3 +14,5 @@
 图 10.2.3.2-1 是状态与转换的概览。要查触发条件或动作，看对应过程：[类型记录清理与无处理规则事件](offnetwork-group-type-release-and-unhandled-events.md)、[隐式降级](offnetwork-group-implicit-downgrade.md)、[显式紧急降级](offnetwork-group-emergency-explicit-downgrade.md)、[显式迫近危险降级](offnetwork-group-imminent-peril-explicit-downgrade.md)。这些状态只表示本端状态，不能证明整组状态、实际话权或下层处理结果。
 
 依据：TS 24.379 V19.4.0 [§10.2.3.1–.2 开头，印刷页 394](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=395)、[图 10.2.3.2-1、记录和 T0，印刷页 395](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=396)、[§10.2.3.3.2–.4，印刷页 396](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=397)。[结构化记录](offnetwork-group-call-type-control.json)
+
+[用户发起探测时选呼叫类型](offnetwork-group-type-selection-on-user-probe.md)是 T0 的一个过程；这里选了类型仍留在 T0。
