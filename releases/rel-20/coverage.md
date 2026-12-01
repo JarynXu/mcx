@@ -2185,3 +2185,13 @@ TS 22.280 V20.2.0，Stage 1，在网 §6.1（页 31）。A.1（页 72）、B.1�
 不规定统一人数上限、移除或停用后的数据及通话处理、日志字段和区域匹配算法；不能推广到离网。
 
 [在网组与用户管理：成员上限、组停用与移除、审计和调度区域](topics/groups/on-network-group-and-user-administration.md)
+
+## MCX 在网组通信：何时确认，缺人时分别通知谁？
+
+在网组通信可否不等确认；已归属用户怎样确认收到通信；缺人提示、缺席名单和容量排除通知分别给谁。
+
+TS 22.280 V20.2.0 Stage 1，§6.2.1 R-001 至 -005（印刷页 31）。A.1 页 72 标 NA，B.1 页 83 与 C.1 页 94 均直接列五项。
+
+不是 TS 22.179 的同号 MCPTT 建呼条件；不推断 SIP 确认、媒体送达或一次通知结果。
+
+[MCX 在网组通信：何时确认，缺人时分别通知谁？](topics/calls/on-network-group-communication-notification-and-acknowledgement.md)
