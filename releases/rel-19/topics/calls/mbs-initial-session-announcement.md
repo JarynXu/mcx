@@ -28,4 +28,6 @@ LTE eMBMS 与 5G MBS 共存时，每个公告项还须给出 **4G eMBMS 承载�
 
 本版还有几处数量约束不一致。流程写一个或多个公告项，XSD 根类型给 `announcement` 标了 `minOccurs="0"`，未指定 `maxOccurs`（默认为 1）。流程在上述 5G 条件下必填业务组 ID，XSD 却允许省略；相反，流程将组播加入辅助信息列为可选，XSD 在该类型内没有把这个元素声明为可省略。按 XSD 验证结构时，仍须另核首次公告流程的发送条件；不能把其中一处当作另一处的修正。
 
+已发公告需要改动时，另查[更新与撤销](mbs-session-announcement-update-and-cancellation.md)。
+
 依据：[TS 24.379 V19.4.0 §14B.2.2.2，印刷页 597–598](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=598)；[§F.2A.2，印刷页 736–737](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=737)。[结构化记录](mbs-initial-session-announcement.json)

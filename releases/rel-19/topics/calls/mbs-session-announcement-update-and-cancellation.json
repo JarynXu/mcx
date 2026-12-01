@@ -1,0 +1,130 @@
+{
+  "topic_id": "r19-calls-mbs-session-announcement-update-and-cancellation",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §14B.2.2.3 或 §14B.2.2.4：参与 MCPTT 功能（PF）更新或撤销先前发出的 MBS 会话公告；依公告项、信息块及各 claim 条件分别判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "dispatch-by-information-block",
+      "clause": "14B.2.2.3 (opening, items 1–2); 14B.2.2.4 (opening, items 1–2); L.3.4",
+      "printed_pages": [
+        598,
+        814,
+        815
+      ],
+      "conditions": [],
+      "conclusion": "PF 按 §14B.2.2.2 的 MBS 公告流程发出 SIP MESSAGE，对要改动的 announcement 项分别应用更新或撤销规则。5G 会话信息引用 §14.2.2.3 或 §14.2.2.4 并应用 §L.3.4 术语映射；共存的 LTE eMBMS 承载信息直接用对应条款，不把该 4G 块转换成 5G，也不恢复 4G 整份 MIME 正文。"
+    },
+    {
+      "id": "preserve-announcement-identity",
+      "clause": "14.2.2.3 step 1 and NOTE 1; 14.2.2.4 step 1; 14B.2.2.3 and 14B.2.2.4 (each items 1–2); L.3.4",
+      "printed_pages": [
+        586,
+        598,
+        814
+      ],
+      "conditions": [],
+      "conclusion": "更新或撤销均须使用原公告项的标识值。5G 块将引用中的 TMGI 理解为原 MBS 会话 ID（mbs-session-id）；LTE eMBMS 块仍用原 TMGI。这个值定位所选公告项，不能通过更新换号。"
+    },
+    {
+      "id": "update-service-areas-frequency-and-native-lte-fields",
+      "clause": "14.2.2.3 steps 2–5; 14B.2.2.3 items 1–2; L.3.4",
+      "printed_pages": [
+        586,
+        598,
+        814,
+        815
+      ],
+      "conditions": [
+        "PF 更新既发公告项，不是撤销。"
+      ],
+      "conclusion": "更新规则要求带原有或更新后的服务区列表；原公告若带频率，须保持相同值。在 LTE eMBMS 块中，QCI 必须带原值或新值；report-suspension 可带原值或新值。"
+    },
+    {
+      "id": "mapped-update-not-an-xml-translation",
+      "clause": "14B.2.2.3 item 1 (mapping); L.3.4; F.2A.2 (mbs-session-infoType and eMBMS-bearer-infoType)",
+      "printed_pages": [
+        598,
+        737,
+        814,
+        815
+      ],
+      "conditions": [
+        "核对 5G 块的更新回引和本版 XML 字段声明。"
+      ],
+      "conclusion": "§L.3.4 映射 MBMS、TMGI、usage-info MIME 类型和暂停/撤公告等术语，未给 QCI 或 report-suspension 指定 5G XML 对应项。印刷版 XSD 在 eMBMS-bearer-infoType 声明这两个字段，没有在 mbs-session-infoType 声明它们；不能据回引复制 LTE 字段、补一个 5QI 元素，或把 5G 撤公告确认标志当成 report-suspension 的字段替换。"
+    },
+    {
+      "id": "update-gpms-and-sdp-from-initial",
+      "clause": "14.2.2.3 steps 6–7; 14B.2.2.2 replacement step 6(a)(iv); 14B.2.2.3 items 1–2",
+      "printed_pages": [
+        586,
+        597,
+        598
+      ],
+      "conditions": [
+        "PF 更新既发公告项，不是撤销。"
+      ],
+      "conclusion": "所引更新步骤要求 GPMS 及 application/sdp 正文与初始公告的相同；这里的参照是初始公告，不是上一条更新。5G 首次公告对 GPMS 有通用子信道条件；若初始公告没有 GPMS，更新回引没有给可代用的值。"
+    },
+    {
+      "id": "omit-service-areas-per-cancelled-item",
+      "clause": "14.2.2.4 steps 1–2; 14B.2.2.4 items 1–2; L.3.4",
+      "printed_pages": [
+        586,
+        598,
+        814
+      ],
+      "conditions": [
+        "PF 撤销与一个 announcement 项关联的既发公告。"
+      ],
+      "conclusion": "撤销的公告项不得带服务区列表。按适用的信息块区分，5G MBS 用 mbs-service-areas，LTE eMBMS 用 mbms-service-areas；禁令针对欲撤销的项，不取消其他项的服务区要求。"
+    },
+    {
+      "id": "omit-gpms-and-sdp-only-when-body-cancels-all",
+      "clause": "14.2.2.4 steps 3–4; 14B.2.2.1; 14B.2.2.4 items 1–2; L.3.4",
+      "printed_pages": [
+        586,
+        597,
+        598,
+        814,
+        815
+      ],
+      "conditions": [
+        "检查本 SIP MESSAGE 的 usage-info MIME 正文是否只含待撤销的 announcement 项。按 §L.3.4 解释 5G 的 usage-info MIME 类型。"
+      ],
+      "conclusion": "整份 usage-info 正文只含待撤销的公告项时，不得带 GPMS，且消息不得带 application/sdp MIME 正文。混有新建或更新项时，这两条纯撤销省略规则不触发；其他项仍按自己的生成规则判断，不从这两条推出一律必带。"
+    },
+    {
+      "id": "mixed-message-and-unmentioned-previous-items",
+      "clause": "14B.2.2.1; 14.2.2.1 (opening paragraphs and NOTE); L.3.4",
+      "printed_pages": [
+        583,
+        597,
+        814,
+        815
+      ],
+      "conditions": [
+        "按术语映射读取 PF 公告的一般过程，新建、更新与撤销项可以混合；以下旧项与 SDP 规则针对发送新公告的消息。"
+      ],
+      "conclusion": "发送新公告时，未列入本消息的既发公告不因此隐式撤销。一般过程还说明，若新公告消息带 SDP，则它整体替换原 SDP；这个说明不解除更新分支要求携带与初始公告相同 SDP 的规定。"
+    }
+  ],
+  "related": [
+    "mbs-initial-session-announcement.md",
+    "mbms-announcement-listening-feedback.md"
+  ],
+  "limitations": [
+    "限参与功能发送侧。初始生成、客户端接收和确认另查；不据发送认定客户端已更新、已确认、已离开无线会话或媒体已停。没有定义混合消息的原子性，不裁决流程允许混合与 F.2A.2 结构数量约束的差异。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

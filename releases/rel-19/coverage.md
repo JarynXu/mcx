@@ -787,6 +787,14 @@
 
 入口：[MCPTT 首次公告 5G MBS 会话时，参与功能要告诉客户端什么？](topics/calls/mbs-initial-session-announcement.md)。
 
+### MCPTT 5G MBS 会话公告的更新与撤销
+
+- **能回答：**查参与功能怎样更新或撤销已发 5G MBS 公告，何时保留会话 ID、频率、GPMS、SDP，以及纯撤销的省略条件。
+- **只到条件或接口：**TS 24.379 V19.4.0 §14B.2.2.1、.3、.4；5G 信息块按 §L.3.4 术语映射引用 MBMS 步骤，共存的 LTE 信息块直接用 MBMS 步骤。
+- **尚未建立的结论：**不猜 5G QCI 或暂停报告字段，不把混合报文写成必带或禁带 GPMS/SDP；发送不证明终端撤告、确认或媒体停止。
+
+入口：[MCPTT 5G MBS：更新和撤销公告时，哪些值不能改？](topics/calls/mbs-session-announcement-update-and-cancellation.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。
