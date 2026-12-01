@@ -74,4 +74,6 @@ PAI绑定不匹配与14.2.4的具体异常守卫不能混写成所有不匹配�
 
 4G承载公告和反馈见[MCPTT MBMS](mbms-announcement-listening-feedback.md)，不是本页multicast意愿通知的替代实现。[组呼成立门槛](group-acknowledged-start.md)也不能用本页join通知代替。
 
+查 PF 发给客户端的[首次 MBS 会话公告](mbs-initial-session-announcement.md)，可按会话模式定位公告字段。
+
 来源：[TS24.379 V19.4.0 官方原文](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)。

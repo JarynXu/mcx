@@ -779,6 +779,14 @@
 
 入口：[MCPTT 通话从中继改用 E-UTRAN，何时注册、上报和注销？](topics/calls/mcptt-service-continuity-from-relay-to-eutran.md)。
 
+### MCPTT 5G MBS 初始会话公告
+
+- **能回答：**PF 怎样生成 MBS 初始公告，以及广播、组播、通用子信道、多载波与 LTE 共存各要求哪些信息。
+- **只到条件或接口：**区分服务器向客户端提供 5G MBS 业务的条件与 4G/5G 共存条件；其余 SIP 步骤依 §14.2.2.2 与术语映射。
+- **尚未建立的结论：**流程的公告项数量、信息块叫法及部分字段可选性与印刷版 XSD 写法有别。这里不裁决两者差异，不证明客户端加入、监听或媒体送达。
+
+入口：[MCPTT 首次公告 5G MBS 会话时，参与功能要告诉客户端什么？](topics/calls/mbs-initial-session-announcement.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。

@@ -1,0 +1,104 @@
+{
+  "topic_id": "r19-calls-mbs-initial-session-announcement",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §14B.2.2.2：参与 MCPTT 功能向 MCPTT 客户端发送初始 MBS 会话公告。5G 服务能力条件与 LTE eMBMS 共存条件按每个公告项分别判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "initial-procedure-and-replaced-body",
+      "clause": "14B.2.2.2 opening and replacement step 6",
+      "printed_pages": [
+        597
+      ],
+      "conditions": [],
+      "conclusion": "参与 MCPTT 功能（PF）按 §14.2.2.2 生成 SIP MESSAGE；术语按 §L.3.4 映射，只有第 6 步换为 MBS 专用步骤。消息必须含 §F.2A 的 application/vnd.3gpp.mcptt-mbs-usage-info+xml 正文，version 为 1；流程要求一个或多个对应预激活 MBS 会话的 announcement 项。"
+    },
+    {
+      "id": "five-g-session-identity-mode-and-group",
+      "clause": "14B.2.2.2 step 6(a)(i–iii) and NOTE 1",
+      "printed_pages": [
+        597
+      ],
+      "conditions": [
+        "对每个公告项，MCPTT 服务器能经 5G 广播或组播 MBS 会话向该客户端提供 MC 业务。"
+      ],
+      "conclusion": "须给出 5G 会话信息：mbs-session-id、mbs-session-mode（broadcast 或 multicast）和 mc-service-group-id。注 1：广播和组播会话均可用 TMGI 标识；源特定 IP 组播地址是组播会话的另一种标识。MBS 会话 ID 与 MC 业务组 ID 是不同的字段。"
+    },
+    {
+      "id": "gpms-and-service-area-list",
+      "clause": "14B.2.2.2 step 6(a)(iv–v)",
+      "printed_pages": [
+        597
+      ],
+      "conditions": [
+        "本公告项符合 6(a) 的 5G 供服条件。"
+      ],
+      "conclusion": "该 MBS 会话承载通用 MBS 子信道时，必须带一个 GPMS，其值是本消息 SDP 正文中供此子信道使用的 m=application 媒体行号。公告另可在 mbs-service-areas 中带一个或多个 mbs-service-area-id。"
+    },
+    {
+      "id": "multicast-notification-and-join-information",
+      "clause": "14B.2.2.2 step 6(a)(vi–vii) and NOTE 2",
+      "printed_pages": [
+        597
+      ],
+      "conditions": [
+        "本公告项符合 6(a) 的 5G 供服条件。"
+      ],
+      "conclusion": "组播会话可带 report-ue-session-join-notification，值为 true 或 false。流程另允许提供 multicast-mbs-session-related-info 供客户端加入组播，例如源特定 IP 组播地址情形下默认 PLMN 服务提供方的 PLMN ID、相关 PDU 会话的 DNN 和 SNSSAI。注 2 说明这些信息也可预配置或以其他实现方式提供；不是必须随公告下发的完整字段清单。"
+    },
+    {
+      "id": "broadcast-fsa-multicarrier-frequency-and-ack-flag",
+      "clause": "14B.2.2.2 step 6(a)(viii–x) and NOTE 3",
+      "printed_pages": [
+        597,
+        598
+      ],
+      "conditions": [
+        "本公告项符合 6(a) 的 5G 供服条件。"
+      ],
+      "conclusion": "广播会话必须带 mbs-fsa-id（MBS 频率选择区域标识）；支持多载波时必须带 frequency。注 3 说明本版公告若有 frequency，其值与单播使用的频率相同。公告可带 mbs-session-de-announcement-acknowledgement，值为 true 或 false；该标志不是客户端已确认撤公告的证据。"
+    },
+    {
+      "id": "lte-embms-coexistence-bearer-info",
+      "clause": "14B.2.2.2 replacement step 6(b)(i–ii)",
+      "printed_pages": [
+        598
+      ],
+      "conditions": [
+        "LTE eMBMS 和 5G MBS 共存。"
+      ],
+      "conclusion": "每个公告项须带 4G eMBMS 承载信息。Alternative-TMGI 可含漫游场景可用的额外备用 TMGI 列表；其余 4G 元素由 §14.2.2.2 第 6 步生成。回引限于该 4G 信息，不把 5G 专用第 6 步整体换回 4G 流程。"
+    },
+    {
+      "id": "procedure-versus-schema",
+      "clause": "14B.2.2.2 replacement step 6, 6(a)(iii),(vii) and 6(b); F.2A.2 (MBS usage-info root, announcement and mbs-session-infoType)",
+      "printed_pages": [
+        597,
+        598,
+        736,
+        737
+      ],
+      "conditions": [
+        "对照本版首次公告的生成流程与印刷版 XML Schema；不从其一改写另一处。"
+      ],
+      "conclusion": "流程用 mbs-session-infoType、eMBMS-bearer-infoType 称呼两块信息；XSD 的元素名是 mbs-session-info、eMBMS-bearer-info，带 Type 后缀的是其类型名。根类型中 announcement 的 minOccurs 为 0，未设 maxOccurs（默认 1）；这与首次公告流程要求一项或多项不能混写。流程在 6(a) 条件下要求 mc-service-group-id，而 XSD 给它 minOccurs=0；流程允许带 multicast-mbs-session-related-info，而 XSD 在该类型内未给它 minOccurs（默认 1）。本页不裁决这些差异，不提供宣称通过两者验证的报文模板。"
+    }
+  ],
+  "related": [
+    "mbs-multicast-reception-intention.md",
+    "mbms-announcement-listening-feedback.md"
+  ],
+  "limitations": [
+    "这里只说明首次公告的流程和公告正文；不展开继承的整套 SIP/SDP、更新、撤告、无线接入或安全实现。公告不证明客户端加入、实际监听、媒体已送达或确认已返回。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
