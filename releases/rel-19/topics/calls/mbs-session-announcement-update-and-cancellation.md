@@ -25,4 +25,6 @@
 
 查 PF 收到客户端的[监听或撤公告状态](mbs-listening-and-de-announcement-reception.md)时如何判断，走接收侧 §14B.2.3。
 
+查客户端收到消息后怎样[存储、替换或丢弃公告](mbs-session-announcement-reception.md)，见接收侧 §14B.3.2。
+
 依据：TS 24.379 V19.4.0 [§14B.2.2.1，印刷页 597](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=598)、[§14B.2.2.3–.4，印刷页 598](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=599)；[§14.2.2.1，印刷页 583](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=584)、[§14.2.2.3–.4，印刷页 585–586](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=587)；[§L.3.4，印刷页 814–815](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=815)；[§F.2A.2，印刷页 737](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=738)。[结构化记录](mbs-session-announcement-update-and-cancellation.json)

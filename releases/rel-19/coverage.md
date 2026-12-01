@@ -803,6 +803,14 @@
 
 入口：[MCPTT 5G MBS：参与功能怎样处理监听和即将删除报告？](topics/calls/mbs-listening-and-de-announcement-reception.md)。
 
+### MCPTT 客户端接收 5G MBS 会话公告
+
+- **能回答：**查区域元素、会话 ID、公告替换、存储及清理，区分 5G 和共存 LTE。
+- **只到条件或接口：**限 §14B.3.2 接收及明确回引；必须分别判断公告项和共享 SDP 的关联条件。
+- **尚未建立的结论：**不补空节点处理、默认全域或发收端协调策略；不以缓存动作推断认证、无线加入或数据送达。
+
+入口：[MCPTT 5G MBS：客户端收到公告后保留、替换还是丢弃？](topics/calls/mbs-session-announcement-reception.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。

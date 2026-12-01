@@ -1,0 +1,109 @@
+{
+  "topic_id": "r19-calls-mbs-session-announcement-reception",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §14B.3.2：参与 MCPTT 客户端处理所收 MBS 会话公告或核对其接收入口；分开判断逐项条件、5G 与 LTE eMBMS 信息块。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "mapped-announcement-entry",
+      "clause": "14B.3.2 opening; 14.3.2 SIP MESSAGE entry; L.3.4",
+      "printed_pages": [
+        589,
+        600,
+        814,
+        815
+      ],
+      "conditions": [],
+      "conclusion": "客户端按 §L.3.4 映射执行 §14.3.2 接收入口。该入口要求 SIP MESSAGE 的 P-Asserted-Service 含 urn:urn-7:3gpp-service.ims.icsi.mcptt，且 application/vnd.3gpp.mcptt-mbs-usage-info+xml 正文含 announcement 项；然后逐项处理。此入口不等于后续条件验证已通过。"
+    },
+    {
+      "id": "present-areas-replace-or-store",
+      "clause": "14B.3.2 steps 1(a)–(b)",
+      "printed_pages": [
+        600
+      ],
+      "conditions": [
+        "已进入 MBS 公告接收流程。",
+        "收到的公告项包含 mbs-service-areas。"
+      ],
+      "conclusion": "若已保存相同 mbs-session-id 的公告，客户端必须用收到的完整公告项替换旧项；否则必须保存收到的公告项。比较的是 MBS 会话 ID，不是服务区 ID，不据此断定已监听。"
+    },
+    {
+      "id": "present-areas-mapped-associations",
+      "clause": "14B.3.2 step 1(c); 14.3.2 steps 1(c)–(h); L.3.4",
+      "printed_pages": [
+        589,
+        590,
+        600,
+        814,
+        815
+      ],
+      "conditions": [
+        "已进入 MBS 公告接收流程。",
+        "收到的公告项包含 mbs-service-areas。"
+      ],
+      "conclusion": "按术语映射执行 §14.3.2 第 1 步余项，包括将公告关联到收到的 SDP 和 GPMS、保存并关联 P-Asserted-Identity 里的参与功能业务身份。若通用子信道 SDP 含步骤 1(f) 指定的 a=key-mgmt、mikey 和 MIKEY-SAKKE I_MESSAGE，客户端在以下任一情形须返 SIP 488、Warning 136 并停止余项：发起者 URI 不匹配服务 PF 的公共业务身份，或该消息认证失败；未规定缓存回滚。流程未停止时，进入公告会话可用的服务区按所引步骤监听通用子信道，并检查监听状态上报条件。缓存动作不证明语音已到达。"
+    },
+    {
+      "id": "absent-areas-discard-and-cleanup",
+      "clause": "14B.3.2 steps 2(a)–(b); 14.3.2 steps 2(b)–(d); L.3.4",
+      "printed_pages": [
+        590,
+        600,
+        814,
+        815
+      ],
+      "conditions": [
+        "已进入 MBS 公告接收流程。",
+        "收到的公告项未包含 mbs-service-areas。"
+      ],
+      "conclusion": "按 mbs-session-id 丢弃先前保存的对应公告，未给找不到同 ID 旧项规定额外响应。还须按映射执行引用步骤：解除与已存 SDP 的关联、停止监听该通用子信道；只有剩余已存公告均不关联这份 SDP 时才删除它，并检查监听状态的上报条件。不得扩为删除所有 ID 的公告。"
+    },
+    {
+      "id": "lte-coexistence-native-announcement",
+      "clause": "14B.3.2 step 3; 14.3.2 steps 1–2",
+      "printed_pages": [
+        589,
+        590,
+        600
+      ],
+      "conditions": [
+        "5G MBS 与 4G MBMS 共存，处理其 eMBMS 承载信息块。"
+      ],
+      "conclusion": "该 LTE 信息块直接按 §14.3.2 处理，用 TMGI 对应旧项，并区分 mbms-service-areas 出现或缺失；不替换为 5G 的查找键或服务区元素。"
+    },
+    {
+      "id": "optional-sender-areas-versus-receive-branch",
+      "clause": "14B.2.2.2 step 6(a)(v); 14B.3.2 steps 1–2; F.2A.2",
+      "printed_pages": [
+        597,
+        600,
+        737,
+        738
+      ],
+      "conditions": [
+        "对照本版 5G 首次公告的发送动作、接收分支及 XSD。"
+      ],
+      "conclusion": "发送流程允许提供一个或多个服务区 ID。XSD 允许省略 mbs-service-areas；出现时必须至少有一个 mbs-service-area-id。接收分支按元素存在与否判断，不以发送侧的可省略性推导保留旧项、默认全域，也不把不符合所列 XSD 的空容器当作缺失或规定容错实现。"
+    }
+  ],
+  "related": [
+    "mbs-initial-session-announcement.md",
+    "mbs-session-announcement-update-and-cancellation.md",
+    "mbms-announcement-listening-feedback.md",
+    "mbs-listening-and-de-announcement-reception.md"
+  ],
+  "limitations": [
+    "不补空节点处理、默认全域或发收端协调策略；不以缓存动作推断认证、无线加入或数据送达。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
