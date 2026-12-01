@@ -25,3 +25,5 @@
 先核对当前状态与具体事件。不能单凭消息未知、字段不匹配、格式错误或重复，就认定落入此处；忽略到期也不等于停止计时器。[特殊优先级隐式结束](offnetwork-group-implicit-downgrade.md)是另一个分支，进入的是 T2。
 
 依据：TS 24.379 V19.4.0 [§10.2.3.4.10–.11，印刷页 407](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=408)、[§10.2.3.4.12.1–.3，印刷页 408](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=409)。[结构化记录](offnetwork-group-type-release-and-unhandled-events.json)
+
+如果查的是并行的基本呼叫控制 S，另读[基本控制未规定的事件](offnetwork-group-basic-unhandled-events.md)，不要把本页 T 状态条件套到 S。
