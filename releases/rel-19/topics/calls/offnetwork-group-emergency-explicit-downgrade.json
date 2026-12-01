@@ -1,0 +1,59 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-emergency-explicit-downgrade",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0、Rel-19 Stage 3，仅离网 MCPTT 组呼呼叫类型控制的显式紧急降级。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "init",
+      "clause": "10.2.3.4.8.1",
+      "printed_pages": [
+        403
+      ],
+      "conditions": [
+        "本端处于 T1（紧急组呼进行中）并收到显式降级指示。",
+        "指示来自将这通组呼升级的 MCPTT 用户，或来自有授权且用户配置中 CancelMCPTTGroup 叶节点存在并为 true 的 MCPTT 用户。"
+      ],
+      "conclusion": "本端把保存的呼叫类型和 ProSe 每包优先级改为普通离网组呼所对应的类别，记录当前 UTC 与本端 MCPTT 用户 ID 为最后类型变更时间和用户。客户端发出紧急模式结束通知，停止 TFG13，初始化并启动重发控制，进入 T2（普通组呼仍在进行）。发起降级的人不必是原组呼发起人。"
+    },
+    {
+      "id": "retransmit",
+      "clause": "10.2.3.4.8.2",
+      "printed_pages": [
+        403,
+        404
+      ],
+      "conditions": [
+        "本端处于 T2，紧急模式结束通知的重发计时器到期。"
+      ],
+      "conclusion": "客户端使用已有呼叫及变更记录重发通知，随后递增重发计数。递增后的计数仍低于上限才重启计时器；不是用该判断决定本轮是否发送。本端保持 T2。"
+    },
+    {
+      "id": "receive",
+      "clause": "10.2.3.4.8.3",
+      "printed_pages": [
+        404
+      ],
+      "conditions": [
+        "本端处于 T1，并收到本分支处理的 GROUP CALL EMERGENCY END。"
+      ],
+      "conclusion": "本端保存通知所载最后类型变更时间和用户，保存普通组呼类型及相应离网每包优先级，停止 TFG13，转入 T2。此分支不列出回 ACK 或启动发送端的重发控制。"
+    }
+  ],
+  "related": [
+    "offnetwork-group-monp-message-contents.md"
+  ],
+  "limitations": [
+    "仅说明本端呼叫类型控制。紧急模式结束不等于整通组呼释放、告警撤销或全体 UE 已完成降级。不推断接收校验、其他状态、编码或重发配置值；不覆盖迫近危险模式、隐式降级、在网或 MCVideo。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

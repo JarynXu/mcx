@@ -32,3 +32,5 @@ PROBE 有组 ID，表里没有 `Call identifier`。ANNOUNCEMENT 分开记录发�
 两张表的 `Last call type change time` 在 Type/Reference 列都印作 §15.2.16。印刷页 620 的 §15.2.16 标题是 `Probe response`，§15.2.15 的标题才是 `Last call type change time`。这里保留表列字段名和必带性，不改写原表的引用编号。 [对照：印刷页 620](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=621)。
 
 依据：TS 24.379 V19.4.0 [§15.1.14.1 定义，印刷页 609](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=610)；[表 15.1.14.1-1、§15.1.15.1 和表 15.1.15.1-1，印刷页 610](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=611)。
+
+显式紧急降级的发起、重发与接收条件另见[离网 MCPTT 组呼：显式紧急降级](offnetwork-group-emergency-explicit-downgrade.md)。
