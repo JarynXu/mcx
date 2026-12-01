@@ -31,6 +31,6 @@
 
 这两项各看各的条件：目标侧没用 MBMS，不妨碍仍连着源接入的 UE 选择注销旧地址；发过监听报告，也不让旧地址变成必须注销。
 
-**SCC AS 做什么？** §14A.2.2 指定 SCC AS 按 TS 24.237 §10.3.2 处理，未在本条展开消息序列。要查会话锚点和转移标识，见[锚定与 STI](mcptt-service-continuity-anchor-and-sti.md)；要查监听报告的收发，见[MBMS 监听反馈](mbms-announcement-listening-feedback.md)。这里不含反向的 §14A.3，也不以换接入推断媒体零中断。
+**SCC AS 做什么？** §14A.2.2 指定 SCC AS 按 TS 24.237 §10.3.2 处理，未在本条展开消息序列。要查会话锚点和转移标识，见[锚定与 STI](mcptt-service-continuity-anchor-and-sti.md)；要查监听报告的收发，见[MBMS 监听反馈](mbms-announcement-listening-feedback.md)。[中继改用 E-UTRAN](mcptt-service-continuity-from-relay-to-eutran.md)另见 §14A.3。这里不以换接入推断媒体零中断。
 
 依据：[TS 24.379 V19.4.0 §14A.2.1 步骤 1–5，印刷页 595](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=596)；[步骤 6–7 与 §14A.2.2，印刷页 596](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=597)。

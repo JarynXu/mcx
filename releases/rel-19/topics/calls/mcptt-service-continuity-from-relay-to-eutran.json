@@ -1,0 +1,90 @@
+{
+  "topic_id": "r19-calls-mcptt-service-continuity-from-relay-to-eutran",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "限 TS 24.379 V19.4.0 §14A.3.1–§14A.3.2 及其明确回引的步骤。SIP 会话支撑正在进行的 MCPTT 私呼或组呼；方向是从经 UE 到网络中继接入改为经 E-UTRAN 在网接入。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "initiate-ims-registration-on-target-on-network-leg",
+      "clause": "14A.3.1 step 1",
+      "printed_pages": [
+        596
+      ],
+      "conditions": [],
+      "conclusion": "远端 UE 必须按 TS 24.237 §10.2.0 通过在网目标接入腿（本方向为 E-UTRAN）发起 IMS 注册；这一步不证明注册已成功。"
+    },
+    {
+      "id": "discover-target-p-cscf-with-epc-option-ii",
+      "clause": "14A.3.1 NOTE",
+      "printed_pages": [
+        596
+      ],
+      "conditions": [
+        "远端 UE 连接 EPC。"
+      ],
+      "conclusion": "注释说明远端 UE 按 TS 24.229 §L.2.2.1 的 option II 流程发现 P-CSCF 地址；不要套用进中继方向的机制 I 或 III。"
+    },
+    {
+      "id": "reuse-transfer-initiation-not-relay-preparation",
+      "clause": "14A.3.1 step 2; 14A.2.1 step 5",
+      "printed_pages": [
+        595,
+        596
+      ],
+      "conditions": [],
+      "conclusion": "第 2 步回引 §14A.2.1 第 5、6、7 步，未回引第 1–4 步。远端 UE 按第 5 步要求，依 TS 24.237 §10.2.1 发起会话转移；不照搬正向 PC5 中继发现、选择、直连和目标中继腿 IMS 注册，也不能以发起断定转移成功。"
+    },
+    {
+      "id": "report-listening-after-success-if-target-uses-mbms",
+      "clause": "14A.3.1 step 2; 14A.2.1 step 6 and NOTE 5",
+      "printed_pages": [
+        596
+      ],
+      "conditions": [
+        "会话转移已成功。",
+        "E-UTRAN 目标侧正在用 MBMS 承载分发 MCPTT 内容。"
+      ],
+      "conclusion": "远端 UE 必须按 §14.3.3 向参与 MCPTT 功能发送 MBMS 承载监听状态报告。所引步骤的注 5 说明，参与功能收到表示 UE 已在监听 MBMS 子信道的报告后，按 §14.2.3 处理承载切换。"
+    },
+    {
+      "id": "optional-deregister-contact-on-source-relay-leg",
+      "clause": "14A.3.1 step 2; 14A.2.1 step 7",
+      "printed_pages": [
+        596
+      ],
+      "conditions": [
+        "会话转移已成功。",
+        "远端 UE 在原中继接入侧仍有连接。"
+      ],
+      "conclusion": "远端 UE 可以按 TS 24.229 注销在源接入腿注册的 IMS 公共用户标识的联系地址。注销不强制，不以发送 MBMS 报告为前提，也不针对目标腿的新地址。"
+    },
+    {
+      "id": "scc-as-reuses-ts-24-237-procedure",
+      "clause": "14A.3.2; 14A.2.2",
+      "printed_pages": [
+        596
+      ],
+      "conditions": [],
+      "conclusion": "SCC AS 按 §14A.3.2 回引的 §14A.2.2 执行 TS 24.237 §10.3.2；本条并未展开服务器信令。"
+    }
+  ],
+  "related": [
+    "mcptt-service-continuity-anchor-and-sti.md",
+    "mcptt-service-continuity-from-eutran-to-relay.md",
+    "mbms-announcement-listening-feedback.md"
+  ],
+  "limitations": [
+    "§14A.3.1 不回引正向中继侧准备步骤，也不规定何时拆除原中继链路。",
+    "TS 24.237 与 TS 24.229 是本条调用的流程；不据发起注册、发起会话转移或发出报告断定已完成切换或媒体无中断。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

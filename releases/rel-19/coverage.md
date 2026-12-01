@@ -759,7 +759,7 @@
 
 - **能回答：**查 E-UTRAN 与 UE 到网络中继之间的两个切换方向、SCC AS 锚点和路径位置、远端 UE 能力、静态和动态 PS to PS STI 来源。
 - **只到条件或接口：**仅 §14A.1，限支撑正在进行的 MCPTT 私呼或组呼的 SIP 会话；根据远端 UE 当前如何接入和决定改用什么接入判断方向。
-- **尚未建立的结论：**这一页不规定切换门限或算法，也不把锚定当作切换成功或媒体零中断的证明。E-UTRAN 改经中继的步骤另有专页。
+- **尚未建立的结论：**这一页不规定切换门限或算法，也不把锚定当作切换成功或媒体零中断的证明。两个方向的执行步骤各有专页。
 
 入口：[MCPTT 已有 SIP 会话换接入时，锚在哪，STI 从哪取？](topics/calls/mcptt-service-continuity-anchor-and-sti.md)。
 
@@ -770,6 +770,14 @@
 - **尚未建立的结论：**不含中继转回 E-UTRAN 的反向流程，也不以发起注册、转移或发送报告推断媒体零中断。
 
 入口：[MCPTT 通话从 E-UTRAN 转到中继时，终端怎样注册、转移会话和注销旧地址？](topics/calls/mcptt-service-continuity-from-eutran-to-relay.md)。
+
+### MCPTT 通话从中继改用 E-UTRAN
+
+- **能回答：**查在网目标腿 IMS 注册、连接 EPC 时的 P-CSCF option II、复用的会话转移步骤和 SCC AS 责任，以及后续上报与注销的条件。
+- **只到条件或接口：**步骤 6、7 都要求会话转移成功；监听报告另需目标侧用 MBMS 承载分发 MCPTT 内容，源地址可选注销另需原中继接入仍连接。
+- **尚未建立的结论：**不回引正向中继发现、选择、直连或目标中继腿注册；不规定拆除中继链路的时机，也不据发起或上报证明媒体无中断。
+
+入口：[MCPTT 通话从中继改用 E-UTRAN，何时注册、上报和注销？](topics/calls/mcptt-service-continuity-from-relay-to-eutran.md)。
 
 ### MCPTT multicast MBS 接收意愿
 
