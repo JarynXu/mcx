@@ -17,4 +17,6 @@
 
 本节不规定 IMS 注册、实际归属状态、网络模式或跨系统传输。[用户档中的归属名单](../identity/mcptt-user-profile-group-affiliation-lists.md)和[周期位置消息的适用范围](../location/periodic-message-scope.md)另查；不拿名单或上报情况当作这次组合归属的许可或完成证据。[Rel-16 同类要求](../../../rel-16/topics/groups/common-group-service-affiliation.md)另有版本，本页依据为 Rel-20 V20.2.0。
 
+若问题只涉及一项在网业务，查[广播组自动归属及用户按终端撤销归属](on-network-broadcast-affiliation-and-user-revocation.md)：§6.4.4 还区分了注册功能别名者和组内唯一注册者的撤销条件。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](common-group-service-affiliation.json)
