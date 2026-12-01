@@ -1489,6 +1489,16 @@
 
 [查看本域全部主题](topics-location.json)
 
+### MCPTT 位置上报的角色与承载用途
+
+- **能回答：**区分参与功能的配置、索要和收件，与客户端按配置或明确请求上报；查位置在 MBMS 与跨 RAT 接收判断中的用途。
+- **只到条件或接口：**是否使用 MBMS 按 §14；LTE MBMS 和 5G MBS 共存时，参与功能使用位置信息中的跨 RAT 信息来判断变化后如何接收业务。
+- **尚未建立的结论：**没有具体承载选择算法，不能从位置报告推出已选承载或已经收到业务。LMC 向 LMS 的 HTTP 流程另查。
+
+入口：[MCPTT 位置上报：参与功能和客户端各做什么，位置用在哪里？](topics/location/mcptt-location-reporting-roles-and-bearer-use.md)。
+
+所列入口的来源：3GPP TS24.379 V19.4.0。
+
 ### MCPTT SIP 非紧急小区与跨 RAT 触发
 
 - **能回答：**查任意小区变化、特定 ECGI/NCGI 进出和跨 RAT 空标记；区分直接、两个层次的 anyExt 与报告方向值。
