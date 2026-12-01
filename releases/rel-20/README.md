@@ -22,6 +22,7 @@
 - [私用通信的本地调度员与接收终端](topics/calls/private-communication-local-dispatcher-and-multiple-ues.md)：分查发起用户位置、接收用户多终端及管理员能力。
 - [私用通信的管理授权与时长](topics/calls/private-communication-administrative-permissions-and-duration.md)：分查无话权发起授权、出向和入向名单、最大时长。
 - [在网私用通信相对优先级](topics/calls/private-communication-relative-priority.md)：按比较对象分查传输、呈现及通信要素。
+- [在网无话权私用通信：发起、通知、拒绝与结束](topics/calls/private-communication-without-floor-initiation-and-termination.md)：分查服务能力、参与者条件和实际结果。
 - [实时通信接收通知](topics/calls/real-time-communication-receipt-notification.md)：查发送方能获知的接收或显示状态，区别于已读与建呼确认。
 - [收到媒体后的转发](topics/calls/received-media-forwarding.md)：查组或用户来源、转发目标、两组成员条件和实时通信转入组广播组。
 - [外部应用访问 MCX 业务](topics/identity/external-application-open-interface-access.md)：查开放接口、安全访问、授权限制、通信优先级、用户认证及适用业务。
