@@ -1,0 +1,74 @@
+{
+  "topic_id": "r19-location-mcptt-outgoing-location-body-removal",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19，3GPP TS 24.379 V19.4.0，Stage 3。参与 MCPTT 功能收到 SIP 请求；以下判断仅用于 §13.2.5 的出站位置正文移除规则。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "alternative-identity-gates",
+      "clause": "13.2.5 opening and first list, items 1–2",
+      "printed_pages": [
+        578,
+        579
+      ],
+      "conditions": [
+        "判断收到的请求是否满足本条身份条件。"
+      ],
+      "conclusion": "身份条件至少满足一项：P-Asserted-Identity 标识的公共用户身份，不与该参与功能所服务的任何 MCPTT 用户关联；或请求带有 Content-Type 为 application/vnd.3gpp.mcptt-info+xml 的 MIME 正文，其中 <mcptt-request-URI> 所含 MCPTT ID 标识该参与功能服务的用户。两项是或关系；第二项是“由本参与功能服务”，并非“未由本参与功能服务”；其 XML 元素不是 SIP 请求行的 Request-URI。身份条件单独成立不触发移除。"
+    },
+    {
+      "id": "both-accept-contact-features",
+      "clause": "13.2.5 second list, items 1–2",
+      "printed_pages": [
+        579
+      ],
+      "conditions": [
+        "身份条件至少满足一项：P-Asserted-Identity 标识的公共用户身份，不与该参与功能所服务的任何 MCPTT 用户关联；或请求带有 Content-Type 为 application/vnd.3gpp.mcptt-info+xml 的 MIME 正文，其中 <mcptt-request-URI> 所含 MCPTT ID 标识该参与功能服务的用户。"
+      ],
+      "conclusion": "Accept-Contact 中有 g.3gpp.mcptt 特征标签，且 Accept-Contact 中有 g.3gpp.icsi-ref 特征标签，值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。两项标签都要满足；仍要检查同一请求的位置正文。"
+    },
+    {
+      "id": "request-or-configuration-in-location-body",
+      "clause": "13.2.5 second list, item 3",
+      "printed_pages": [
+        579
+      ],
+      "conditions": [
+        "身份条件至少满足一项：P-Asserted-Identity 标识的公共用户身份，不与该参与功能所服务的任何 MCPTT 用户关联；或请求带有 Content-Type 为 application/vnd.3gpp.mcptt-info+xml 的 MIME 正文，其中 <mcptt-request-URI> 所含 MCPTT ID 标识该参与功能服务的用户。",
+        "Accept-Contact 中有 g.3gpp.mcptt 特征标签，且 Accept-Contact 中有 g.3gpp.icsi-ref 特征标签，值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。"
+      ],
+      "conclusion": "application/vnd.3gpp.mcptt-location-info+xml 正文包含 <Request> 或 <Configuration>，即满足本条的位置正文条件。只有 <Report> 而没有这两个元素时，不满足该条件；不能由此推出其默认处置。"
+    },
+    {
+      "id": "remove-location-body-on-outgoing-request",
+      "clause": "13.2.5 first list, second list and final sentence",
+      "printed_pages": [
+        579
+      ],
+      "conditions": [
+        "身份条件至少满足一项：P-Asserted-Identity 标识的公共用户身份，不与该参与功能所服务的任何 MCPTT 用户关联；或请求带有 Content-Type 为 application/vnd.3gpp.mcptt-info+xml 的 MIME 正文，其中 <mcptt-request-URI> 所含 MCPTT ID 标识该参与功能服务的用户。",
+        "Accept-Contact 中有 g.3gpp.mcptt 特征标签；Accept-Contact 中有 g.3gpp.icsi-ref 特征标签，值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。",
+        "application/vnd.3gpp.mcptt-location-info+xml 正文包含 <Request> 或 <Configuration>。"
+      ],
+      "conclusion": "参与 MCPTT 功能须从出站 SIP 请求移除 application/vnd.3gpp.mcptt-location-info+xml MIME 正文；指定动作不是删除用于身份判断的 mcptt-info 正文、丢弃整条请求或返回 SIP 错误。"
+    }
+  ],
+  "limitations": [
+    "本条没有规定身份或内容条件不齐时的默认处置、SIP 响应码或后续送达结果。"
+  ],
+  "related": [
+    "mcptt-report-reception.md",
+    "mcptt-client-location-request.md",
+    "mcptt-location-reporting-configuration-change.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -17,3 +17,5 @@
 [§F.3.2 报告类型，印刷页 749](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=750)；[当前位置的可选子元素，页 753](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=754)；[§F.3.3 请求与报告的字段含义，页 764](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=765)。以上均为 3GPP TS 24.379 V19.4.0。
 
 **别套错程序。** §13.2.4.1 没给出授权 ID 所在的 SIP 头，也没说报告一律保存；§13.2.4.2 没说如何算出新的 Request-URI，不能把没重述客户端验权解释成所有转发均免验权。若要查[控制功能收到组呼 INVITE](../groups/invite-location-report.md)、要[给话权 INFO 附位置](../calls/noncontrolling-floor-info-body.md)，或 [LMC 通过 HTTP 向 LMS 上报](lms-location-report-publish.md)，应读各自的程序。
+
+若查的是含位置查询或配置的出站请求，而不是收到报告，见[参与功能何时移除位置正文](mcptt-outgoing-location-body-removal.md)。
