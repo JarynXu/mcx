@@ -11,7 +11,7 @@
 
 -002a 和 -002b 各自举了相同的四类参数：用户功能别名的特定元素或其组合；用户位置，包括速度和航向；业务管理员指定的位置或特定地理区域；业务配置，例如某个区域或业务组由哪位用户负责。这些是可取一项或多项的**示例**，不是固定字段、采样周期或选人算法。
 
-**名单更新不是归属更新。** §6.6.4.1.2 的业务描述还提到自动归属、解除归属和通知；-002b 的直接义务是更新成员名单。从名单多出一名用户，不能断定他已归属这个组。-003 至 -005 另谈预先配置、通知和自动归属设置，不在本页四条内。临时组需保留多久，见[动态重组的临时组规则](dynamic-regrouping-temporary-group-management.md)；用户档里[是否允许发送重组请求](../identity/user-profile-dynamic-regroup-request-permission.md)不证明组已建好或名单已改。
+**名单更新不是归属更新。** §6.6.4.1.2 的业务描述还提到自动归属、解除归属和通知；-002b 的直接义务是更新成员名单。从名单多出一名用户，不能断定他已归属这个组。-003 至 -005 的[预先配置、通知和自动归属设置](user-regroup-preconfiguration-notifications-and-auto-affiliation.md)另查，不在本页四条内。临时组需保留多久，见[动态重组的临时组规则](dynamic-regrouping-temporary-group-management.md)；用户档里[是否允许发送重组请求](../identity/user-profile-dynamic-regroup-request-permission.md)不证明组已建好或名单已改。
 
 规范性表 A.1（MCPTT，印刷页 73）、B.1（MCVideo，页 84）和 C.1（MCData，页 95）都在 §6.6.4.2 行列出本页四项。
 
