@@ -1,6 +1,6 @@
 # MCPTT 离网组紧急告警：何时首发，TFE2 到期重发哪一组？
 
-**首发看本组的 `E1`、用户的发送指示和两项配置；重发看本组的 `E2` 和 `TFE2` 到期。** 首发和每次重发都生成 `GROUP EMERGENCY ALERT`。重发用当前已存的组 ID，不是重新取当前界面选中的组。[§12.2.2.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=570)规定每个 MCPTT 组有自己的告警状态机。
+**首发看本组的 `E1`、用户的发送指示和两项配置；重发看本组的 `E2` 和 `TFE2` 到期。** 首发和每次重发都生成 `GROUP EMERGENCY ALERT`。重发用当前已存的组 ID，不是重新取当前界面选中的组。[§12.2.2.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=570)规定每个 MCPTT 组有自己的告警状态机；[状态图](offnetwork-group-alert-state-machine.md)区分本 UE 发告警与收到他人的告警。
 
 ## 首发：两个配置都是真，才能走这条发起分支
 

@@ -2,7 +2,7 @@
 
 **先用入站告警的发起用户 ID 查紧急用户名单。** 不在名单里，客户端登记、发 ACK、启动该用户的 `TFE1`。已经在名单里，可以更新位置，必须重启该用户的 `TFE1`；这一支没有另写发 ACK。两支都保持本端的 `E1` 或 `E2` 状态。
 
-适用于离网 MCPTT 客户端在 `E1: Not in emergency state` 或 `E2: Emergency state` 收到 `GROUP EMERGENCY ALERT`。告警状态机按 MCPTT 组分开。两支用来查名单的是收到的 **`Originating MCPTT user ID`**，不是组 ID、本机 ID，也不是报文是否逐字节相同。所谓“首次”指此刻名单未存这个 ID，不要求它从未发送过告警。
+适用于离网 MCPTT 客户端在 `E1: Not in emergency state` 或 `E2: Emergency state` 收到 `GROUP EMERGENCY ALERT`。告警状态机按 MCPTT 组分开；[状态图](offnetwork-group-alert-state-machine.md)把收件画为留在本组原来的状态。两支用来查名单的是收到的 **`Originating MCPTT user ID`**，不是组 ID、本机 ID，也不是报文是否逐字节相同。所谓“首次”指此刻名单未存这个 ID，不要求它从未发送过告警。
 
 ## 名单没有这个 ID：登记、发 ACK、启动 TFE1
 

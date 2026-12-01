@@ -1,0 +1,82 @@
+{
+  "topic_id": "r19-emergency-offnetwork-group-alert-state-machine",
+  "title": "MCPTT 离网组紧急告警：本端什么时候切换 E1 和 E2？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 紧急告警的 UE 状态机。§12.2.2.2 的范围是每个 MCPTT 组；本页核对状态、图和注，各角色的流程条件另按 §12.2.3。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-group-alert-state-machine-e1-e2-definition",
+      "title": "E1 是起始状态，E2 对应本 UE 发出告警",
+      "clause": "12.2.2.3.1–.2",
+      "printed_pages": [
+        569
+      ],
+      "conditions": [
+        "查本 UE 在该 MCPTT 组的告警状态定义。"
+      ],
+      "conclusion": "E1: Not in emergency state 是起始状态，UE 不处于紧急状态时留在 E1。E2: Emergency state 对应本 UE 已发送 GROUP EMERGENCY ALERT 的状态。收到其他用户的告警不能当成本 UE 发了该报文。",
+      "normative_strength": "state definitions; no receive-side E1-to-E2 transition inferred"
+    },
+    {
+      "id": "offnetwork-group-alert-state-machine-figure-main-transitions",
+      "title": "图的两条切换箭头和原状态环，TFE2 到期只画在 E2",
+      "clause": "12.2.2.2 and Figure 12.2.2.2-1",
+      "printed_pages": [
+        568,
+        569
+      ],
+      "conditions": [
+        "从图 12.2.2.2-1 判断主要状态及事件去向，不用图替代过程条件。"
+      ],
+      "conclusion": "图把用户侧发告警画为 E1→E2，把用户侧撤销画为 E2→E1。TFE1 到期、收到 GROUP EMERGENCY ALERT、收到 GROUP EMERGENCY ALERT CANCEL 分别出现在 E1 和 E2 的自环。TFE2 到期只出现在 E2 的自环；E1 未画此事件。自环表示保持状态，不表示不执行动作；图没有列出各事件的全部处理条件。",
+      "normative_strength": "overview figure; branch guards and actions remain in the procedures"
+    },
+    {
+      "id": "offnetwork-group-alert-state-machine-associated-information",
+      "title": "关联信息是该组已存紧急状态和本客户端已存组织名",
+      "clause": "12.2.2.2 items a–b",
+      "printed_pages": [
+        569
+      ],
+      "conditions": [
+        "查每个 MCPTT 组的离网告警状态机关联信息。"
+      ],
+      "conclusion": "§12.2.2.2 列该 MCPTT 组的已存紧急状态和本客户端的已存组织名称；第 b 项原文拼作 MCPPT client。该清单不规定存储布局或告警报文格式。",
+      "normative_strength": "listed associated information, not an implementation storage or message schema"
+    },
+    {
+      "id": "offnetwork-group-alert-state-machine-call-procedure-note",
+      "title": "注只说离网组呼和离网私呼过程引用告警状态机",
+      "clause": "12.2.2.2 NOTE",
+      "printed_pages": [
+        569
+      ],
+      "conditions": [
+        "查告警状态机与 MCPTT 离网组呼和私呼的关系，只按本注阅读。"
+      ],
+      "conclusion": "注指出离网 MCPTT 组呼和离网 MCPTT 私呼过程引用该告警状态机。注本身未给引用时机、触发条件或通话状态变化，不能据此把告警状态变化当成建呼、升级或释放。",
+      "normative_strength": "informational NOTE; no call transition or invocation condition established by this note"
+    }
+  ],
+  "limitations": [
+    "图 12.2.2.2-1 是主要转移的概览，发告警、撤销、收件及到期处理的完整条件按 §12.2.3 的对应流程；不能用自环推出无动作。",
+    "不从组呼和私呼的引用注补出两种通话的接口、状态机或切换顺序。"
+  ],
+  "related": [
+    "offnetwork-group-alert-origination-and-retransmission.md",
+    "offnetwork-group-alert-reception.md",
+    "offnetwork-group-alert-explicit-cancellation.md",
+    "offnetwork-group-alert-implicit-cancellation-and-timers.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

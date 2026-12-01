@@ -33,6 +33,7 @@
 - **收到进出区域通知，要改归属还是发告警？** [组地理区域](topics/groups/group-geographic-area-notification.md)按进出发起归属或撤销归属；[紧急告警区域](topics/emergency/emergency-alert-area-notification.md)在进入且用户不处于紧急状态时须启动告警，退出不清除已有状态。两者的 200 都只应答这笔通知。
 - **没有组 ID 能发临时组紧急告警吗？** 查[临时组告警发起](topics/emergency/adhoc-group-alert-origination.md)：如何核发起权限、把参与者条件交给服务 PF，以及收到 2xx 后何时改变告警状态。
 - **如何撤销自己或别人发起的临时组紧急告警？** 查[临时组告警撤销](topics/emergency/adhoc-group-alert-cancellation.md)：核撤销权限，区分对 SIP 请求的响应和能改变本地状态的结果消息。
+- **离网 MCPTT 收到别人发的告警，会让本端进入 E2 吗？** 查[告警状态和转移](topics/emergency/offnetwork-group-alert-state-machine.md)，按组区分本端状态与收件。
 - **离网 MCPTT 怎样首发组紧急告警，TFE2 到期发哪一组？** 查[首发的两项许可与本组重发](topics/emergency/offnetwork-group-alert-origination-and-retransmission.md)。
 - **离网 MCPTT 收到组紧急告警，何时发 ACK、何时只重启 TFE1？** 查[终接端的两个收件分支](topics/emergency/offnetwork-group-alert-reception.md)。
 - **离网 MCPTT 撤销组紧急告警，哪端停 TFE2、哪端停 TFE1？** 查[显式撤销和 CANCEL ACK](topics/emergency/offnetwork-group-alert-explicit-cancellation.md)。
