@@ -11,4 +11,6 @@ MCX 业务须向**业务管理员**提供机制，让管理员能定义组的成
 
 如果要知道**谁现在已归属该组**，查[在网的已归属成员名单](affiliated-member-roster-and-functional-aliases.md)。组的成员组成、组内角色和当前归属名单是不同的问题。若问用户档记录哪些用户信息，查[业务用户档的关联和管理](../identity/service-user-profile-provisioning-and-management.md)。
 
+若问在网的组成员上限、组停用或从系统移除、管理员活动记录、按位置选择接收方时的调度区域，另查 [§6.1 在网管理](on-network-group-and-user-administration.md)。
+
 **依据：**[3GPP TS 22.280 V20.2.0 原文（ZIP）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip)，Release 20，Stage 1。§5.17 R-001 至 R-003（印刷页 28）和 R-004（印刷页 29）属在网与离网共用的第 5 章（页 12）。规范性适用表 A.1（MCPTT，页 71）、B.1（MCVideo，页 82）、C.1（MCData，页 93）均直接列出这四项。这里规定的是业务须提供哪些机制，不是接口或操作流程。
