@@ -19,3 +19,5 @@
 消息字段另见 [MONP 字段表](offnetwork-group-monp-message-contents.md)。[紧急模式的显式降级](offnetwork-group-emergency-explicit-downgrade.md) 走另一组状态和许可。[印刷页 406](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=407) 的 §10.2.3.4.8.7 为 Void，§.8 和 §.9 是另列的隐式降级入口。
 
 依据：TS 24.379 V19.4.0 [§10.2.3.4.8.4 起始，印刷页 404](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=405)、[§.8.4 续页及 §.8.5–.6，印刷页 405](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=406)。[结构化记录](offnetwork-group-imminent-peril-explicit-downgrade.json)
+
+对应计时器到期、而非显式通知的本端分支，见[隐式优先级结束](offnetwork-group-implicit-downgrade.md)。
