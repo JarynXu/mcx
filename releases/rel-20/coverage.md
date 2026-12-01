@@ -2475,3 +2475,7 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 不把影响网络控制读成服务直接修改或网络已准入；不据此判断可改参数列表、期限、配置下发、选择算法或实际承载结果。
 
 [在网 MCX：谁能影响接入与承载控制，谁能临时改接入参数？](topics/calls/mcx-network-access-and-bearer-priority-controls.md)
+
+## 在网 MCPTT：KPI 对架构和协议设计提出什么要求？
+
+[架构与协议设计要求](topics/calls/mcptt-kpi-design-obligation.md)给出 §6.15.2 R-6.15.2-001 的两个 KPI 目标条款；计时和实测另查。

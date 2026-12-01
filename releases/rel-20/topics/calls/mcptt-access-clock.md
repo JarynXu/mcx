@@ -46,3 +46,5 @@
 这里仅核上述场景和条款，未规定它们映射的 SIP 响应码，也不把所有实测日志或其他 Release 当作等价证据。离网端点和限值状态另看[离网音频性能](off-network-audio-performance-clocks.md)。
 
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/22_series/22.179/22179-k00.zip) · [来源与版本](../../sources.json) · [结构化记录](mcptt-access-clock.json)
+
+[架构与协议为什么要支持达到这些 KPI](mcptt-kpi-design-obligation.md)另见 §6.15.2；本页仍按各条计时和判断。
