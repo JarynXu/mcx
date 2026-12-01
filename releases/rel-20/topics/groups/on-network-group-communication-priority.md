@@ -11,7 +11,7 @@
 
 §3.1 把 MCX 业务组通信定义为某项 MCX 业务的组通信（印刷页 10）。这里比较的是**通信**，不是把组 ID 排序；-001/-002 没有把比较限定为不同组 ID。能在当时建立相对优先级，不等于每次都要调整，更不等于某次传输或呈现已经按该次序发生。条文没有指定队列处理、话权授予或承载 QoS 映射。
 
-若问不同 MCX 业务怎样一起决定各数据流的优先级，查[跨业务的数据流优先级](../calls/cross-service-data-flow-priority.md)。若在查用户档的相对呈现优先级字段，见 [MCVideo、MCData 用户档](../identity/mcvideo-mcdata-user-profile-group-presentation-priority.md)，不要把字段取值当作本节的动态排序算法。
+若问不同 MCX 业务怎样一起决定各数据流的优先级，查[跨业务的数据流优先级](../calls/cross-service-data-flow-priority.md)。若在查用户档的相对呈现优先级字段，见 [MCVideo、MCData 用户档](../identity/mcvideo-mcdata-user-profile-group-presentation-priority.md)，不要把字段取值当作本节的动态排序算法。若比较对象包含私用通信，查[私用通信的相对优先级](../calls/private-communication-relative-priority.md)的 §6.7.4。
 
 §6.4.7 四项正文在印刷页 34。规范性表 A.1（MCPTT，页 73）、B.1（MCVideo，页 84）、C.1（MCData，页 95）都在本条下列齐四项。
 
