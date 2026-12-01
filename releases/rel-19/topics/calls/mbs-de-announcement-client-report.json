@@ -1,0 +1,115 @@
+{
+  "topic_id": "r19-calls-mbs-de-announcement-client-report",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §14B.3.3.1/.2：参与 MCPTT 客户端处理 5G MBS 会话撤公告状态变化；分别采用发送判断、构造动作和同版原文比较的条件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "report-deleting-conditions",
+      "clause": "14B.3.3.1 penultimate If",
+      "printed_pages": [
+        601
+      ],
+      "conditions": [
+        "这个 MBS 会话最近一次已上报的监听状态是 listening。",
+        "客户端未收到将 mbs-session-de-announcement-acknowledgement 显式设为 false 的 MBS 会话公告。"
+      ],
+      "conclusion": "客户端须报告该 MBS 会话即将删除。未收到显式 false 不等于收到 true，也不是缺省值定义。"
+    },
+    {
+      "id": "report-not-deleting-conditions",
+      "clause": "14B.3.3.1 last If",
+      "printed_pages": [
+        601
+      ],
+      "conditions": [
+        "这个 MBS 会话最近一次已上报的监听状态是 listening。",
+        "客户端未收到将 mbs-session-de-announcement-acknowledgement 显式设为 false 的 MBS 会话公告。",
+        "客户端先前已报告该 MBS 会话即将删除，且尚未检测到删除。"
+      ],
+      "conclusion": "客户端须报告该 MBS 会话不再即将删除。未检测到删除不是已恢复流量的证据。"
+    },
+    {
+      "id": "overlap-versus-construction",
+      "clause": "14B.3.3.1 last two If blocks; 14B.3.3.2 items 1–2",
+      "printed_pages": [
+        601,
+        602
+      ],
+      "conditions": [
+        "比较两组发送条件和两组构造条件。"
+      ],
+      "conclusion": "后一组发送条件包含前一组，未给处理优先级、互斥或重复发送规则。构造阶段还分别检查至少一个会话即将删除或会话不再即将删除；不从旧 LTE 分支增设 RAN 通知门槛。"
+    },
+    {
+      "id": "mapped-helper-and-printed-reference",
+      "clause": "14B.3.3.2 second paragraph and items 1–2; 14.2.2.2 item 1; 14.3.3.2 suspension status; L.3.4",
+      "printed_pages": [
+        583,
+        592,
+        593,
+        602,
+        814,
+        815
+      ],
+      "conditions": [
+        "客户端满足 §14B.3.3.1 对应的撤公告状态上报条件。"
+      ],
+      "conclusion": "客户端须按 §14.3.3.2 的 MBMS 承载暂停报告及 §L.3.4 映射构造 SIP MESSAGE。内层两项仍印作 §14.2.2.2 第 1 步的 f/g；被点名的第 1 步没有 f/g。§14.3.3.2 有相应字母项作为对照，不能直接把它改写成内层原文。"
+    },
+    {
+      "id": "deleting-content-and-count",
+      "clause": "14B.3.3.2 item 1(i)–(iv)",
+      "printed_pages": [
+        602
+      ],
+      "conditions": [
+        "客户端满足对应上报条件并构造 MBS usage-info 正文，至少一个 MBS 会话即将删除。"
+      ],
+      "conclusion": "mbs-session-de-announcement-status 须为 deleting；每个即将删除的会话都须带一个 deleted-mbs-session-id。有其他待删除会话的 ID 时可带 other-mbs-session-id。number-of-reported-sessions 计两种实际包含的 ID 元素之和。"
+    },
+    {
+      "id": "not-deleting-content-and-count",
+      "clause": "14B.3.3.2 item 2(i)–(iii)",
+      "printed_pages": [
+        602
+      ],
+      "conditions": [
+        "客户端满足对应上报条件并构造 MBS usage-info 正文，MBS 会话不再即将删除。"
+      ],
+      "conclusion": "mbs-session-de-announcement-status 须为 not-deleting；对每个不再即将删除的会话须带一个对应 deleted-mbs-session-id。number-of-reported-sessions 只计这类元素；本分支未给出 deleting 分支中的 other-mbs-session-id 许可，不据此补通用禁令。"
+    },
+    {
+      "id": "version-specific-field-differences",
+      "clause": "14B.3.3.2 items 1–2; F.2A.2; F.2A.3(2)(b)–(c); 14B.2.3 step 1(a)(i),1(b)(i) (comparison)",
+      "printed_pages": [
+        599,
+        602,
+        736,
+        739
+      ],
+      "conditions": [
+        "对照同版客户端构造、XML Schema、语义段和 PF 接收。"
+      ],
+      "conclusion": "XSD 的 number-of-reported-sessions 为 xs:integer，语义段称 hex binary。XSD 的 deleted-mbs-session-id 可缺失且未给 maxOccurs（默认 1），构造条款要求每个匹配会话一项。PF 接收分支用不同的 de-announcement-mbs-session-id；保留差异，不规定报文别名、优先级、兼容编码或解码。"
+    }
+  ],
+  "related": [
+    "mbs-listening-and-de-announcement-reception.md",
+    "mbs-session-announcement-reception.md",
+    "mbs-multicast-reception-intention.md"
+  ],
+  "limitations": [
+    "不补重叠条件的优先级、错误回指的修正、XML 的兼容编码或终端实际检测到删除。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

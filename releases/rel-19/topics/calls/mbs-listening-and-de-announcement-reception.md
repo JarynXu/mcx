@@ -26,4 +26,6 @@ MBS 正文含 `mbs-session-de-announcement-status` 时，§14B.2.3 自己要求 
 
 §14B.2.3 的两个处理分支都写 `de-announcement-mbs-session-id`；§F.2A.2 的 XSD 和 §F.2A.3 的语义说明写 `deleted-mbs-session-id`。计数 `number-of-reported-sessions` 在 XSD 是 `xs:integer`，语义说明把它称为十六进制二进制数（hex binary），用来计 `deleted-mbs-session-id` 和 `other-mbs-session-id` 的出现次数总和。保留差异；这里不规定别名、优先级或兼容解码。
 
+查[客户端何时发送撤公告报告、怎样填 ID 和计数](mbs-de-announcement-client-report.md)，见发送侧 §14B.3.3.1/.2。
+
 依据：TS 24.379 V19.4.0 [§14B.2.3，印刷页 598–599](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=599)；[§14.2.3 的监听分支，页 587](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=588)；[§L.3.4，页 814–815](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=815)；[§F.2A.2，页 736](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=737)、[§F.2A.3(2)(b–d)，页 739](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=740)。[结构化记录](mbs-listening-and-de-announcement-reception.json)

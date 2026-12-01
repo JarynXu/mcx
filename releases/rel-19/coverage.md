@@ -811,6 +811,14 @@
 
 入口：[MCPTT 5G MBS：客户端收到公告后保留、替换还是丢弃？](topics/calls/mbs-session-announcement-reception.md)。
 
+### MCPTT 客户端上报 5G MBS 撤公告状态
+
+- **能回答：**查客户端何时报告即将删除或不再即将删除、SIP MESSAGE 中各状态的 ID 和计数。
+- **只到条件或接口：**限 §14B.3.3.1 的撤公告发送条件和 §14B.3.3.2 的撤公告构造，分开看条款为两组写明的条件。
+- **尚未建立的结论：**不补重叠条件的优先级、错误回指的修正、XML 的兼容编码或终端实际检测到删除。
+
+入口：[MCPTT 5G MBS：客户端何时发 deleting 和 not-deleting？](topics/calls/mbs-de-announcement-client-report.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。
