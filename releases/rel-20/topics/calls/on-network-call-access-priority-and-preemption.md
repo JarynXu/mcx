@@ -38,3 +38,5 @@ System Call 是标准定义的一种广播组呼，不是泛指系统发起的�
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/22_series/22.179/22179-k00.zip) · [来源与版本](../../sources.json) · [结构化记录](on-network-call-access-priority-and-preemption.json)
 
 A1 从本版 Void R-6.8.1-003 指向的 [TS 22.280 V20.2.0 R-6.8.1-002](mcx-service-priority-and-preemption.md) 要求支持多个抢占优先级；它不是 TS 22.179 本地有效的同号接入控制要求。
+
+TS 22.179 V20.0.0 的 §6.8.2–.5 四项在本版仍为 Void；A1 所指四项正文另见 [TS 22.280 V20.2.0 在网接入与承载控制](mcx-network-access-and-bearer-priority-controls.md)。这条映射不提供承载阈值或现场结果。

@@ -25,6 +25,7 @@
 - [在网无话权私用通信：发起、通知、拒绝与结束](topics/calls/private-communication-without-floor-initiation-and-termination.md)：分查服务能力、参与者条件和实际结果。
 - [在网 MCX 优先级属性](topics/calls/mcx-communication-transmission-priority-attributes.md)：分查通信、传输、系统归属和监测权限。
 - [在网 MCX：应用优先级、组抢占与排队](topics/calls/mcx-service-priority-and-preemption.md)：区分运营商映射、组权限和资源不足时的抢占要求。
+- [在网接入与承载控制](topics/calls/mcx-network-access-and-bearer-priority-controls.md)：区分区域准入、承载控制和终端临时改参。
 - [实时通信接收通知](topics/calls/real-time-communication-receipt-notification.md)：查发送方能获知的接收或显示状态，区别于已读与建呼确认。
 - [收到媒体后的转发](topics/calls/received-media-forwarding.md)：查组或用户来源、转发目标、两组成员条件和实时通信转入组广播组。
 - [外部应用访问 MCX 业务](topics/identity/external-application-open-interface-access.md)：查开放接口、安全访问、授权限制、通信优先级、用户认证及适用业务。

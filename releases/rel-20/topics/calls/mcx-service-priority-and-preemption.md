@@ -19,3 +19,5 @@ R005 关于通信建立的说明来自紧随条款的 NOTE。有抢占权限不�
 这九条在 MCPTT、MCVideo、MCData 的适用表中逐项列出。这是 Stage 1 服务要求，不指定具体等级、队列算法或实现。通信与传输分别取哪些属性、如何影响终端或漫游用户，请查[在网 MCX 优先级属性](mcx-communication-transmission-priority-attributes.md)（R010–016）。
 
 依据：TS 22.280 V20.2.0 [3GPP 原文 ZIP](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip)，§6.8.1 印刷页 41；A.1/B.1/C.1 分别为印刷页 74/85/96。[结构化记录](mcx-service-priority-and-preemption.json)
+
+接入参数、承载准入与保留及调度另见[在网接入与承载控制](mcx-network-access-and-bearer-priority-controls.md)。
