@@ -13,3 +13,5 @@ TS 24.379 V19.4.0，Rel-19 Stage 3，离网 MCPTT 组呼类型控制。MCPTT 客
 本条不规定未命中三项条件如何处理，不判定 S 状态、整组呼叫是否建立或媒体是否已接通。公告需要或不需要用户确认时另查 §10.2.3.4.4/.5。
 
 依据：[TS 24.379 V19.4.0 §10.2.3.4.3，印刷页 397–398](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=398)。
+
+若问空闲客户端在 T0 收到公告且需要用户确认，另见[为什么仍留在 T0](./offnetwork-group-announcement-awaiting-user-confirmation.md)（§10.2.3.4.4）。
