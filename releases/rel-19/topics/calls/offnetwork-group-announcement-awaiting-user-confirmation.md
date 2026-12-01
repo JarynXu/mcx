@@ -15,3 +15,5 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。空闲的离网 MCPTT 客户端处于 T0，
 本条不要求启动降级计时器，也不说明用户已确认或接受、基本呼叫控制 S 的状态、组呼已建立或媒体已接通。不从本条推断未知 Call type IE 的处理。 如果公告是[组呼探测的回复](./offnetwork-group-probe-response-type-control.md)，另查 §10.2.3.4.3 的条件；[无需用户确认时](./offnetwork-group-announcement-without-user-confirmation.md)另查 §10.2.3.4.5。
 
 依据：[TS 24.379 V19.4.0 §10.2.3.4.4，印刷页 398](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=399)。
+
+用户后来接受时，查[按保存类型启动计时器和切换 T 状态](./offnetwork-group-call-started-type-control.md)（§10.2.3.4.6）。
