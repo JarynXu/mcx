@@ -21,4 +21,6 @@
 
 问[组成员组成、组标识和组通信请求授权](service-group-administration.md)，去查在网和离网共用的 §5.17。§6.1 是在网侧的附加管理要求，不给出协议报文、审计存储形式或一次操作结果。
 
+要查管理员所做变更的立即与指定日期时间生效能力，另读 [在网 §6.3](../identity/on-network-plmn-and-admin-change-effective-time.md)。
+
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) §6.1、§3.1（印刷页 9–10）、表 A.1、B.1、C.1 和 E.1 · [来源记录](../../sources.json) · [结构化记录](on-network-group-and-user-administration.json)
