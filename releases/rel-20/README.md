@@ -14,6 +14,7 @@
 - [任务关键组织的业务运行可见性](topics/identity/mission-critical-organization-operational-visibility.md)：查业务须对哪类管理员提供状态可见性。
 - [获授权用户与伙伴系统交换配置](topics/identity/partner-system-authorized-user-configuration-exchange.md)：分查变更请求、自动回应、配置信息和特定用户信息。
 - [相连系统间的信息交换保护](topics/identity/interconnected-system-exchange-safeguards.md)：查双方系统的完整性、安全性和内部网络拓扑。
+- [远程发起和终止 MCX 通信](topics/calls/remote-mcx-communication-initiation-and-termination.md)：区分远程发起、组通信访问决定和下行拉取的方向，查各业务的适用要求。
 - [实时通信接收通知](topics/calls/real-time-communication-receipt-notification.md)：查发送方能获知的接收或显示状态，区别于已读与建呼确认。
 - [收到媒体后的转发](topics/calls/received-media-forwarding.md)：查组或用户来源、转发目标、两组成员条件和实时通信转入组广播组。
 - [外部应用访问 MCX 业务](topics/identity/external-application-open-interface-access.md)：查开放接口、安全访问、授权限制、通信优先级、用户认证及适用业务。
