@@ -2445,3 +2445,13 @@ TS 22.280 V20.2.0 §6.7.5 R001–003（印刷页 40）、§6.7.6 R001–002（�
 这是 Stage 1 对业务手段或机制的要求，不证明某次获准、接听、建成、完成结束或送达媒体，不规定 SIP、UE 确认形式、拒接时间窗或拆线顺序。
 
 [在网无话权私用通信：发起、收件通知、拒接与结束](topics/calls/private-communication-without-floor-initiation-and-termination.md)
+
+## 在网 MCX：用哪些属性定优先级，谁能查看或影响？
+
+判断通信与传输优先级的属性来源、关联 UE 所受影响、主用与漫游约束，以及本人和获授权他人能做什么。
+
+TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在网 Stage 1，七项均为 shall；A.1/B.1/C.1 §6.8.1 General 子行列全。
+
+不规定字段、数值、权重、算法、不可变或跨系统同值；不从影响 Priority/QoS 推实际获配级别，不从监测和促成变更推直接写入、授权判定、SIP 或实际生效。
+
+[在网 MCX：用哪些属性定优先级，谁能查看或影响？](topics/calls/mcx-communication-transmission-priority-attributes.md)
