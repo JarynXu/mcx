@@ -24,4 +24,6 @@ R-029 位于在网与离网共用的第 5 章；它引用的 §6.4.5 位于第 6
 | B.1，MCVideo | 页 82 | 页 84 |
 | C.1，MCData | 页 93 | 页 94 |
 
+若要从另一位用户查其已归属组或选中组，或查组里的在场接收成员，另见[在网组状态与接收成员](on-network-group-status-and-receiving-members.md)。
+
 依据：[3GPP TS 22.280 V20.2.0（Rel-20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) §5.9a.2 R-5.9a-029（印刷页 24），第 5、6 章的适用范围（页 12、31），§6.4.5（页 33），以及表 A.1、B.1、C.1。若要查“一个用户获准归属哪些组”，转读[MCPTT 用户配置档的归属名单](../identity/mcptt-user-profile-group-affiliation-lists.md)，它不是“一个组当前有哪些人”。[来源记录](../../sources.json) · [结构化记录](affiliated-member-roster-and-functional-aliases.json)
