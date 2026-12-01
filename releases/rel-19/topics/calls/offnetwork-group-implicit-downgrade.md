@@ -8,4 +8,6 @@
 
 §10.2.3.4.8.7 为 Void，不是第三条入口。发 END 的另外两个过程见[显式紧急降级](offnetwork-group-emergency-explicit-downgrade.md)和[显式迫近危险降级](offnetwork-group-imminent-peril-explicit-downgrade.md)。
 
+[类型控制释放](offnetwork-group-type-release-and-unhandled-events.md)另查四项记录的清理和 T0；隐式优先级结束进入 T2。
+
 依据：TS 24.379 V19.4.0 [§10.2.3.4.8.8–.9，印刷页 406](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=407)；同页 .7 仅作范围边界。[结构化记录](offnetwork-group-implicit-downgrade.json)
