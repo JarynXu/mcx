@@ -28,6 +28,6 @@
 
 客户端仍在 `E2` 且本端 `TFE2` 到期，须按上表**重新生成**一条 `GROUP EMERGENCY ALERT` 并发送，再启动 `TFE2`，**保持 E2**。例如，甲为 A 组首发，当这次告警的 `TFE2` 到期时，重发写它保存的 A 组 ID；若在有位置请求的条件下填位置，填的是那时的当前位置，不能认定此次重发逐字节等于首发。[§12.2.3.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=571)，印刷页 570。
 
-两条流程没规定等待或收到 ACK 如何改变重发，也没给重发次数上限。定时器数值另见 [表 B.3.4-1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=718)，不要把计时上限读作次数上限。是否有终接 UE 实际收到、终接侧的 `TFE1` 如何处理，见[终接端收件](offnetwork-group-alert-reception.md)；怎样撤销另查 §12.2.3 对应入口。这些不能由发起端发送及 E2 状态推出。不要用[离网 MCData 组告警](../mcdata/offnetwork-group-alert-lifecycle.md)或[在网临时组告警](adhoc-group-alert-initial-authorization-cf.md)代答这里的 MCPTT 分支。
+两条流程没规定等待或收到 ACK 如何改变重发，也没给重发次数上限。定时器数值另见 [表 B.3.4-1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=718)，不要把计时上限读作次数上限。是否有终接 UE 实际收到、终接侧的 `TFE1` 如何处理，见[终接端收件](offnetwork-group-alert-reception.md)；怎样撤销另查[显式撤销](offnetwork-group-alert-explicit-cancellation.md)。这些不能由发起端发送及 E2 状态推出。不要用[离网 MCData 组告警](../mcdata/offnetwork-group-alert-lifecycle.md)或[在网临时组告警](adhoc-group-alert-initial-authorization-cf.md)代答这里的 MCPTT 分支。
 
 依据：3GPP TS 24.379 V19.4.0，[§12.2.3.1](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=570)和[§12.2.3.2](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=571)，印刷页 569–570；同版消息格式及传输见正文。[结构化条件](offnetwork-group-alert-origination-and-retransmission.json)。

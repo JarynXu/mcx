@@ -1,0 +1,126 @@
+{
+  "topic_id": "r19-emergency-offnetwork-group-alert-explicit-cancellation",
+  "title": "MCPTT 离网组紧急告警：谁发撤销，接收端清哪条记录？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；离网 MCPTT 组紧急告警显式撤销。§12.2.2.2 的告警状态机按 MCPTT 组，发起端与终接端分别按各自分支条件和状态处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-originator-guard",
+      "title": "E2、用户撤销指示及 Cancel 为 true",
+      "clause": "12.2.3.5 opening",
+      "printed_pages": [
+        571
+      ],
+      "conditions": [
+        "离网 MCPTT 发起端处理本端用户要求撤销紧急告警的事件。"
+      ],
+      "conclusion": "§12.2.3.5 的进入条件是本组在 E2: Emergency state，用户指示撤销紧急告警，且用户档 /<x>/<x>/Common/MCPTTGroupCall/EmergencyAlert/Cancel 的值为 true。保留 TS 24.379 引用 TS 24.483 时的路径措辞，不当作另行验证配置文档或默认值。",
+      "normative_strength": "literal conjunctive entry guard for originator cancellation"
+    },
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-originator-state-and-payload",
+      "title": "清本端已存紧急状态，构造 CANCEL 以本机为两个用户身份",
+      "clause": "12.2.3.5 items 1–2(a–c); 15.1.18.1 and Table 15.1.18.1-1",
+      "printed_pages": [
+        571,
+        611
+      ],
+      "conditions": [
+        "本组处于 E2，收到本用户撤销紧急告警的指示，用户档所列 Cancel 叶节点为 true。"
+      ],
+      "conclusion": "客户端须先把已存紧急状态设为 false，按 §15.1.18 生成 GROUP EMERGENCY ALERT CANCEL。MCPTT group ID 取已存组 ID；Originating MCPTT user ID 与 Sending MCPTT user ID 都用自己的 MCPTT 用户 ID。消息表另列必带的消息类型标识。",
+      "normative_strength": "shall clear the stored boolean and generate the specified message fields"
+    },
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-originator-send-stop",
+      "title": "发 CANCEL 后停止本端 TFE2，由 E2 返回 E1",
+      "clause": "12.2.3.5 items 3–5",
+      "printed_pages": [
+        571
+      ],
+      "conditions": [
+        "本组处于 E2，收到本用户撤销紧急告警的指示，用户档所列 Cancel 叶节点为 true。",
+        "本端生成该 CANCEL。"
+      ],
+      "conclusion": "客户端须按 §10.2.1.1.1 发送 CANCEL，停止本端 TFE2 并进入 E1: Not in emergency state。本条未把等待、收到 CANCEL ACK 或其他终端的处理确认为上述动作的前提。",
+      "normative_strength": "shall send, stop TFE2 and enter E1 in the stated procedure"
+    },
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-receiver-remove",
+      "title": "已存发起者：移除该用户 ID 及位置",
+      "clause": "12.2.3.6 opening and item 1",
+      "printed_pages": [
+        571
+      ],
+      "conditions": [
+        "本端 E1 或 E2，收到 GROUP EMERGENCY ALERT CANCEL，且其中 Originating MCPTT user ID IE 已存于紧急用户名单。"
+      ],
+      "conclusion": "以所收 CANCEL 的 Originating MCPTT user ID IE 判断是否已在紧急用户名单。若在名单，客户端须从名单移除该用户 ID 和关联位置；不是清整组名单，也没有为名单未存该 ID 另定处置。",
+      "normative_strength": "shall remove the recorded initiating user ID and associated location under the stored-ID guard"
+    },
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-ack-identities",
+      "title": "撤销 ACK 的组 ID 来自 CANCEL，发起者 ID 来源存在报文名称差异",
+      "clause": "12.2.3.6 item 2(a–c); 15.1.19.1 and Table 15.1.19.1-1",
+      "printed_pages": [
+        571,
+        612
+      ],
+      "conditions": [
+        "本端 E1 或 E2，收到 GROUP EMERGENCY ALERT CANCEL，且其中 Originating MCPTT user ID IE 已存于紧急用户名单。"
+      ],
+      "conclusion": "客户端须按 §15.1.19 生成 GROUP EMERGENCY ALERT CANCEL ACK；组 ID 取收到的 GROUP EMERGENCY ALERT CANCEL，Sending MCPTT user ID 取本客户端自己。第 2(c) 项将 Originating MCPTT user ID 来源写作收到的 GROUP EMERGENCY ALERT，而非 CANCEL；不修正为从 CANCEL 读取，也不补述某条先前 ALERT 必须已留存或额外的匹配规则。该消息表不解决赋值来源差异。",
+      "normative_strength": "shall generate the acknowledgement with referenced fields; literal ALERT source in 2(c) kept distinct from CANCEL entry"
+    },
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-receiver-send-stop-stay",
+      "title": "发撤销 ACK，停对应 TFE1，保持本端状态",
+      "clause": "12.2.3.6 items 3–5",
+      "printed_pages": [
+        571
+      ],
+      "conditions": [
+        "本端 E1 或 E2，收到 GROUP EMERGENCY ALERT CANCEL，且其中 Originating MCPTT user ID IE 已存于紧急用户名单。",
+        "本端生成该 CANCEL ACK。"
+      ],
+      "conclusion": "客户端须按 §10.2.1.1.1 发送 CANCEL ACK，停止关联的 TFE1，保持当前 E1 或 E2。不是停止自身 TFE2 或更改接收端自己的紧急状态，不由 ACK 发送推出 ACK 已到达或其他客户端已清记录。",
+      "normative_strength": "shall send, stop the associated TFE1 and remain in the current state"
+    },
+    {
+      "id": "offnetwork-group-alert-explicit-cancellation-transport",
+      "title": "离网发 CANCEL 和 CANCEL ACK 都用 MONP 组播",
+      "clause": "12.2.3.5 item 3; 12.2.3.6 item 3; 10.2.1.1.1 item 1 and payload paragraph; 15.1.18.1; 15.1.19.1",
+      "printed_pages": [
+        381,
+        571,
+        611,
+        612
+      ],
+      "conditions": [
+        "主体是发起端发送 GROUP EMERGENCY ALERT CANCEL，或终接端发送 GROUP EMERGENCY ALERT CANCEL ACK。"
+      ],
+      "conclusion": "依 §10.2.1.1.1，整个 MONP 消息作为 UDP 负载，发往该组的组播 IP 地址，目的端口 8809，IP TTL 255。两种消息由 UE 发往其他 UE，不是通过 SIP 返回。",
+      "normative_strength": "shall send through referenced multicast transport in the respective role"
+    }
+  ],
+  "limitations": [
+    "仅覆盖 §12.2.3.5–.6；§12.2.3.7 是关联 TFE1 到期的隐式入口，不以收 CANCEL 为触发，也不在本页展开。未规定发起端收到 CANCEL ACK 后的新动作或全员确认。",
+    "不以处理告警撤销推断结束组呼；不将 §12.2.3.6 第 2(c) 的 ALERT 改成 CANCEL，也不补出先前 ALERT 的留存或查找方式。"
+  ],
+  "related": [
+    "offnetwork-group-alert-origination-and-retransmission.md",
+    "offnetwork-group-alert-reception.md",
+    "adhoc-group-alert-cancellation-cf.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
