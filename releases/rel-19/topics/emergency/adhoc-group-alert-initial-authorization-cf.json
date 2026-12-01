@@ -1,0 +1,194 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-initial-authorization-cf",
+  "title": "临时组紧急告警：CF 何时允许发起，200 和收件通知各带什么？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0 §12.1A.3.1，Stage 3；控制 MCPTT 功能（CF）收到 §6.3.1.3 所指送往自身 PSI 的临时组紧急告警 SIP MESSAGE，Content-Type 为 application/vnd.3gpp.mcptt-info+xml，XML mcpttinfo/mcptt-Params/anyExt 含 adhoc-alert-ind。各分支另有自己的条件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-overload",
+      "title": "过载可拒绝，告警真值不免后续检查",
+      "clause": "12.1A.3.1 item 1 and NOTE 1",
+      "printed_pages": [
+        563,
+        564
+      ],
+      "conditions": [
+        "CF 因资源不足无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "CF 可用 SIP 500 拒绝，可按 RFC 3261 给 500 附 Retry-After；未拒绝才继续。告警指示为 true 时，NOTE 1 允许按本地策略接收，不强制接收，也不豁免后续检查。",
+      "normative_strength": "may reject and may include Retry-After; continue otherwise; NOTE allows local-policy acceptance"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-accept-contact",
+      "title": "业务标签不符合先回 403",
+      "clause": "12.1A.3.1 item 2",
+      "printed_pages": [
+        564
+      ],
+      "conditions": [
+        "CF 没走资源或拥塞拒绝，某个入站 Accept-Contact 头字段不含带指定值的 g.3gpp.icsi-ref。"
+      ],
+      "conclusion": "须回 SIP 403 并停止。精确值为 urn:urn-7:3gpp-service.ims.icsi.mcptt。第 2 项未单列整个 Accept-Contact 头缺失的情形，也没规定发起授权拒绝分支里的 F.1 正文；不把独立收件通知的出站头当作入站检查项。",
+      "normative_strength": "shall reject with 403 and stop if the stated Accept-Contact test fails"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-cancel-dispatch",
+      "title": "告警位为假转入撤销",
+      "clause": "12.1A.3.1 item 2a",
+      "printed_pages": [
+        564
+      ],
+      "conditions": [
+        "已通过前面的检查，MCPTT 信息正文 adhoc-alert-ind=false。"
+      ],
+      "conclusion": "CF 须按 §12.1A.3.2 处理撤销，跳过本条余下步骤。不沿用发起授权或发起成功分支。",
+      "normative_strength": "shall perform the cancellation procedure and skip the rest"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-originator-authorization",
+      "title": "发起权限读取发起用户档",
+      "clause": "12.1A.3.1 item 3(a–b); 6.3.3.1.13.8",
+      "printed_pages": [
+        139,
+        140,
+        564
+      ],
+      "conditions": [
+        "前置检查通过，MCPTT 信息正文 adhoc-alert-ind=true。"
+      ],
+      "conclusion": "CF 须检查以发起用户 MCPTT ID 查得的用户档中 ruleset/rule/actions/allow-activate-adhoc-group-emergency-alert。为 true 时将请求判作已授权；为 false 或元素不存在时判作未授权。本条不增加多条规则的冲突裁决约定。",
+      "normative_strength": "shall check the caller-profile authorization; true authorizes, false or absent does not"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-authorization-denial",
+      "title": "授权未通过的 403 带告警位 false",
+      "clause": "12.1A.3.1 items 3(a), 3(a)(i–ii) and Annex F.1 reference",
+      "printed_pages": [
+        564
+      ],
+      "conditions": [
+        "前置检查通过，告警位为 true，且 §6.3.3.1.13.8 判定未授权。"
+      ],
+      "conclusion": "CF 须拒绝收到的 SIP MESSAGE，按 TS 24.229 发 SIP 403。响应须带附件 F.1 类型的 application/vnd.3gpp.mcptt-info+xml 正文，mcpttinfo/mcptt-Params/anyExt/adhoc-alert-ind=false。发送拒绝后跳过余下步骤。",
+      "normative_strength": "shall return 403 with the stated MCPTT MIME body and boolean false, then stop"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-eligible-users-and-group",
+      "title": "按入站条件找用户；组身份缺失或不可接受才触发建组要求",
+      "clause": "12.1A.3.1 item 3(b), NOTE 2 and item 3(b)(i)",
+      "printed_pages": [
+        564
+      ],
+      "conditions": [
+        "前置检查通过，告警位为 true，且发起获授权。"
+      ],
+      "conclusion": "CF 须确定符合入站 SIP MESSAGE 正文 anyExt/call-participants-criterias 的 MCPTT 用户；匹配留给实现，可用 CF 预定义数据。入站正文 mcptt-Params/mcptt-request-uri 的临时组身份缺失或不可接受时，须创建临时组并为其生成关联的组身份。",
+      "normative_strength": "shall determine users by incoming criteria; implementation discretion for matching; shall create and generate identity under the stated condition"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-determine-and-alert",
+      "title": "按引用入口确定参与者并发告警",
+      "clause": "12.1A.3.1 item 3(b)(ii) (invocation of 12.1A.3.4)",
+      "printed_pages": [
+        564
+      ],
+      "conditions": [
+        "前置检查通过，告警位为 true，且发起获授权。"
+      ],
+      "conclusion": "CF 须按 §12.1A.3.4 确定该临时组紧急告警参与者并发送告警。本条不是独立的查全网 PF、等齐应答或建组呼步骤。",
+      "normative_strength": "shall determine participants and send the alert through the referenced procedure"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-original-response-and-cache",
+      "title": "原请求的 200 带组身份和条件，之后记下发起事件",
+      "clause": "12.1A.3.1 items 3(b)(iii–v)",
+      "printed_pages": [
+        564
+      ],
+      "conditions": [
+        "前置检查通过，告警位为 true，且发起获授权。"
+      ],
+      "conclusion": "CF 须按 TS 24.229 生成并发送原 MESSAGE 的 SIP 200 (OK)，在 application/vnd.3gpp.mcptt-info+xml 正文写本条确定的 mcptt-calling-group-id 和按 §17.4.6.1 第 5(b) 项确定的 anyExt/call-participants-criterias。之后须缓存该 MCPTT 用户已发起临时组紧急告警，不把 SIP 响应当全员收件证据。",
+      "normative_strength": "shall generate and send the body-bearing 200 and cache the fact of initiation in the stated order"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-separate-receipt-construction",
+      "title": "收件通知用新的 MESSAGE，并按目标用户定位报告接收侧 PF",
+      "clause": "12.1A.3.1 items 3(b)(vi–vii); 6.3.3.1.20 items 1–6 and NOTES 1–5",
+      "printed_pages": [
+        144,
+        564,
+        565
+      ],
+      "conditions": [
+        "前置检查通过，告警位为 true，且发起获授权。"
+      ],
+      "conclusion": "CF 须另生成成功收件 SIP MESSAGE，按 TS 24.229 发往发起 PF。构造条款按报告方向称目标用户关联的终接 PF，请求行填其 PSI，MCPTT 正文 mcptt-request-uri 填目标 MCPTT ID，P-Asserted-Identity 填 CF PSI。Accept-Contact 提供 g.3gpp.mcptt 与带 MCPTT ICSI 的 g.3gpp.icsi-ref，两项分别带 require 与 explicit；具体目标 PSI 的查法不在受引条款范围。",
+      "normative_strength": "shall generate a separate notification per TS 24.229 and RFC 3428 and send per TS 24.229; preservation of role labels and field origins"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-separate-receipt-payload",
+      "title": "收件通知留原客户端 ID，写本条确定的组身份",
+      "clause": "12.1A.3.1 items 3(b)(vi)(A–C) and 3(b)(vii)",
+      "printed_pages": [
+        564,
+        565
+      ],
+      "conditions": [
+        "CF 在获授权发起分支构造收件通知 MESSAGE。"
+      ],
+      "conclusion": "MCPTT 信息正文须包含入站的 mcptt-client-id、本条确定的 mcptt-calling-group-id，及 anyExt 下 adhoc-alert-ind=true、adhoc-alert-ind-rcvd=true、按 §17.4.6.1 第 5(b) 项确定的 call-participants-criterias。它告知发起者告警请求被收到，不保证告警已交付给组内每一用户。",
+      "normative_strength": "shall include the client ID, determined ad hoc group identity, two true indicators and cross-referenced criteria"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-criteria-cross-reference",
+      "title": "两个出站条件字段的值都引用组呼过程，保留 MESSAGE 与 INVITE 差异",
+      "clause": "12.1A.3.1 items 3(b), 3(b)(iii)(A)(II) and 3(b)(vi)(C)(III); 17.4.6.1 item 5(b) (cited), nested item 5(b)(i) (criteria wording)",
+      "printed_pages": [
+        564,
+        565,
+        680
+      ],
+      "conditions": [
+        "CF 在获授权分支确定匹配用户并构造 200 和独立收件通知。"
+      ],
+      "conclusion": "匹配用户时读入站 SIP MESSAGE 的条件；200 和收件通知的条件字段都须带，值均回指 §17.4.6.1 第 5(b)。受引第 5(b) 项内的第 (i) 项在给终接 PF 构造查询时写取入站 SIP INVITE 的值或按本地策略修改。此处保留差异，不补成从本次 MESSAGE 直接复制，也不设先收 INVITE 的前提。",
+      "normative_strength": "mandatory criteria fields and literal cross-reference; no inferred input substitution or added INVITE prerequisite"
+    },
+    {
+      "id": "adhoc-group-alert-initial-authorization-cf-ongoing-membership",
+      "title": "继续处理符合者增减",
+      "clause": "12.1A.3.1 item 4 (invocation of 12.1A.3.3)",
+      "printed_pages": [
+        565
+      ],
+      "conditions": [
+        "CF 未在前置拒绝、撤销分支或未授权分支停止，而继续发起后的处理。"
+      ],
+      "conclusion": "CF 须按 §12.1A.3.3 持续纳入符合条件的 MCPTT 用户，移除已不符合者。该调用不等于建呼或一次性向全组广播。",
+      "normative_strength": "shall continue inclusion and removal through the referenced procedure"
+    }
+  ],
+  "limitations": [
+    "不展开 §12.1A.3.2 撤销分支、§12.1A.3.4 确定算法、§12.1A.3.3 持续名单或 §12.1A.2.3 PF 转发判据；不从 200、收件通知或缓存断定全员送达、已读或已建呼。",
+    "仅记录受引 §17.4.6.1 第 5(b)(i) 项的条件值措辞；不改写为入站 MESSAGE 原样复制，也不补先有 INVITE 的条件。"
+  ],
+  "related": [
+    "adhoc-group-alert-pf-forwarding.md",
+    "adhoc-group-alert-participant-determination.md",
+    "adhoc-group-alert-delivery-report-pf.md",
+    "adhoc-group-alert-ongoing-notifications.md",
+    "adhoc-group-alert-participant-criteria-cf.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -42,7 +42,7 @@
 
 名单 MESSAGE 的 MCPTT 正文 `anyExt` 含 `adhoc-alert-participant-list`（临时组 **全部**成员，不管是否确认）、`adhoc-alert-participant-not-ack-list`（同组里未确认的成员）和 `call-participants-criterias`（§17.4.6.1 所确定的告警条件）。§6.3.3.1.24 注 6 把两份名单指向 §12.1A.3.1 和 §12.1A.3.3 的缓存；持续处理中的两份名单分别在上面两个步骤形成。例：甲、丙都符合且属于该组，CF 收到甲的 2xx、丙未回，两人都在总名单；只把丙归进未回名单。名单写进**新请求的正文**，不写在告警通知的 2xx 里。
 
-告警发起后（§12.1A.3.1 第 4 项）及 [CF 处理条件修改后](adhoc-group-alert-participant-criteria-cf.md)（§12.1A.3.7 第 5 项），都指向 §12.1A.3.3 的持续处理。本条的起点是 CF 获知符合情况变化；它没写必须先有进行中的组呼。收到告警后如何呈现或改变本地状态，见[客户端处理通知](adhoc-group-alert-notification-client.md)，不要把那里的 SIP 200 当成名单权限。
+[CF 受理告警发起后](adhoc-group-alert-initial-authorization-cf.md)（§12.1A.3.1 第 4 项）及 [CF 处理条件修改后](adhoc-group-alert-participant-criteria-cf.md)（§12.1A.3.7 第 5 项），都指向 §12.1A.3.3 的持续处理。本条的起点是 CF 获知符合情况变化；它没写必须先有进行中的组呼。收到告警后如何呈现或改变本地状态，见[客户端处理通知](adhoc-group-alert-notification-client.md)，不要把那里的 SIP 200 当成名单权限。
 
 选人是否需要查询 PF、撤销时如何停查询，见[确定参与者和停止确定](adhoc-group-alert-participant-determination.md)。
 

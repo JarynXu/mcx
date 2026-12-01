@@ -25,6 +25,8 @@
 
 收到转给 CF 的请求的 SIP 2xx 时，响应段要求 PF **另生成并发给原终端 SIP 200 (OK)**，`P-Asserted-Identity` 写 PF PSI。[原文这一段回指第 10 项](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=561)，第 10 项其实只写复制位置，第 12 项才是发送。不把这处编号差异读成“没有位置就不回 200”。本条也没像[条件修改的发起侧](adhoc-group-alert-participant-criteria-pf.md)另列 4xx、5xx 或 6xx 的转发步骤。
 
+CF 怎样检查发起权限、何时回原请求 200 或另发收件通知，见[CF 发起准入](adhoc-group-alert-initial-authorization-cf.md)。
+
 ## 终接侧：收到告警通知后转给目标客户端
 
 取得目标 PUI 后，终接 PF 须复制收到的 MCPTT 信息正文，按 [§6.3.2.2.11](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=126) 生成新的 MESSAGE，并按 TS 24.229 发送：

@@ -2,6 +2,8 @@
 
 原告警发起客户端收到的送达报告是**另一条 SIP MESSAGE 请求**。转发这条报告的是终接参与 MCPTT 功能（PF）。这里的“终接”指报告这一次的方向；报告的目的地仍是**原告警发起客户端**。
 
+如果要看 CF 在初次发起流程何时生成这份收件通知，先查[CF 发起准入与收件通知](adhoc-group-alert-initial-authorization-cf.md)。
+
 终接 PF 收到发给自己公共服务身份（PSI）的 SIP MESSAGE，且 `application/vnd.3gpp.mcptt-info+xml` 正文含 `adhoc-alert-ind-rcvd`，才进入这段处理。条款写的是**元素存在**，没要求 PF 在这里检查它为 `true` 或核对客户端 ID。这不同于[客户端收到撤销结果时如何匹配](adhoc-group-alert-cancellation.md)。
 
 ## 查绑定用正文，出站地址的取值原文有出入
