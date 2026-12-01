@@ -1,4 +1,4 @@
-# 离网 MCPTT 私呼：建呼、响铃、确认和释放消息各带什么？
+# 离网 MCPTT 私呼：建呼、响铃、释放与取消紧急模式的消息字段
 
 这里列出的 MONP 消息都由一个 UE 发给另一个 UE。SETUP REQUEST 请求建立离网私呼，ACCEPT 表示接受该请求，REJECT 表示拒绝该请求。下表只说明**消息已选定时**有哪些信息元素。M 为必带，O 为可选。
 
@@ -32,3 +32,16 @@ RINGING 的“自动”描述这条应答，不表示每条 SETUP REQUEST 都会
 要核发送时机和本地清理，查[手动应答](offnetwork-private-manual-answer.md)、[私呼释放](offnetwork-private-release.md)或[类型控制中的释放与 ACCEPT ACK](offnetwork-private-type-release-and-accept-ack.md)。
 
 依据：TS 24.379 V19.4.0 [§15.1.6.1，印刷页 606](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=607)、[§15.1.9.1，印刷页 607–608](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=608)、[§15.1.10.1，印刷页 608](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=609)、[§15.1.11.1，印刷页 608](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=609)。
+
+## 取消紧急模式及其确认
+
+两种消息都由一个 UE 发给另一个 UE。每种都必带 `Call identifier`、`MCPTT user ID of the caller`、`MCPTT user ID of the callee`，以及各自的消息标识，共四项。两张表都未列出可选字段。
+
+| 消息 | 各自的消息标识（必带） | §15.1 的用途 |
+| --- | --- | --- |
+| `PRIVATE CALL EMERGENCY CANCEL` | `Private call emergency cancel message identity` | 表示私呼的紧急模式结束。 |
+| `PRIVATE CALL EMERGENCY CANCEL ACK` | `Private call emergency cancel ack message identity` | 确认收到 PRIVATE CALL EMERGENCY CANCEL。 |
+
+CANCEL 表示结束的是紧急模式，不是释放私呼。ACK 确认收到取消消息，不是 RELEASE ACK，也不证明两端都已切回普通私呼或媒体已经可用。何时发送、标识怎么填、如何重试和处理 Q 状态，见[显式取消紧急模式](offnetwork-private-explicit-downgrade.md)。[TFP8 到期的隐式降级](offnetwork-private-implicit-downgrade.md)是另一条流程，不以这两种消息为前提。
+
+依据：TS 24.379 V19.4.0 [§15.1.12.1、§15.1.13.1 及两张消息表，印刷页 609](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=610)。
