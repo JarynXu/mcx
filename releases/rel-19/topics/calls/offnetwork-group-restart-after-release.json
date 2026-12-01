@@ -1,0 +1,48 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-restart-after-release",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0，Rel-19 Stage 3，离网 MCPTT 组呼客户端的基本呼叫控制 S。两支均收到本地 MCPTT 用户起呼指示，所选 MCPTT 组 ID 须匹配该呼叫保存的 MCPTT 组 ID。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "s6-reuse-stored-session-and-enter-s3",
+      "clause": "10.2.2.4.5.3",
+      "printed_pages": [
+        391
+      ],
+      "conditions": [
+        "本端基本呼叫控制处于 S6（忽略入站组呼公告）。"
+      ],
+      "conclusion": "客户端先停止 TFG5（第 1 步原文为祈使式 `stop`，未印 `shall`）。随后须按保存的 SDP 建立媒体会话，以终接话权参与者身份启动话权控制（TS 24.380 §7.2），按 §10.2.2.4.1.2 用保存的呼叫开始时间启动 TFG6，再按 §10.2.2.4.1.1.1 启动 TFG2，进入 S3（参与进行中的呼叫）。"
+    },
+    {
+      "id": "s7-probe-again-and-enter-s2",
+      "clause": "10.2.2.4.5.6",
+      "printed_pages": [
+        391,
+        392
+      ],
+      "conditions": [
+        "本端基本呼叫控制处于 S7（释放后等待呼叫公告）。"
+      ],
+      "conclusion": "客户端须停止 TFG1，按 §15.1.2 为已保存的组 ID 生成组呼探测（GROUP CALL PROBE），再按 §10.2.1.1.1 发送，再依次启动 TFG3 和 TFG1，进入 S2（等待呼叫公告）。"
+    }
+  ],
+  "related": [
+    "offnetwork-group-local-leave.md",
+    "offnetwork-group-type-release-and-unhandled-events.md"
+  ],
+  "limitations": [
+    "组 ID 匹配不等于另查呼叫 ID。两支不推类型状态机 T 转移、已获得话权、远端状态或端到端媒体。S7 进入 S2，不是进入 S3。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
