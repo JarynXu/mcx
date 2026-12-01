@@ -82,6 +82,16 @@ TS 24.484 V20.1.0 的 §8.3.2.1 第 11(b)(xxxviii)(C/F/G)、§8.3.2.3 相关布�
 
 [MCPTT 用户配置档：远程环境监听、远程私呼和远程组呼分别查哪个请求权限？](topics/identity/remote-mcptt-request-permissions.md)
 
+## MCPTT 用户配置档：本地发起环境监听查哪项请求许可？
+
+可查 MCPTT 用户请求本地发起环境监听的独立字段，区分明示 true、明示 false 和未填写。
+
+TS 24.484 V20.1.0 §8.3.2.1 11(b)(xxxviii)(D)、§8.3.2.3、§8.3.2.7 表 8.3.2.7-41。
+
+许可不证明实际请求获准或呼叫已建立；没有规定字段缺项的业务默认。TS 24.483 与 TS 24.379 在本页仅作引用。
+
+[MCPTT 用户配置档：本地发起环境监听查哪项请求许可？](topics/identity/locally-initiated-ambient-listening-request-permission.md)
+
 ## 在网广播 ad hoc 组呼配置的挂起时长
 
 定位 MCPTT 和 MCVideo 业务配置中的在网广播挂起字段，区分普通时长、广播值缺项、整个功能块缺失及列举校验规则。

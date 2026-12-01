@@ -12,3 +12,5 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。§11.0 是私呼规程范围；§11.1.1.1 �
 人数指 MCPTT 用户，不据此换算终端或 SIP 地址；这里不推赢家算法、首应答消息、会话实际建立或其他 Release。 要查已到终接参与功能后怎样选择承载与应答，看[私呼终接规程](./private-termination-bearer-selection.md)。
 
 依据：[TS 24.379 V19.4.0 §§11.0、11.1.1.1，印刷页 414](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=415)。
+
+始发客户端的请求目标和授权分支另见[按需私呼的发起判定](on-demand-private-client-origination-gates.md)。
