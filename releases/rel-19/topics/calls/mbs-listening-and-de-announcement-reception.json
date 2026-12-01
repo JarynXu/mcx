@@ -1,0 +1,109 @@
+{
+  "topic_id": "r19-calls-mbs-listening-and-de-announcement-reception",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §14B.2.3：PF 收到客户端 SIP MESSAGE，且 application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-request-uri 含其所服务用户的 MCPTT ID；按各 claim 的 application/vnd.3gpp.mcptt-mbs-usage-info+xml 正文及实际身份条件分别判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "mapped-listening-branch",
+      "clause": "14B.2.3 first If; 14.2.3 listening-status branch 1(a)–(b) and NOTE 2; L.3.4",
+      "printed_pages": [
+        587,
+        598,
+        814,
+        815
+      ],
+      "conditions": [
+        "MBS usage-info 正文含 mbs-listening-status。"
+      ],
+      "conclusion": "PF 按 §L.3.4 映射执行 §14.2.3 的 MBMS 承载监听状态分支，核验 P-Asserted-Identity 的公共用户身份与正文 MCPTT ID 的绑定。匹配且为 listening 时，有 session-id 则通知媒体面指定业务会话正在监听子信道；general-purpose=true 则通知正在监听通用子信道。匹配且为 not-listening 时，有 session-id 则通知指定业务会话不再监听子信道；general-purpose=false 则通知不再监听通用子信道；还须按 TS 24.380 与媒体面交互，不以这两个可选字段为前提。注 2 说明：报告不再监听通用子信道，也表示不再监听正在进行会话中先前报过 listening 的子信道，不表示退出组呼。未回引旧暂停分支。"
+    },
+    {
+      "id": "de-announcement-identity-gate",
+      "clause": "14B.2.3 second If and step 1",
+      "printed_pages": [
+        598,
+        599
+      ],
+      "conditions": [
+        "MBS usage-info 正文含 mbs-session-de-announcement-status。"
+      ],
+      "conclusion": "PF 必须核验 P-Asserted-Identity 中的公共用户身份与正文 MCPTT ID 的绑定；匹配才进入状态解释。该节没有为所有不匹配指定统一 SIP 响应。"
+    },
+    {
+      "id": "deleting-session-interpretation",
+      "clause": "14B.2.3 step 1(a)(i)",
+      "printed_pages": [
+        599
+      ],
+      "conditions": [
+        "撤公告入口成立，公共用户身份绑定匹配，状态为 deleting。"
+      ],
+      "conclusion": "PF 必须将标识指向的 MBS 会话视为即将删除，并须将减少或停止该会话的流量、或 other-mbs-session-id 所列部分会话上的流量、或两者，视为可能避免删除的办法。既不证明已删除，也不保证能避免删除。"
+    },
+    {
+      "id": "not-deleting-session-interpretation",
+      "clause": "14B.2.3 step 1(b)(i)",
+      "printed_pages": [
+        599
+      ],
+      "conditions": [
+        "撤公告入口成立，公共用户身份绑定匹配，状态为 not-deleting。"
+      ],
+      "conclusion": "PF 必须将标识指向的 MBS 会话视为不再即将删除，不表示已恢复流量。"
+    },
+    {
+      "id": "optional-immediate-measures",
+      "clause": "14B.2.3 steps 1(a)(ii), 1(b)(ii)",
+      "printed_pages": [
+        599
+      ],
+      "conditions": [
+        "撤公告入口成立，公共用户身份绑定匹配，状态为 deleting 或 not-deleting。"
+      ],
+      "conclusion": "PF 可以按实现或配置立即处置上报客户端及监听同一 MBS 会话的其他客户端。deleting 分支举例改走单播、降低速率、停止流量或调整抢占优先级；not-deleting 分支举例恢复此前削减或停止的流量。举例不是用法要求，也不是处置已执行的证据。"
+    },
+    {
+      "id": "de-announcement-identifier-spelling",
+      "clause": "14B.2.3 step 1(a)(i), 1(b)(i); F.2A.2; F.2A.3(2)(c)",
+      "printed_pages": [
+        599,
+        736,
+        739
+      ],
+      "conditions": [
+        "对照本版印刷流程与 XML 定义。"
+      ],
+      "conclusion": "两条处理分支写 de-announcement-mbs-session-id；XSD 和语义说明写 deleted-mbs-session-id。保留两种拼写，不推导字段别名或优先。"
+    },
+    {
+      "id": "reported-session-count-type",
+      "clause": "F.2A.2; F.2A.3(2)(b–d)",
+      "printed_pages": [
+        736,
+        739
+      ],
+      "conditions": [
+        "对照本版印刷 XSD 与语义说明。"
+      ],
+      "conclusion": "number-of-reported-sessions 在 XSD 是 xs:integer，在语义说明是十六进制二进制数（hex binary），计 deleted-mbs-session-id 与 other-mbs-session-id 出现次数的总和。不推定去重计数、优先规则或兼容解码。"
+    }
+  ],
+  "related": [
+    "mbs-session-announcement-update-and-cancellation.md",
+    "mbs-multicast-reception-intention.md"
+  ],
+  "limitations": [
+    "不把报告当成实际删除、恢复或送达；不裁决本版字段名和计数类型差异，也不涵盖组播加入。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

@@ -795,6 +795,14 @@
 
 入口：[MCPTT 5G MBS：更新和撤销公告时，哪些值不能改？](topics/calls/mbs-session-announcement-update-and-cancellation.md)。
 
+### MCPTT 5G MBS 的监听与撤公告状态回报
+
+- **能回答：**查 PF 怎样区分两种报告、核身份绑定，以及怎样解释即将删除或不再即将删除。
+- **只到条件或接口：**只核 TS 24.379 V19.4.0 的接收端 §14B.2.3 和其监听流程映射；状态解释与可选媒体处置分开。
+- **尚未建立的结论：**不把报告当成实际删除、恢复或送达；不裁决本版字段名和计数类型差异，也不涵盖组播加入。
+
+入口：[MCPTT 5G MBS：参与功能怎样处理监听和即将删除报告？](topics/calls/mbs-listening-and-de-announcement-reception.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。
