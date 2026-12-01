@@ -755,6 +755,14 @@
 
 入口：[MCPTT MBMS 的 MuSiK 由谁下发，何时算成功？](topics/calls/mcptt-mbms-musik-download.md)。
 
+### MCPTT 换接入时的会话锚定与 STI
+
+- **能回答：**查 E-UTRAN 与 UE 到网络中继之间的两个切换方向、SCC AS 锚点和路径位置、远端 UE 能力、静态和动态 PS to PS STI 来源。
+- **只到条件或接口：**仅 §14A.1，限支撑正在进行的 MCPTT 私呼或组呼的 SIP 会话；根据远端 UE 当前如何接入和决定改用什么接入判断方向。
+- **尚未建立的结论：**不补 §14A.2 等切换步骤、门限数值或触发算法，不把锚定当作切换成功或媒体零中断的证明。
+
+入口：[MCPTT 已有 SIP 会话换接入时，锚在哪，STI 从哪取？](topics/calls/mcptt-service-continuity-anchor-and-sti.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。
