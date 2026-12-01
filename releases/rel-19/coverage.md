@@ -747,6 +747,14 @@
 
 入口：[MCPTT MBMS：公告、监听与暂停反馈](topics/calls/mbms-announcement-listening-feedback.md)。
 
+### MCPTT MBMS 的 MuSiK 下发与确认
+
+- **能回答：**查下发的发起方和适用条件，以及 PF 如何根据是否收到 200 OK 判定结果。
+- **只到条件或接口：**限 PF 拟通过 MBMS 向客户端发送受保密保护的话权信令；未收到 200 OK 时的单播规定只适用于该客户端和本次 MuSiK 涉及的组。
+- **尚未建立的结论：**不由 200 OK 推断后续组播或音频到达；不由无应答推断拒绝，不由单播推断关闭保护或其他成员切换。客户端接收不在本条范围。
+
+入口：[MCPTT MBMS 的 MuSiK 由谁下发，何时算成功？](topics/calls/mcptt-mbms-musik-download.md)。
+
 ### MCPTT multicast MBS 接收意愿
 
 - **能回答：**可查multicast MBS意愿通知的替代触发、公告PSI、身份及条件会话字段、PF绑定核验和媒体通知，以及与监听报告的区别。
