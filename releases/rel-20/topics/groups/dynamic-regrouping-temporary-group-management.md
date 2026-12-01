@@ -12,6 +12,8 @@
 
 R-6.6.1-006 要求：两种重组形成的临时组都按其他 MCX 业务组对待，但有一个明列的例外：**按组重组形成的临时组，不具备再被纳入另一项按组重组的这项能力。** 不能倒推按用户重组形成的临时组一定可以再参加按组重组。要判断业务对任何来源的临时组是否须阻止纳入，见[按组重组的输入限制](group-regroup-inputs-and-notifications.md)，依据 §6.6.2.2 R-6.6.2.2-011（印刷页 37）。
 
+若要查按组重组中未指定值时的业务规则，见[临时组的设置与默认值](group-regroup-settings-and-defaults.md)。
+
 规范性表 A.1（MCPTT，页 73）、B.1（MCVideo，页 84）和 C.1（MCData，页 95）都在 §6.6.1 的行中列出这六项。 [用户档中的动态重组请求许可](../identity/user-profile-dynamic-regroup-request-permission.md)是 Stage 3 对本地发送请求的配置，不是这里的撤组触发条件。
 
 依据：[3GPP TS 22.280 V20.2.0 原文](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip)，第 6 章在网业务（页 31）、§6.6.1 R-6.6.1-001 至 -006（六项均在页 35）。[结构化记录](dynamic-regrouping-temporary-group-management.json) · [来源目录](../../sources.json)
