@@ -1020,6 +1020,16 @@ TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-29，MCPTT 用户档。
 
 [MCPTT 用户配置档：获邀参加私呼的许可](topics/identity/mcptt-user-profile-private-call-participation.md)
 
+## MCPTT 用户档的始发私呼与建呼模式许可
+
+查四项始发私呼及建呼模式许可；表 7 缺项才明文取 false。
+
+TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-7 至 -10，始发参与式 MCPTT 功能。
+
+不从四表推导字段的组合顺序、未明写的默认、实际放行、被叫应答或媒体结果，不把被邀参加许可搬到始发。
+
+[MCPTT 用户档：发起私呼、手动、自动与强制自动是四项许可](topics/identity/mcptt-user-profile-private-call-origination-modes.md)
+
 ## MCPTT 用户配置档：私呼 KMS URI 与空值回退
 
 查 MCPTT 用户配置档的去话和来话 KMS：名单共用 URI、个人项与本方向的比较条件、初始档空值回退。

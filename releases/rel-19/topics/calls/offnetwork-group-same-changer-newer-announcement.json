@@ -1,0 +1,70 @@
+{
+  "topic_id": "r19-calls-offnetwork-group-same-changer-newer-announcement",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0，Rel-19 Stage 3。参与进行中离网组呼的本端处于 T1、T2 或 T3，收到 GROUP CALL ANNOUNCEMENT，且公告组 ID 匹配进行中的组、呼叫标识等于保存值。本页只查该条第 1 步：公告最后变更者与保存值相同，且公告类型变更时间严格晚于保存值。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "same-changer-newer-announcement-updates-change-time",
+      "clause": "10.2.3.4.7.2",
+      "printed_pages": [
+        401
+      ],
+      "normative_strength": "shall",
+      "conditions": [],
+      "conclusion": "本端须先把保存的最近类型变更时间更新为公告中的 Last call type change time IE。第 1(a) 步不要求公告类型与保存类型不同。"
+    },
+    {
+      "id": "same-changer-newer-announcement-emergency",
+      "clause": "10.2.3.4.7.2",
+      "printed_pages": [
+        401
+      ],
+      "normative_strength": "shall",
+      "conditions": [
+        "公告 Call type IE 为 EMERGENCY GROUP CALL，且保存的当前类型不是 EMERGENCY GROUP CALL。"
+      ],
+      "conclusion": "本端须把保存类型设为紧急组呼，保存 TS 24.483 对应该离网组呼类型的 ProSe 每包优先级。若 TFG14 仍在运行则停止；按 §10.2.3.4.1.1 的值启动 TFG13，再进入 T1。"
+    },
+    {
+      "id": "same-changer-newer-announcement-imminent",
+      "clause": "10.2.3.4.7.2",
+      "printed_pages": [
+        401
+      ],
+      "normative_strength": "shall",
+      "conditions": [
+        "公告 Call type IE 为 IMMINENT PERIL GROUP CALL，且保存的当前类型不是 IMMINENT PERIL GROUP CALL。"
+      ],
+      "conclusion": "本端须把保存类型设为迫近危险组呼，保存 TS 24.483 对应该离网组呼类型的 ProSe 每包优先级。若 TFG13 仍在运行则停止；按 §10.2.3.4.1.2 的值启动 TFG14，再进入 T3。"
+    },
+    {
+      "id": "same-changer-newer-announcement-basic",
+      "clause": "10.2.3.4.7.2",
+      "printed_pages": [
+        401
+      ],
+      "normative_strength": "shall",
+      "conditions": [
+        "公告 Call type IE 为 BASIC GROUP CALL，且保存的当前类型不是 BASIC GROUP CALL。"
+      ],
+      "conclusion": "本端须把保存类型设为普通组呼，保存 TS 24.483 对应该离网组呼类型的 ProSe 每包优先级。依次停止仍在运行的 TFG13、TFG14，再进入 T2。本分支未规定启动计时器。"
+    }
+  ],
+  "related": [
+    "offnetwork-group-originating-user-local-upgrade.md"
+  ],
+  "limitations": [
+    "本页不规定变更者不同、时间未更新或组／呼叫标识不匹配时如何处理，不从本地更新判断对端、完整呼叫建立、媒体或报文生成。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
