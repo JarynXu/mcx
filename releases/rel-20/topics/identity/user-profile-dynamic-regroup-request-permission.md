@@ -23,6 +23,6 @@
 
 如果问题是[查询指定用户归属的组、请求变更或建议 MCData 组归属](mcdata-user-profile-affiliation-request-permissions.md)，或[请求创建广播组](user-profile-broadcast-group-creation-requests.md)，查各自字段，不用动态重组授权代答。MCPTT 私呼来话字段的导语也印了表 28；它的实际取值见[私呼来话表 48](mcptt-user-profile-private-call-any-peer.md)，不要套用到重组上。
 
-若要查重组形成后[临时组由谁管理、何时解散](../groups/dynamic-regrouping-temporary-group-management.md)，查 TS 22.280 的在网业务要求，不用用户档值推断。
+若要查重组形成后[临时组由谁管理、何时解散](../groups/dynamic-regrouping-temporary-group-management.md)，查 TS 22.280 的在网业务要求，不用用户档值推断。要查[按用户重组的建组和自动名单更新](../groups/user-regroup-formation-and-member-list-updates.md)，见同一标准 §6.6.4。
 
 依据：[3GPP TS 24.484 V20.1.0（Release 20，Stage 3）](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源记录](../../sources.json) · [结构化记录](user-profile-dynamic-regroup-request-permission.json)
