@@ -2,6 +2,8 @@
 
 离网的是 MCX 终端，使用的仍是在网 MCX 业务。§6.18 的 UE-to-Network 中继接向在网业务；离网终端间的 UE-to-UE 中继另见 [§7.15.1 私用通信](off-network-prose-ue-relay-private-communication.md)和 [§7.15.2 组通信](off-network-prose-ue-relay-group-communication.md)。
 
+若只问[当前未连接服务网络的终端由中继获得什么业务](on-network-ue-to-network-relay-service.md)，查 §6.4.8。这里的搜索条件是“无法从 3GPP 网络获得服务”，不要用“当前未连接”替换。
+
 | TS 22.280 V20.2.0 §6.18（印刷页 56） | 谁在什么条件下做什么 |
 | --- | --- |
 | R-6.18-001 | 支持 ProSe 且获准担任 UE-to-Network 中继的终端，须在获授权的前提下（`if authorized`）支持 MCX 终端与在网 MCX 业务之间的双向转发。信令走控制面，数据走用户面。 |

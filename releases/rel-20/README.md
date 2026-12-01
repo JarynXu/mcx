@@ -28,6 +28,7 @@
 - [MCX 终端的在网离网并用和离网通知](topics/calls/off-network-ue-concurrency-and-departure.md)：查同一终端能否并用、离网时何时宜通知业务及尝试中继。
 - [网关终端与按业务选择网关](topics/calls/gateway-mcx-ue-access-and-service-selection.md)：查用户流量独立处理、单设备多网关及三份业务适用表。
 - [ProSe 中继的两条路径](topics/calls/prose-relay-requirements.md)：终端无法从 3GPP 网络取得服务时宜怎样尝试，离网终端之间要支持什么，机器人中的终端有什么要求。
+- [未连接服务网络的终端](topics/calls/on-network-ue-to-network-relay-service.md)：查哪项中继业务须向这些终端提供在网 MCX 业务。
 - [离网终端经 ProSe 中继使用在网业务](topics/calls/prose-coverage-extension.md)：查中继通告、按业务组搜索、归属后的双向转发和私用通信。
 - [ProSe 终端到网络中继](topics/calls/prose-ue-to-network-relay.md)：查实时数据收发、转发授权与选节点的能力要求。
 - [离网 ProSe 终端间中继与通信切换](topics/calls/off-network-prose-ue-relay-transition.md)：查两台离网终端的收发能力及两组切换方向。
