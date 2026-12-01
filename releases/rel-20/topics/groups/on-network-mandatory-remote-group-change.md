@@ -13,7 +13,7 @@
 
 例如，调度员要直接把甲、乙的已选组改为 G 组，查 -004；要改的是甲、乙的归属组，查 -003。这两项要求通知目标用户，但没有规定要等全批变更完成才发，也没规定要逐人发。条文也没规定归属变更与改选组的先后顺序，或其他原有组是否保留。支持变更、发送通知，不等于一次操作已经成功或通知已送达。
 
-**如果是建议对方换组，让对方决定要不要接受，查 §6.4.6.2 的协商变更。** 那里的提议与这里的变更通知不是一件事。若只想[查另一用户的已选组或归属组](on-network-group-status-and-receiving-members.md)，看组状态查询；若是[用户撤销自己的归属](on-network-broadcast-affiliation-and-user-revocation.md)，另看 §6.4.4。配置侧的 [MCData 远程改选对象名单](../identity/mcdata-user-profile-presence-and-remote-group-change.md) 是 Stage 3 用户档条款，不规定这四项变更的通知报文。
+**如果是建议对方换组，让对方决定要不要接受，查 [§6.4.6.2 的协商变更](on-network-negotiated-remote-group-change.md)。** 那里的提议与这里的变更通知不是一件事。若只想[查另一用户的已选组或归属组](on-network-group-status-and-receiving-members.md)，看组状态查询；若是[用户撤销自己的归属](on-network-broadcast-affiliation-and-user-revocation.md)，另看 §6.4.4。配置侧的 [MCData 远程改选对象名单](../identity/mcdata-user-profile-presence-and-remote-group-change.md) 是 Stage 3 用户档条款，不规定这四项变更的通知报文。
 
 规范性表 A.1（MCPTT，页 73）、B.1（MCVideo，页 84）、C.1（MCData，页 95）都在 §6.4.6.1 子行列出四项。§6.4.6 总标题行标 NA，与子行列出四项并不冲突；在 C.1，总标题行在前一页（页 94）。
 
