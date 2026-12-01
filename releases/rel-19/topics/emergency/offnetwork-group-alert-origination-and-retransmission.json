@@ -1,0 +1,125 @@
+{
+  "topic_id": "r19-emergency-offnetwork-group-alert-origination-and-retransmission",
+  "title": "MCPTT 离网组紧急告警：何时首发，TFE2 到期重发哪一组？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3，发起侧 MCPTT 客户端的离网组紧急告警；每个 MCPTT 组各有告警状态机。首发和重发按各声明里的事件与状态区分。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-first-guard",
+      "title": "首发需要 E1、用户指示和两项配置都为 true",
+      "clause": "12.2.3.1 opening; 12.2.2.2 (per-group state machine)",
+      "printed_pages": [
+        569
+      ],
+      "conditions": [
+        "MCPTT 客户端处理用户给指定组发送离网紧急告警的指示。"
+      ],
+      "conclusion": "§12.2.3.1 的发起分支前提是该组处于 E1: Not in emergency state，用户给出发送指示，且用户档 /<x>/<x>/Common/MCPTTGroupCall/EmergencyAlert/Authorised 与组配置 /<x>/<x>/Common/AllowedEmergencyAlert 都为 true。路径按 TS 24.379 原文引用 TS 24.483，不作为另行核对配置规范或默认值的证据。",
+      "normative_strength": "literal conjunctive procedure guard; no fallback for other states or configuration values inferred"
+    },
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-store-first",
+      "title": "首发先保存紧急状态和本次组身份",
+      "clause": "12.2.3.1 items 1–2",
+      "printed_pages": [
+        569
+      ],
+      "conditions": [
+        "本组处于 E1，用户要求向指定 MCPTT 组 ID 发送紧急告警；用户档与组配置中的两个所列路径均为 true。"
+      ],
+      "conclusion": "客户端须先把已存紧急状态设为 true，把已存 MCPTT 组 ID 设为用户指定的组，供随后构造使用。这不是对终接端状态的说明。",
+      "normative_strength": "shall set stored emergency state and indicated group ID"
+    },
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-alert-fields",
+      "title": "首发与重发的组、发起用户和组织信息",
+      "clause": "12.2.3.1 item 3(a–c); 12.2.3.2 item 1(a–c); 15.1.16.1 and Table 15.1.16.1-1",
+      "printed_pages": [
+        569,
+        570,
+        610,
+        611
+      ],
+      "conditions": [
+        "当前是符合 §12.2.3.1 的发起分支，或符合 §12.2.3.2 的定时重发分支。"
+      ],
+      "conclusion": "须按 §15.1.16 生成 GROUP EMERGENCY ALERT；MCPTT group ID IE 填本机已存组 ID，Originating MCPTT user ID IE 填本机用户 ID，Organization name IE 填本机组织名。消息表的消息类型标识也是必带项，传送方向为 UE 到其他 UE。",
+      "normative_strength": "shall generate with the prescribed identities and organization name; Table identifies mandatory type/field entries"
+    },
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-location",
+      "title": "有位置请求时可填当时的位置",
+      "clause": "12.2.3.1 item 3(d); 12.2.3.2 item 1(d); Table 15.1.16.1-1",
+      "printed_pages": [
+        570,
+        611
+      ],
+      "conditions": [
+        "正在生成首发或重发的 GROUP EMERGENCY ALERT，并且有位置请求。"
+      ],
+      "conclusion": "客户端可在消息中填它的当前位置，不是每次都须带位置。首发条文写 User location IE，重发条文写 Location IE；两条都引用同一 GROUP EMERGENCY ALERT 格式，表的可选 IE 名称为 User location。不由名称差异另造两个位置字段，也不把重发解释成复制旧位置。",
+      "normative_strength": "may set current location if requested; no mandatory location or retained-location inference"
+    },
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-transport",
+      "title": "首发和重发都用组播 UDP 承载 MONP",
+      "clause": "12.2.3.1 item 4; 12.2.3.2 item 2; 10.2.1.1.1 item 1 and payload paragraph",
+      "printed_pages": [
+        381,
+        570
+      ],
+      "conditions": [
+        "本端发起分支或定时重发分支已生成 GROUP EMERGENCY ALERT。"
+      ],
+      "conclusion": "客户端须按 §10.2.1.1.1 发送：以完整 MONP 消息为 UDP 负载，发往该 MCPTT 组的组播 IP，UDP 目的端口 8809，IP TTL 255。不用在网 SIP MESSAGE 或组呼建立信令代替。",
+      "normative_strength": "shall send via the referenced group multicast MONP transport"
+    },
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-first-transition",
+      "title": "首发发送后启 TFE2，由 E1 入 E2",
+      "clause": "12.2.3.1 items 4–6",
+      "printed_pages": [
+        570
+      ],
+      "conditions": [
+        "本组处于 E1，用户要求向指定 MCPTT 组 ID 发送紧急告警；用户档与组配置中的两个所列路径均为 true。",
+        "已按本分支生成待发送的告警。"
+      ],
+      "conclusion": "本分支规定发送 GROUP EMERGENCY ALERT、启动 TFE2、进入 E2: Emergency state；没有把收到终接 ACK 列作入 E2 的前提。E2 本身不证明远端收件。",
+      "normative_strength": "shall send, start TFE2 and enter E2 in the stated branch"
+    },
+    {
+      "id": "offnetwork-group-alert-origination-and-retransmission-retransmission",
+      "title": "E2 的 TFE2 到期重新组包、发送并重启计时",
+      "clause": "12.2.3.2 opening and items 1–4",
+      "printed_pages": [
+        570
+      ],
+      "conditions": [
+        "本组处于 E2，且发起端本次告警的 TFE2 到期。"
+      ],
+      "conclusion": "客户端须按 §15.1.16 重新生成 GROUP EMERGENCY ALERT，用已存 MCPTT 组 ID 和本机身份及组织，按规定发送，再启动 TFE2 并留在 E2。§12.2.3.2 未把新的用户发送指示或重查首发许可列作重发前提，也未列 ACK 停发或次数上限；不把重新生成等同于复用原包。",
+      "normative_strength": "shall regenerate and send, start TFE2 again and remain in E2 under the expiry guard"
+    }
+  ],
+  "limitations": [
+    "仅覆盖 §12.2.3.1–.2 的发起端；不以发送、E2 或定时重发当远端已收、已建呼或可靠送达。终接收件、TFE1 和撤销不在本页展开。",
+    "本页未规定重发次数、ACK 停发、计时数值或配置默认的实现；定时器参数可另查同版表 B.3.4-1。不要混同 MCData 或在网 SIP 的状态和判据。"
+  ],
+  "related": [
+    "../calls/offnetwork-group-probe-and-start.md",
+    "../mcdata/offnetwork-group-alert-lifecycle.md",
+    "adhoc-group-alert-initial-authorization-cf.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}
