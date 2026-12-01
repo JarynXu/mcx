@@ -12,6 +12,8 @@
 
 **不要拿终端规则替代数据流规则。** “屏幕或扬声器只能给一项业务使用，谁先用”查 [§8.3 终端资源争用](ue-contended-resource-priority.md)；“不同业务能否同时接收，何时适用同一不可共享资源的例外”查 [§8.2.2 并发收发](cross-service-independence-and-concurrency.md)。§8.5.2 的跨业务优先级决定不以终端资源已被拒或发生该接收例外为前提。
 
+如果要比较在网组通信之间，或组通信与其他流量之间的传输、呈现优先级，查[在网组通信相对优先级](../groups/on-network-group-communication-priority.md)的 §6.4.7。
+
 规范性表 A.1（MCPTT，印刷页 79）、B.1（MCVideo，印刷页 90）、C.1（MCData，印刷页 101）都直接列出上述五个编号。三表在 §8.5.1 概述项标 NA，不是说 §8.5.2 的五项要求不适用。
 
 依据：[3GPP TS 22.280 V20.2.0（Release 20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip) · [来源记录](../../sources.json) · [结构化记录](cross-service-data-flow-priority.json)
