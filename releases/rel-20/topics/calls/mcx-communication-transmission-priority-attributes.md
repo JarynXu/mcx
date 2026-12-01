@@ -17,3 +17,5 @@ A.1（MCPTT，页 74）、B.1（MCVideo，页 85）、C.1（MCData，页 96）�
 不规定字段、数值、权重、算法、不可变或跨系统同值；不从影响 Priority/QoS 推实际获配级别，不从监测和促成变更推直接写入、授权判定、SIP 或实际生效。 [在网私用通信相对优先级](private-communication-relative-priority.md)另分比较对象、传输和呈现，本页不替代那组条文。
 
 依据：[3GPP TS 22.280 V20.2.0（Rel-20，Stage 1）](https://www.3gpp.org/ftp/Specs/archive/22_series/22.280/22280-k20.zip)，第 6 章标题（印刷页 31），§6.8.1 R010–015（页 41）、R016（页 42）及表 A.1/B.1/C.1。[结构化记录](mcx-communication-transmission-priority-attributes.json) · [来源目录](../../sources.json)
+
+应用优先级映射、管理员层级、组抢占和按优先级排队，见[§6.8.1 R001–009](mcx-service-priority-and-preemption.md)。
