@@ -639,6 +639,14 @@
 
 入口：[离网 MCPTT 组呼：收到需要用户确认的公告，仍留在 T0](topics/calls/offnetwork-group-announcement-awaiting-user-confirmation.md)。
 
+### 离网组呼类型控制：无需用户确认时收到公告
+
+- **能回答：**查公告中的哪些字段先被记录，以及各类型对应的优先级、是否规定启动计时器和目标 T 状态。
+- **只到条件或接口：**TS 24.379 V19.4.0 §10.2.3.4.5：本端空闲、T0，已收组呼公告且无需 MCPTT 用户确认。
+- **尚未建立的结论：**本条不规定未知或缺失 Call type IE 的处理，不证明基本呼叫控制 S 的状态、整组呼叫已建立、媒体已接通或用户已接受。
+
+入口：[离网 MCPTT 组呼：收到无需用户确认的公告，T0 怎样切换？](topics/calls/offnetwork-group-announcement-without-user-confirmation.md)。
+
 ### 普通离网话权：条件排队与移交观察
 
 - **能回答：**可按逐角色状态查非抢占判定、排队能力与开关、排位匹配、队首授予、用户接受、匹配RTP观察，以及所列重试与取消事件。
