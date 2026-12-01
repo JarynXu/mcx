@@ -94,4 +94,6 @@ criteria 分支的新覆盖不会修复显式名单页原有的 criteria 回指�
 
 [显式名单初建](adhoc-explicit-list-establishment.md)用于比较不同输入与角色责任，不把该页受显式列表条件限定的 claims 直接套入 criteria。
 
+如果当前处理的是临时组**告警**，查[告警确定参与者与停止的调用点](../emergency/adhoc-group-alert-participant-determination.md)；本页仍限普通组呼。
+
 来源：[TS24.379 V19.4.0 官方原文](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)。

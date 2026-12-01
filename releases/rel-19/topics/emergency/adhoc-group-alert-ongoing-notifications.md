@@ -44,4 +44,6 @@
 
 告警发起后（§12.1A.3.1 第 4 项）及 [CF 处理条件修改后](adhoc-group-alert-participant-criteria-cf.md)（§12.1A.3.7 第 5 项），都指向 §12.1A.3.3 的持续处理。本条的起点是 CF 获知符合情况变化；它没写必须先有进行中的组呼。收到告警后如何呈现或改变本地状态，见[客户端处理通知](adhoc-group-alert-notification-client.md)，不要把那里的 SIP 200 当成名单权限。
 
+选人是否需要查询 PF、撤销时如何停查询，见[确定参与者和停止确定](adhoc-group-alert-participant-determination.md)。
+
 依据：3GPP TS 24.379 V19.4.0，主条印刷页 566–567，构造、权限及条件回指按上文链接。[结构化条件](adhoc-group-alert-ongoing-notifications.json)。

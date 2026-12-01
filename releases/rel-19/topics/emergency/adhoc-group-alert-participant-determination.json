@@ -1,0 +1,120 @@
+{
+  "topic_id": "r19-emergency-adhoc-group-alert-participant-determination",
+  "title": "MCPTT 临时组告警：谁确定参与者，撤警时停什么？",
+  "release": 19,
+  "standard_stage": 3,
+  "state": "clause-checked",
+  "common_conditions": [
+    "Rel-19，TS 24.379 V19.4.0，Stage 3；在网临时组紧急告警的参与者确定与停止确定。CF、PF 的规则按各自收到的请求、结果或所处调用点适用，不假定已有组呼，也不假定一定选了 PF 查询。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "adhoc-group-alert-participant-determination-cf-start",
+      "title": "CF 何时确定参与者，是否必须向 PF 查询",
+      "clause": "12.1A.3.1 item 3(b)(ii); 12.1A.3.7 item 3(a); 12.1A.3.4; 17.4.6.1 opening and items 1–6",
+      "printed_pages": [
+        564,
+        567,
+        568,
+        679,
+        680
+      ],
+      "conditions": [
+        "CF 的告警发起请求已获准并进入第 3(b)(ii) 项，或 CF 处理修改条件请求已进入第 3(a) 项。"
+      ],
+      "conclusion": "这两个调用点要求确定告警参与者并发告警，均指向 §12.1A.3.4；该节要求 CF 遵循 §17.4.6.1。CF 可依本地策略确定用户，也可建立终接 PF 查询列表；若建了列表，须向每个所选 PF 发 get-userlist-adhoc-group-call-request 的 SIP MESSAGE，正文用临时组身份关联查询。并非每次都查询全部 PF。下层第 5(b)(i) 项给查询填条件时写的是收到的 SIP INVITE 或经本地策略修改的值；上层入口是 SIP MESSAGE。该回指不能用来要求告警先建呼、规定直接从上层 MESSAGE 复制条件，或把查询发出当成告警已送达。",
+      "normative_strength": "caller shall enter participant determination; CF may determine locally and may create the query list, shall send to each selected PF"
+    },
+    {
+      "id": "adhoc-group-alert-participant-determination-pf-start",
+      "title": "PF 回查询事务 200 后，另发名单并继续匹配",
+      "clause": "12.1A.2.4; 17.3.6.1 opening and items 1–8",
+      "printed_pages": [
+        561,
+        666,
+        667
+      ],
+      "conditions": [
+        "PF 收到所引用程序指定的 get-userlist 查询 SIP MESSAGE；各分支按实际处理结果适用。"
+      ],
+      "conclusion": "§12.1A.2.4 要求按 §17.3.6.1。PF 可因无法处理（资源不足）或有拥塞风险回 SIP 500，可加 Retry-After；未走此拒绝时，须用收到的条件及本地策略确定用户。不能确定符合者，须回 403/Warning 187 并停止该请求。成功路径先回原查询 200，接着保存符合者 MCPTT ID 列表及适用的功能别名，并保存组 ID 和条件供持续确定哪些用户符合或不再符合。PF 另向 CF 发带组身份、响应类型 get-userlist-adhoc-group-call-response 及 application/resource-lists+xml 的结果 MESSAGE。规范要求另发业务结果，不能用原查询 200 代替。",
+      "normative_strength": "shall use the referenced receiver procedure; may refuse 500 under given conditions; shall reject 403/187 when unable to determine; shall acknowledge and send a distinct result on the non-rejection path"
+    },
+    {
+      "id": "adhoc-group-alert-participant-determination-cf-query-responses",
+      "title": "CF 区分 PF 的查询应答与另发的名单结果",
+      "clause": "12.1A.3.4; 17.4.6.1 request-response paragraphs and result-MESSAGE receiver opening and items 1–2; 12.1A.3.3 response item 3 (different output)",
+      "printed_pages": [
+        567,
+        680
+      ],
+      "conditions": [
+        "CF 曾向至少一个 PF 发查询，收到对应查询的 SIP 响应，或收到其单独发来的名单结果。"
+      ],
+      "conclusion": "查询的 2xx 按 TS 24.229 处理；查询的 4xx、5xx 或 6xx 表示该 PF 服务的用户按此程序视为不可用，须从所建查询列表移除该 PF，注 6 允许实现先重试再移除。这是所查 PF 的结果，不是据此否定整个告警。另发的名单结果须带关联本次已发查询的组身份及相应 resp-type，才能进入下层名单结果处理。§17.4.6.1 以组呼文字描述待邀、考虑移出及应答；这条结果 MESSAGE 不是 §12.1A.3.3 的告警通知或给获准者分发的两份名单。",
+      "normative_strength": "shall act on each query response per its class; referred result handling applies only on the specified type and group correlation; retry before removal is implementation-dependent"
+    },
+    {
+      "id": "adhoc-group-alert-participant-determination-authorized-cancellation",
+      "title": "撤销获准后停止确定；CF 整组缓存另有清理条件",
+      "clause": "12.1A.3.2 opening and item 4(a), 4(h); 12.1A.3.5 (called stop procedure)",
+      "printed_pages": [
+        565,
+        566,
+        567
+      ],
+      "conditions": [
+        "CF 正处理 §12.1A.3.2 中已获授权的临时组告警撤销，不适用未授权分支。"
+      ],
+      "conclusion": "第 4(a) 项要求按 §12.1A.3.5 停止确定告警参与者，不要求先等正在进行的组呼结束。第 4(h) 项另写 CF 的临时组缓存清理：该组没有正在进行的通话时，或该临时组呼终止时，才清这份组缓存。不能将停确定误读为释放组呼，或以第 4(h) 项作为停确定的前提。这里未规定修改条件必经停止再重开。",
+      "normative_strength": "shall stop participant determination on the authorized cancellation branch; group-cache clearing has its own stated condition"
+    },
+    {
+      "id": "adhoc-group-alert-participant-determination-cf-stop",
+      "title": "CF 停止之前发出的 PF 查询",
+      "clause": "12.1A.3.5; 17.4.6.2 opening, items 1–7 and response paragraph",
+      "printed_pages": [
+        567,
+        680,
+        681
+      ],
+      "conditions": [
+        "CF 需要停止确定符合条件的用户；向 PF 发请求的对象限于原先所建列表里的每个现存终接 PF。"
+      ],
+      "conclusion": "§12.1A.3.5 要求按 §17.4.6.2。向应通知的 PF 发 SIP MESSAGE，正文 mcptt-request-uri 为临时组身份，anyExt/req-type 为 adhoc-group-call-release-notification-request。第 7 项在发送之后列删除所建的终接 PF 查询列表；没有等齐停止请求 2xx 才删除的条件。若之前只在 CF 本地确定，本段没有规定为了停止而新建一份全网 PF 列表。这个名称虽有 release，实际调用是停确定，不是 SIP BYE。",
+      "normative_strength": "shall send stop notification to each PF in the created list and delete that list; no all-2xx deletion prerequisite stated"
+    },
+    {
+      "id": "adhoc-group-alert-participant-determination-pf-stop",
+      "title": "PF 收到停止请求后先清确定状态，再回 200",
+      "clause": "12.1A.2.5; 6.3.1.3 (stop-MESSAGE classification); 17.3.6.2 opening and items 1–3",
+      "printed_pages": [
+        101,
+        561,
+        667
+      ],
+      "conditions": [
+        "PF 收到对应的停止确定参与者名单 SIP MESSAGE。"
+      ],
+      "conclusion": "§12.1A.2.5 要求按 §17.3.6.2；PF 须停止判断哪些用户符合或不再符合指定条件，清除所存临时组 ID、条件和已确定的 MCPTT 用户 ID 列表，再回该停止请求 SIP 200。所清的是这一确定程序保存的信息，不是 CF 的整组缓存，不证明告警已向终端撤销或媒体已停止。",
+      "normative_strength": "shall stop determination, remove the listed stored information and then acknowledge the stop request"
+    }
+  ],
+  "limitations": [
+    "§12.1A.2.4/.2.5 和 §12.1A.3.4/.3.5 是告警的调用入口；通用过程沿用原章的 adhoc group call 文字。没有据此证明告警必须建呼、普通组呼的全体等待或错误处理直接适用于告警，或终端告警已成功发出。",
+    "不从 §17.4.6.1 的 SIP INVITE 措辞补造告警的条件载荷、全员应答屏障或零候选处理。确知符合情况变化后的告警通知、名单接收权限以及成员增减处理另查其各自入口。",
+    "本页以 §12.1A.3.2 的授权分支定位停确定的时点；不覆盖发起、撤销权限的完整规则、通知发送结果、组呼媒体释放或停止确定在实现里的状态隔离。"
+  ],
+  "related": [
+    "adhoc-group-alert-ongoing-notifications.md",
+    "adhoc-group-alert-participant-criteria-cf.md",
+    "../groups/adhoc-criteria-membership-lifecycle.md"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "independent_usage_acceptance": false
+  }
+}

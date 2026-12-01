@@ -27,4 +27,6 @@
 
 第 5 项另要求按**入站**条件持续纳入符合的用户、移除不再符合的用户，调用 §12.1A.3.3。本页只指出两个引用入口：本次确定参与者和发告警调用 §12.1A.3.4，持续增删调用 §12.1A.3.3。后者见[持续告警通知与名单](adhoc-group-alert-ongoing-notifications.md)。前者继续引用 §17.4.6.1；其第 5(b)(i) 项描述的是从收到的 **SIP INVITE** 取得值或依策略修改，而本页入口是 **SIP MESSAGE**，不能自行把下层回指改成 MESSAGE。这里也不套用 §12.1A.3.6 的 PF 发起成员修改流程。
 
+另见[告警确定参与者的入口](adhoc-group-alert-participant-determination.md)，区分 CF 在本地选人、查询 PF 和停止确定。
+
 依据：TS 24.379 V19.4.0 [§12.1A.3.7](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=568)（印刷页 567–568）；[§6.3.3.1.20](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=145)（印刷页 144，结果构造）；[§17.4.6.1 第 5(b)(i) 项](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=681)（印刷页 680，仅核对回指措辞）。[结构化条件](adhoc-group-alert-participant-criteria-cf.json)。

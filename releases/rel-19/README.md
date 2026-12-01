@@ -39,6 +39,7 @@
 - **临时组告警修改条件，CF 的 200 与结果 MESSAGE 怎么分？** 查[控制功能处理](topics/emergency/adhoc-group-alert-participant-criteria-cf.md)：先看 ICSI 检查，再看选人、应答和结果地址。
 - **条件没改，符合临时组告警条件的人变了？** 查[PF 发起的成员变化](topics/emergency/adhoc-group-alert-pf-membership-change.md)：区分所存名单、CF 对通知的 200 和实际邀请或移出。
 - **CF 获知临时组告警的符合者变了，通知谁，谁能看名单？** 查[变化通知、回执和名单](topics/emergency/adhoc-group-alert-ongoing-notifications.md)：把告警 MESSAGE、2xx、参与者名单 MESSAGE 分开。
+- **临时组告警要向所有 PF 选人吗，撤警会停组呼吗？** 查[确定参与者和停止确定](topics/emergency/adhoc-group-alert-participant-determination.md)：分清查询、结果和停止，以及各自清哪份缓存。
 - **客户端刚归属或恢复覆盖，谁补送已有告警？** 查[未结紧急告警补通知](topics/emergency/late-emergency-alert-notification.md)。CF 只在收到对应通知、且有未结告警的关联组没有进行中通话时按本条发送。
 - **会议状态的功能别名放哪？为什么印刷 XSD 会报错？** 查[别名扩展和组呼类型](topics/groups/conference-functional-alias-xml.md)。
 - **会议状态的跨侧订阅由谁先发？** 查[控制侧和非控制侧的触发与寻址](topics/groups/conference-peer-subscription-setup.md)。
