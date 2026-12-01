@@ -1050,6 +1050,16 @@ TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-1 至 -3，MCPTT 用户档。
 
 [MCPTT 用户档：自己的在网状态、查询他人和查询私呼可用性](topics/identity/mcptt-user-profile-presence-and-private-call-availability.md)
 
+## MCPTT 用户档的用户和 UE 服务接收管理与用户别名
+
+分别查管理其他用户、其他 UE 接收 MCPTT 服务，以及管理用户别名的本地许可。
+
+TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-4 至 -6，MCPTT 用户档。
+
+不将本地授权当作实际停用、恢复、创建或删除的证据。三表未规定授权如何下发、何种协议操作、目标识别算法或其他 MCX 业务结果。
+
+[MCPTT 用户档：管理用户、管理终端和管理用户别名的三项许可](topics/identity/mcptt-user-profile-service-access-and-user-alias-permissions.md)
+
 ## MCPTT 用户配置档：私呼 KMS URI 与空值回退
 
 查 MCPTT 用户配置档的去话和来话 KMS：名单共用 URI、个人项与本方向的比较条件、初始档空值回退。

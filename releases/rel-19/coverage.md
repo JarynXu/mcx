@@ -1003,6 +1003,14 @@
 
 入口：[私呼终接的承载选择：Unconfirmed、手动邀约与FTA替换](topics/calls/private-termination-bearer-selection.md)。
 
+### 在网与离网私呼规程：话权和首应答目标范围
+
+- **能回答：**按联网和话权区分规程，并查普通私呼和首应答分别向几个 MCPTT 用户发起。
+- **只到条件或接口：**TS 24.379 V19.4.0 §11.0 为概述；§11.1.1.1 人数规则限在网带话权。
+- **尚未建立的结论：**人数指 MCPTT 用户，不据此换算终端或 SIP 地址；这里不推赢家算法、首应答消息、会话实际建立或其他 Release。
+
+入口：[MCPTT 私呼规程怎么分？普通私呼和首应答呼叫有几个目标？](topics/calls/private-call-procedure-scope-and-first-to-answer-targets.md)。
+
 ### 私呼转接：未预告控制与预告咨询
 
 - **能回答：**可查A/B/C控制身份和许可、未预告新呼与结果，以及预告的新建/已有咨询、标识交接和成功后释放入口。

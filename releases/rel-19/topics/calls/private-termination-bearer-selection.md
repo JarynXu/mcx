@@ -117,3 +117,5 @@ CANCEL处理不继承成功接听条件；有临时MEPP状态时恢复并丢弃�
 [按需终接授权](terminating-authorization.md)和[按需客户端接听](private-client-acceptance.md)保留各自范围，本页依据实际预建立caller说明差异。[应答模式](commencement-selection.md)与[FTA选择](first-to-answer-selection.md)按各自条件读取。[预建立会话生命周期](preestablished-session-lifecycle.md)另管承载建立与删除。[组呼承载选择](group-terminating-mode.md)及[组呼响应](group-terminating-responses.md)限定组呼且排除任意Priv-Answer-Mode，不能替代本页FTA分派。
 
 来源：[TS24.379 V19.4.0 官方原文](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)。
+
+若要先确定在网、离网和话权所属规程，或区分普通私呼和首应答的目标人数，见[私呼规程范围](./private-call-procedure-scope-and-first-to-answer-targets.md)。
