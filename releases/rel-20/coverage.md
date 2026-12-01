@@ -1010,6 +1010,16 @@ TS 24.484 V20.1.0 §8.3.2.1/.3/.7、表 8.3.2.7-27 和实际表 48；.6 通用 S
 
 [MCPTT 用户配置档：始发与终接的任意私呼对端](topics/identity/mcptt-user-profile-private-call-any-peer.md)
 
+## MCPTT 用户档的获邀私呼参与许可
+
+查终接参与功能读哪个布尔元素，true 的授权，false 拒绝措辞的限制，以及缺项。
+
+TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-29，MCPTT 用户档。
+
+此表不规定缺项默认、拒绝者的完整谓语、具体响应码或两个来话权限的组合顺序，不据它断定用户已接听、私呼已建立或媒体已送达。
+
+[MCPTT 用户配置档：获邀参加私呼的许可](topics/identity/mcptt-user-profile-private-call-participation.md)
+
 ## MCPTT 用户配置档：私呼 KMS URI 与空值回退
 
 查 MCPTT 用户配置档的去话和来话 KMS：名单共用 URI、个人项与本方向的比较条件、初始档空值回退。

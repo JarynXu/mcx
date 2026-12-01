@@ -26,7 +26,7 @@
 
 ## 来话导语引表 28，实际标题是表 48
 
-§8.3.2.7 对来话字段的导语确实印「表 8.3.2.7-28」。紧接的字段值表标题为「表 8.3.2.7-48」，而实际表 28 的标题写 `allow-regroup`。找来话 `true`、`false` 和缺项值看表 48，保留导语错号，不把重组规则带过来。私呼参与表 29 和未确认组呼邀请用户信息表 49 也不是这项许可。
+§8.3.2.7 对来话字段的导语确实印「表 8.3.2.7-28」。紧接的字段值表标题为「表 8.3.2.7-48」，而实际表 28 的标题写 `allow-regroup`。找来话 `true`、`false` 和缺项值看表 48，保留导语错号，不把重组规则带过来。[私呼参与表 29](mcptt-user-profile-private-call-participation.md) 和未确认组呼邀请用户信息表 49 也不是这项许可。
 
 TS 24.484 将出、入两个字段分别指向 TS 24.483 [4] §5.2.14 `AuthorisedAny`、§5.2.48X `AuthorisedIncomingAny`；TS 24.379 [9] 只作程序指向。两份引用不补协议、名单匹配算法或现场结论。若查[私呼管理中的目标范围](../calls/private-call-administration.md)、[终端真的应答没有](../calls/private-call-commencement-evidence.md)、[带话权私呼条件](../calls/floor-controlled-private-call-basics.md)或[来电怎样转发](../calls/incoming-private-call-forwarding.md)，读各自的 Stage 1；[用户档的私呼转发字段](mcptt-user-profile-private-call-forwarding.md)也保留独立入口。
 
