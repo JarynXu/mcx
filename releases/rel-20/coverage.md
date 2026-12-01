@@ -1030,6 +1030,16 @@ TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-7 至 -10，始发参与式 MCPT
 
 [MCPTT 用户档：发起私呼、手动、自动与强制自动是四项许可](topics/identity/mcptt-user-profile-private-call-origination-modes.md)
 
+## MCPTT 用户档的私呼失败原因通知限制
+
+查私呼失败原因通知限制的授权、缺项及与 Stage 1 被叫业务要求的边界。
+
+TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-11；MCPTT 用户档，不改原文所写始发参与功能。
+
+不把本表的始发参与功能改写成终接，不从档案值推断当次谁执行、通知是否发出、响应码或跨条款流程。
+
+[MCPTT 用户档：谁的私呼失败原因通知可受限制？](topics/identity/mcptt-user-profile-private-call-failure-restriction.md)
+
 ## MCPTT 用户配置档：私呼 KMS URI 与空值回退
 
 查 MCPTT 用户配置档的去话和来话 KMS：名单共用 URI、个人项与本方向的比较条件、初始档空值回退。

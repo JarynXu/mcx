@@ -15,4 +15,6 @@ TS 24.484 V20.1.0，Rel-20 Stage 3，MCPTT 用户配置档。本页四个值表�
 
 四个字段按顺序分别对应 TS 24.483 的 `Authorised`（§5.2.13）、`ManualCommence`（§5.2.20）、`AutoCommence`（§5.2.21）、`AutoAnswer`（§5.2.22）。值表引用 TS 24.379 的程序。不从四表推导字段的组合顺序、未明写的默认、实际放行、被叫应答或媒体结果，不把被邀参加许可搬到始发。
 
+[限制私呼失败原因通知](./mcptt-user-profile-private-call-failure-restriction.md)另见表 11，不是发起或建呼模式许可。
+
 依据：[TS 24.484 V20.1.0 官方原文](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip)，§8.3.2.1/.3/.7，表 8.3.2.7-7 至 -10。
