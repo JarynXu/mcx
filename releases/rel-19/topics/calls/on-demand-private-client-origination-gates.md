@@ -69,4 +69,6 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼
 
 不展开转接或转发过程、服务端首应答选择、紧急程序细节或后续信令；不推断实际送达或建呼结果。 查[规程范围与目标人数](private-call-procedure-scope-and-first-to-answer-targets.md)、[服务端首应答选择](first-to-answer-selection.md)或[转发引发的客户端重发起](forwarding-client-reorigination.md)，各按其条件读。
 
+收到对初始 INVITE 的响应后，[183 的进度提示和 200 OK 的媒体面动作](on-demand-private-client-invite-progress-and-media.md)另查。
+
 依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(D)、15 开头、(a)、(b)(i)–(iii) 及注 6、16–17，印刷页 415–420](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。

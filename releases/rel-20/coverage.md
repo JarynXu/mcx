@@ -1610,6 +1610,16 @@ TS 24.484 V20.1.0 §8.3.2.1 第 11(b)(xxiv)–(xxvi) 项、§8.3.2.3、表 8.3.2
 
 [MCPTT 用户档：查询组归属、请求变更和建议归属分别看什么？](topics/identity/mcptt-user-profile-affiliation-request-permissions.md)
 
+## MCVideo 用户档：查组归属、请求变更与建议归属的权限
+
+区分查询已归属组列表、请求变更他人的归属、建议他人归属三项；只按本业务表判断权限。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。三表都面向为该 MCVideo 用户执行始发参与功能的 MCVideo 服务器。 §9.3.2.1 第 11(b)(xxiii)–(xxv) 项、§9.3.2.3、§9.3.2.7 表 9.3.2.7-22 至 -24。
+
+不推缺项默认、具体响应、实际查询结果或组归属变更。TS 24.483 管理对象仅引用本规范各表前的说明。
+
+[MCVideo 用户档：查组归属、请求变更与建议归属的权限](topics/identity/mcvideo-user-profile-affiliation-request-permissions.md)
+
 ## MCPTT 用户档：私呼抢占、离网听两路与离网发话各查什么？
 
 区分用户能否抢占私呼中的发话、离网抢占时能否听双方、离网抢占时能否发话；查字段缺项、涉及的参与功能和所指管理对象。
