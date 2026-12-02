@@ -1055,6 +1055,16 @@
 
 [预建立环境监听的 REFER 怎样检查主叫、被叫和授权](topics/calls/preestablished-ambient-listening-refer-admission.md)
 
+### 预建立会话的环境监听 REFER：控制功能、私呼权限与应答
+
+能回答：发起侧 PF 如何定位环境监听控制功能、检查私呼权限并应答 REFER？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。适用于预建立会话中收到环境监听 SIP REFER 的发起侧参与功能（PF），仅涵盖步骤 8–15。
+
+尚未建立：步骤 10 同时写到拒绝 REFER 和对 INVITE 返回响应；步骤 11 写到拒绝 INVITE。按原文记录，不据此确定两处实际应答的事务。REFER 的 200 OK 不表示下游 INVITE 已成功或监听已建立。
+
+[预建立会话的环境监听 REFER：控制功能、私呼权限与应答](topics/calls/preestablished-ambient-listening-refer-routing.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
