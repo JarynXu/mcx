@@ -2895,3 +2895,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：两个参考点的注释均将消息的显式发送或转送与经 HTTP 代理提供副本的取舍留给实现，不由 3GPP 规定。编辑注不证明 TS 33.180 已完成 REC-5 的规范化。本页不定义报文、事件交付时序或密钥格式。
 
 [MCRec 的 REC-3 与 REC-5：配置、组事件和密钥材料](topics/identity/mcrec-cms-and-gms-reference-points.md)
+
+## MCRec 的 REC-4：传送录制媒体和元数据
+
+能回答：MC 服务服务器怎样通过 REC-4 把录制数据交给录制服务器？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1。限 MC 服务服务器到录制服务器的 Stage 2 录制参考点 REC-4。
+
+尚未建立：本条不规定两端详细录制功能或完整消息序列，不决定录制目标或授权，也不证明某次通信录制成功。
+
+[MCRec 的 REC-4：传送录制媒体和元数据](topics/identity/mcrec-service-recording-reference-point.md)

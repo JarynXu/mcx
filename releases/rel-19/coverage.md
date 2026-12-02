@@ -1115,6 +1115,16 @@
 
 [预建立环境监听：发起权限和受邀端入口](topics/calls/preestablished-ambient-listening-client-setup.md)
 
+### 预建立环境监听：发起端 REFER 字段
+
+能回答：预建立环境监听的发起客户端怎样构造并发送 SIP REFER？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限已由请求端客户端授权、使用预建立会话的 MCPTT 环境监听请求。
+
+尚未建立：本页不规定密钥上下文生成，也不把客户端发送 REFER 当成 PF 授权、对端接收 INVITE 或媒体建立。Target-Dialog 的用途见发起权限主题。
+
+[预建立环境监听：发起端 REFER 字段](topics/calls/preestablished-ambient-listening-client-refer.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

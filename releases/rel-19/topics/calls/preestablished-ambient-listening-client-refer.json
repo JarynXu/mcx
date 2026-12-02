@@ -1,0 +1,137 @@
+{
+  "topic_id": "r19-calls-preestablished-ambient-listening-client-refer",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19 TS 24.379 V19.4.0。限已由请求端客户端授权、使用预建立会话的 MCPTT 环境监听请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "preestablished-ambient-listening-client-refer-routing-and-service",
+      "title": "Request-URI 标识已有会话",
+      "conditions": [
+        "发起客户端构造 REFER。"
+      ],
+      "conclusion": "Request-URI 须设为服务本用户的 MCPTT 服务器上标识该预建立会话的 PSI；不是目标用户的 MCPTT ID。须带 `Refer-Sub: false`、`Supported: norefersub` 和 `Require: multiple-refer`。P-Preferred-Identity 可带公开用户标识；P-Preferred-Service 须用 MCPTT ICSI `urn:urn-7:3gpp-service.ims.icsi.mcptt`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "REFER population steps 1–6"
+          ],
+          "printed_pages": [
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-refer-target-body",
+      "title": "Refer-To 指向单目标资源列表",
+      "conditions": [
+        "发起客户端填充目标和呼叫类型。"
+      ],
+      "conclusion": "Refer-To 使用指向 `application/resource-lists+xml` 的 `cid` URL，Content-ID 按该步设为此 URL。资源列表内只放一个 `entry`，其 `uri` 用目标用户的 MCPTT ID，并扩展 `body` 参数。该参数带 `application/vnd.3gpp.mcptt-info`（本段原文拼写），其中 `session-type` 为 `ambient-listening`，`ambient-listening-type` 按本地或远端发起请求分别为 `local-init` 或 `remote-init`，并在该参数中带 `Priv-Answer-Mode: Auto`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "REFER population steps 7, 8(a)–(b)"
+          ],
+          "printed_pages": [
+            477,
+            478
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-refer-sdp",
+      "title": "何时携带预建立会话的 SDP",
+      "conditions": [
+        "预建立会话的 SDP 缺少媒体级话权控制段，或该呼叫需要端到端安全。"
+      ],
+      "conclusion": "目标条目的 `body` 参数须携带含预建立会话 SDP 参数的 `application/sdp`，按 TS 24.229 和 §6.2.1 处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "REFER population step 8(c)"
+          ],
+          "printed_pages": [
+            478
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-refer-implicit-floor",
+      "title": "隐式话权与位置信息",
+      "conditions": [
+        "根据发起类型应用 §6.4。"
+      ],
+      "conclusion": "本地发起按隐式话权控制条件处理；远端发起按隐式请求把话权授给受邀客户端的条件处理。按 §6.4 要请求隐式话权时，SDP 须带隐式话权请求；在此前提下，呼叫方用户档的 `allow-location-info-when-talking` 为 `true` 时，还须携带 `application/vnd.3gpp.mcptt-location-info+xml`，其 `location-info` 根下含 `Report`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "REFER population steps 8(d)–(f)"
+          ],
+          "printed_pages": [
+            478
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-refer-send",
+      "title": "REFER 发向 MCPTT 服务器",
+      "conditions": [
+        "发起客户端已构造该 SIP REFER。"
+      ],
+      "conclusion": "须按 TS 24.229 发向 MCPTT 服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "send paragraph after REFER population"
+          ],
+          "printed_pages": [
+            478
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-calls-preestablished-ambient-listening-client-setup",
+    "r19-calls-preestablished-ambient-listening-refer-admission",
+    "r19-calls-preestablished-ambient-listening-outbound-invite"
+  ],
+  "limitations": [
+    "本页不规定密钥上下文生成，也不把客户端发送 REFER 当成 PF 授权、对端接收 INVITE 或媒体建立。Target-Dialog 的用途见发起权限主题。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
