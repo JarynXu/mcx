@@ -1500,6 +1500,16 @@ TS 24.484 V20.1.0 表 8.3.2.7-20／-21、9.3.2.7-19／-20，加两业务用户�
 
 [MCPTT 与 MCVideo 用户档：离网运行和离网组呼变更的权限](topics/identity/mcptt-mcvideo-user-profile-off-network-imminent-peril-change-permissions.md)
 
+## MCVideo 用户档：在网时手动切到离网的权限
+
+区分在网时手动转离网的许可与允许离网运行、自动切换及实际切换。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。 §9.3.2.1 第 11(b)(xxix) 项、§9.3.2.3、§9.3.2.7 表 9.3.2.7-28。
+
+不推字段缺项默认、切换成功、网络检测、组呼权限或自动切换。TS 24.281 和 TS 24.483 仅作此表引用。
+
+[MCVideo 用户档：在网时手动切到离网的权限](topics/identity/mcvideo-user-profile-manual-off-network-switch.md)
+
 ## MCPTT 与 MCVideo 用户档：谁能撤销另一名参与者的发送权限？
 
 MCPTT 和 MCVideo 用户档里，谁获准撤销谁的发送权限、哪个参与功能接收这项指示，缺项和管理对象中找不到该元素各意味着什么。
