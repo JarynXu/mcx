@@ -1045,6 +1045,16 @@
 
 [预建立会话收到组呼 re-INVITE 时，终接客户端复用哪套流程](topics/calls/preestablished-prearranged-group-client-termination.md)
 
+### 预建立环境监听的 REFER 怎样检查主叫、被叫和授权
+
+能回答：参与 MCPTT 功能收到预建立环境监听 REFER 后，哪些条件分别返回 404/141、403/145 与 403/154？
+
+只到条件或接口：TS 24.379 V19.4.0 §11.1.6.3.1.4，Stage 3；限始发参与 MCPTT 功能收到预建立会话的环境监听 SIP REFER 时，本节入口与步骤 2–7。
+
+尚未建立：本页不判定步骤 1 对资源不足或拥塞的处理（其中原文使用 INVITE），也不覆盖步骤 8 起的路由、媒体或发起结果。规范在步骤 5–6 和步骤 7 所用媒体类型写法不同，本页保留差异；不推导未列的条目数、类型或布尔值分支。
+
+[预建立环境监听的 REFER 怎样检查主叫、被叫和授权](topics/calls/preestablished-ambient-listening-refer-admission.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
