@@ -1050,6 +1050,16 @@ TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-11；MCPTT 用户档，不改原
 
 [MCPTT 用户档：谁的私呼失败原因通知可受限制？](topics/identity/mcptt-user-profile-private-call-failure-restriction.md)
 
+## MCVideo 用户档：限制私呼失败原因通知的权限
+
+查 MCVideo 用户限制私呼失败原因通知的权限，区分显式 false、缺项与实际通知结果。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档的 allow-failure-restriction。 §9.3.2.1 第 11(b)(xi) 项、§9.3.2.3、§9.3.2.7 表 9.3.2.7-10。
+
+不由该配置判断谁实际发出通知、失败原因是否披露、响应码或呼叫结果；不借用 MCPTT 的条件。TS 24.281、TS 24.483 仅作此表引用。
+
+[MCVideo 用户档：限制私呼失败原因通知的权限](topics/identity/mcvideo-user-profile-private-call-failure-restriction.md)
+
 ## MCPTT 用户档的在网状态信息与查询权限
 
 区分自己在网状态信息可用性、查询特定用户是否在网、查询他人能否参加私呼。
