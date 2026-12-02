@@ -1095,6 +1095,16 @@
 
 [预建立环境监听：客户端收到 INFO 与媒体释放后的动作](topics/calls/preestablished-ambient-listening-client-release.md)
 
+### 预建立环境监听：客户端主动请求释放
+
+能回答：用户主动结束预建立会话上的环境监听时，客户端用什么判断能否继续释放？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。适用于 MCPTT 客户端收到用户请求，准备释放在预建立 MCPTT 会话上运行的环境监听呼叫。
+
+尚未建立：此处只覆盖客户端用户请求；不代替收到 INFO 或媒体面释放指示时的步骤。不能仅凭监听角色、SIP 消息类型或某个 200 OK 断言允许释放。
+
+[预建立环境监听：客户端主动请求释放](topics/calls/preestablished-ambient-listening-client-release-request.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
