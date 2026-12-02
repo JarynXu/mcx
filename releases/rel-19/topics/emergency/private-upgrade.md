@@ -10,6 +10,30 @@ TS24.379 V19.4.0 Stage3在网、带话权控制的已有私呼；升级程序覆
 
 依据：§6.2.8.3.1.1、6.2.8.3.1.3、6.2.8.3.2；11.1.1.2.1.5。
 
+## 重邀必带的信息和发送要求
+
+适用条件：MCPTT 用户请求将进行中的在网私呼升级为紧急私呼，客户端执行本条升级流程。
+
+客户端须按所引 TS 24.229 生成并发送 SIP re-INVITE；按 §6.2.8.3.2 填入 application/vnd.3gpp.mcptt-info+xml，须携带 Resource-Priority 并按 §6.2.8.3.3 处理；SDP offer 使用当前已建立的媒体参数。
+
+依据：§11.1.1.2.1.5 开头、步骤 1–3、5，[印刷页 427](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=428)、[印刷页 428](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=429)。
+
+## 预建立会话：预期保留哪两段媒体配置
+
+适用条件：升级重邀在与该私呼关联的预建立会话内发送。
+
+该注预期所提供的 MCPTT 语音媒体流和话权控制实体的媒体级段落与既有预建立会话协商结果一致。该注未要求整份 SDP 逐字相同。
+
+依据：§11.1.1.2.1.5 注，[印刷页 428](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=429)。
+
+## 隐式话权与位置 Report：已有位置时不再补
+
+适用条件：升级重邀需要隐式话权请求。
+
+须按 §6.4 指示隐式话权请求。只有主叫用户 MCPTT ID 对应的用户配置档中，ruleset 的 allow-location-info-when-talking 为 true，且重邀还未包含位置，步骤 4 才要求加入 application/vnd.3gpp.mcptt-location-info+xml，在 location-info 根元素下放入 Report。不据此推断服务器识别或授予话权。
+
+依据：§11.1.1.2.1.5 步骤 4(a)–(b)，[印刷页 428](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=429)。
+
 ## 媒体、组合和授权检查
 
 适用条件：控制功能收到emergency-ind=true的升级re-INVITE。
