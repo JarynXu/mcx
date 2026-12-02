@@ -1145,6 +1145,16 @@
 
 [预建立环境监听：发起端的端到端安全上下文](topics/calls/preestablished-ambient-listening-client-security-context.md)
 
+### 按需环境监听：发起端的端到端安全上下文
+
+能回答：按需环境监听需要端到端安全上下文时，发起端给谁加密 PCK，使用哪些标识？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限按需环境监听的发起 MCPTT 客户端需要建立端到端安全上下文的分支。
+
+尚未建立：本段不规定 UID 派生算法、签名的具体载荷字段或受邀端验证结果。预建立会话的安全上下文另见对应主题；按需条文明列 KMS URI，不构成对另一分支使用该 URI 的禁止或许可。
+
+[按需环境监听：发起端的端到端安全上下文](topics/calls/ondemand-ambient-listening-client-security-context.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
