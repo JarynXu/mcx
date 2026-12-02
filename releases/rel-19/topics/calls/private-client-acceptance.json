@@ -3,7 +3,7 @@
   "release": 19,
   "state": "clause-checked",
   "common_conditions": [
-    "TS24.379 V19.4.0 §11.1.1.2.1.2，带话权控制的在网按需私呼及明确标示的 first-to-answer 分支。这里只覆盖被叫客户端，不替代服务器授权和完整 SIP 核心流程。"
+    "TS24.379 V19.4.0 §11.1.1.2.1.2，带话权控制的在网按需私呼及明确标示的 first-to-answer 分支。本页以被叫客户端为主，另标出注 1 的参与 MCPTT 功能选择；不覆盖完整服务器授权或 SIP 核心流程。"
   ],
   "condition_rule": "Inherit common_conditions and add claim conditions.",
   "source_catalog": "../../sources.json",
@@ -11,11 +11,60 @@
   "claims": [
     {
       "id": "resource-reject",
-      "clause": "11.1.1.2.1.2 步骤1–2",
+      "clause": "11.1.1.2.1.2 步骤1",
       "conditions": [
-        "被叫收到初始 SIP INVITE"
+        "被叫客户端收到初始 SIP INVITE。"
       ],
-      "conclusion": "占用其他会话且并发超过 MaxCall、资源不足或规范范围外原因时，客户端可拒绝。通常用适当拒绝码及Warning；用户获准限制失败原因时，可用无Warning的480。拒绝后不再执行本节其余步骤。"
+      "conclusion": "客户端已占用另一会话且同时会话数超过私呼上限 MaxCall、资源不足，或有本规范范围外的原因时，可以拒绝。并发等于 MaxCall 不满足第一项；若没有上述原因，继续执行后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "printed_pages": [
+            422
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resource-reject-response",
+      "clause": "11.1.1.2.1.2 步骤2",
+      "conditions": [
+        "被叫客户端在步骤 1 已作出拒绝。"
+      ],
+      "conclusion": "客户端须向参与 MCPTT 功能回复：按所引 TS 24.229 选用适当的拒绝码，并按 §4.4.2 带警告文本；若用户按 allow-failure-restriction 获准限制失败原因，也可改回不带警告文本的 SIP 480。回复后跳过本条款余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "printed_pages": [
+            422
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resource-reject-emergency-note",
+      "clause": "11.1.1.2.1.2 注1",
+      "conditions": [
+        "初始 INVITE 含 application/vnd.3gpp.mcptt-info+xml 消息体，其中 emergency-ind 为 true。"
+      ],
+      "conclusion": "参与 MCPTT 功能可以选择接受该请求。这是注 1 对服务器角色的说明，不是被叫客户端必须接受或撤销拒绝的规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "printed_pages": [
+            422
+          ]
+        }
+      ]
     },
     {
       "id": "mikey-gate",

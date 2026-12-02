@@ -1510,6 +1510,16 @@ TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。 §9.3.2.1 �
 
 [MCVideo 用户档：在网时手动切到离网的权限](topics/identity/mcvideo-user-profile-manual-off-network-switch.md)
 
+## MCVideo 用户档：查询另一名用户已激活的功能别名
+
+查用户档对查询另一名 MCVideo 用户已激活别名的许可、读取角色及字段位置。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。 §9.3.2.1 第 11(b)(xxxiv)(C) 项、§9.3.2.3、§9.3.2.7 表 9.3.2.7-35。
+
+不推缺项默认、接管许可、返回数据或查询是否成功。TS 24.281 和 TS 24.483 仅作此表引用。
+
+[MCVideo 用户档：查询另一名用户已激活的功能别名](topics/identity/mcvideo-user-profile-query-other-user-functional-alias.md)
+
 ## MCPTT 与 MCVideo 用户档：谁能撤销另一名参与者的发送权限？
 
 MCPTT 和 MCVideo 用户档里，谁获准撤销谁的发送权限、哪个参与功能接收这项指示，缺项和管理对象中找不到该元素各意味着什么。
