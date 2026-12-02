@@ -8,11 +8,21 @@ TS24.379 V19.4.0 §11.1.1.2.1.2，带话权控制的在网按需私呼及明确�
 
 客户端已占用另一会话且同时会话数超过私呼上限 MaxCall、资源不足，或有本规范范围外的原因时，可以拒绝。并发等于 MaxCall 不满足第一项；若没有上述原因，继续执行后续步骤。
 
-若客户端在步骤 1 已拒绝，客户端须向参与 MCPTT 功能回复：按所引 TS 24.229 选用适当的拒绝码，并按 §4.4.2 带警告文本；若用户按 allow-failure-restriction 获准限制失败原因，也可改回不带警告文本的 SIP 480。回复后跳过本条款余下步骤。
+若客户端在步骤 1 已拒绝，客户端须向参与 MCPTT 功能回复：按所引 TS 24.229 选用适当的拒绝码，并按 §4.4.2 带警告文本；若用户按 allow-failure-restriction 获准限制失败原因，也可选择回复不带警告文本的 SIP 480。回复后跳过本条款余下步骤。
 
 初始 INVITE 含 application/vnd.3gpp.mcptt-info+xml 消息体，其中 emergency-ind 为 true。 参与 MCPTT 功能可以选择接受该请求。这是注 1 对服务器角色的说明，不是被叫客户端必须接受或撤销拒绝的规则。
 
 依据：[§11.1.1.2.1.2 步骤 1–2、注 1，印刷页 422](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=423)。
+
+## 紧急私呼的显示与 MEPP 状态
+
+被叫客户端处理初始 SIP INVITE 并到达步骤 3；application/vnd.3gpp.mcptt-info+xml 消息体中的 mcpttinfo/mcptt-Params/emergency-ind 为 true。
+
+客户端应向用户显示这是 MCPTT 紧急私呼，并显示该消息体的 mcptt-calling-user-id 所载发起人 MCPTT ID。 `alert-ind` 为 `true` 时，客户端应向 MCPTT 用户显示紧急告警的提示和相关信息。
+
+会话以 session-type 为 first-to-answer 建立时，客户端须先暂存当前 MEPP 状态。只要满足步骤 3 入口条件，客户端就须将本私呼的 MEPP 设为 MEPP 2: in-progress，不限首应答。置位不等于接通。 注 2 解释暂存的原因：被叫可能不是最终选中的首应答端，因此需要能恢复原状态。具体取消条件见本页后文，不能把暂存当作已恢复。
+
+依据：[§11.1.1.2.1.2 步骤 3、注 2，印刷页 422](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=423)。
 
 ## 收到MIKEY时先验证，失败不能继续应答
 
