@@ -1,0 +1,81 @@
+{
+  "topic_id": "r19-emergency-priority-adhoc-group-call-negative-response",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §6.2.8.1.23，Stage 3；MCPTT 客户端收到优先临时组呼 SIP 请求的 4xx、5xx 或 6xx 响应。范围只含紧急与迫在眉睫危险临时组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "priority-adhoc-group-call-negative-response-emergency",
+      "title": "紧急呼叫：先复位呼叫，再检查组状态",
+      "conditions": [
+        "紧急临时组呼状态为 MEAGC 2（emergency-call-requested）。"
+      ],
+      "conclusion": "客户端须将呼叫状态置为 MEAGC 1（emergency-gc-capable）。组状态若为 MEAG 4（confirm-pending），还须置为 MEAG 1（no-emergency）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.23"
+          ],
+          "items": [
+            "1(a)–(b)"
+          ],
+          "printed_pages": [
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priority-adhoc-group-call-negative-response-imminent-peril",
+      "title": "迫在眉睫危险呼叫：先检查组状态，再复位呼叫",
+      "conditions": [
+        "迫在眉睫危险临时组呼状态为 MIAGC 2（imminent-peril-call-requested）。"
+      ],
+      "conclusion": "步骤 2(a) 的原文条件写作 MIAG 1: confirm-pending；命中时组状态置为 MIAG 1: no-imminent-peril。无论该组状态条件是否命中，步骤 2(b) 都要求把呼叫状态置为 MIAGC 1（imminent-peril-gc-capable）。同版 §6.2.8.1.25 的发起步骤用 MIAG 4 表示 confirm-pending；两处编号不一致，不能把 MIAG 4 当成本处已确认的匹配条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.23"
+          ],
+          "items": [
+            "2(a)–(b)"
+          ],
+          "printed_pages": [
+            86
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.25"
+          ],
+          "items": [
+            "1(c)"
+          ],
+          "printed_pages": [
+            87
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-emergency-priority-adhoc-group-call-origin-and-2xx",
+    "r19-emergency-priority-adhoc-call-authorization-and-imminent-origination"
+  ],
+  "limitations": [
+    "条款以 or 连接两种分支，未规定两种呼叫状态同时命中时的优先级。条款中的 MIAG 编号冲突不据此更正；不将规则推广到 3xx、超时、重试、媒体或组呼释放。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -2545,6 +2545,16 @@
 
 [预建立 ad hoc 组呼：re-INVITE 怎样报告发起结果](topics/emergency/preestablished-priority-adhoc-call-origination-result.md)
 
+### 优先临时组呼收到 SIP 失败响应后怎样复位
+
+能回答：紧急或迫在眉睫危险的 MCPTT 临时组呼收到 SIP 4xx、5xx 或 6xx 时，客户端怎样复位？
+
+只到条件或接口：TS 24.379 V19.4.0 §6.2.8.1.23，Stage 3；MCPTT 客户端收到优先临时组呼 SIP 请求的 4xx、5xx 或 6xx 响应。范围只含紧急与迫在眉睫危险临时组呼。
+
+尚未建立：条款以 or 连接两种分支，未规定两种呼叫状态同时命中时的优先级。条款中的 MIAG 编号冲突不据此更正；不将规则推广到 3xx、超时、重试、媒体或组呼释放。
+
+[优先临时组呼收到 SIP 失败响应后怎样复位](topics/emergency/priority-adhoc-group-call-negative-response.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。
