@@ -1035,6 +1035,16 @@
 
 入口：[私呼转接：未预告控制与预告咨询交接](topics/calls/private-call-transfer.md)。
 
+### 预建立会话收到组呼 re-INVITE 时，终接客户端复用哪套流程
+
+能回答：预建立会话还没有关联 MCPTT 呼叫时，终接客户端收到预安排组呼 re-INVITE，应按哪一节处理？
+
+只到条件或接口：TS 24.379 V19.4.0 §10.1.1.2.2.2，Stage 3；预建立会话上的预安排 MCPTT 组呼，限终接 MCPTT 客户端。
+
+尚未建立：这是客户端接续程序的引用，不是参与功能发出 re-INVITE 或生成上游响应的规则，不覆盖有已关联呼叫时的修改，也不代表收到请求就该自动接听。
+
+[预建立会话收到组呼 re-INVITE 时，终接客户端复用哪套流程](topics/calls/preestablished-prearranged-group-client-termination.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

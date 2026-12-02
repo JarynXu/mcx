@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-mcrec-target-user-private-call-recording",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "TS 23.280 V20.5.1 §§10.18.3.1–.2，Stage 2。总体架构涉及 MCPTT 和 MCVideo 的组通信及私用通信；本页所述具体流程限涉及目标 MC 服务用户的私呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mcrec-target-user-private-call-recording-roles",
+      "title": "业务服务器内的 SRC 把媒体和元数据送给录制服务器",
+      "conditions": [
+        "按 §10.18.3.1 的 MCPTT 与 MCVideo 录制架构。"
+      ],
+      "conclusion": "录制使用 Session Recording Protocol；Session Recording Client（SRC）位于 MC 业务服务器。录制服务器是 Session Recording Server（SRS），从 MC 业务服务器接收 MC 业务用户或组的实时媒体和元数据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.3.1"
+          ],
+          "items": [
+            "正文；引文 [40] 为 IETF RFC 7866"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcrec-target-user-private-call-recording-target",
+      "title": "录制目标写在用户业务档，业务服务器须已拿到该档",
+      "conditions": [
+        "针对 MCPTT ID 或 MCVideo ID 执行目标用户录制流程。"
+      ],
+      "conclusion": "用户在 MC 业务用户档中已被配置为录制目标，且该档已上传至 MC 业务服务器。目标用户已完成 MC 用户认证和业务授权，并已从 CMS 获取自己的用户档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.3.2"
+          ],
+          "items": [
+            "Pre-conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcrec-target-user-private-call-recording-lifecycle",
+      "title": "私呼发起后开录，业务会话结束后结束录制并保存",
+      "conditions": [
+        "涉及目标用户的 MCPTT 或 MCVideo 私呼已发起。"
+      ],
+      "conclusion": "MC 业务服务器内的 SRC 与录制服务器开启录制会话。通信会话结束后，录制会话结束；录制服务器保存录制，供下载和／或回放。只要没有命中步骤 6 的任何条件，注说明重复执行步骤 1–5。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.3.2"
+          ],
+          "items": [
+            "步骤 1–5、注及图 10.18.3.2-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcrec-target-user-private-call-recording-termination",
+      "title": "三种事件会终止尚在进行的录制",
+      "conditions": [
+        "用户从录制目标中移除，或从 MC 业务注销，或 UE 关机。"
+      ],
+      "conclusion": "任一条件命中时，若录制会话仍在进行，该会话结束。本步骤没有规定停录的消息、发起方或部分录制如何处置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.3.2"
+          ],
+          "items": [
+            "步骤 6；图 10.18.3.2-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-mcrec-recording-target-update-procedure",
+    "r20-identity-mcrec-identity-and-profile-lifecycle"
+  ],
+  "limitations": [
+    "不把目标组录制流程、实际录制访问授权、加密处理、SIPREC 信令字段或下载接口从本页推出。移出目标、注销或关闭 UE 终止的是仍在进行的录制会话，不意味着清除录制档案或由录制服务器终止业务呼叫。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
