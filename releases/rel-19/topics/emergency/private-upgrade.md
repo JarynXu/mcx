@@ -28,9 +28,11 @@ SDP须至少有一条参数及至少一个codec/media format可接受的媒体�
 
 ## 接收端不重新选择应答模式
 
-适用条件：既有私呼接收端收到emergency-ind=true的re-INVITE。
+接收客户端在按需或预建立的已有私呼中收到 SIP re-INVITE；application/vnd.3gpp.mcptt-info+xml 内 mcpttinfo/mcptt-Params/emergency-ind 为 true。
 
-将本呼叫MEPP设2，应显示升级与发起人，alert-ind=true时应显示告警。按会话类型处理SDP并接受re-INVITE回200，不改变既有answer-mode；不是一次新人工接听。
+客户端应（SHOULD）提示要升级为紧急私呼，并显示同一消息体的 mcptt-calling-user-id 所载紧急私呼发起者 MCPTT ID。若 alert-ind 为 true，还应显示紧急告警提示及相关信息。客户端须将本私呼的 MEPP 设为 MEPP 2: in-progress；不以显示或 alert-ind 为前提。
+
+后续步骤须接受重邀、按会话类型构造 SDP 应答并向 MCPTT 服务器发送 SIP 200 OK；之后按所引 TS 24.380 与媒体面交互。重邀不改变既有 answer-mode，不是一次新的人工接听。
 
 依据：§11.1.1.2.1.3 步骤1、5–9及注1。
 

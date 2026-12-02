@@ -18,6 +18,18 @@ allow-cancel-private-emergency-call=true才授权；否则停止。成功进入�
 
 依据：§6.2.8.3.6、6.2.8.3.8。
 
+## 接收端怎样处理降级 re-INVITE
+
+接收客户端在按需或预建立的已有私呼中收到 SIP re-INVITE；application/vnd.3gpp.mcptt-info+xml 内 mcpttinfo/mcptt-Params/emergency-ind 为 false。
+
+客户端应（SHOULD）提示降为普通优先级私呼，显示消息体 mcptt-calling-user-id 所载 re-INVITE 发送者的 MCPTT ID。alert-ind 为 false 时，另应提示紧急告警已取消。
+
+若消息体还含 originated-by，客户端应显示 originated-by 所载告警发起者 MCPTT ID；该 ID 等于本端接收用户的 MCPTT ID 时，须将紧急告警状态设为 MPEA 1: no-alert。这项状态条件没有再要求 alert-ind 为 false。
+
+客户端须将本私呼 MEPP 设为 MEPP 1: no-emergency。该呼叫 MEPC 原为 MEPC 3: emergency-call-granted 时，还须设为 MEPC 1: emergency-pc-capable；这里保留原文的两个状态标签。MEPP 与 MEPC 不是紧急告警状态 MPEA。
+
+依据：[§11.1.1.2.1.3 步骤 2，印刷页 425](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=426)。
+
 ## 成功响应也要检查告警结果
 
 适用条件：收到取消re-INVITE的2xx。
@@ -54,6 +66,6 @@ allow-cancel-private-emergency-call=true才授权；否则停止。成功进入�
 - [../calls/control-routing-results](../calls/control-routing-results.md)
 - [alert-state](alert-state.md)
 
-[ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页89、91、92、93、138、139、426、427、461、462；仅本版本。
+[ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页89、91、92、93、138、139、425、426、427、461、462；仅本版本。
 
 - [private-upgrade](private-upgrade.md)

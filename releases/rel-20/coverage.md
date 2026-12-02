@@ -1540,6 +1540,16 @@ TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档。 §10.3.2.1 �
 
 [MCData 用户档：查询与接管另一名用户的功能别名](topics/identity/mcdata-user-profile-query-takeover-other-user-functional-alias.md)
 
+## MCData 用户档：手动转离网与离网运行的权限
+
+区分在网时手动转离网的许可与离网运行的许可；分别检查字段与原文指定的角色。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档。 §10.3.2.1 第 11(b)(xvi)/(xvii) 项、§10.3.2.3、§10.3.2.7 表 10.3.2.7-16 与 10.3.2.7-17。
+
+两表均无缺项默认；不推自动切换、实际切换、运行结果或两项权限的组合判定。TS 24.282 和 TS 24.483 仅作引用。
+
+[MCData 用户档：手动转离网与离网运行的权限](topics/identity/mcdata-user-profile-off-network-permissions.md)
+
 ## MCPTT 与 MCVideo 用户档：谁能撤销另一名参与者的发送权限？
 
 MCPTT 和 MCVideo 用户档里，谁获准撤销谁的发送权限、哪个参与功能接收这项指示，缺项和管理对象中找不到该元素各意味着什么。
