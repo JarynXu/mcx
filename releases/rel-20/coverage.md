@@ -2905,3 +2905,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本条不规定两端详细录制功能或完整消息序列，不决定录制目标或授权，也不证明某次通信录制成功。
 
 [MCRec 的 REC-4：传送录制媒体和元数据](topics/identity/mcrec-service-recording-reference-point.md)
+
+## MCRec 的 REC-6 与 REC-7：位置和身份事件
+
+能回答：REC-6 和 REC-7 从哪些服务器送哪类用户事件，使用哪些参考点？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1。限位置管理服务器、身份管理服务器到录制服务器的 Stage 2 用户事件参考点。
+
+尚未建立：两条都把服务器显式发送或转送与经 HTTP 代理提供副本的取舍列为实现选项，不在 3GPP 范围内。这里不定义事件清单、投递时序或授权；不沿用其他 REC 参考点的目标用户／组条件。
+
+[MCRec 的 REC-6 与 REC-7：位置和身份事件](topics/identity/mcrec-location-and-identity-event-reference-points.md)

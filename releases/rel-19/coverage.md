@@ -1125,6 +1125,16 @@
 
 [预建立环境监听：发起端 REFER 字段](topics/calls/preestablished-ambient-listening-client-refer.md)
 
+### 预建立环境监听：REFER 响应、建立提示与缓存
+
+能回答：预建立环境监听收到 REFER 的 2xx 后，何时提示用户，何时缓存角色和类型？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限使用预建立会话的环境监听发起客户端，区分收到 REFER 最终响应和经媒体面建立呼叫。
+
+尚未建立：最终 2xx 不等于呼叫已经建立。角色缓存的分支层级和媒体类型拼写在本条正文中存在不一致；不把解释写成标准已经定稿的规则。
+
+[预建立环境监听：REFER 响应、建立提示与缓存](topics/calls/preestablished-ambient-listening-client-establishment.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
