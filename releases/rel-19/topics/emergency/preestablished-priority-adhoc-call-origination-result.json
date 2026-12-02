@@ -1,0 +1,91 @@
+{
+  "topic_id": "r19-emergency-preestablished-priority-adhoc-call-origination-result",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §6.2.8.1.26，印刷页 87，Stage 3。客户端已发 SIP REFER 请求紧急或 imminent peril ad hoc 组呼，并在该 REFER 指向的预建立会话中收到 SIP re-INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "preestablished-priority-adhoc-call-origination-result-emergency",
+      "title": "紧急请求：缺少紧急指示或指示为 true，还须没有 imminent peril 指示",
+      "conditions": [
+        "MEAGC 为 2，且 re-INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 adhoc-emergency-ind 缺少或为 true，并且没有 imminentperil-ind。"
+      ],
+      "conclusion": "客户端须把该组的 MEAG 设为 2（若已为 2 则不必重设），并将紧急 ad hoc 呼叫状态设为 MEAGC 3。imminentperil-ind=false 仍是元素存在，不满足本条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.26"
+          ],
+          "items": [
+            "步骤 1(a)(i)–(ii)"
+          ],
+          "printed_pages": [
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-priority-adhoc-call-origination-result-imminent",
+      "title": "Imminent peril 请求：指示缺少或为 true",
+      "conditions": [
+        "MIAGC 为 2，且 re-INVITE 的 imminentperil-ind 缺少或为 true。"
+      ],
+      "conclusion": "客户端须将 imminent peril ad hoc 呼叫状态设为 MIAGC 3，将 imminent peril ad hoc 组状态设为 MIAG 2。步骤 2(a) 没有再设 adhoc-emergency-ind 条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.26"
+          ],
+          "items": [
+            "步骤 2(a)(i)–(ii)"
+          ],
+          "printed_pages": [
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-priority-adhoc-call-origination-result-emergency-level",
+      "title": "Imminent peril 指示为 false 且紧急指示为 true，只改紧急组状态",
+      "conditions": [
+        "MIAGC 为 2，re-INVITE 的 imminentperil-ind=false 且 adhoc-emergency-ind=true。"
+      ],
+      "conclusion": "客户端须将该 ad hoc 组的 MEAG 设为 2；本分支没有写 MIAGC、MIAG 或 MEAGC 的额外变更。注解释该场景：组已处于紧急状态，imminent peril 请求被拒，客户端按该组的紧急级别参加。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.26"
+          ],
+          "items": [
+            "步骤 2(b) 及注"
+          ],
+          "printed_pages": [
+            87
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-emergency-priority-adhoc-group-call-origin-and-2xx",
+    "r19-emergency-priority-adhoc-call-authorization-and-imminent-origination"
+  ],
+  "limitations": [
+    "这里只解释该 re-INVITE 的三条分支。缺少指示时的处理不通用于其他请求和响应；原文未说明其余元素组合的行为，也不以状态更新证明媒体可用。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

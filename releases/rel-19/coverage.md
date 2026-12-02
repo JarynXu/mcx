@@ -2535,6 +2535,16 @@
 
 [优先 ad hoc 组呼授权与 imminent peril 发起](topics/emergency/priority-adhoc-call-authorization-and-imminent-origination.md)
 
+### 预建立 ad hoc 组呼：re-INVITE 怎样报告发起结果
+
+能回答：SIP REFER 请求优先 ad hoc 组呼后，re-INVITE 中哪些指示会改变呼叫状态或组状态？
+
+只到条件或接口：TS 24.379 V19.4.0 §6.2.8.1.26，印刷页 87，Stage 3。客户端已发 SIP REFER 请求紧急或 imminent peril ad hoc 组呼，并在该 REFER 指向的预建立会话中收到 SIP re-INVITE。
+
+尚未建立：这里只解释该 re-INVITE 的三条分支。缺少指示时的处理不通用于其他请求和响应；原文未说明其余元素组合的行为，也不以状态更新证明媒体可用。
+
+[预建立 ad hoc 组呼：re-INVITE 怎样报告发起结果](topics/emergency/preestablished-priority-adhoc-call-origination-result.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。

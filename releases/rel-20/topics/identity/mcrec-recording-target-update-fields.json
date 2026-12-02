@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-identity-mcrec-recording-target-update-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "3GPP TS 23.280 V20.5.1 §§10.18.2.3.1–.2，Stage 2；限 CM 客户端和 CMS 之间的录制目标数据更新信息流。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mcrec-recording-target-update-fields-request",
+      "title": "请求者 ID 与录制目标 ID 各有用途",
+      "conditions": [
+        "CM 客户端向 CMS 发送录制目标数据更新请求。"
+      ],
+      "conclusion": "请求者 MCRec ID 必带。至少包含目标用户 MC service ID 和目标组 MC service group ID 两类信息元素中的一类；两行各标 O，但同一表注要求至少带其中一类。每个带入的目标 ID 对应的 Add/remove 操作标为 M。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.2.3.1"
+          ],
+          "items": [
+            "表 10.18.2.3.1-1 及注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcrec-recording-target-update-fields-add-address",
+      "title": "只在新增目标时可以指定录制服务器地址",
+      "conditions": [
+        "更新请求对某个目标用户或组执行新增操作。"
+      ],
+      "conclusion": "该目标的录制服务器地址是可选项。新增时未填该地址，须用表 A.12-1 录制配置数据中的默认录制服务器地址。地址这一行只用于新增，不给删除操作设默认地址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.2.3.1"
+          ],
+          "items": [
+            "表 10.18.2.3.1-1 的两类 Recording server address 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcrec-recording-target-update-fields-response",
+      "title": "响应区分成功、失败和部分失败",
+      "conditions": [
+        "CMS 向 CM 客户端返回录制目标数据更新响应。"
+      ],
+      "conclusion": "请求者 MCRec ID 与结果字段均必带，结果有成功、失败、部分失败三种。失败 ID 和原因列表标为 O，表注在更新为失败时要求随响应带上；表注没有另写部分失败时必带。列表内目标用户 ID、目标组 ID 和 Reason 三个字段各标 O。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.18.2.3.2"
+          ],
+          "items": [
+            "表 10.18.2.3.2-1 及注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-mcrec-identity-and-profile-lifecycle",
+    "r20-identity-mcrec-profile-pull-and-update-flows"
+  ],
+  "limitations": [
+    "本页不规定授权判定、传输协议、逐项处理顺序、回滚或实际开始录制。修改已有目标的录制服务器地址是另一组信息流，不把本表中新增时的缺省规则套过去。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
