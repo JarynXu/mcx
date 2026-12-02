@@ -1295,6 +1295,16 @@
 
 入口：[进出 MCPTT 组地理区域：通知回执与组归属](topics/groups/group-geographic-area-notification.md)。
 
+### 预建立会话发起广播组呼时，广播标志放在哪里
+
+能回答：MCPTT 通过预建立会话发起预安排广播组呼时，broadcast-ind 是 SIP 消息的直接正文，还是 Refer-To 的一部分？
+
+只到条件或接口：TS 24.379 V19.4.0 §6.2.8.2，Stage 3；MCPTT 用户发起广播组呼，本页只核通过预建立会话发起的预安排组呼。
+
+尚未建立：本页只定位客户端发起时的广播标志，不扩展到整条 REFER 构造、URI 转义或 CF 准入与终端接听。按需发起的标志位置和已核信令步骤见链接。
+
+[预建立会话发起广播组呼时，广播标志放在哪里](topics/groups/broadcast-preestablished-indication-placement.md)
+
 ## 身份、注册与配置
 
 [查看本域全部主题](topics-identity.json)
