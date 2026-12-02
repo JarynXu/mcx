@@ -1520,6 +1520,16 @@ TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。§9.3.2.1 第
 
 [MCVideo 用户档：查询与接管另一名用户的功能别名](topics/identity/mcvideo-user-profile-query-other-user-functional-alias.md)
 
+## MCVideo 用户档：远程与本地发起环境查看的请求权限
+
+分别判断 MCVideo 用户对远程、本地发起的环境查看呼叫的请求权限，识别配置字段和服务器角色。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。 §9.3.2.1 第 11(b)(xxxiv)(A)/(B) 项、§9.3.2.3、§9.3.2.7 表 9.3.2.7-33 与 9.3.2.7-34。
+
+两项请求许可分别查，不推缺项默认、媒体资源、接通结果或目标端行为。TS 24.281 和 TS 24.483 仅作引用。
+
+[MCVideo 用户档：远程与本地发起环境查看的请求权限](topics/identity/mcvideo-user-profile-ambient-viewing-request-permissions.md)
+
 ## MCPTT 与 MCVideo 用户档：谁能撤销另一名参与者的发送权限？
 
 MCPTT 和 MCVideo 用户档里，谁获准撤销谁的发送权限、哪个参与功能接收这项指示，缺项和管理对象中找不到该元素各意味着什么。

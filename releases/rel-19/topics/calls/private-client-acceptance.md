@@ -32,6 +32,17 @@ TS24.379 V19.4.0 §11.1.1.2.1.2，带话权控制的在网按需私呼及明确�
 
 依据：§11.1.1.2.1.2 步骤4。
 
+## 被叫可以显示哪些来呼信息
+
+这里是步骤 6、7、7A–7C 的可选动作。不要把这些提示与步骤 3 的紧急私呼显示建议混为一谈。
+
+- 客户端可检查 `Resource-Priority`。有该头字段时，可按所引 TS 24.229 作进一步处理；本规范不定义那些处理。
+- 客户端可显示邀请方的 MCPTT ID。若提供了邀请方的功能别名，也可显示别名。
+- 若提供 `forwarding-immediate-list`、`forwarding-other-list` 里的信息，客户端可据此显示转发历史。本条未规定缺项处理、列表顺序或两张表必须同时存在。
+- 若初始 INVITE 的 `application/vnd.3gpp.mcptt-info+xml` 消息体含 `remotely-initiated-call-request-ind`，客户端可提示此次来呼源于远程发起呼叫请求。步骤 7C 没有写该元素的取值条件；不从提示推出接通或媒体状态。
+
+依据：[§11.1.1.2.1.2 步骤 6、7、7A–7C，印刷页 423](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=424)。
+
 ## first-to-answer有单独忙和未答规则
 
 适用条件：session-type为first-to-answer。
