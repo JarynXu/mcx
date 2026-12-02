@@ -1,0 +1,87 @@
+{
+  "topic_id": "r19-calls-preestablished-private-functional-alias",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §11.1.1.2.2.1 步骤 8。限在网、带话权的预建立普通私呼，由发起客户端构造 SIP REFER。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "private-refer-single-target",
+      "title": "被叫目标是单个 entry 的 uri",
+      "clause": "8 开头、8(c)(ii)(A)、注 2 / 2A",
+      "conditions": [
+        "客户端按步骤 8 构造普通私呼 REFER。"
+      ],
+      "conclusion": "resource-lists/list 下须有一个 entry，uri 写被叫用户的 MCPTT ID 或被叫功能别名。该 entry 的 SIP URI 通过名称为 body 的 URI 头字段携带 MCPTT 信息；其中 mcpttinfo/mcptt-Params/session-type 须为 private。注 2 说明以下 SIP URI 头参数中的非 ASCII 字符要转义；注 2A 指向步骤 8(c)(ii)(C) 的目标别名标记。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.2.2.1"
+          ],
+          "printed_pages": [
+            429,
+            430
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-refer-active-caller-alias",
+      "title": "主叫要随请求携带已激活别名",
+      "clause": "8(c)(ii)(B)、注 3",
+      "conditions": [
+        "发起客户端需要在本次 REFER 里携带主叫使用的已激活功能别名。"
+      ],
+      "conclusion": "须把该别名 URI 写到 mcpttinfo/mcptt-Params/anyExt/functional-alias-URI。该条件不取决于被叫目标是否为别名。注 3 指向 §9A.2.1.3 的已激活别名获知过程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.2.2.1"
+          ],
+          "printed_pages": [
+            430
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-refer-called-alias-indicator",
+      "title": "被叫目标本身是功能别名",
+      "clause": "8(c)(ii)(C)",
+      "conditions": [
+        "本次私呼使用功能别名作为目标。"
+      ],
+      "conclusion": "须把 mcpttinfo/mcptt-Params/anyExt/call-to-functional-alias-ind 设为 true。不要求主叫同时携带自己的别名；本子步未规定直接 ID 目标须写 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.2.2.1"
+          ],
+          "printed_pages": [
+            430
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-calls-preestablished-private-origination",
+    "r19-calls-functional-alias-selection"
+  ],
+  "limitations": [
+    "不套用步骤 9 的 first-to-answer，不覆盖转接、转发及其 called-functional-alias-URI 分支。不从这几个字段推服务器授权、目标解析结果、对端 MIME 兼容或实际接通。",
+    "步骤 8(c)(ii) 的原文媒体类型写作 application/vnd.3gpp.mcptt-info，未带 +xml；保留本条字面写法，不据此推断接收端规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

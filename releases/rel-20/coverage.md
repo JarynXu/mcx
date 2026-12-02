@@ -2685,3 +2685,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这是同版配置记录和结构差异，不证明某终端已获迁移授权、已注册或迁移成功；不以本页决定具体 XML 文档通过或拒绝验证，也不把该字段与通用伙伴接入流程混为一谈。
 
 [MCData 伙伴系统迁移配置：结构提纲和 XSD 不同](topics/identity/mcdata-user-profile-partner-migration-record.md)
+
+## MCData 同时能有多少项业务授权：用户档与业务配置
+
+能回答：MCData 并发业务授权上限在哪两处配置？它和功能别名的激活上限有什么区别？
+
+只到条件或接口：TS 24.484 V20.1.0，Rel-20 Stage 3，限在网 MCData 用户配置档与 MCData 业务配置。
+
+尚未建立：两字段都数同时存在的业务授权，不数通话、数据传输或别名激活。所引条款未规定缺项业务默认、并用规则、优先取哪一个或取较小值，也未规定运行期如何执行。
+
+[MCData 同时能有多少项业务授权：用户档与业务配置](topics/identity/mcdata-simultaneous-service-authorization-caps.md)

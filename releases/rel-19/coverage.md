@@ -2478,3 +2478,13 @@
 尚未建立：三步均为 MAY，不继承步骤 1、2 的紧急指示条件。步骤 3 原文写 incoming SIP INVITE，在本条指既有会话 re-INVITE。优先级处理不在本规范范围内。
 
 [既有 MCPTT 私呼收到 re-INVITE：优先级检查与身份提示](topics/calls/private-reinvite-receive-options.md)
+
+## 预建立私呼 REFER：主叫别名与被叫别名是两件事
+
+能回答：复用预建立会话发起私呼时，目标写在哪里？主叫携带别名与以别名为被叫，各写哪个字段？
+
+只到条件或接口：TS 24.379 V19.4.0 §11.1.1.2.2.1 步骤 8。限在网、带话权的预建立普通私呼，由发起客户端构造 SIP REFER。
+
+尚未建立：不套用步骤 9 的 first-to-answer，不覆盖转接、转发及其 called-functional-alias-URI 分支。不从这几个字段推服务器授权、目标解析结果、对端 MIME 兼容或实际接通。
+
+[预建立私呼 REFER：主叫别名与被叫别名是两件事](topics/calls/preestablished-private-functional-alias.md)
