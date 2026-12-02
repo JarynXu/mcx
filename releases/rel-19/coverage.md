@@ -1085,6 +1085,16 @@
 
 [预建立环境监听：终接侧 PF 把 BYE 的信息送入 INFO](topics/calls/preestablished-ambient-listening-terminating-bye.md)
 
+### 预建立环境监听：客户端收到 INFO 与媒体释放后的动作
+
+能回答：客户端收到环境监听结束 INFO 后要回什么？何时提示已结束并清理缓存？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。只覆盖预建立会话中环境监听结束的客户端动作，区分收到 SIP INFO 和收到媒体面释放指示。
+
+尚未建立：INFO 的 200 OK 只应答信令，不证明媒体已释放。这里不展开媒体面动作或用户主动发起释放的步骤。
+
+[预建立环境监听：客户端收到 INFO 与媒体释放后的动作](topics/calls/preestablished-ambient-listening-client-release.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
