@@ -1105,6 +1105,16 @@
 
 [预建立环境监听：客户端主动请求释放](topics/calls/preestablished-ambient-listening-client-release-request.md)
 
+### 预建立环境监听：发起权限和受邀端入口
+
+能回答：预建立会话上的环境监听，发起端查哪项权限，受邀端收什么请求？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限使用预建立会话的 MCPTT 环境监听建立；发起端的两项用户档检查按请求类型适用。
+
+尚未建立：本页不展开 REFER 的其他头域、安全上下文、PF 审查或释放流程。生成或收到 SIP 请求不代表媒体已建立。
+
+[预建立环境监听：发起权限和受邀端入口](topics/calls/preestablished-ambient-listening-client-setup.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

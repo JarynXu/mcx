@@ -1,0 +1,95 @@
+{
+  "topic_id": "r19-calls-preestablished-ambient-listening-client-setup",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19 TS 24.379 V19.4.0。限使用预建立会话的 MCPTT 环境监听建立；发起端的两项用户档检查按请求类型适用。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "preestablished-ambient-listening-client-setup-profile-gates",
+      "title": "先按发起方式查用户档",
+      "conditions": [
+        "MCPTT 用户请求发起环境监听。"
+      ],
+      "conclusion": "远端发起型查 MCPTT 用户档 `ruleset` 内的 `allow-request-remote-initiated-ambient-listening`，本地发起型查 `allow-request-locally-initiated-ambient-listening`。对应项缺失或为 `false`，客户端须告知请求用户并退出流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "opening paragraphs"
+          ],
+          "printed_pages": [
+            476,
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-setup-out-of-dialog-refer",
+      "title": "REFER 不走现有对话",
+      "conditions": [
+        "请求在预建立会话上建立环境监听，且请求端 MCPTT 客户端已成功授权。"
+      ],
+      "conclusion": "客户端须生成对话外 SIP REFER。REFER 的 `Target-Dialog` 头域标识预建立会话；引用该会话不等于在其 SIP 对话内发送 REFER。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "opening authorization and REFER paragraph",
+            "REFER population step 9"
+          ],
+          "printed_pages": [
+            477,
+            478
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-setup-terminating-procedure",
+      "title": "受邀端复用按需建立的接收流程",
+      "conditions": [
+        "预建立环境监听的受邀端处理多媒体会话建立。"
+      ],
+      "conclusion": "MCPTT 客户端须按 §11.1.6.2.1.2 的受邀端流程处理；本条注释说明它收到含 `Replaces` 的 SIP INVITE。这里的 terminating 指被叫一侧，不指释放会话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.2"
+          ],
+          "items": [
+            "main paragraph and NOTE"
+          ],
+          "printed_pages": [
+            479
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-calls-ambient-listening-ondemand",
+    "r19-calls-preestablished-ambient-listening-outbound-invite",
+    "r19-calls-preestablished-ambient-listening-client-release-request"
+  ],
+  "limitations": [
+    "本页不展开 REFER 的其他头域、安全上下文、PF 审查或释放流程。生成或收到 SIP 请求不代表媒体已建立。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

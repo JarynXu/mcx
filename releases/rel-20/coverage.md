@@ -2885,3 +2885,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这是 UE 引导配置，不是用户档授权或录制目标配置；服务器 URI 不确定协议、消息格式或已连接状态。
 
 [录制管理与回放终端的初始配置](topics/identity/mcrec-replay-ue-bootstrap-data.md)
+
+## MCRec 的 REC-3 与 REC-5：配置、组事件和密钥材料
+
+能回答：REC-3 和 REC-5 分别连接谁，传什么信息，走哪些参考点？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1。限录制服务器与 CMS、GMS 之间的 Stage 2 参考点。HTTP-1、HTTP-2、SIP-2、SIP-3 是 3GPP 参考点名称，不是协议版本。
+
+尚未建立：两个参考点的注释均将消息的显式发送或转送与经 HTTP 代理提供副本的取舍留给实现，不由 3GPP 规定。编辑注不证明 TS 33.180 已完成 REC-5 的规范化。本页不定义报文、事件交付时序或密钥格式。
+
+[MCRec 的 REC-3 与 REC-5：配置、组事件和密钥材料](topics/identity/mcrec-cms-and-gms-reference-points.md)
