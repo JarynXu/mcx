@@ -65,7 +65,19 @@ TS24.379 V19.4.0 §11.1.1.2.1.2，带话权控制的在网按需私呼及明确�
 
 向CANCEL回复200，向INVITE回复487；若此前保存了临时MEPP状态则恢复并丢弃临时值。不能将CANCEL的200当作INVITE被接受。
 
-依据：§11.1.1.2.1.2 CANCEL分支。
+若会话是 `first-to-answer`，客户端还可向 MCPTT 用户提示呼叫已取消。对两个请求的响应义务不取决于是否提示。
+
+依据：[§11.1.1.2.1.2 CANCEL 分支，印刷页 424](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=425)。
+
+## 已建立对话收到 BYE
+
+若会话是 `first-to-answer`，步骤 1(a) 才检查指定释放原因。BYE 含 application/vnd.3gpp.mcptt-info+xml 消息体，其中 mcpttinfo/mcptt-Params/release-reason 为 not selected for call 或 authentication of the MIKEY-SAKE I_MESSAGE failed。 步骤 3(b) 确实暂存过 MEPP 时，客户端须恢复到此前暂存的 MEPP 值。BYE 这一步没有重复规定丢弃暂存值。
+
+步骤 1(b) 与 1(a) 同级，首应答的客户端可通知用户呼叫已释放；不能把恢复状态的原因和暂存条件套给通知。所有进入此 BYE 分支的客户端都须遵循 §11.1.4.2。
+
+注 6 说明了首应答清理场景：服务器已与另一客户端建立私呼，需要取消或释放其余客户端的对话。这不是其他 BYE 场景的前置条件。
+
+依据：[§11.1.1.2.1.2 BYE 分支及注 6，印刷页 424–425](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=425)。
 
 ## 证据边界
 
@@ -80,7 +92,7 @@ TS24.379 V19.4.0 §11.1.1.2.1.2，带话权控制的在网按需私呼及明确�
 - [../identity/service-authorization](../identity/service-authorization.md)
 - [../interworking/private-manual](../interworking/private-manual.md)
 
-[ETSI 官方 TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页71、72、422、423、424；仅本版本。
+[ETSI 官方 TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页71、72、422、423、424、425；仅本版本。
 
 前置授权见[主叫参与功能](originating-authorization.md)与[被叫参与功能](terminating-authorization.md)；跨节点200含义见[控制功能响应](control-routing-results.md)。这些是各自角色的条件，不能合并成只看状态码的判断。
 
