@@ -4,9 +4,13 @@ TS24.379 V19.4.0，在网按需、带话权控制private/first-to-answer；不�
 
 ## 区分目标别名与主叫别名
 
-适用条件：按功能别名发起私呼。
+适用条件：在网带话权的按需私呼，始发客户端。
 
-目标别名置于resource-lists，call-to-functional-alias-ind=true。不要把它与描述主叫的functional-alias-URI混淆。
+以功能别名为目标时，目标功能别名放在 `resource-lists`。此时始发客户端须在 `mcpttinfo/mcptt-Params/anyExt` 中把 `call-to-functional-alias-ind` 设为 `true`。步骤 14(c)(ii)(A) 不为非别名目标规定 `false` 或缺项值。
+
+步骤 14(c)(ii)(B) 另规定：始发客户端需要在初始 INVITE 中带一个激活的功能别名时，须在同一 `anyExt` 下把 `functional-alias-URI` 设为所用别名的 URI。这个条件不要求目标也是别名。注 3 指向 §9A.2.1.3，说明客户端从哪里得知为一个 MCPTT ID 激活的功能别名。
+
+以上是 [TS 24.379 V19.4.0 印刷页 417](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=418) 的私呼发起分支；[私呼类型和完整消息体位置](on-demand-private-client-origination-gates.md#私呼类型放在哪个消息体)另查。
 
 依据：§11.1.1.2.1.1 步骤9、14c。
 

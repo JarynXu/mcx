@@ -1,6 +1,6 @@
 # 按需私呼如何发起？首应答和紧急私呼在客户端查什么？
 
-TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼及首应答呼叫；始发客户端，限 §11.1.1.2.1.1 导语及步骤 1–10、12–13、14(a)–(b)。
+TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼及首应答呼叫；始发客户端，限 §11.1.1.2.1.1 导语及步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(B)。
 
 - **起点与请求目标。** 用户请求建立私呼，或客户端接受转接或转发请求：客户端须依 TS 24.229 的 UE 始发会话程序及本节补充要求生成初始 SIP INVITE。Request-URI 须采用服务该 MCPTT 用户的参与 MCPTT 功能的公共业务标识（PSI），不是被叫用户 ID。
 - **首应答。** 用户请求首应答时，若用户配置档 `ruleset` 中的 `allow-request-first-to-answer-call` 缺失或为 `false`，客户端须告知用户并退出本规程。这不是普通私呼的通用门槛；`true` 也不保证建呼成功。
@@ -46,6 +46,10 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼
 
 这两项步骤未规定没提出模式请求时用哪个头，也未规定其他头字段禁止出现。这里说的是主叫怎么写请求，[被叫怎样选择开始方式](commencement-selection.md)另看接收侧条款。
 
+## 私呼类型放在哪个消息体
+
+步骤 14(c) 要求为私呼的初始 INVITE 加 `application/vnd.3gpp.mcptt-info+xml` 消息体。其中 `mcpttinfo/mcptt-Params/session-type` 取 `private`；同一 `mcptt-Params` 下的 `anyExt` 承载扩展字段。[查两种别名字段的条件](functional-alias-selection.md)：一个指示呼叫目标是功能别名，一个在客户端需要时给出所用激活别名的 URI。被叫目标仍由步骤 9 的 `application/resource-lists+xml` 承载。
+
 不展开转接或转发过程、服务端首应答选择、紧急程序细节或后续信令；不推断实际送达或建呼结果。 查[规程范围与目标人数](private-call-procedure-scope-and-first-to-answer-targets.md)、[服务端首应答选择](first-to-answer-selection.md)或[转发引发的客户端重发起](forwarding-client-reorigination.md)，各按其条件读。
 
-依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10、12–13、14(a)–(b)，印刷页 415–416](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。
+依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(B)，印刷页 415–417](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。
