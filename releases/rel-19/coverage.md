@@ -2465,6 +2465,16 @@
 
 入口：[MCPTT 离网组紧急告警：本端什么时候切换 E1 和 E2？](topics/emergency/offnetwork-group-alert-state-machine.md)。
 
+### MCPTT 私呼的 Resource-Priority：何时填紧急值或普通值
+
+能回答：客户端在什么条件下给 MCPTT 私呼的 SIP 请求填紧急或普通 Resource-Priority？
+
+只到条件或接口：TS 24.379 V19.4.0 §6.2.8.3.3；限调用本条辅助过程的 MCPTT 客户端。
+
+尚未建立：本条有两个分别陈述的 if，不规定二者同时成立时的执行顺序、覆盖关系或兜底。具体取值见 §6.2.8.1.15；本页不推断固定数字、服务器受理或实际优先级。
+
+[MCPTT 私呼的 Resource-Priority：何时填紧急值或普通值](topics/emergency/private-call-resource-priority.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。
