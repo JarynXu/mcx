@@ -2655,3 +2655,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 ## 离网 MCPTT：业务交给 ProSe 的优先级属性有哪些？
 
 [离网 MCPTT 业务给 ProSe 的属性](topics/calls/off-network-mcptt-priority-attributes-to-prose.md)：本条有传递义务，没有具体属性清单。
+
+## MCData 用户档：启停其他用户或 UE 的服务接收
+
+能回答：MCData 用户能否启用或停用其他用户或其他 UE 的服务接收？两个字段有何区别？
+
+只到条件或接口：TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档。见 §10.3.2.1 11(b)(xiv)/(xv)、§10.3.2.3、表 10.3.2.7-14/-15。
+
+尚未建立：本地授权不是执行结果，也不等于离网授权。不推定执行角色、流程、权限组合或缺项默认。TS 24.483 的结论只限表前点名的管理对象。
+
+[MCData 用户档：启停其他用户或 UE 的服务接收](topics/identity/mcdata-user-profile-service-access-permissions.md)
