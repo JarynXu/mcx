@@ -1,0 +1,137 @@
+{
+  "topic_id": "r19-calls-preestablished-ambient-listening-outbound-invite",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19 TS 24.379 V19.4.0。适用于预建立环境监听 SIP REFER 的发起侧参与功能（PF）；只覆盖步骤 16–19（含 18a）和后续 INVITE 响应处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "preestablished-ambient-listening-outbound-invite-invite",
+      "title": "生成并转发 INVITE",
+      "conditions": [
+        "本流程进入步骤 16–19。"
+      ],
+      "conclusion": "PF 须按 §6.3.2.1.4 生成 SIP INVITE，加入值为 Auto 的 Priv-Answer-Mode，并以控制功能（CF）的公共服务标识（PSI）为 Request-URI。PF 将 Resource-Priority 核验留给 CF。PF 须按 TS 24.229 转发 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.3.1.4"
+          ],
+          "items": [
+            "steps 16–19",
+            "NOTE 8"
+          ],
+          "printed_pages": [
+            485
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-outbound-invite-copy-location",
+      "title": "从 REFER 复制位置报告",
+      "conditions": [
+        "按 §6.4 将 REFER 视为隐式请求给发起客户端授予话权；REFER 含 application/vnd.3gpp.mcptt-location-info+xml MIME 正文，且 <location-info> 根下有 <Report>；以主叫 MCPTT ID 确定的用户配置档中，<ruleset> 的 <allow-location-info-when-talking> 为 true。"
+      ],
+      "conclusion": "PF 须把这段 MIME 正文从 REFER 复制到出站 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.3.1.4"
+          ],
+          "items": [
+            "step 18a, first branch"
+          ],
+          "printed_pages": [
+            485
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-outbound-invite-include-location",
+      "title": "未复制时用 PF 已有的位置",
+      "conditions": [
+        "同一隐式话权请求下未命中复制分支，且 PF 已有发起客户端的位置，主叫配置档的 <allow-location-info-when-talking> 为 true。"
+      ],
+      "conclusion": "PF 须在出站 INVITE 加入 application/vnd.3gpp.mcptt-location-info+xml MIME 正文，<location-info> 根下含 <Report>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.3.1.4"
+          ],
+          "items": [
+            "step 18a, otherwise branch"
+          ],
+          "printed_pages": [
+            485
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-outbound-invite-provisional",
+      "title": "不转发临时响应",
+      "conditions": [
+        "PF 收到出站 INVITE 的 SIP 临时响应。"
+      ],
+      "conclusion": "PF 须丢弃，不转发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.3.1.4"
+          ],
+          "items": [
+            "INVITE provisional-response handler"
+          ],
+          "printed_pages": [
+            485
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-outbound-invite-final",
+      "title": "两类最终响应都进入媒体面处理",
+      "conditions": [
+        "PF 收到该 INVITE 的 200 OK，或收到 4xx、5xx 或 6xx。"
+      ],
+      "conclusion": "两类处理段都要求 PF 按 TS 24.380 与媒体面交互；不据此把两类媒体结果视为相同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.3.1.4"
+          ],
+          "items": [
+            "INVITE 200 handler",
+            "INVITE 4xx/5xx/6xx handler"
+          ],
+          "printed_pages": [
+            485
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-calls-preestablished-ambient-listening-refer-routing",
+    "r19-calls-preestablished-ambient-listening-refer-admission"
+  ],
+  "limitations": [
+    "此处不确定话权已授予或媒体已建立，也不展开 TS 24.380 的媒体面动作。步骤 18 引步骤 7，但本条的 PSI 确定在步骤 8；负响应段引用步骤 21，本条的转发写在步骤 19。两处编号按原文保留。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1065,6 +1065,16 @@
 
 [预建立会话的环境监听 REFER：控制功能、私呼权限与应答](topics/calls/preestablished-ambient-listening-refer-routing.md)
 
+### 预建立环境监听：发起侧 PF 转发 INVITE
+
+能回答：预建立环境监听的 REFER 应答之后，发起侧 PF 怎样发 INVITE、带位置并处理响应？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。适用于预建立环境监听 SIP REFER 的发起侧参与功能（PF）；只覆盖步骤 16–19（含 18a）和后续 INVITE 响应处理。
+
+尚未建立：此处不确定话权已授予或媒体已建立，也不展开 TS 24.380 的媒体面动作。步骤 18 引步骤 7，但本条的 PSI 确定在步骤 8；负响应段引用步骤 21，本条的转发写在步骤 19。两处编号按原文保留。
+
+[预建立环境监听：发起侧 PF 转发 INVITE](topics/calls/preestablished-ambient-listening-outbound-invite.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

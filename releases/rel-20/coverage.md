@@ -2845,3 +2845,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：此处不定义两个消息的内容和格式，也未规定未授权响应。收到响应不等于证明已取得完整录制内容或已播放。
 
 [MCRec 获取录制：请求、授权与应答](topics/calls/mcrec-recording-replay-fetch.md)
+
+## MCRec 的 REC-1 与 REC-2：回放访问和密钥服务
+
+能回答：回放客户端与录制服务器走哪个参考点？KMS 又通过哪里给录制服务器提供密钥？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1。只覆盖 REC-1 和 REC-2 的端点、用途及明确写出的要求。
+
+尚未建立：REC-1 除令牌校验外的接口细节不在本文档范围内。REC-2 的 HTTP-1 与 HTTP-2 是 3GPP 参考点名，不是 HTTP 协议版本号。§7.5.2.31 的编辑注把 REC-2 的规范化交给 TS 33.180；能否用现有 CSC-8 或 CSC-9 实现 REC-2，留待 SA3 研究。此处不认定接口已选定，也不推出密钥格式、密钥生命周期或 HTTP 路径。
+
+[MCRec 的 REC-1 与 REC-2：回放访问和密钥服务](topics/identity/mcrec-replay-and-key-service-reference-points.md)
