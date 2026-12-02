@@ -2665,3 +2665,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本地授权不是执行结果，也不等于离网授权。不推定执行角色、流程、权限组合或缺项默认。TS 24.483 的结论只限表前点名的管理对象。
 
 [MCData 用户档：启停其他用户或 UE 的服务接收](topics/identity/mcdata-user-profile-service-access-permissions.md)
+
+## MCData 用户档：用户别名管理与数据发送许可
+
+能回答：MCData 用户能否创建或删除用户别名？能否发送数据？各看哪个字段？
+
+只到条件或接口：TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档。
+
+尚未建立：用户别名管理与功能别名激活不是同一操作。不推定别名归本人或他人，不把授权当作实际操作结果，不推定执行方、传输方式、接口、流程或权限组合。
+
+[MCData 用户档：用户别名管理与数据发送许可](topics/identity/mcdata-user-profile-user-alias-and-data-transmit.md)

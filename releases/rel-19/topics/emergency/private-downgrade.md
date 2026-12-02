@@ -10,6 +10,30 @@ allow-cancel-private-emergency-call=true才授权；否则停止。成功进入�
 
 依据：§6.2.8.3.1.2；11.1.1.2.1.4。
 
+## 拒绝授权：应提示，必须停止
+
+适用条件：MCPTT 用户请求取消进行中的私呼紧急状态，§6.2.8.3.1.2 判定用户未获授权。
+
+客户端应（SHOULD）向用户提示没有取消权限，且须跳过本条余下步骤。
+
+依据：§11.1.1.2.1.4 步骤 1(a)–(b)，[印刷页 426](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=427)。
+
+## 重邀的优先级、SDP 和发送
+
+适用条件：客户端继续执行进行中紧急私呼的取消流程。
+
+须带 Resource-Priority 并按 §6.2.8.3.3 处理；SDP offer 须使用当前已建立的媒体参数；须按所引 TS 24.229 发送 SIP re-INVITE。
+
+依据：§11.1.1.2.1.4 步骤 4、5、7，[印刷页 426](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=427)、[印刷页 427](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=428)。
+
+## 隐式话权与位置 Report
+
+适用条件：继续取消流程且需要隐式话权请求。
+
+须按 §6.4 指示隐式话权请求。若由主叫用户 MCPTT ID 标识的用户配置档中，ruleset 的 allow-location-info-when-talking 为 true，还须加入 application/vnd.3gpp.mcptt-location-info+xml 消息体，在 location-info 根元素中放入 Report。
+
+依据：§11.1.1.2.1.4 步骤 6、6(a)，[印刷页 427](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=428)。
+
 ## 呼叫优先级与告警分别处理
 
 适用条件：客户端获准取消紧急私呼。
@@ -57,7 +81,7 @@ allow-cancel-private-emergency-call=true才授权；否则停止。成功进入�
 ## 证据边界
 
 - 未完整核验Annex G、24.229、24.380、24.484及相关RFC，不提供完整状态机或重试算法。
-- §6.2.8.3.6出现MEPPC 3拼写，§11.1.1.2.1.4夹有group用语，保留原文疑义。
+- §6.2.8.3.6出现MEPPC 3拼写，§11.1.1.2.1.4 注 1 把预建立会话写成与 group call 关联，保留原文，不用该注推断组呼、锚定或部署，保留原文疑义。
 - 本页不证明私呼支持imminent-peril；已核该状态的其他条款属于组呼。
 
 ## 按需继续
