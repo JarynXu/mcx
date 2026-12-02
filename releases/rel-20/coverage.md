@@ -1090,6 +1090,16 @@ TS 24.484 V20.1.0 §8.3.2.1/.3/.7，表 8.3.2.7-4 至 -6，MCPTT 用户档。
 
 [MCPTT 用户档：管理用户、管理终端和管理用户别名的三项许可](topics/identity/mcptt-user-profile-service-access-and-user-alias-permissions.md)
 
+## MCVideo 用户档：管理其他用户或终端接收服务的权限
+
+区分 MCVideo 用户管理其他用户接收服务的本地许可，与管理其他 UE 接收服务的本地许可。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCVideo 用户配置档。 §9.3.2.1 第 11(b)(iv)–(v) 项、§9.3.2.3 和 §9.3.2.7 表 9.3.2.7-4、-5。
+
+不把本地授权当作操作执行或服务状态的证据，不推断缺项默认，不扩展到其他业务。TS 24.483 管理对象仅按 TS 24.484 表前说明引用。
+
+[MCVideo 用户档：管理其他用户或终端接收服务的权限](topics/identity/mcvideo-user-profile-service-access-permissions.md)
+
 ## MCPTT 用户配置档：私呼 KMS URI 与空值回退
 
 查 MCPTT 用户配置档的去话和来话 KMS：名单共用 URI、个人项与本方向的比较条件、初始档空值回退。

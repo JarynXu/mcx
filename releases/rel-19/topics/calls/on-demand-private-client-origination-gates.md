@@ -1,6 +1,6 @@
 # 按需私呼如何发起？首应答和紧急私呼在客户端查什么？
 
-TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼及首应答呼叫；始发客户端，限 §11.1.1.2.1.1 导语及步骤 1–10。
+TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼及首应答呼叫；始发客户端，限 §11.1.1.2.1.1 导语及步骤 1–10、12–13。
 
 - **起点与请求目标。** 用户请求建立私呼，或客户端接受转接或转发请求：客户端须依 TS 24.229 的 UE 始发会话程序及本节补充要求生成初始 SIP INVITE。Request-URI 须采用服务该 MCPTT 用户的参与 MCPTT 功能的公共业务标识（PSI），不是被叫用户 ID。
 - **首应答。** 用户请求首应答时，若用户配置档 `ruleset` 中的 `allow-request-first-to-answer-call` 缺失或为 `false`，客户端须告知用户并退出本规程。这不是普通私呼的通用门槛；`true` 也不保证建呼成功。
@@ -26,6 +26,14 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼
 
 每一类呼叫都在对应的两种目标写法中选一种。客户端另按私呼的步骤 14(c)(ii) 或首应答的步骤 15(b) 标明目标类型。查[功能别名的处理](functional-alias-selection.md)、[转发触发时目标 ID 从哪里来](forwarding-client-reorigination.md)或[目标人数规则](private-call-procedure-scope-and-first-to-answer-targets.md)。仅凭这个消息体，不能判断谁实际振铃、谁最后接通。
 
+## SDP 和隐式话权
+
+**步骤 12：** 初始 INVITE 须带 SDP offer，按照 TS 24.229 及 §6.2.1 的补充要求，并包含所提议的 media-floor control entity 的媒体流。
+
+**步骤 13：** 需要隐式话权控制时，客户端须遵循 [§6.4 的条件](implicit-floor-request.md)。在这个分支内，用主叫 MCPTT ID 标识的用户配置档中，`ruleset/allow-location-info-when-talking` 为 `true`，且该 INVITE 尚未包含位置信息，客户端就须加上 `application/vnd.3gpp.mcptt-location-info+xml` 消息体，在 `location-info` 根元素下包含 `Report`。
+
+在需要隐式话权控制时，即使不满足这两个位置条件，也仍须遵循 §6.4；也不能反推其他场合禁止携带位置。[无话权控制的私呼](without-floor-control.md)有单独的改写规则。这里不判断媒体是否协商成功、话权是否授予或位置是否实际送达。
+
 不展开转接或转发过程、服务端首应答选择、紧急程序细节或后续信令；不推断实际送达或建呼结果。 查[规程范围与目标人数](private-call-procedure-scope-and-first-to-answer-targets.md)、[服务端首应答选择](first-to-answer-selection.md)或[转发引发的客户端重发起](forwarding-client-reorigination.md)，各按其条件读。
 
-依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10，印刷页 415–416](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。
+依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10、12–13，印刷页 415–416](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。
