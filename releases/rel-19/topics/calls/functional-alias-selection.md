@@ -14,6 +14,12 @@ TS24.379 V19.4.0，在网按需、带话权控制private/first-to-answer；不�
 
 依据：§11.1.1.2.1.1 步骤9、14c。
 
+## 首应答客户端填写别名
+
+只看在网带话权的首应答呼叫发起。步骤 15(b)(i) 在目标为功能别名时要求把 `anyExt/call-to-functional-alias-ind` 设为 `true`；目标本身仍在步骤 10 的资源列表里。步骤 15(b)(ii) 单独判断客户端是否需要在初始 INVITE 附带一个激活的功能别名，需要时须把同层的 `functional-alias-URI` 设为所用别名 URI。两项不互为前提。注 6 指向 §9A.2.1.3，说明客户端如何得知为一个 MCPTT ID 激活的别名。本步骤不规定非别名目标的默认值或实际选择结果。
+
+依据：[TS 24.379 V19.4.0 印刷页 419](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=420)。[首应答类型和消息体](on-demand-private-client-origination-gates.md#首应答呼叫的类型和扩展字段)另查。
+
 ## 查询已激活者
 
 适用条件：业务流程需要解析功能别名。

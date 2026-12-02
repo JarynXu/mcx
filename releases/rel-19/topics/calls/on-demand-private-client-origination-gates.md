@@ -1,6 +1,6 @@
 # 按需私呼如何发起？首应答和紧急私呼在客户端查什么？
 
-TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼及首应答呼叫；始发客户端，限 §11.1.1.2.1.1 导语及步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(D)。
+TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼及首应答呼叫；始发客户端，限 §11.1.1.2.1.1 导语及步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(D)、15 开头、(a)、(b)(i)–(ii) 及注 6。
 
 - **起点与请求目标。** 用户请求建立私呼，或客户端接受转接或转发请求：客户端须依 TS 24.229 的 UE 始发会话程序及本节补充要求生成初始 SIP INVITE。Request-URI 须采用服务该 MCPTT 用户的参与 MCPTT 功能的公共业务标识（PSI），不是被叫用户 ID。
 - **首应答。** 用户请求首应答时，若用户配置档 `ruleset` 中的 `allow-request-first-to-answer-call` 缺失或为 `false`，客户端须告知用户并退出本规程。这不是普通私呼的通用门槛；`true` 也不保证建呼成功。
@@ -24,7 +24,7 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼
 | 私呼（非首应答，步骤 9） | 一名受邀 MCPTT 用户的 MCPTT ID，或要呼叫的一个功能别名。 |
 | 首应答呼叫（步骤 10） | 候选 MCPTT 用户的 MCPTT ID 列表，或要呼叫的一个功能别名。 |
 
-每一类呼叫都在对应的两种目标写法中选一种。客户端另按私呼的步骤 14(c)(ii) 或首应答的步骤 15(b) 标明目标类型。查[功能别名的处理](functional-alias-selection.md)、[转发触发时目标 ID 从哪里来](forwarding-client-reorigination.md)或[目标人数规则](private-call-procedure-scope-and-first-to-answer-targets.md)。仅凭这个消息体，不能判断谁实际振铃、谁最后接通。
+每一类呼叫都在对应的两种目标写法中选一种。目标为功能别名时，客户端另按私呼的步骤 14(c)(ii)(A) 或首应答的步骤 15(b)(i) 标明。查[功能别名的处理](functional-alias-selection.md)、[转发触发时目标 ID 从哪里来](forwarding-client-reorigination.md)或[目标人数规则](private-call-procedure-scope-and-first-to-answer-targets.md)。仅凭这个消息体，不能判断谁实际振铃、谁最后接通。
 
 ## SDP 和隐式话权
 
@@ -55,6 +55,10 @@ TS 24.379 V19.4.0，Rel-19 Stage 3。在网带话权控制的按需 MCPTT 私呼
 - 用户请求应用优先级时，客户端须把用户给出的值写入初始 INVITE 的 `mcpttinfo/mcptt-Params/anyExt/user-requested-priority`。步骤 14(c)(ii)(C) 只规定请求值怎么写，不代表优先级已授予。
 - 收到的 SIP MESSAGE 在 `application/vnd.3gpp.mcptt-info+xml` 的 `mcpttinfo/mcptt-Params/anyExt` 下已有 `called-functional-alias-URI` 时，客户端须把该值复制到初始 INVITE 同类型消息体的同名、同层字段。步骤 14(c)(ii)(D) 不要求每次起呼都先收到 MESSAGE，也没有规定缺项默认。
 
+## 首应答呼叫的类型和扩展字段
+
+发起首应答呼叫时，步骤 15 要求始发客户端在初始 INVITE 带 `application/vnd.3gpp.mcptt-info+xml` 消息体。其 `mcpttinfo/mcptt-Params` 内，`session-type` 取 `first-to-answer`，同级还带 `anyExt`。[首应答的两项别名条件](functional-alias-selection.md#首应答客户端填写别名)在步骤 15(b)(i)–(ii)；目标列表仍由步骤 10 的资源列表承载。这里不由报文构造判断[服务端最终选择](first-to-answer-selection.md)。
+
 不展开转接或转发过程、服务端首应答选择、紧急程序细节或后续信令；不推断实际送达或建呼结果。 查[规程范围与目标人数](private-call-procedure-scope-and-first-to-answer-targets.md)、[服务端首应答选择](first-to-answer-selection.md)或[转发引发的客户端重发起](forwarding-client-reorigination.md)，各按其条件读。
 
-依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(D)，印刷页 415–417](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。
+依据：[TS 24.379 V19.4.0 §11.1.1.2.1.1 导语、步骤 1–10、12–13、14(a)–(b)、14(c) 开头及 (i)、(ii)(A)–(D)、15 开头、(a)、(b)(i)–(ii) 及注 6，印刷页 415–419](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=416)。
