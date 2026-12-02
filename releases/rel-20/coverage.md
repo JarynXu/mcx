@@ -2735,3 +2735,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：§10.19.1 的编辑注标明参考点、信息流和流程仍在完善。此处不规定 Stage 3 端点、停用整台设备、实际送达或步骤和重试；两段信息流不表示要原样转发同一报文。
 
 [停用或重新启用 MC service UE：四张信息流表](topics/identity/mc-service-ue-disable-reenable-information-flows.md)
+
+## MC service UE 停用与重新启用：服务器和终端各做什么
+
+能回答：管理员远程停用或重新启用 MC service UE 时，哪一侧改状态？给管理员的响应能否证明终端收到或执行？
+
+只到条件或接口：3GPP TS 23.280 V20.5.1 §§10.19.3–.4，Stage 2；以目标 MC service UE ID 为对象，由请求方经 UE Management Admin 客户端提交。
+
+尚未建立：§10.19.1 的编辑注说明参考点、信息流和流程仍在完善；§10.19.4 的编辑注将重新启用请求的终端送达方式留待研究。这里不定义 Stage 3 端点、重发间隔、收齐所有确认才返回的通用规则、或整台设备的启停。
+
+[MC service UE 停用与重新启用：服务器和终端各做什么](topics/identity/mc-service-ue-disable-reenable-procedures.md)
