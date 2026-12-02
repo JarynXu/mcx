@@ -1,11 +1,12 @@
-# MCVideo 私呼：向任意对端发起与参加受邀呼叫
+# MCVideo 私呼：请求发起、任意对端与受邀参与
 
-A 想向 B 发起私呼，查 **A 的任意对端发起权限**。B 是否获准参加这次受邀的私呼，查 **B 的参与权限**。两项各有自己的字段，表中分别面向为 A 执行始发参与功能的服务器和为 B 执行终接参与功能的服务器。
+A 想向 B 发起私呼，先区分两个问题：A 有没有请求私呼的许可，A 是否获准向任意对端请求。B 能否参加受邀私呼，是第三个问题。前两项面向为 A 执行始发参与功能的 MCVideo 服务器，第三项面向为 B 执行终接参与功能的服务器。这不是三项许可的执行顺序。
 
 依据：3GPP TS 24.484 V20.1.0，Release 20，Stage 3，MCVideo 用户配置档 §9.3.2。
 
 | 查什么 | 动作字段与取值表 | 已配置 `true` | 已配置 `false`／确认缺项 |
 | --- | --- | --- | --- |
+| A 能否请求发起私呼 | `allow-private-call`，表 9.3.2.7-6 | A 获准按所引 TS 24.281 请求发起私呼。 | `false` 指示为 A 执行始发参与功能的 MCVideo 服务器按所引 TS 24.281 拒绝私呼请求。确认此元素缺项时须取 `false`。 |
 | A 能否请求向任一 MCVideo 用户发起私呼 | `allow-private-call-to-any-user`，表 9.3.2.7-25 | A 获准请求发起私呼。目标可以是任一 MCVideo 用户，不限于表中 `PrivateCall` 所述的 `entry`。 | `false` 指示为 A 执行始发参与功能的 MCVideo 服务器拒绝私呼请求。确认动作元素缺失时也按此行读；表没写“只拒绝名单外”。 |
 | B 能否参加其受邀的私呼 | `allow-private-call-participation`，表 9.3.2.7-27 | B 获准参加自己受邀的私呼。这个字段面向为 B 执行终接参与功能的 MCVideo 服务器。 | `false` 行提到拒绝受邀的私呼请求，但原句分句不完整。此表未规定缺项值。 |
 
@@ -19,8 +20,8 @@ A 想向 B 发起私呼，查 **A 的任意对端发起权限**。B 是否获准
 
 ## 看适用的动作，再区分缺项与未知
 
-§9.3.2.1 的 11(b)(xxvi)、11(b)(xxviii) 把两项直接列在 `ruleset/rule/actions`；§9.3.2.3 分别全局声明为 `xs:boolean`，未写 `default` 或 `fixed`。只有表 25 明写元素缺项取 `false`，不是 Schema 自动补写。只看到半份档案或看到异常值，都不能说已经确认缺项。§9.3.2.6 有整档 Schema 要求，未为这两个字段单列 409 条件或错误短语。
+§9.3.2.1 的 11(b)(vii)、11(b)(xxvi)、11(b)(xxviii) 把三项直接列在 `ruleset/rule/actions`；§9.3.2.3 分别全局声明为 `xs:boolean`，未写 `default` 或 `fixed`。表 6 和表 25 明写各自的元素缺项取 `false`，不是 Schema 自动补写。只看到半份档案或看到异常值，都不能说已经确认缺项。§9.3.2.6 有整档 Schema 要求，对表 25 和表 27 的字段未单列 409 条件或错误短语。
 
-两表均指向 TS 24.281 [28] 的过程。本版引用 TS 24.483 [4] 的 `AuthorisedAny`（§13.2.38I1）与 `EnabledParticipation`（§13.2.87A），分别对应表 25 和 27；这里只定位外引。两项配置不证明已经邀约、应答或建呼，也不给出规则的检查顺序或组合方式。查[来自哪些用户的来话权限](mcvideo-mcdata-user-profile-incoming-any.md)走独立的表 37；[MCPTT 的同名字段](mcptt-user-profile-private-call-any-peer.md)另按 MCPTT 原文读取。
+三表均指向 TS 24.281 [28] 的过程。本版引用 TS 24.483 [4] 的 `AuthorisedAny`（§13.2.38I1）与 `EnabledParticipation`（§13.2.87A），分别对应表 25 和 27；表 6 对应 §13.2.38I 的 `Authorised`。这里只定位外引。三项配置不证明已经邀约、应答或建呼，也不给出规则的检查顺序或组合方式。查[来自哪些用户的来话权限](mcvideo-mcdata-user-profile-incoming-any.md)走独立的表 37；[MCPTT 的同名字段](mcptt-user-profile-private-call-any-peer.md)另按 MCPTT 原文读取。
 
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](mcvideo-user-profile-private-call-origin-and-participation.json)

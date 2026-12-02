@@ -1380,15 +1380,15 @@ TS 24.484 V20.1.0 §10.3.2.1/.3/.6/.7，表 10.3.2.7-11/-12/-13；所引 TS 24.2
 
 [MCData 用户档：激活、取消紧急告警与任意用户取消权限](topics/identity/mcdata-user-profile-emergency-alert-permissions.md)
 
-## MCVideo 私呼：向任意对端发起与参加受邀呼叫
+## MCVideo 私呼：请求发起、任意对端与受邀参与
 
-区分 MCVideo 任意对端私呼发起许可与受邀参与许可，按原表读各自的角色、缺项与原句。
+区分 MCVideo 私呼请求许可、任意对端请求许可与受邀参与许可，各查角色、显式值和缺项。
 
-TS 24.484 V20.1.0 §9.3.2.1/.3/.6/.7，表 9.3.2.7-25/-27；外部过程和 MO 只作指向。
+TS 24.484 V20.1.0 §9.3.2.1/.3/.6/.7，表 9.3.2.7-6/-25/-27；外部过程和 MO 只作指向。
 
 不从发起名单给 false 增例外，不为参与项补缺项默认、拒绝发件人、报文或实际建呼。
 
-[MCVideo 私呼：向任意对端发起与参加受邀呼叫](topics/identity/mcvideo-user-profile-private-call-origin-and-participation.md)
+[MCVideo 私呼：请求发起、任意对端与受邀参与](topics/identity/mcvideo-user-profile-private-call-origin-and-participation.md)
 
 ## MCPTT 与 MCVideo 用户档：私呼媒体保护的权限
 

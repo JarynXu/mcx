@@ -4,8 +4,8 @@
   "state": "clause-checked",
   "standard_stage": 3,
   "common_conditions": [
-    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 用户档任意对端私呼发起与受邀参与两项。",
-    "发起动作读发起用户适用的配置，参与动作读受邀用户适用的配置。先确定动作与证据，不将任何一项当完整呼叫流程。"
+    "3GPP TS 24.484 V20.1.0，Release 20，Stage 3。只查 MCVideo 用户档私呼请求、任意对端请求与受邀参与三项。",
+    "发起动作读发起用户适用的配置，参与动作读受邀用户适用的配置。先确定动作与证据，不将任何一项当完整呼叫流程或推断许可组合算法。"
   ],
   "condition_rule": "Inherit common_conditions and add claim conditions.",
   "source_catalog": "../../sources.json",
@@ -244,6 +244,65 @@
           ],
           "tables": [
             "9.3.2.7-27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-profile-private-call-allow",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "allow-private-call 显式为 true。"
+      ],
+      "conclusion": "通知为该用户执行始发参与 MCVideo 功能的服务器：该用户获准按 TS 24.281 请求发起私呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "tables": [
+            "9.3.2.7-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-profile-private-call-reject",
+      "clause": "9.3.2.7",
+      "conditions": [
+        "allow-private-call 显式为 false，或已确定该字段缺项。"
+      ],
+      "conclusion": "显式 false 指示为该用户执行始发参与功能的 MCVideo 服务器按 TS 24.281 拒绝该用户的私呼请求。表 6 明定元素缺项时须取 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.7"
+          ],
+          "tables": [
+            "9.3.2.7-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcvideo-profile-private-call-field-and-default",
+      "clause": "9.3.2.1",
+      "conditions": [
+        "查字段位置、声明或缺项来源。"
+      ],
+      "conclusion": "第 11(b)(vii) 项是规则 actions 可直接包含的子元素。§9.3.2.3 声明 xs:boolean，无 default 或 fixed；false 来自表 6 的业务语义，不是 XML 自动补写。表前对应 TS 24.483 §13.2.38I 的 Authorised。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "9.3.2.1",
+            "9.3.2.3",
+            "9.3.2.7"
+          ],
+          "tables": [
+            "9.3.2.7-6"
           ]
         }
       ]
