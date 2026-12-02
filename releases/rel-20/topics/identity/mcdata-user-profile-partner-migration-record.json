@@ -1,0 +1,76 @@
+{
+  "topic_id": "r20-identity-mcdata-user-profile-partner-migration-record",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档的在网扩展。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "migration-record-outline",
+      "clause": "10.3.2.1 9(i)(vi)(A)–(B)",
+      "conditions": [
+        "按本条结构提纲读取 OnNetwork 的 anyExt。"
+      ],
+      "conclusion": "扩展可包含一个或多个 MigratablePartnerMCDataSystemInfo；可不配置该类记录。提纲给每条记录列出 PartnerMCDataSystemId/uri-entry 和 AccessInformationForPartnerMCDataSystem/mcptt-UE-initial-configuration。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migration-record-schema",
+      "clause": "10.3.2.3",
+      "conditions": [
+        "按本版 XSD 的 MigratablePartnerMCDataSystemInfoEntryType 读取已声明类型。"
+      ],
+      "conclusion": "该类型的顺序是直接的 PartnerMCDataSystemId（xs:anyURI）、直接引用的 mcpttiup:mcptt-UE-initial-configuration（两者各一且必需），再跟可选的 anyExt，末尾还可有零个或多个其他命名空间的元素（xs:any，namespace=##other，processContents=lax）。这段序列约束单条记录，不规定上层 OnNetwork/anyExt 中此类记录的专用上限。独立导入的配置 namespace 是 urn:3gpp:mcptt:mcpttUEinitConfig:1.0，schemaLocation 为 ue-init-config.xsd。该类型没有声明提纲中的 uri-entry 和 AccessInformationForPartnerMCDataSystem 两层包装，两种写法不等同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migration-record-semantics",
+      "clause": "10.3.2.7、7.2.1.0 注、7.2.2.3",
+      "conditions": [
+        "解释伙伴系统标识或内嵌配置。"
+      ],
+      "conclusion": "PartnerMCDataSystemId 标识该 MCData UE 可迁往的伙伴 MCData 系统。该元素不出现在所引 TS 24.483 的 MCData 用户配置档管理对象中。记录内嵌 §7.2 定义的 UE 初始配置；§7.2.1.0 的注说明，根元素虽保留 mcptt 名称，文档用于通用 MC 服务配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7",
+            "7.2",
+            "7.2.1.0",
+            "7.2.2.3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-partner-migration-profile",
+    "r20-identity-initial-ue-config-xcap"
+  ],
+  "limitations": [
+    "这是同版配置记录和结构差异，不证明某终端已获迁移授权、已注册或迁移成功；不以本页决定具体 XML 文档通过或拒绝验证，也不把该字段与通用伙伴接入流程混为一谈。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -2675,3 +2675,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：用户别名管理与功能别名激活不是同一操作。不推定别名归本人或他人，不把授权当作实际操作结果，不推定执行方、传输方式、接口、流程或权限组合。
 
 [MCData 用户档：用户别名管理与数据发送许可](topics/identity/mcdata-user-profile-user-alias-and-data-transmit.md)
+
+## MCData 伙伴系统迁移配置：结构提纲和 XSD 不同
+
+能回答：MCData 用户档在哪里给出可迁往的伙伴系统？为什么结构提纲和 XSD 的两层 XML 不一样？
+
+只到条件或接口：TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档的在网扩展。
+
+尚未建立：这是同版配置记录和结构差异，不证明某终端已获迁移授权、已注册或迁移成功；不以本页决定具体 XML 文档通过或拒绝验证，也不把该字段与通用伙伴接入流程混为一谈。
+
+[MCData 伙伴系统迁移配置：结构提纲和 XSD 不同](topics/identity/mcdata-user-profile-partner-migration-record.md)

@@ -34,3 +34,5 @@
 §8.3.2.1 项 10(g)(xii)(A)–(B) 描述 MCPTT 配置档的伙伴条目：`PartnerMCPTTSystemId` 下面有 `uri-entry`；`AccessInformationForPartnerMCPTTSystem` 包住初始配置。§8.3.2.3 的 XML Schema 却把 `PartnerMCPTTSystemId` 直接声明为 `xs:anyURI`，并在同一 `MigratablePartnerMCPTTSystemInfoEntryType` 里直接引用 `mcpttiup:mcptt-UE-initial-configuration`。§8.3.2.7 说明了含义：标识指出可迁入的伙伴，条目内含 §7.2 的初始配置。可以据此理解取址所需资料，不能因此断定两种 XML 在网上等价，或替实现选择一种编码。这处差异只对照本版 MCPTT 的结构说明和 schema。
 
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](partner-migration-profile.json)
+
+MCData 用户档的迁移记录使用不同元素。见 [MCData 伙伴系统迁移配置：结构提纲和 XSD 不同](mcdata-user-profile-partner-migration-record.md)。
