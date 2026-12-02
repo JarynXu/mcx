@@ -1,0 +1,88 @@
+{
+  "topic_id": "r20-identity-mcdata-user-profile-one-to-one-ip-information",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.484 V20.1.0，限 MCData 用户配置档 Common 下的一对一 IP Connectivity。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.484-v20.1.0",
+  "claims": [
+    {
+      "id": "mcdata-user-profile-one-to-one-ip-information-profile-structure",
+      "title": "目标地址放在对应 MCData ID 的条目里",
+      "conditions": [
+        "配置 MCData 用户档 Common 下的一对一通信对象。"
+      ],
+      "conclusion": "路径是 Common/One-to-One-Communication/One-to-One-Communication-ListEntry/MCData-ID/entry/anyExt/IPInformation。entry 的 anyExt 及其中 IPInformation 可选。按文档结构提纲，存在 IPInformation 时有一个或多个 IPInformationListEntry，每条含 IPv4Address、IPv6Address 或 FQDN。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.1"
+          ],
+          "items": [
+            "entry 第 5(a)(i) 项"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "IPInformation 语义段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-one-to-one-ip-information-schema-types",
+      "title": "XSD 的地址类型和扩展分支",
+      "conditions": [
+        "按 §10.3.2.3 理解 IPInformationType 与 IPInformationListEntryType。"
+      ],
+      "conclusion": "IPv4Address 和 IPv6Address 的类型为 xs:token，FQDN 为 xs:anyURI。列表条目类型的 choice 还写有 anyExt 与外部命名空间扩展；不能把结构提纲的三个地址字段误读成 XSD 只接受这三个分支。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "IPInformationType、IPInformationListEntryType"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcdata-user-profile-one-to-one-ip-information-target-identification",
+      "title": "请求没显式写 MCData ID 时用它识别目标",
+      "conditions": [
+        "一对一 IP Connectivity 会话的请求没有显式包含 MCData ID。"
+      ],
+      "conclusion": "MCData 客户端须使用关联目标主机的 IPInformation 来识别目标 MCData 用户。§10.3.2.7 将该字段对应到 TS 24.483 §10.2.16J 的 IPInformation；不据该交叉引用扩展行为。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.484-v20.1.0",
+          "clauses": [
+            "10.3.2.7"
+          ],
+          "items": [
+            "IPInformation 语义段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [],
+  "limitations": [
+    "本条未给出多个地址或多个命中时的选择顺序、查找失败处理或地址校验算法。识别目标不等于会话获准或主机可达。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

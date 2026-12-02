@@ -2475,6 +2475,16 @@
 
 [MCPTT 私呼的 Resource-Priority：何时填紧急值或普通值](topics/emergency/private-call-resource-priority.md)
 
+### MCPTT 的 Resource-Priority 从哪项业务配置取值？
+
+能回答：普通、紧急与 imminent peril 呼叫分别从哪个 OnNetwork 节点读取 Resource-Priority？
+
+只到条件或接口：TS 24.379 V19.4.0 §6.2.8.1.15；限 MCPTT 客户端执行该取值过程。
+
+尚未建立：本条只规定取值来源，不规定固定值、配置缺失时的兜底或 EPS 实际授予结果。imminent peril 取值段未列私呼。
+
+[MCPTT 的 Resource-Priority 从哪项业务配置取值？](topics/emergency/resource-priority-config-values.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。

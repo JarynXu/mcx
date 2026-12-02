@@ -2705,3 +2705,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：区分业务功能，不据此要求部署在不同主机。字段不授予消息存储权限，也不证明端点可达、上传成功或消息已持久化。
 
 [MCData 用户档里的内容服务器 URI](topics/identity/mcdata-user-profile-content-server-uri.md)
+
+## MCData 一对一 IP 会话：用地址识别目标用户
+
+能回答：一对一 IP Connectivity 请求没写 MCData ID 时，客户端用哪个用户档字段识别目标？
+
+只到条件或接口：TS 24.484 V20.1.0，限 MCData 用户配置档 Common 下的一对一 IP Connectivity。
+
+尚未建立：本条未给出多个地址或多个命中时的选择顺序、查找失败处理或地址校验算法。识别目标不等于会话获准或主机可达。
+
+[MCData 一对一 IP 会话：用地址识别目标用户](topics/identity/mcdata-user-profile-one-to-one-ip-information.md)
