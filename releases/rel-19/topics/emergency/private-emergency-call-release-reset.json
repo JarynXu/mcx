@@ -1,0 +1,90 @@
+{
+  "topic_id": "r19-emergency-private-emergency-call-release-reset",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §6.2.8.1.18；限紧急私呼正在建立或进行中，且 MCPTT 会话收到释放请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "private-emergency-call-release-reset-call",
+      "title": "紧急私呼状态回到 MEPC 1",
+      "conditions": [
+        "收到释放请求时，紧急私呼状态为 MEPC 2。"
+      ],
+      "conclusion": "须将 MEPC 设为 MEPC 1: emergency-pc-capable。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.18"
+          ],
+          "items": [
+            "步骤 1(a)"
+          ],
+          "printed_pages": [
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-call-release-reset-priority",
+      "title": "只有待确认的本次优先级才清回普通",
+      "conditions": [
+        "收到释放请求时，紧急私呼状态为 MEPC 2，且该私呼的优先级状态为 MEPP 4: confirm-pending。"
+      ],
+      "conclusion": "须将该私呼的 MEPP 设为 MEPP 1: no-emergency。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.18"
+          ],
+          "items": [
+            "步骤 1(b)"
+          ],
+          "printed_pages": [
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-call-release-reset-alert",
+      "title": "只有待确认的私呼紧急告警才清除",
+      "conditions": [
+        "收到释放请求时，紧急私呼状态为 MEPC 2，且私呼紧急告警状态为 MPEA 2: emergency-alert-confirm-pending。"
+      ],
+      "conclusion": "须将 MPEA 设为 MPEA 1: no-alert。此项不要求本次 MEPP 也处于待确认。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.18"
+          ],
+          "items": [
+            "步骤 1(c)"
+          ],
+          "printed_pages": [
+            84
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-emergency-private-downgrade"
+  ],
+  "limitations": [
+    "本条不定义 MEPC 3 分支、全局紧急状态清除或取消紧急优先级的流程。注给出 TS 24.380 §9.2.2 的预建立释放作为可适用情形，未将本条限定为预建立会话。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
