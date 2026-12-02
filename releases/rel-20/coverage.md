@@ -1070,6 +1070,16 @@ TS 24.484 V20.1.0 §9.3.2.1、§9.3.2.3、§9.3.2.7 表 9.3.2.7-1 至 -3，限 M
 
 [MCVideo 用户档：自己的在网状态、查询他人和查询私呼可用性](topics/identity/mcvideo-user-profile-presence-and-private-call-availability.md)
 
+## MCData 用户档：自己的在网状态信息、查询他人是否在网
+
+区分向自己表明在网状态信息是否可用，与是否拥有查询指定 MCData 用户在网状态的本地授权。
+
+TS 24.484 V20.1.0，Rel-20 Stage 3，限 MCData 用户配置档。 §10.3.2.1 第 11(b)(ix)–(x) 项、§10.3.2.3、§10.3.2.7 表 9 与表 10。
+
+不把配置值当作实际在网状态、公开可见性或查询结果；不推断缺项默认。TS 24.483 仅为引用。
+
+[MCData 用户档：自己的在网状态信息、查询他人是否在网](topics/identity/mcdata-user-profile-presence.md)
+
 ## MCPTT 用户档的用户和 UE 服务接收管理与用户别名
 
 分别查管理其他用户、其他 UE 接收 MCPTT 服务，以及管理用户别名的本地许可。
