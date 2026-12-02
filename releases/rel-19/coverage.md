@@ -1155,6 +1155,16 @@
 
 [按需环境监听：发起端的端到端安全上下文](topics/calls/ondemand-ambient-listening-client-security-context.md)
 
+### 环境监听：受邀端验证并解封安全材料
+
+能回答：环境监听的受邀端收到携带 MIKEY-SAKKE 的 INVITE 时，如何验签、解封和处理失败？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。受邀 MCPTT 客户端收到环境监听初始 INVITE，未在第 1 步拒绝并进入第 3 步，且 SDP offer 的 `a=key-mgmt` 属性的 `mikey` 值包含 MIKEY-SAKKE I_MESSAGE。
+
+尚未建立：无上述 SDP 属性时的处理不由本步给出。预建立会话的受邀端有单独的入口，回指本条流程不代表每个带 Replaces 的 INVITE 都带密钥消息。
+
+[环境监听：受邀端验证并解封安全材料](topics/calls/ambient-listening-terminating-security.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
