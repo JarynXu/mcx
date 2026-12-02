@@ -52,5 +52,6 @@
 - [MCPTT KPI 对设计的要求](topics/calls/mcptt-kpi-design-obligation.md)：分清设计要求和实测验收。
 - [阅读路径](reading-paths.json)：先选问题，再查对应条款。查标准不需要先提供日志。
 - [覆盖范围](coverage.md) · [来源与版本](sources.json) · [收录状态](status.json)
+- [Rel-20 规范版本基线](edition-baseline.json)：查 Portal 当前所列的版本、状态和原文可用性。区分已核封面、已核条款和仅有版本记录；清单还未覆盖全部相关规范。
 
 本版是局部覆盖。所用规范均固定在各自列明的版本，不代表全版或设备实现通过验收。
