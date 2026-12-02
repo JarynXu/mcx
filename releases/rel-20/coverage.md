@@ -2855,3 +2855,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：REC-1 除令牌校验外的接口细节不在本文档范围内。REC-2 的 HTTP-1 与 HTTP-2 是 3GPP 参考点名，不是 HTTP 协议版本号。§7.5.2.31 的编辑注把 REC-2 的规范化交给 TS 33.180；能否用现有 CSC-8 或 CSC-9 实现 REC-2，留待 SA3 研究。此处不认定接口已选定，也不推出密钥格式、密钥生命周期或 HTTP 路径。
 
 [MCRec 的 REC-1 与 REC-2：回放访问和密钥服务](topics/identity/mcrec-replay-and-key-service-reference-points.md)
+
+## MCRec 用户配置档：录制管理与回放授权范围
+
+能回答：同一个 MCRec 配置档怎样区分给谁录制和允许回放谁的录制？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1，Annex A.11 及表 A.11-1，仅适用于在网录制管理和回放的用户配置档。表中的终端列合列录制管理 UE 与回放 UE。
+
+尚未建立：本表定义配置数据与分布，不代替对具体录制目标的请求授权流程。空白单元格不作为否定授权或默认值。
+
+[MCRec 用户配置档：录制管理与回放授权范围](topics/identity/mcrec-recording-replay-profile-authorizations.md)

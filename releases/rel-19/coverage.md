@@ -1075,6 +1075,16 @@
 
 [预建立环境监听：发起侧 PF 转发 INVITE](topics/calls/preestablished-ambient-listening-outbound-invite.md)
 
+### 预建立环境监听：终接侧 PF 把 BYE 的信息送入 INFO
+
+能回答：控制功能发送环境监听 BYE 后，终接侧 PF 怎样把信息送到已有预建立会话的客户端？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。适用于参与功能（PF）收到控制功能发来的环境监听 SIP BYE，且 MCPTT 会话 ID 指向与该 PF 已有预建立会话的用户。
+
+尚未建立：本条未为缺少指定 MIME 正文的 BYE 定义 INFO 分支，也未在此规定 INFO 的失败处理。不要把本分支读成向客户端转发 BYE、拆除预建立对话或确认音频已停止。
+
+[预建立环境监听：终接侧 PF 把 BYE 的信息送入 INFO](topics/calls/preestablished-ambient-listening-terminating-bye.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
