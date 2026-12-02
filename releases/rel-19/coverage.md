@@ -2525,6 +2525,16 @@
 
 [优先 ad hoc 组呼：紧急发起与 2xx 状态处理](topics/emergency/priority-adhoc-group-call-origin-and-2xx.md)
 
+### 优先 ad hoc 组呼授权与 imminent peril 发起
+
+能回答：客户端如何区分两类优先 ad hoc 组呼的发起权限？获准后何时写入 imminent peril 指示？
+
+只到条件或接口：TS 24.379 V19.4.0 §§6.2.8.1.24–.25，印刷页 86–87，Stage 3；限 MCPTT 客户端从用户收到紧急或 imminent peril ad hoc 组呼的发起请求。
+
+尚未建立：用户档字段层级按 §6.2.8.1.24 的措辞记录，未核 TS 24.484 的完整 XML 路径或规则冲突处理。未满足状态条件时，§6.2.8.1.25 未指定拒绝响应或改走其他流程。不把发起授权等同于建呼成功。
+
+[优先 ad hoc 组呼授权与 imminent peril 发起](topics/emergency/priority-adhoc-call-authorization-and-imminent-origination.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。

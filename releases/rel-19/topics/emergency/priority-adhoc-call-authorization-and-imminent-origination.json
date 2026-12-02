@@ -1,0 +1,92 @@
+{
+  "topic_id": "r19-emergency-priority-adhoc-call-authorization-and-imminent-origination",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §§6.2.8.1.24–.25，印刷页 86–87，Stage 3；限 MCPTT 客户端从用户收到紧急或 imminent peril ad hoc 组呼的发起请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "priority-adhoc-call-authorization-and-imminent-origination-emergency-auth",
+      "title": "紧急组呼查紧急发起权限",
+      "conditions": [
+        "用户请求发起紧急 ad hoc 组呼。"
+      ],
+      "conclusion": "客户端须用主叫的 MCPTT ID 定位其 MCPTT 用户档，检查 ruleset 中的 allow-emergency-adhoc-group-call。该值为 true 才判已授权，其余情形均判未授权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.24"
+          ],
+          "items": [
+            "紧急 ad hoc 组呼段"
+          ],
+          "printed_pages": [
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priority-adhoc-call-authorization-and-imminent-origination-imminent-auth",
+      "title": "Imminent peril 组呼查自己的发起权限",
+      "conditions": [
+        "用户请求发起 imminent peril ad hoc 组呼。"
+      ],
+      "conclusion": "客户端须用主叫的 MCPTT ID 定位其 MCPTT 用户档，检查 ruleset 中的 allow-imminent-peril-adhoc-group-call。该值为 true 才判已授权，其余情形均判未授权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.24"
+          ],
+          "items": [
+            "imminent peril ad hoc 组呼段"
+          ],
+          "printed_pages": [
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priority-adhoc-call-authorization-and-imminent-origination-imminent-request",
+      "title": "获授权且两个状态同时满足时，写指示和优先级",
+      "conditions": [
+        "用户的 imminent peril ad hoc 组呼发起请求已按 §6.2.8.1.24 判为已授权；呼叫状态为 MIAGC 1，且紧急 ad hoc 组状态为 MEAG 1。"
+      ],
+      "conclusion": "客户端须在 SIP 请求的附录 F.1 application/vnd.3gpp.mcptt-info+xml 正文设 imminentperil-ind=true，将呼叫状态设为 MIAGC 2，将 imminent peril ad hoc 组状态设为 MIAG 4，并加入 §6.2.8.1.15 规定取值的 Resource-Priority。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.25"
+          ],
+          "items": [
+            "触发段及步骤 1(a)–(d)"
+          ],
+          "printed_pages": [
+            86,
+            87
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-emergency-priority-adhoc-group-call-origin-and-2xx",
+    "r19-emergency-resource-priority-config-values"
+  ],
+  "limitations": [
+    "用户档字段层级按 §6.2.8.1.24 的措辞记录，未核 TS 24.484 的完整 XML 路径或规则冲突处理。未满足状态条件时，§6.2.8.1.25 未指定拒绝响应或改走其他流程。不把发起授权等同于建呼成功。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
