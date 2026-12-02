@@ -2488,3 +2488,13 @@
 尚未建立：不套用步骤 9 的 first-to-answer，不覆盖转接、转发及其 called-functional-alias-URI 分支。不从这几个字段推服务器授权、目标解析结果、对端 MIME 兼容或实际接通。
 
 [预建立私呼 REFER：主叫别名与被叫别名是两件事](topics/calls/preestablished-private-functional-alias.md)
+
+## 预建立 FTA 的 REFER：目标条目、别名与优先级
+
+能回答：复用预建立会话发起 FTA 时，如何写目标列表、目标别名、主叫别名和应用优先级？
+
+只到条件或接口：TS 24.379 V19.4.0 §11.1.1.2.2.1 步骤 9。限在网、带话权的预建立会话，发起 MCPTT 客户端构造 first-to-answer（FTA）的 SIP REFER。
+
+尚未建立：这里只描述客户端填充规则；不把单别名写法当成 O-PF 放行或接通的保证。步骤 9 的信息体媒体类型原文不带 +xml；不据此推断接收端行为。
+
+[预建立 FTA 的 REFER：目标条目、别名与优先级](topics/calls/preestablished-fta-refer-target-fields.md)

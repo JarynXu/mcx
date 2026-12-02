@@ -2695,3 +2695,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：两字段都数同时存在的业务授权，不数通话、数据传输或别名激活。所引条款未规定缺项业务默认、并用规则、优先取哪一个或取较小值，也未规定运行期如何执行。
 
 [MCData 同时能有多少项业务授权：用户档与业务配置](topics/identity/mcdata-simultaneous-service-authorization-caps.md)
+
+## MCData 用户档里的内容服务器 URI
+
+能回答：MCDataContentServerURI 配在哪里？它和 MessageStoreHostname 指的是不是同一个功能？
+
+只到条件或接口：3GPP TS 24.484 V20.1.0，Release 20，Stage 3。限 MCData 用户配置档的在网块。
+
+尚未建立：区分业务功能，不据此要求部署在不同主机。字段不授予消息存储权限，也不证明端点可达、上传成功或消息已持久化。
+
+[MCData 用户档里的内容服务器 URI](topics/identity/mcdata-user-profile-content-server-uri.md)
