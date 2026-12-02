@@ -2498,3 +2498,13 @@
 尚未建立：这里只描述客户端填充规则；不把单别名写法当成 O-PF 放行或接通的保证。步骤 9 的信息体媒体类型原文不带 +xml；不据此推断接收端行为。
 
 [预建立 FTA 的 REFER：目标条目、别名与优先级](topics/calls/preestablished-fta-refer-target-fields.md)
+
+## 预建立私呼 REFER：紧急请求与本次呼叫的 MEPP 状态
+
+能回答：预建立 MCPTT 私呼的 REFER 在什么条件下走紧急流程？本次呼叫的 MEPP 状态又触发什么？
+
+只到条件或接口：TS 24.379 V19.4.0 §11.1.1.2.2.1 步骤 10–11。限在网、带话权的预建立 MCPTT 私呼，由发起客户端执行。
+
+尚未建立：步骤 10(b) 写的是宜告知，未单独规定收到拒绝响应或终止全部发起流程。两步只确定客户端调用哪个过程；不据此证明服务端准入、优先级映射或实际接通。
+
+[预建立私呼 REFER：紧急请求与本次呼叫的 MEPP 状态](topics/calls/preestablished-private-emergency-origination.md)
