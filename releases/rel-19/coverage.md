@@ -1135,6 +1135,16 @@
 
 [预建立环境监听：REFER 响应、建立提示与缓存](topics/calls/preestablished-ambient-listening-client-establishment.md)
 
+### 预建立环境监听：发起端的端到端安全上下文
+
+能回答：预建立环境监听需要端到端安全上下文时，发起端负责什么？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限预建立环境监听需要建立端到端安全上下文时的发起 MCPTT 客户端。
+
+尚未建立：本段把密钥机制交给 TS 33.180；不据此定义 UID 派生、消息字段编码、I_MESSAGE 在 REFER 中的位置或受邀端验证结果。
+
+[预建立环境监听：发起端的端到端安全上下文](topics/calls/preestablished-ambient-listening-client-security-context.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

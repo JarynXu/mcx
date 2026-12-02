@@ -1,0 +1,114 @@
+{
+  "topic_id": "r19-calls-preestablished-ambient-listening-client-security-context",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19 TS 24.379 V19.4.0。限预建立环境监听需要建立端到端安全上下文时的发起 MCPTT 客户端。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "preestablished-ambient-listening-client-security-context-keying-material",
+      "title": "按需向 KMS 请求材料",
+      "conditions": [
+        "客户端需要向 KMS 请求密钥材料。"
+      ],
+      "conclusion": "发起客户端须指示密钥管理客户端按 TS 33.180 向密钥管理服务器请求材料；只有这一步有额外的按需条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "security context step 1"
+          ],
+          "printed_pages": [
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-security-context-pck-id",
+      "title": "生成 PCK 和用途标识",
+      "conditions": [
+        "发起客户端使用密钥材料建立上下文。"
+      ],
+      "conclusion": "须按 TS 33.180 生成 PCK，再用 PCK 生成 PCK-ID。该 ID 的高四位为 `0001`，表示保护私呼通信；其余 28 位按 TS 33.180 随机生成。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "security context steps 2–3"
+          ],
+          "printed_pages": [
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-security-context-encapsulation",
+      "title": "封装密钥并构造 I_MESSAGE",
+      "conditions": [
+        "发起客户端处理已生成的 PCK 和 PCK-ID。"
+      ],
+      "conclusion": "须按 TS 33.180 使用受邀用户的 MCPTT ID 和时间相关参数，将 PCK 加密给与 MCPTT 客户端关联的 UID。随后用封装的 PCK 和 PCK-ID 生成 MIKEY-SAKKE `I_MESSAGE`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "security context steps 4–5"
+          ],
+          "printed_pages": [
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-ambient-listening-client-security-context-initiator-signature",
+      "title": "填发起方标识并签名",
+      "conditions": [
+        "发起客户端处理 MIKEY-SAKKE I_MESSAGE。"
+      ],
+      "conclusion": "须把发起用户的 MCPTT ID 填入 `IDRi`，并用密钥材料所提供的发起用户签名密钥和时间相关参数签署 `I_MESSAGE`，将签名结果加入 MIKEY-SAKKE 载荷，均按 TS 33.180。本条未指明对应载荷字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.6.2.2.1"
+          ],
+          "items": [
+            "security context steps 6–7"
+          ],
+          "printed_pages": [
+            477
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-calls-preestablished-ambient-listening-client-setup",
+    "r19-calls-preestablished-ambient-listening-client-refer",
+    "r19-private-key-distribution"
+  ],
+  "limitations": [
+    "本段把密钥机制交给 TS 33.180；不据此定义 UID 派生、消息字段编码、I_MESSAGE 在 REFER 中的位置或受邀端验证结果。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
