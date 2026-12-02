@@ -2485,6 +2485,16 @@
 
 [MCPTT 的 Resource-Priority 从哪项业务配置取值？](topics/emergency/resource-priority-config-values.md)
 
+### 预建立组呼：用 re-INVITE 判断优先呼叫结果
+
+能回答：预建立会话收到 re-INVITE，客户端如何区分组呼、紧急告警和实际紧急级别？
+
+只到条件或接口：TS 24.379 V19.4.0 §6.2.8.1.16；客户端在已发 SIP REFER 指向的预建立会话中收到 re-INVITE，且该 REFER 请求紧急组呼或 imminent peril 组呼。
+
+尚未建立：状态和元素条件限本条。缺省指示不通用于其他 SIP 消息或分支，也不证明媒体已建立；注中的未归属只是一例。
+
+[预建立组呼：用 re-INVITE 判断优先呼叫结果](topics/emergency/preestablished-priority-group-call-reinvite-result.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。

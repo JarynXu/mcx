@@ -1,0 +1,122 @@
+{
+  "topic_id": "r19-emergency-preestablished-priority-group-call-reinvite-result",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "TS 24.379 V19.4.0 §6.2.8.1.16；客户端在已发 SIP REFER 指向的预建立会话中收到 re-INVITE，且该 REFER 请求紧急组呼或 imminent peril 组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "preestablished-priority-group-call-reinvite-result-emergency-result",
+      "title": "确认紧急组呼",
+      "conditions": [
+        "客户端的紧急组呼状态为 MEGC 2，收到的 mcptt-info XML 中 emergency-ind 缺失或为 true，且未包含 imminentperil-ind。"
+      ],
+      "conclusion": "客户端尚未处于组紧急状态 MEG 2 时，须将该组的 MEG 设为 2；并须将紧急组呼状态 MEGC 设为 3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.16"
+          ],
+          "items": [
+            "步骤 1(a)"
+          ],
+          "printed_pages": [
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-priority-group-call-reinvite-result-alert-result",
+      "title": "确认紧急告警用另一项状态",
+      "conditions": [
+        "紧急组呼状态为 MEGC 2，且紧急告警状态为 MEA 2。"
+      ],
+      "conclusion": "检查收到的 re-INVITE：alert-ind 为 true 或缺失时，须将 MEA 设为 3；为 false 时须将 MEA 设为 1。步骤 1(b) 没有要求步骤 1(a) 的字段条件也成立。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.16"
+          ],
+          "items": [
+            "步骤 1(b)"
+          ],
+          "printed_pages": [
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-priority-group-call-reinvite-result-imminent-result",
+      "title": "确认 imminent peril 组呼",
+      "conditions": [
+        "imminent peril 组呼状态为 MIGC 2，收到的 mcptt-info XML 中 imminentperil-ind 为 true 或缺失。"
+      ],
+      "conclusion": "客户端须将 MIGC 设为 3，并将组 imminent peril 状态 MIG 设为 2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.16"
+          ],
+          "items": [
+            "步骤 2(a)"
+          ],
+          "printed_pages": [
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preestablished-priority-group-call-reinvite-result-emergency-instead",
+      "title": "imminent peril 请求遇到组紧急状态",
+      "conditions": [
+        "imminent peril 组呼状态为 MIGC 2，收到的 re-INVITE 中 imminentperil-ind 为 false 且 emergency-ind 为 true。"
+      ],
+      "conclusion": "客户端须把该组的紧急状态 MEG 设为 2。注解释这表示其 imminent peril 请求未获准，但按现有组的紧急级别参与。步骤 2(b) 未规定另改 MIGC 或 MIG。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.16"
+          ],
+          "items": [
+            "步骤 2(b)"
+          ],
+          "printed_pages": [
+            83
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.2.8.1.16"
+          ],
+          "items": [
+            "NOTE"
+          ],
+          "printed_pages": [
+            84
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [],
+  "limitations": [
+    "状态和元素条件限本条。缺省指示不通用于其他 SIP 消息或分支，也不证明媒体已建立；注中的未归属只是一例。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

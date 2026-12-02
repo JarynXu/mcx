@@ -2715,3 +2715,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本条未给出多个地址或多个命中时的选择顺序、查找失败处理或地址校验算法。识别目标不等于会话获准或主机可达。
 
 [MCData 一对一 IP 会话：用地址识别目标用户](topics/identity/mcdata-user-profile-one-to-one-ip-information.md)
+
+## MC service UE ID 查询：授权者怎样查用户对应的设备 ID
+
+能回答：管理员如何用用户 MC service ID 查询关联的 MC service UE ID？
+
+只到条件或接口：3GPP TS 23.280 V20.5.1 §10.20，Stage 2；限获授权的 MC service 用户通过 UE Management Admin 客户端发起的 UE ID 查询。
+
+尚未建立：这不是分配 UE ID 或读取实时在线会话的流程，不规定协议端点、权限策略、逐目标失败返回或失败时列表必然缺失。
+
+[MC service UE ID 查询：授权者怎样查用户对应的设备 ID](topics/identity/mc-service-ue-id-retrieval.md)
