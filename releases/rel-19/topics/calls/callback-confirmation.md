@@ -110,13 +110,31 @@ SIP MESSAGE 的 Request-URI 为发起方参与功能 PSI，媒体类型为 appli
 
 依据：§11.1.5.2.2 共同回复步骤 1–8，印刷页 [467](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=468)、[468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)。
 
-## 真正回呼走手动起呼
+## 私呼回呼怎样履行，两端各在何时清理
 
-适用条件：目标用户决定履行已记录的回呼请求。
+### 目标端用记录中的身份手动拨回
 
-目标客户端用记录中的请求者MCPTT ID，以manual commencement发起私呼，按有/无话权控制入口执行。原请求者发送通话建立的200且记录原为confirmed时删除其请求记录；目标端收到该呼叫INVITE/REFER的2xx且记录为private-call-pending时删除目标记录。
+目标 MCPTT 用户决定履行私呼回呼。
 
-依据：§11.1.5.2.3。
+目标 MCPTT 客户端须用终端保存的 PCCB target client entry 中的请求者 MCPTT ID，向原请求客户端以手动起呼模式（manual commencement）发起私呼。有话权控制走 §11.1.1.2.1.1 或 §11.1.1.2.2.1；无话权控制走 §11.1.2.2。
+
+依据：§11.1.5.2.3 首段及第 1、2 项，印刷页 [468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)。
+
+### 原请求端发送建呼 200 后清理已确认记录
+
+原回呼请求客户端按 §11.1.1.2.1.1、§11.1.1.2.2.1 或 §11.1.2.2 发出本次回呼私呼建立请求的 SIP 200 (OK) 响应，且与目标用户关联的 PCCB requesting client entry 处于 PCCB-I3: confirmed。
+
+原请求客户端须把该记录的请求端状态设为 PCCB-I1: no-call-back，并删除与目标 MCPTT 用户关联的这条请求端记录。这里是发出私呼建立的响应，不是发送或收到回呼业务 MESSAGE 的 200。
+
+依据：§11.1.5.2.3 发送 200 段，印刷页 [468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)。
+
+### 拨回端收到建呼 2xx 后清理待回呼记录
+
+拨回的目标客户端按 §11.1.1.2.1.1、§11.1.1.2.2.1 或 §11.1.2.2 收到本次回呼私呼建立所用 SIP INVITE 或 SIP REFER 的 SIP 2xx，且与原请求用户关联的 PCCB target client entry 处于 PCCB-R2: private-call-pending。
+
+目标客户端须把目标端状态设为 PCCB-R1: no-call-back，并删除与原请求 MCPTT 用户关联的这条目标端记录。两端各自按本端事件与记录判断，不由媒体接通、双方同时清理或普通 MESSAGE 事务确认来触发。
+
+依据：§11.1.5.2.3 接收 2xx 段，印刷页 [468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)。
 
 ## 控制功能怎样检查并转发 MESSAGE
 

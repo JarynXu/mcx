@@ -227,11 +227,60 @@
     },
     {
       "id": "fulfil",
-      "clause": "11.1.5.2.3",
+      "clause": "11.1.5.2.3 首段及第 1、2 项",
       "conditions": [
-        "目标用户决定履行已记录的回呼请求"
+        "目标 MCPTT 用户决定履行私呼回呼。"
       ],
-      "conclusion": "目标客户端用记录中的请求者MCPTT ID，以manual commencement发起私呼，按有/无话权控制入口执行。原请求者发送通话建立的200且记录原为confirmed时删除其请求记录；目标端收到该呼叫INVITE/REFER的2xx且记录为private-call-pending时删除目标记录。"
+      "conclusion": "目标 MCPTT 客户端须用终端保存的 PCCB target client entry 中的请求者 MCPTT ID，向原请求客户端以手动起呼模式（manual commencement）发起私呼。有话权控制走 §11.1.1.2.1.1 或 §11.1.1.2.2.1；无话权控制走 §11.1.2.2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.2.3"
+          ],
+          "printed_pages": [
+            468
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fulfil-requester-clear",
+      "clause": "11.1.5.2.3 发送 200 段",
+      "conditions": [
+        "原回呼请求客户端按 §11.1.1.2.1.1、§11.1.1.2.2.1 或 §11.1.2.2 发出本次回呼私呼建立请求的 SIP 200 (OK) 响应，且与目标用户关联的 PCCB requesting client entry 处于 PCCB-I3: confirmed。"
+      ],
+      "conclusion": "原请求客户端须把该记录的请求端状态设为 PCCB-I1: no-call-back，并删除与目标 MCPTT 用户关联的这条请求端记录。这里是发出私呼建立的响应，不是发送或收到回呼业务 MESSAGE 的 200。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.2.3"
+          ],
+          "printed_pages": [
+            468
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fulfil-target-clear",
+      "clause": "11.1.5.2.3 接收 2xx 段",
+      "conditions": [
+        "拨回的目标客户端按 §11.1.1.2.1.1、§11.1.1.2.2.1 或 §11.1.2.2 收到本次回呼私呼建立所用 SIP INVITE 或 SIP REFER 的 SIP 2xx，且与原请求用户关联的 PCCB target client entry 处于 PCCB-R2: private-call-pending。"
+      ],
+      "conclusion": "目标客户端须把目标端状态设为 PCCB-R1: no-call-back，并删除与原请求 MCPTT 用户关联的这条目标端记录。两端各自按本端事件与记录判断，不由媒体接通、双方同时清理或普通 MESSAGE 事务确认来触发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.2.3"
+          ],
+          "printed_pages": [
+            468
+          ]
+        }
+      ]
     },
     {
       "id": "control-category",
