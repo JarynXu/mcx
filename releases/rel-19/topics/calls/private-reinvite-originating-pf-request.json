@@ -4,7 +4,7 @@
   "state": "clause-checked",
   "standard_stage": 3,
   "common_conditions": [
-    "Rel-19 TS 24.379 V19.4.0（Stage 3）。限带话权控制的在网既有 MCPTT 私呼，发起侧参与 MCPTT 功能（PF）收到本端服务用户的 SIP re-INVITE，覆盖按需与预建立会话。"
+    "Rel-19 TS 24.379 V19.4.0（Stage 3）。限带话权控制的在网既有 MCPTT 私呼。发起侧参与 MCPTT 功能（PF）处理本端服务用户发起的 SIP re-INVITE 及其响应，覆盖按需与预建立会话。"
   ],
   "condition_rule": "Inherit common_conditions and add claim conditions.",
   "source_catalog": "../../sources.json",
@@ -120,6 +120,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "private-reinvite-originating-pf-request-response-200-sdp",
+      "title": "收到 200：生成给客户端的 200",
+      "conditions": [
+        "发起侧参与 MCPTT 功能（PF）收到 SIP 200 (OK) 响应。"
+      ],
+      "conclusion": "PF 须按 §6.3.2.1.5.2 生成 SIP 200 (OK)。按出站 200 所在会话选 SDP answer：按需会话须按 §6.3.2.1.2.1 加入 answer；预建立会话须加入基于该会话先前协商 SDP 的 answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.3.1.3"
+          ],
+          "items": [
+            "响应第 1–3 步"
+          ],
+          "printed_pages": [
+            448
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-reinvite-originating-pf-request-response-200-delivery",
+      "title": "200 的 Warning、身份与媒体面",
+      "conditions": [
+        "发起侧 PF 收到 SIP 200 (OK) 响应。"
+      ],
+      "conclusion": "PF 须带上入站 200 中收到的 Warning 头字段，将出站 200 的 P-Asserted-Identity 设为自己的公开服务身份（PSI），按 TS 24.229 发给 MCPTT 客户端，并按 TS 24.380 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.3.1.3"
+          ],
+          "items": [
+            "响应第 4–7 步"
+          ],
+          "printed_pages": [
+            448
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-reinvite-originating-pf-request-response-other-no-sdp",
+      "title": "其他不含 SDP 的响应：沿信令路径转发",
+      "conditions": [
+        "发起侧 PF 收到 SIP 200 (OK) 之外且不含 SDP 的 SIP 响应。"
+      ],
+      "conclusion": "PF 须按 TS 24.229 将响应沿信令路径转发到发起网络，包含原响应携带的任何 MIME 正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.3.1.3"
+          ],
+          "items": [
+            "响应步骤之后的转发段"
+          ],
+          "printed_pages": [
+            448
+          ]
+        }
+      ]
     }
   ],
   "related": [
@@ -127,7 +193,7 @@
     "r19-calls-private-reinvite-receive-options"
   ],
   "limitations": [
-    "本页只核收到请求至发出 re-INVITE 的步骤，不展开响应处理或外推到无话权私呼。第 2 步把 500 的请求称为“SIP INVITE request for originating participating MCPTT function”，保留该措辞；不同于第 1、3a、4 步，该步没有写跳过后续步骤。"
+    "本条不外推到无话权私呼，不规定其他含 SDP 的非 200 响应如何处理。发送 200 或与媒体面交互，不证明媒体可用。请求第 2 步把 500 的请求称为“SIP INVITE request for originating participating MCPTT function”；不同于第 1、3a、4 步，该步没有写跳过后续步骤。"
   ],
   "verification": {
     "original_clauses_checked": true,
