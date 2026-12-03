@@ -1185,6 +1185,16 @@
 
 [环境监听：受邀端自动启动与角色缓存](topics/calls/ambient-listening-terminating-commencement-and-cache.md)
 
+### 在网按需私呼 re-INVITE：被叫侧参与功能怎样处理
+
+能回答：已有带话权控制的在网按需 MCPTT 私呼收到 re-INVITE 时，被叫侧参与功能如何决定拒绝、发给客户端或回送响应？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0（Stage 3）。限已建立且带话权控制的在网按需 MCPTT 私呼，被叫侧参与 MCPTT 功能（PF）收到 SIP re-INVITE。
+
+尚未建立：本条不适用于预建立会话，不外推到无话权控制的私呼，不规定其他带 SDP 的非 200 响应怎样处理。向客户端发请求、和媒体面交互或转发 200，都不单独证明媒体已可用。
+
+[在网按需私呼 re-INVITE：被叫侧参与功能怎样处理](topics/calls/ondemand-private-reinvite-terminating-pf.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
