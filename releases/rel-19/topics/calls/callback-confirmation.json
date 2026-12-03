@@ -3,7 +3,7 @@
   "release": 19,
   "state": "clause-checked",
   "common_conditions": [
-    "TS24.379 V19.4.0 §11.1.5的选定客户端、参与功能及控制功能流程。回呼请求者与稍后拨回的目标用户是两个角色；不把SIP事务成功等同业务确认。"
+    "TS24.379 V19.4.0 §11.1.5 的选定客户端、参与功能及控制功能流程。回呼请求者与稍后拨回的目标用户是两个角色；不把SIP事务成功等同业务确认。"
   ],
   "condition_rule": "Inherit common_conditions and add claim conditions.",
   "source_catalog": "../../sources.json",
@@ -235,11 +235,135 @@
     },
     {
       "id": "server-routing",
-      "clause": "11.1.5.3.2；11.1.5.4",
+      "clause": "11.1.5.4",
       "conditions": [
         "控制功能处理回呼请求、取消或response的MESSAGE，后续送至终接参与功能"
       ],
-      "conclusion": "缺MCPTT ICSI的Accept-Contact时403；无resource-lists或所有list合计超过一个entry时403+145。控制功能将资源列表用户ID放入mcptt-request-uri，Request-URI指对应终接参与功能PSI。终接参与功能查该用户绑定，无绑定404。下游MESSAGE的2xx使控制功能生成上游200，仍不能替代业务response MESSAGE或真实回呼。"
+      "conclusion": "缺MCPTT ICSI的Accept-Contact时403；无resource-lists或所有list合计超过一个entry时403+145。控制功能将资源列表用户ID放入mcptt-request-uri，Request-URI指对应终接参与功能PSI。下游MESSAGE的2xx使控制功能生成上游200，仍不能替代业务response MESSAGE或真实回呼。"
+    },
+    {
+      "id": "term-category",
+      "clause": "§6.3.1.3 终接参与功能回呼分类",
+      "conditions": [
+        "SIP MESSAGE 的 Request-URI 为终接参与功能 PSI，MCPTT 信息媒体类型和 XML 结构符合分类条款。"
+      ],
+      "conclusion": "按 MCPTT 信息正文中的 request-type 或 response-type 识别回呼请求、取消请求和两者各自的业务回复。这四类业务消息在 SIP 层都是 MESSAGE 请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.3.1.3"
+          ],
+          "printed_pages": [
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "term-overload",
+      "clause": "§11.1.5.3.2 步骤 1",
+      "conditions": [
+        "终接参与功能收到上述回呼类 SIP MESSAGE，因资源不足无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "终接参与功能可回 SIP 500；可在该响应中加入 Retry-After 并跳过余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.3.2"
+          ],
+          "printed_pages": [
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "id": "term-binding",
+      "clause": "§11.1.5.3.2 步骤 2、3",
+      "conditions": [
+        "终接参与功能收到上述回呼类 SIP MESSAGE，未在资源检查处结束处理。"
+      ],
+      "conclusion": "终接参与功能须用来件 MCPTT 信息正文中的 mcptt-request-uri（目标 MCPTT ID）查该 ID 与公有用户身份的绑定。无绑定须回 SIP 404；有绑定则继续。这里不从 P-Asserted-Identity 取目标 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.3.2"
+          ],
+          "printed_pages": [
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "id": "term-generation",
+      "clause": "§11.1.5.3.2 步骤 4；§6.3.2.2.11",
+      "conditions": [
+        "终接参与功能找到目标 MCPTT ID 的绑定，继续处理上述回呼类 SIP MESSAGE。"
+      ],
+      "conclusion": "按 §6.3.2.2.11 生成出站 MESSAGE。Request-URI 设为目标 MCPTT ID 对应的公有用户身份；P-Asserted-Identity 设为终接参与功能自身的 PSI。转带来件已有的 Accept-Contact 和 Reject-Contact 及其标签、值和参数，正文按 §6.3.2.2.9 填充。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.3.2"
+          ],
+          "printed_pages": [
+            470
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.3.2.2.11"
+          ],
+          "printed_pages": [
+            125,
+            126
+          ]
+        }
+      ]
+    },
+    {
+      "id": "term-send-wording",
+      "clause": "§11.1.5.3.2 步骤 4–6",
+      "conditions": [
+        "核对终接参与功能生成和发送该 SIP 请求时的 P-Asserted-Service。"
+      ],
+      "conclusion": "步骤 5 要把 MCPTT ICSI 写入 P-Asserted-Service，但称该出站请求为 INVITE。相邻步骤 4 和 6 均写 MESSAGE，步骤 6 要求按 TS 24.229 发送 MESSAGE。保留这处差异，不据此推断另发 INVITE，也不把该段当作无歧义的报文模板。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.3.2"
+          ],
+          "printed_pages": [
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "id": "term-transaction-relay",
+      "clause": "§11.1.5.3.2 步骤 6 后两段",
+      "conditions": [
+        "终接参与功能收到出站 SIP MESSAGE 的 2xx、4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "终接参与功能须将收到的响应转发给控制功能。此处是转发收到的 2xx，不是由终接参与功能重新生成 SIP 200，也不是业务回呼回复。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.3.2"
+          ],
+          "printed_pages": [
+            470
+          ]
+        }
+      ]
     }
   ],
   "limitations": [

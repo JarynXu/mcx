@@ -1,6 +1,6 @@
 # 私呼回呼请求：确认消息不是回呼接通
 
-TS24.379 V19.4.0 §11.1.5的选定客户端、参与功能及控制功能流程。回呼请求者与稍后拨回的目标用户是两个角色；不把SIP事务成功等同业务确认。
+TS24.379 V19.4.0 §11.1.5 的选定客户端、参与功能及控制功能流程。回呼请求者与稍后拨回的目标用户是两个角色；不把SIP事务成功等同业务确认。
 
 ## 请求与取消各有权限
 
@@ -122,14 +122,64 @@ SIP MESSAGE 的 Request-URI 为发起方参与功能 PSI，媒体类型为 appli
 
 适用条件：控制功能处理回呼请求、取消或response的MESSAGE，后续送至终接参与功能。
 
-缺MCPTT ICSI的Accept-Contact时403；无resource-lists或所有list合计超过一个entry时403+145。控制功能将资源列表用户ID放入mcptt-request-uri，Request-URI指对应终接参与功能PSI。终接参与功能查该用户绑定，无绑定404。下游MESSAGE的2xx使控制功能生成上游200，仍不能替代业务response MESSAGE或真实回呼。
+缺MCPTT ICSI的Accept-Contact时403；无resource-lists或所有list合计超过一个entry时403+145。控制功能将资源列表用户ID放入mcptt-request-uri，Request-URI指对应终接参与功能PSI。下游MESSAGE的2xx使控制功能生成上游200，仍不能替代业务response MESSAGE或真实回呼。
 
-依据：§11.1.5.3.2；11.1.5.4。
+依据：§11.1.5.4。
+
+## 终接参与功能怎样把 MESSAGE 交给客户端
+
+### 哪些 MESSAGE 送交终接参与功能
+
+SIP MESSAGE 的 Request-URI 为终接参与功能 PSI，MCPTT 信息媒体类型和 XML 结构符合分类条款。
+
+按 MCPTT 信息正文中的 request-type 或 response-type 识别回呼请求、取消请求和两者各自的业务回复。这四类业务消息在 SIP 层都是 MESSAGE 请求。
+
+依据：§6.3.1.3 终接参与功能回呼分类，印刷页 [96](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=97)。
+
+### 终接端也可因拥塞拒绝
+
+终接参与功能收到上述回呼类 SIP MESSAGE，因资源不足无法处理，或存在拥塞风险。
+
+终接参与功能可回 SIP 500；可在该响应中加入 Retry-After 并跳过余下步骤。
+
+依据：§11.1.5.3.2 步骤 1，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
+### 用正文中的目标 ID 查公有用户身份
+
+终接参与功能收到上述回呼类 SIP MESSAGE，未在资源检查处结束处理。
+
+终接参与功能须用来件 MCPTT 信息正文中的 mcptt-request-uri（目标 MCPTT ID）查该 ID 与公有用户身份的绑定。无绑定须回 SIP 404；有绑定则继续。这里不从 P-Asserted-Identity 取目标 ID。
+
+依据：§11.1.5.3.2 步骤 2、3，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
+### 向客户端发 MESSAGE：请求地址是公有用户身份
+
+终接参与功能找到目标 MCPTT ID 的绑定，继续处理上述回呼类 SIP MESSAGE。
+
+按 §6.3.2.2.11 生成出站 MESSAGE。Request-URI 设为目标 MCPTT ID 对应的公有用户身份；P-Asserted-Identity 设为终接参与功能自身的 PSI。转带来件已有的 Accept-Contact 和 Reject-Contact 及其标签、值和参数，正文按 §6.3.2.2.9 填充。
+
+依据：§11.1.5.3.2 步骤 4；§6.3.2.2.11，印刷页 [125](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=126)、[126](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=127)、[470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
+### 保留 P-Asserted-Service 的原文差异
+
+核对终接参与功能生成和发送该 SIP 请求时的 P-Asserted-Service。
+
+步骤 5 要把 MCPTT ICSI 写入 P-Asserted-Service，但称该出站请求为 INVITE。相邻步骤 4 和 6 均写 MESSAGE，步骤 6 要求按 TS 24.229 发送 MESSAGE。保留这处差异，不据此推断另发 INVITE，也不把该段当作无歧义的报文模板。
+
+依据：§11.1.5.3.2 步骤 4–6，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
+### 将客户端事务响应转发给控制功能
+
+终接参与功能收到出站 SIP MESSAGE 的 2xx、4xx、5xx 或 6xx 响应。
+
+终接参与功能须将收到的响应转发给控制功能。此处是转发收到的 2xx，不是由终接参与功能重新生成 SIP 200，也不是业务回呼回复。
+
+依据：§11.1.5.3.2 步骤 6 后两段，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
 
 ## 证据边界
 
 - 目标接收段写PCCB-I2而相邻取消/履行段用PCCB-R2，保留本版标签疑义；本页用语义状态，不据此补全Annex G状态机。
-- 未完整收录所有取消竞态、失败重试与媒体步骤；字段说明不是完整报文模板。§11.1.5.3.2步骤5在MESSAGE流程写outgoing INVITE，保留原文疑义。
+- 未完整收录所有取消竞态、失败重试与媒体步骤；字段说明不是完整报文模板。
 
 ## 按需继续
 
@@ -137,4 +187,4 @@ SIP MESSAGE 的 Request-URI 为发起方参与功能 PSI，媒体类型为 appli
 - [commencement-selection](commencement-selection.md)
 - [without-floor-control](without-floor-control.md)
 
-[ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页465、466、467、468、469、470、471；仅本版本。
+[ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页 96、125–126、465–471；仅本版本。
