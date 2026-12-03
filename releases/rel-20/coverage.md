@@ -2975,3 +2975,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：SIP-2 的例外针对组动态数据的订阅和通知，不是位置订阅。本节未给出 Stage 3 的报文、端点地址、部署拓扑或鉴权规则。HTTP-1 和 HTTP-2 是参考点名称，不是 HTTP 协议版本。
 
 [LMS 位置接口：CSC-14 与 CSC-15](topics/location/lms-location-csc-reference-points.md)
+
+## 跨系统配置：CSC-16 的组配置与 CSC-17 的用户配置
+
+能回答：跨安全域的两个 MC 系统共享组配置或用户配置时，CSC-16 和 CSC-17 分别连接谁，使用哪些参考点？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。限位于不同安全域的不同 MC 系统之间的 CSC-16、CSC-17 参考点。
+
+尚未建立：§7.5.2.17 只给出 CSC-17 的非订阅／通知信令路径，未在本节指明订阅／通知路径。不套用 CSC-16 的 SIP 参考点，也不据此断言 CSC-17 禁止订阅。HTTP-1 至 HTTP-3 是参考点名，不是协议版本。
+
+[跨系统配置：CSC-16 的组配置与 CSC-17 的用户配置](topics/identity/cross-system-group-and-user-configuration-csc.md)
