@@ -37,3 +37,5 @@ UE 2 通过 ProSe 终端到网络中继接入，并支持一个或多个 MC 业�
 - [在网架构的应用、SIP 与承载功能](on-network-application-sip-and-bearer-layers.md)
 - [在网终端到网络中继业务要求](../calls/on-network-ue-to-network-relay-service.md)
 - [ProSe 中继的通用要求](../calls/prose-ue-to-network-relay.md)
+
+[离网架构中的 UE 3、UE 4 与离线公共服务服务器](off-network-ue-and-common-services.md)。
