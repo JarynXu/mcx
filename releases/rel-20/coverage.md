@@ -3225,3 +3225,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这里只核对三节正文，不从配图推断接口连线、物理隔离、身份数据同步协议或实现方式。
 
 [SIP 核心分管与 MC 业务提供方托管的 SIP 身份](topics/identity/sip-core-administration-and-identity-custody.md)
+
+## MC 业务用户数据库、SIP 数据库与 HSS 的部署选择
+
+能回答：MC 业务用户数据库、SIP 数据库和 HSS 可以放在哪些网络？采用 UDC 或把 SIP 数据库放进 SIP 核心时有什么变化？
+
+只到条件或接口：Rel‑20 TS 23.280 V20.5.1（Stage 2）§9.2.2.2。对象是 MC 业务用户数据库、SIP 数据库和 HSS 的部署关系。
+
+尚未建立：以下核对正文、注和图题；不从图中连线推断接口、物理部署或数据同步方式。“同一网络”不要求同一数据库、进程或主机。
+
+[MC 业务用户数据库、SIP 数据库与 HSS 的部署选择](topics/identity/user-and-sip-databases-and-hss-deployment.md)

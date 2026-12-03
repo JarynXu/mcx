@@ -60,3 +60,5 @@ PLMN 运营商管理 SIP 核心；对 MC 业务提供方服务的 MC 业务终�
 
 - [同一方管理三层，以及业务层单独管理](mc-service-sip-eps-administration.md)
 - [SIP 身份与 MC 业务标识映射](sip-identities-and-service-id-mapping.md)
+
+[MC 业务用户数据库、SIP 数据库与 HSS 的部署选择](user-and-sip-databases-and-hss-deployment.md)。
