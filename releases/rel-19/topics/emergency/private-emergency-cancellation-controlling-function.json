@@ -210,6 +210,140 @@
           ]
         }
       ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-out-generate",
+      "title": "构造请求：按规定生成，有正文才复制",
+      "conditions": [
+        "控制功能按 §11.1.1.4.4 进入出站降级过程。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.9 生成 SIP re-INVITE。收到的 SIP re-INVITE 含 MCPTT 信息正文（application/vnd.3gpp.mcptt-info+xml）时，须把该正文复制到出站请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.6"
+          ],
+          "items": [
+            "导语及第 1、2 步"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-out-emergency",
+      "title": "取消私呼紧急状态获准：出站 emergency-ind=false",
+      "conditions": [
+        "控制功能已进入出站过程，且按 §6.3.3.1.13.4 判定来件获准取消紧急私呼状态。"
+      ],
+      "conclusion": "获准取消私呼紧急状态时，控制功能须将出站 MCPTT 信息正文中的 emergency-ind 置为 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.6"
+          ],
+          "items": [
+            "第 3 步及第 3(a) 步"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-out-alert-accepted",
+      "title": "另获准取消告警：出站 alert-ind=false",
+      "conditions": [
+        "私呼紧急状态取消已获准；来件 alert-ind=false，且按 §6.3.3.1.13.3 判定获准取消告警。"
+      ],
+      "conclusion": "获准取消私呼紧急状态，且来件 alert-ind=false 并另获准取消告警时，控制功能须将出站 alert-ind 置为 false。来件 MCPTT 信息正文含 originated-by 时，须把该元素的内容复制到出站正文的同名元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.6"
+          ],
+          "items": [
+            "第 3(b)(i)–(ii) 步"
+          ],
+          "printed_pages": [
+            461,
+            462
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-out-alert-rejected",
+      "title": "未获准取消告警：出站 alert-ind=true",
+      "conditions": [
+        "私呼紧急状态取消已获准；来件 alert-ind=false，且按 §6.3.3.1.13.3 判定未获准取消告警。"
+      ],
+      "conclusion": "获准取消私呼紧急状态，但来件 alert-ind=false 且未获准取消告警时，控制功能须将出站 alert-ind 置为 true。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.6"
+          ],
+          "items": [
+            "第 3 步授权前提；第 3(c) 步"
+          ],
+          "printed_pages": [
+            461,
+            462
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-out-rph-send",
+      "title": "获准时写普通私呼优先级；请求发向核心网",
+      "conditions": [
+        "控制功能执行本条出站过程。"
+      ],
+      "conclusion": "若按第 3 步判定来件获准取消私呼紧急状态，控制功能须按 §6.3.3.1.19 加入取值对应普通 MCPTT 私呼的 Resource-Priority。第 5 步要求按 TS 24.229 向核心网发送出站 re-INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.6"
+          ],
+          "items": [
+            "第 4、5 步"
+          ],
+          "printed_pages": [
+            462
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-out-cache",
+      "title": "收到出站请求的 200：缓存 Contact",
+      "conditions": [
+        "控制功能收到对本条出站 SIP re-INVITE 的 SIP 200 (OK) 响应。"
+      ],
+      "conclusion": "控制功能须缓存该 200 的 Contact 头字段所载的 contact。§11.1.1.4.6 这项缓存不要求尚未回复邀请方；§11.1.1.4.4 的该条件适用于向邀请方回 200 的分支。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.6"
+          ],
+          "items": [
+            "响应段"
+          ],
+          "printed_pages": [
+            462
+          ]
+        }
+      ]
     }
   ],
   "related": [
@@ -217,7 +351,7 @@
     "r19-calls-private-reinvite-originating-pf-request"
   ],
   "limitations": [
-    "本条区分取消私呼的紧急状态和取消紧急告警。它不规定挂断、缓存实现、授权算法或媒体已可用；涉及的授权按所引条款判断。第 4 步的 403 不能套用第 3 步的响应正文。其他含 SDP 的非 200 响应不由末段转发规则规定。"
+    "本条区分取消私呼的紧急状态和取消紧急告警。它不规定挂断、缓存实现、授权算法或媒体已可用；涉及的授权按所引条款判断。§11.1.1.4.4 第 4 步的 403 不能套用该条第 3 步的响应正文。其他含 SDP 的非 200 响应不由末段转发规则规定。 §11.1.1.4.6 第 3(b)、3(c) 步原文写 SIP INVITE，第 3(b)(ii) 步写 SIP request；本页不据此引入独立的初始 INVITE，也不为入站 alert-ind 缺失或为 true 的情形增设重写规则。"
   ],
   "verification": {
     "original_clauses_checked": true,

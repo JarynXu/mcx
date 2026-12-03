@@ -2757,11 +2757,11 @@
 
 ### 紧急私呼降级：控制 MCPTT 功能怎样处理 re-INVITE
 
-能回答：收到取消私呼紧急状态的 re-INVITE，控制 MCPTT 功能何时回 488、403 或 200？告警状态怎样处理？
+能回答：收到取消私呼紧急状态的 re-INVITE，控制 MCPTT 功能何时回 488、403 或 200？告警状态怎样处理？ 控制 MCPTT 功能怎样构造降级发出的 re-INVITE，何时写 alert-ind、普通私呼优先级或缓存 Contact？
 
 只到条件或接口：Rel-19 TS 24.379 V19.4.0（Stage 3）。限 §11.1.1.1 所述带话权控制的在网私呼，控制 MCPTT 功能收到 SIP re-INVITE，MCPTT 信息正文（application/vnd.3gpp.mcptt-info+xml）中的 emergency-ind 为 false。本条的告警指示是同一正文中的 alert-ind。
 
-尚未建立：本条区分取消私呼的紧急状态和取消紧急告警。它不规定挂断、缓存实现、授权算法或媒体已可用；涉及的授权按所引条款判断。第 4 步的 403 不能套用第 3 步的响应正文。其他含 SDP 的非 200 响应不由末段转发规则规定。
+尚未建立：本条区分取消私呼的紧急状态和取消紧急告警。它不规定挂断、缓存实现、授权算法或媒体已可用；涉及的授权按所引条款判断。§11.1.1.4.4 第 4 步的 403 不能套用该条第 3 步的响应正文。其他含 SDP 的非 200 响应不由末段转发规则规定。 §11.1.1.4.6 第 3(b)、3(c) 步原文写 SIP INVITE，第 3(b)(ii) 步写 SIP request；本页不据此引入独立的初始 INVITE，也不为入站 alert-ind 缺失或为 true 的情形增设重写规则。
 
 [紧急私呼降级：控制 MCPTT 功能怎样处理 re-INVITE](topics/emergency/private-emergency-cancellation-controlling-function.md)
 
