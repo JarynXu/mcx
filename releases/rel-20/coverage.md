@@ -2985,3 +2985,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：§7.5.2.17 只给出 CSC-17 的非订阅／通知信令路径，未在本节指明订阅／通知路径。不套用 CSC-16 的 SIP 参考点，也不据此断言 CSC-17 禁止订阅。HTTP-1 至 HTTP-3 是参考点名，不是协议版本。
 
 [跨系统配置：CSC-16 的组配置与 CSC-17 的用户配置](topics/identity/cross-system-group-and-user-configuration-csc.md)
+
+## 配置订阅与通知：MC 网关的 CSC-19 与 CSC-20
+
+能回答：组配置和用户配置的跨系统订阅／通知走哪个 MC 网关参考点，什么时候使用 SIP-3？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。限管理服务器与 MC 网关服务器之间的 CSC-19、CSC-20。
+
+尚未建立：两个条款列出的是网关侧配置订阅和通知的参考点。它们没有单列同一 SIP 核心的完整路由，也不定义 Stage 3 消息、鉴权或端到端跨系统路径。SIP-2 和 SIP-3 是参考点名，不是 SIP 版本。
+
+[配置订阅与通知：MC 网关的 CSC-19 与 CSC-20](topics/identity/gateway-configuration-subscription-csc.md)
