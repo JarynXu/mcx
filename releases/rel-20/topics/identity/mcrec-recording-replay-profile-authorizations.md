@@ -33,3 +33,5 @@ Rel-20 TS 23.280 V20.5.1，Annex A.11 及表 A.11-1，仅适用于在网录制�
 - [回放请求如何检查目标范围](../calls/mcrec-recording-replay-fetch.md)
 - [录制目标的实际更新流程](mcrec-recording-target-update-procedure.md)
 - [MCRec ID 与用户档生命周期](mcrec-identity-and-profile-lifecycle.md)
+
+[CSC-1：公共业务核心与用户的认证方向](identity-authentication-csc-1.md)。
