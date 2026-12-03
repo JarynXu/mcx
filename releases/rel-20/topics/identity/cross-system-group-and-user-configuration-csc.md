@@ -26,6 +26,7 @@ CSC-17 连接两个配置管理服务器，用于共享获准在两个 MC 系统
 
 ## 相关主题
 
+- [CSC-7：同一安全域的组管理信令](same-security-domain-gms-signalling-csc-7.md)
 - [伙伴迁移时读取和订阅用户配置档的流程](partner-migration-profile.md)
 - [互联信息交换时的保护要求](interconnected-system-exchange-safeguards.md)
 - [终端离网配置使用的 CSC-11 和 CSC-12](offnetwork-csc-reference-points.md)
