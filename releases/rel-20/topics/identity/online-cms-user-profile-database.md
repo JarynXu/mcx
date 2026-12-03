@@ -24,4 +24,6 @@
 
 §4.4 的注说本规范不覆盖 CMS、GMS 的离线配置职责，不从在线规则推断离线行为。
 
+要查 CMS 与用户数据库之间的架构参考点，另见 [Stage 2 的 CSC-13](cms-user-profile-database-csc-13.md)。
+
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](online-cms-user-profile-database.json)
