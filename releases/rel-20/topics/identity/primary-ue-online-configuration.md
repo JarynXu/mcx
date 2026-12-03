@@ -24,3 +24,5 @@
 **图示的用词。**图 4.2.2.1.1-1 把前两类管理对象画在 Bootstrap 下，标了业务授权，并把一项业务配置标作离网。正文在这里写的是用户认证及用认证所得身份订阅各项已启用业务的配置。不要从图的标签推定一笔额外授权报文、授权结果，或把正文中的业务配置限于离网。
 
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](primary-ue-online-configuration.json)
+
+[Stage 2：主系统配置生命周期与活动用户档](primary-system-configuration-lifecycle.md)。
