@@ -1195,6 +1195,16 @@
 
 [在网按需私呼 re-INVITE：被叫侧参与功能怎样处理](topics/calls/ondemand-private-reinvite-terminating-pf.md)
 
+### 在网私呼 re-INVITE：发起侧的请求检查与转送
+
+能回答：已有带话权控制的在网 MCPTT 私呼中，本端用户发来 re-INVITE，发起侧参与功能怎样拒绝、查身份和生成出站请求？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0（Stage 3）。限带话权控制的在网既有 MCPTT 私呼，发起侧参与 MCPTT 功能（PF）收到本端服务用户的 SIP re-INVITE，覆盖按需与预建立会话。
+
+尚未建立：本页只核收到请求至发出 re-INVITE 的步骤，不展开响应处理或外推到无话权私呼。第 2 步把 500 的请求称为“SIP INVITE request for originating participating MCPTT function”，保留该措辞；不同于第 1、3a、4 步，该步没有写跳过后续步骤。
+
+[在网私呼 re-INVITE：发起侧的请求检查与转送](topics/calls/private-reinvite-originating-pf-request.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
