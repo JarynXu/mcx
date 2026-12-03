@@ -35,3 +35,5 @@ TS 24.484 V20.1.0，Release 20。这里的离线配置指 **UE 没有连接任�
 TS 24.483 [4] 没标具体版次；§2 的规则是查同一 Release 的最新版本。这里仅核格式指针，不核所引版本或正文，不补 MO 字段、传输、设备管理过程、CSC-11/12 对应关系或业务生效。外设 CMS 和 GMS 的分工仍按上面的 §4.2.1。要查[在线下载到 MCVideo 或 MCData UE 的配置文档](mcvideo-mcdata-ue-server-config-formats.md)，看 §4.2.2.3/.4 指的第 9/10 章；不要用它们替代这些离线 MO 的格式，或反过来改写离线小节的接收方。
 
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](offline-ue-configuration.json)
+
+[离网业务组 ID：组播地址和 ProSe 二层组 ID 的映射](group-id-and-off-network-prose-mapping.md)。

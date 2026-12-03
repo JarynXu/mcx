@@ -3145,3 +3145,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本页只到参考点的两端、用途及所用 Cx，不指定迁移顺序、Diameter 命令、认证凭据或注册结果；未核验 TS 23.002 中 Cx 的具体版本与条款。不能把 AAA-2 的迁移条件放到 AAA-1 上，也不能直接把这两段当成 CSC-1 用户认证。
 
 [AAA 信令控制面：AAA-1 与 AAA-2](topics/identity/aaa-signalling-control-plane-reference-points.md)
+
+## MC 业务组 ID 与离网 ProSe 映射
+
+能回答：MC 业务组 ID 表示哪个组？离网时它应映射到哪两个 ProSe 标识，映射由谁提供？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。§8.1.3.1 定义 MC 业务组 ID；§8.1.3.2 只讨论离网时的组标识管理。
+
+尚未建立：本页不规定组 URI 字段格式、临时组创建流程、映射冲突处理或离网建链的消息顺序。§8.1.3.2 注明确把 GMS 从 ProSe 功能取得离网信息的机制排除在本规范范围之外。未核验外部规范的版本和条款。
+
+[MC 业务组 ID 与离网 ProSe 映射](topics/identity/group-id-and-off-network-prose-mapping.md)
