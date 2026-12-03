@@ -1,0 +1,226 @@
+{
+  "topic_id": "r19-emergency-private-emergency-cancellation-controlling-function",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-19 TS 24.379 V19.4.0（Stage 3）。限 §11.1.1.1 所述带话权控制的在网私呼，控制 MCPTT 功能收到 SIP re-INVITE，MCPTT 信息正文（application/vnd.3gpp.mcptt-info+xml）中的 emergency-ind 为 false。本条的告警指示是同一正文中的 alert-ind。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "private-emergency-cancellation-controlling-function-validate",
+      "title": "SDP 不合格：回 488 并停止",
+      "conditions": [
+        "控制功能收到该 re-INVITE。"
+      ],
+      "conclusion": "控制功能须检查 SDP offer 是否至少有一路媒体流，其媒体参数可接受，且至少有一个可接受的编解码器或媒体格式。不满足时须回 488 并跳过余下步骤；满足时继续按 §6.3.3.1.17 验证请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.1",
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "适用范围；请求第 1、2 步"
+          ],
+          "printed_pages": [
+            414,
+            459
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-unauthorised",
+      "title": "无权取消私呼紧急状态：403 的正文保留紧急指示",
+      "conditions": [
+        "按 §6.3.3.1.13.4 判定请求无权取消私呼紧急状态。"
+      ],
+      "conclusion": "控制功能须回 403，按附录 F.1 在 MCPTT 信息正文中置 emergency-ind=true。来件的 alert-ind=false 且按 §6.3.3.1.13.3 判定无权取消紧急告警时，403 还须带置 alert-ind=true 的 MCPTT 信息正文。按 TS 24.229 发送 403，跳过余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "请求第 3(a)–(d) 步"
+          ],
+          "printed_pages": [
+            459,
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-priority",
+      "title": "带紧急呼叫的 Resource-Priority：另一条 403 分支",
+      "conditions": [
+        "请求继续到第 4 步，且带 Resource-Priority，值为配置给紧急呼叫的值。"
+      ],
+      "conclusion": "来件带 Resource-Priority 且其值为配置给紧急呼叫的值时，控制功能须回 403 并跳过剩余步骤。本步没有规定第 3 步的 MCPTT 信息正文或指示值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "请求第 4 步"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-clear-call",
+      "title": "获准取消：按发起者与目标用户的通话关系清缓存",
+      "conditions": [
+        "请求未在前序被拒绝，且按 §6.3.3.1.13.4 判定获准取消私呼紧急状态。"
+      ],
+      "conclusion": "控制功能须清除该紧急私呼发起者 MCPTT ID 的缓存项：该发起者与目标 MCPTT 用户之间不再处于紧急私呼进行中状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "请求第 5(a) 步"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-clear-alert",
+      "title": "另获准取消告警：按 originated-by 或发送者清缓存",
+      "conditions": [
+        "已按 §6.3.3.1.13.4 获准取消私呼紧急状态，且来件 alert-ind=false 并按 §6.3.3.1.13.3 获准取消紧急告警。"
+      ],
+      "conclusion": "获准取消私呼紧急状态后，若来件 alert-ind=false 且另获准取消告警，按 MCPTT 信息正文中的 originated-by 选人。有该元素时，须清除该元素所标识用户的未消除紧急告警缓存项；无该元素时，清除 re-INVITE 发送者 MCPTT ID 对应的未消除告警缓存项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "请求第 5(b)(i)–(ii) 步"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-send",
+      "title": "向资源列表所列用户发出 re-INVITE",
+      "conditions": [
+        "请求继续到第 6 步。"
+      ],
+      "conclusion": "控制功能须按 §11.1.1.4.6，把出站 SIP re-INVITE 发往入站 application/resource-lists+xml 正文所列的 MCPTT 用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "请求第 6 步"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-answer",
+      "title": "收到 200 且尚未回邀请方：生成 200，视条件附 Warning 149",
+      "conditions": [
+        "控制功能收到出站 re-INVITE 的 SIP 200 (OK)，且尚未向发出邀请的 MCPTT 客户端发送 SIP 响应。"
+      ],
+      "conclusion": "控制功能须先按 §6.3.3.2.3 生成 200，再按 §6.3.3.2.2 加入针对入站 SDP offer 的 answer。来件 alert-ind=false 且按 §6.3.3.1.13.3 判定无权取消告警时，须按 §4.4 附 Warning “149 SIP INFO request pending”。控制功能须按 TS 24.380 与媒体面交互，并按 TS 24.229 向邀请方客户端发送 200。该响应可确认已获准的取消请求被接受，不证明同时请求的告警一定已获准或已取消。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "收到 200 后第 1–5 步与注"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-ack",
+      "title": "带 Warning 149 的 200 收到 ACK 后进入所引处理",
+      "conditions": [
+        "控制功能收到邀请方对 200 的 SIP ACK，且发给该客户端的 200 带 §4.4 所述 Warning 149 文本。"
+      ],
+      "conclusion": "控制功能须执行 §6.3.3.1.18。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "SIP ACK 段"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-emergency-cancellation-controlling-function-forward",
+      "title": "其他不含 SDP 的响应沿信令路径转发",
+      "conditions": [
+        "控制功能收到 SIP 200 (OK) 之外且不含 SDP 的 SIP 响应。"
+      ],
+      "conclusion": "控制功能须按 TS 24.229 将响应沿信令路径转发到发起网络，带上其中任何 MIME 正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.4"
+          ],
+          "items": [
+            "末段"
+          ],
+          "printed_pages": [
+            460
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-emergency-private-downgrade",
+    "r19-calls-private-reinvite-originating-pf-request"
+  ],
+  "limitations": [
+    "本条区分取消私呼的紧急状态和取消紧急告警。它不规定挂断、缓存实现、授权算法或媒体已可用；涉及的授权按所引条款判断。第 4 步的 403 不能套用第 3 步的响应正文。其他含 SDP 的非 200 响应不由末段转发规则规定。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

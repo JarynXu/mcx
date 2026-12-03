@@ -78,6 +78,8 @@ allow-cancel-private-emergency-call=true才授权；否则停止。成功进入�
 
 依据：§6.3.3.1.13.4。
 
+收到取消 re-INVITE 后由控制 MCPTT 功能执行的流程，见[控制功能怎样处理 re-INVITE](private-emergency-cancellation-controlling-function.md)。
+
 ## 证据边界
 
 - 未完整核验Annex G、24.229、24.380、24.484及相关RFC，不提供完整状态机或重试算法。

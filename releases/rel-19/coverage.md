@@ -2755,6 +2755,16 @@
 
 [谁决定是否发送组的迫在眉睫危险状态取消请求](topics/emergency/imminent-peril-group-state-cancel-authorization.md)
 
+### 紧急私呼降级：控制 MCPTT 功能怎样处理 re-INVITE
+
+能回答：收到取消私呼紧急状态的 re-INVITE，控制 MCPTT 功能何时回 488、403 或 200？告警状态怎样处理？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0（Stage 3）。限 §11.1.1.1 所述带话权控制的在网私呼，控制 MCPTT 功能收到 SIP re-INVITE，MCPTT 信息正文（application/vnd.3gpp.mcptt-info+xml）中的 emergency-ind 为 false。本条的告警指示是同一正文中的 alert-ind。
+
+尚未建立：本条区分取消私呼的紧急状态和取消紧急告警。它不规定挂断、缓存实现、授权算法或媒体已可用；涉及的授权按所引条款判断。第 4 步的 403 不能套用第 3 步的响应正文。其他含 SDP 的非 200 响应不由末段转发规则规定。
+
+[紧急私呼降级：控制 MCPTT 功能怎样处理 re-INVITE](topics/emergency/private-emergency-cancellation-controlling-function.md)
+
 ## 阅读结果时仍须分开的证据
 
 授权不等于可达；归属不等于参加；会话建立不等于媒体许可；发送/转发/排队不等于交付；收到或下载不等于阅读与应用完成；单端释放不等于所有参与者同时停止。完整的端到端结论需要各阶段对应证据，不能用一个响应码或一个状态替代。
