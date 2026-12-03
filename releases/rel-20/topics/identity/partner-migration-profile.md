@@ -36,3 +36,5 @@
 [3GPP 原文归档](https://www.3gpp.org/ftp/Specs/archive/24_series/24.484/24484-k10.zip) · [来源与版本](../../sources.json) · [结构化记录](partner-migration-profile.json)
 
 MCData 用户档的迁移记录使用不同元素。见 [MCData 伙伴系统迁移配置：结构提纲和 XSD 不同](mcdata-user-profile-partner-migration-record.md)。
+
+[Stage 2：伙伴系统迁移的配置生命周期](partner-system-configuration-lifecycle.md)。
