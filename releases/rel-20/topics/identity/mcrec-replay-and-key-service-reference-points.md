@@ -22,5 +22,6 @@ REC-1 除令牌校验外的接口细节不在本文档范围内。REC-2 的 HTTP
 
 ## 相关主题
 
+- [CSC-8、CSC-9、CSC-10 的通用 KMS 接收方和路由](kms-security-information-csc-reference-points.md)
 - [回放取录制：按目标用户或组检查权限](../calls/mcrec-recording-replay-fetch.md)
 - [MCRec 身份与用户档](mcrec-identity-and-profile-lifecycle.md)
