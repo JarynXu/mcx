@@ -3015,3 +3015,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：核验某用户是否为离网组成员，不等于授权、加入该组或核验成功。两个条款规定参考点及信令类别，不给出 Stage 3 的消息、触发时点或鉴权流程。HTTP-1、HTTP-2 与 SIP-2 是参考点名，不是协议版本。
 
 [CMS 配置接口：CSC-24 与 CSC-25](topics/identity/cms-location-and-group-configuration-csc.md)
+
+## 终端停用与重新启用：服务器之间的 CSC-26
+
+能回答：临时停用或重新启用目标 MC service UE 时，UE 管理服务器和 MC 业务服务器之间走哪个参考点？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。限目标 MC 业务终端临时停用和重新启用的服务端信令。
+
+尚未建立：CSC-26 的两个端点都是服务器，不包含目标 UE。本条不定义发给 UE 的通知、确认或执行结果，也不定义 HTTP 方法、报文或鉴权。HTTP-1 和 HTTP-2 是参考点名，不是协议版本。
+
+[终端停用与重新启用：服务器之间的 CSC-26](topics/identity/mc-service-ue-management-csc-26.md)
