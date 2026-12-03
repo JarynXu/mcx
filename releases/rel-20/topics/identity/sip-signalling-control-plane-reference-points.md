@@ -30,3 +30,5 @@ SIP-3 连接两个 SIP 核心，须采用 TS 23.002 定义的 Mm 和 ICi 参考�
 [AAA-1／2：SIP 数据库和 Diameter 代理分别接哪一段](aaa-signalling-control-plane-reference-points.md)。
 
 [SIP 身份：私有／公有用户身份、PSI 和 GRUU](sip-identities-and-service-id-mapping.md)。
+
+[在网架构中 SIP 核心与应用层、EPS 的分工](on-network-application-sip-and-bearer-layers.md)。
