@@ -234,12 +234,139 @@
       "conclusion": "目标客户端用记录中的请求者MCPTT ID，以manual commencement发起私呼，按有/无话权控制入口执行。原请求者发送通话建立的200且记录原为confirmed时删除其请求记录；目标端收到该呼叫INVITE/REFER的2xx且记录为private-call-pending时删除目标记录。"
     },
     {
-      "id": "server-routing",
-      "clause": "11.1.5.4",
+      "id": "control-category",
+      "clause": "§6.3.1.3 控制功能分类",
       "conditions": [
-        "控制功能处理回呼请求、取消或response的MESSAGE，后续送至终接参与功能"
+        "SIP MESSAGE 的 Request-URI 为控制功能 PSI，MCPTT 信息媒体类型与 XML 结构符合分类条款。"
       ],
-      "conclusion": "缺MCPTT ICSI的Accept-Contact时403；无resource-lists或所有list合计超过一个entry时403+145。控制功能将资源列表用户ID放入mcptt-request-uri，Request-URI指对应终接参与功能PSI。下游MESSAGE的2xx使控制功能生成上游200，仍不能替代业务response MESSAGE或真实回呼。"
+      "conclusion": "按正文中的 request-type 或 response-type 分为回呼请求、回呼取消请求、业务回复。业务回复一类包含回呼回复和取消回复两种。三类在 SIP 层都是 MESSAGE 请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "6.3.1.3"
+          ],
+          "printed_pages": [
+            96,
+            97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-overload",
+      "clause": "§11.1.5.4 步骤 1",
+      "conditions": [
+        "控制功能收到上述回呼类 SIP MESSAGE，因资源不足无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "控制功能可回 SIP 500，可在其中加入 Retry-After。未在此步拒绝则继续处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.4"
+          ],
+          "printed_pages": [
+            470
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-checks",
+      "clause": "§11.1.5.4 步骤 2、3",
+      "conditions": [
+        "控制功能收到上述回呼类 SIP MESSAGE，未在处理资源检查处拒绝。"
+      ],
+      "conclusion": "Accept-Contact 不含声明 MCPTT ICSI 的 g.3gpp.icsi-ref 时，须回 403 并停止。若通过此检查，来件没有 application/resource-lists+xml 正文，或所有 list 中的 entry 合计超过 1 个，须回 403 并停止，Warning 头字段的警告文本须为「145 unable to determine called party」。该步没有给出正文存在但 entry 为 0 时的专门处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.4"
+          ],
+          "printed_pages": [
+            470,
+            471
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-content",
+      "clause": "§11.1.5.4 步骤 4、7、8",
+      "conditions": [
+        "控制功能继续为上述回呼类来件生成出站 SIP MESSAGE，来件资源正文列出目标用户 ID。"
+      ],
+      "conclusion": "控制功能须按 TS 24.229 和 RFC 3428 生成 MESSAGE，复制来件 MCPTT 信息正文，将资源正文中的目标 MCPTT ID 写入出站 MCPTT 信息正文的 mcptt-request-uri。这是正文里的目标标识，不是 SIP Request-URI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.4"
+          ],
+          "printed_pages": [
+            471
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-destination",
+      "clause": "§11.1.5.4 步骤 9、注 1–5",
+      "conditions": [
+        "控制功能生成出站 SIP MESSAGE，目标用户关联的终接参与功能已确定。"
+      ],
+      "conclusion": "控制功能须把 Request-URI 设为对应终接参与功能的 PSI。该 PSI 可标识主用或合作 MCPTT 系统的终接参与功能。若该功能在不同信任域的合作系统，PSI 可标识合作系统入口网关，主用系统也可经自己的出口网关转发。怎样确定 PSI 或经出口网关转发不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.4"
+          ],
+          "printed_pages": [
+            471
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-service-fields",
+      "clause": "§11.1.5.4 步骤 5、6、10–12",
+      "conditions": [
+        "控制功能为通过检查的上述回呼类来件生成出站 SIP MESSAGE。"
+      ],
+      "conclusion": "Accept-Contact 须包含 g.3gpp.mcptt 和声明 MCPTT ICSI 的 g.3gpp.icsi-ref，两项都带 require 与 explicit。P-Asserted-Service 须写 MCPTT ICSI，P-Asserted-Identity 须用控制功能自己的 PSI。控制功能须按 TS 24.229 发送 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.4"
+          ],
+          "printed_pages": [
+            471
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-transaction",
+      "clause": "§11.1.5.4 步骤 12 后两段",
+      "conditions": [
+        "控制功能收到出站回呼 SIP MESSAGE 的 2xx、4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "收到 2xx 时须生成 SIP 200 并转发给发起参与功能；收到 4xx、5xx 或 6xx 时须向该功能转发错误。SIP 事务结果不等于业务回呼确认，更不等于通话已接通。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.4"
+          ],
+          "printed_pages": [
+            471
+          ]
+        }
+      ]
     },
     {
       "id": "term-category",

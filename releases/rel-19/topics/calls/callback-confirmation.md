@@ -118,13 +118,63 @@ SIP MESSAGE 的 Request-URI 为发起方参与功能 PSI，媒体类型为 appli
 
 依据：§11.1.5.2.3。
 
-## 控制功能检查并交付MESSAGE
+## 控制功能怎样检查并转发 MESSAGE
 
-适用条件：控制功能处理回呼请求、取消或response的MESSAGE，后续送至终接参与功能。
+### 哪些 MESSAGE 送交控制功能
 
-缺MCPTT ICSI的Accept-Contact时403；无resource-lists或所有list合计超过一个entry时403+145。控制功能将资源列表用户ID放入mcptt-request-uri，Request-URI指对应终接参与功能PSI。下游MESSAGE的2xx使控制功能生成上游200，仍不能替代业务response MESSAGE或真实回呼。
+SIP MESSAGE 的 Request-URI 为控制功能 PSI，MCPTT 信息媒体类型与 XML 结构符合分类条款。
 
-依据：§11.1.5.4。
+按正文中的 request-type 或 response-type 分为回呼请求、回呼取消请求、业务回复。业务回复一类包含回呼回复和取消回复两种。三类在 SIP 层都是 MESSAGE 请求。
+
+依据：§6.3.1.3 控制功能分类，印刷页 [96](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=97)、[97](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=98)。
+
+### 无法处理或有拥塞风险时可回 500
+
+控制功能收到上述回呼类 SIP MESSAGE，因资源不足无法处理，或存在拥塞风险。
+
+控制功能可回 SIP 500，可在其中加入 Retry-After。未在此步拒绝则继续处理。
+
+依据：§11.1.5.4 步骤 1，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
+### 两个 403 分支检查的内容不同
+
+控制功能收到上述回呼类 SIP MESSAGE，未在处理资源检查处拒绝。
+
+Accept-Contact 不含声明 MCPTT ICSI 的 g.3gpp.icsi-ref 时，须回 403 并停止。若通过此检查，来件没有 application/resource-lists+xml 正文，或所有 list 中的 entry 合计超过 1 个，须回 403 并停止，Warning 头字段的警告文本须为「145 unable to determine called party」。该步没有给出正文存在但 entry 为 0 时的专门处理。
+
+依据：§11.1.5.4 步骤 2、3，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)、[471](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=472)。
+
+### 资源列表的目标 ID 写入 MCPTT 正文
+
+控制功能继续为上述回呼类来件生成出站 SIP MESSAGE，来件资源正文列出目标用户 ID。
+
+控制功能须按 TS 24.229 和 RFC 3428 生成 MESSAGE，复制来件 MCPTT 信息正文，将资源正文中的目标 MCPTT ID 写入出站 MCPTT 信息正文的 mcptt-request-uri。这是正文里的目标标识，不是 SIP Request-URI。
+
+依据：§11.1.5.4 步骤 4、7、8，印刷页 [471](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=472)。
+
+### SIP Request-URI 指向目标用户的终接功能
+
+控制功能生成出站 SIP MESSAGE，目标用户关联的终接参与功能已确定。
+
+控制功能须把 Request-URI 设为对应终接参与功能的 PSI。该 PSI 可标识主用或合作 MCPTT 系统的终接参与功能。若该功能在不同信任域的合作系统，PSI 可标识合作系统入口网关，主用系统也可经自己的出口网关转发。怎样确定 PSI 或经出口网关转发不在本规范范围内。
+
+依据：§11.1.5.4 步骤 9、注 1–5，印刷页 [471](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=472)。
+
+### 出站服务字段与控制功能自身身份
+
+控制功能为通过检查的上述回呼类来件生成出站 SIP MESSAGE。
+
+Accept-Contact 须包含 g.3gpp.mcptt 和声明 MCPTT ICSI 的 g.3gpp.icsi-ref，两项都带 require 与 explicit。P-Asserted-Service 须写 MCPTT ICSI，P-Asserted-Identity 须用控制功能自己的 PSI。控制功能须按 TS 24.229 发送 MESSAGE。
+
+依据：§11.1.5.4 步骤 5、6、10–12，印刷页 [471](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=472)。
+
+### 下游 2xx 要生成上游 200，错误则转发
+
+控制功能收到出站回呼 SIP MESSAGE 的 2xx、4xx、5xx 或 6xx 响应。
+
+收到 2xx 时须生成 SIP 200 并转发给发起参与功能；收到 4xx、5xx 或 6xx 时须向该功能转发错误。SIP 事务结果不等于业务回呼确认，更不等于通话已接通。
+
+依据：§11.1.5.4 步骤 12 后两段，印刷页 [471](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=472)。
 
 ## 终接参与功能怎样把 MESSAGE 交给客户端
 
@@ -187,4 +237,4 @@ SIP MESSAGE 的 Request-URI 为终接参与功能 PSI，MCPTT 信息媒体类型
 - [commencement-selection](commencement-selection.md)
 - [without-floor-control](without-floor-control.md)
 
-[ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页 96、125–126、465–471；仅本版本。
+[ETSI官方TS24.379 V19.4.0](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)，印刷页 96–97、125–126、465–471；仅本版本。
