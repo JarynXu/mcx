@@ -45,3 +45,5 @@ EPS 提供点对点和点对多点承载服务，并支持 QoS。此处只说明
 - [KMS 的密钥管理参考点](kms-security-information-csc-reference-points.md)
 
 [在网架构的 UE 1、UE 2 与中继角色](on-network-ue-relay-roles.md)。
+
+[MC 业务层、SIP 核心与 EPS 由谁管理](mc-service-sip-eps-administration.md)。
