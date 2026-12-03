@@ -3025,3 +3025,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：CSC-26 的两个端点都是服务器，不包含目标 UE。本条不定义发给 UE 的通知、确认或执行结果，也不定义 HTTP 方法、报文或鉴权。HTTP-1 和 HTTP-2 是参考点名，不是协议版本。
 
 [终端停用与重新启用：服务器之间的 CSC-26](topics/identity/mc-service-ue-management-csc-26.md)
+
+## 互联管理类配置：ACM-1、ACM-2 与 ACM-3
+
+能回答：互联 MC 系统交换管理类配置时，ACM-1、ACM-2、ACM-3 各连谁，信令分别走什么参考点？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。ACM 指管理类配置管理（administrative configuration management）。
+
+尚未建立：本页描述参考点用途和信令分类，不规定三段必然串联。为授权取得用户配置数据，不代表已授权。ACM-3 没有沿用 ACM-1 或 ACM-2 的订阅／通知分类，也没有在本条规定同一 SIP 核心时的完整路由。HTTP 和 SIP 后的编号是参考点编号，不是协议版本。
+
+[互联管理类配置：ACM-1、ACM-2 与 ACM-3](topics/identity/acm-interconnection-reference-points.md)
