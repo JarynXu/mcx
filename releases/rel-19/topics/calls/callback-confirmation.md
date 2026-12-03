@@ -26,6 +26,64 @@ TS24.379 V19.4.0 §11.1.5的选定客户端、参与功能及控制功能流程�
 
 依据：§11.1.5.2.1。
 
+## 发起方参与功能怎样转发回呼 MESSAGE
+
+### 哪些 MESSAGE 走这条流程
+
+SIP MESSAGE 的 Request-URI 为发起方参与功能 PSI，媒体类型为 application/vnd.3gpp.mcptt-info+xml，XML 结构符合本分类条款。
+
+按 MCPTT 信息正文中的 request-type 或 response-type 识别回呼请求、取消请求以及两者各自的业务回复。四类都是 SIP MESSAGE 请求；业务回复不是该事务的 2xx 响应。
+
+依据：§6.3.1.3 发起方参与功能回呼 MESSAGE 分类，印刷页 [96](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=97)。
+
+### 资源不足或有拥塞风险
+
+发起方参与功能收到上述回呼类 SIP MESSAGE，因资源不足无法处理，或存在拥塞风险。
+
+参与功能可拒绝该 MESSAGE，回 SIP 500；可在 500 中加入 Retry-After 并跳过余下步骤。不是一遇到拥塞就必须回 500，也没有要求客户端自动重试。
+
+依据：§11.1.5.3.1 步骤 1，印刷页 [468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)。
+
+### 由来件 P-Asserted-Identity 找主叫
+
+发起方参与功能收到上述回呼类 SIP MESSAGE，未在资源检查处结束处理。
+
+参与功能须根据来件 P-Asserted-Identity 中的公有用户身份确定主叫 MCPTT ID。绑定建立于业务授权；无绑定或已过期时，执行本页前述 404 分支。
+
+依据：§11.1.5.3.1 步骤 2、注 1，印刷页 [468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)。
+
+### 用控制功能 PSI 路由
+
+发起方参与功能收到上述回呼类 SIP MESSAGE，身份绑定检查及适用的请求权限检查未导致拒绝。步骤 3、4 的权限分别针对回呼请求和取消请求，不是业务回复的权限检查。
+
+参与功能须确定为该用户提供回呼业务的控制功能 PSI，按 TS 24.229 和 RFC 3428 生成新 MESSAGE，并将该 PSI 设为 Request-URI。PSI 可以指向主用系统或合作系统的控制功能。若合作系统位于不同信任域，PSI 也可以指向合作系统的入口网关；主用系统可以经自己的出口网关转发。PSI 的确定方法及经出口网关的路由方法不在本规范范围内。
+
+依据：§11.1.5.3.1 步骤 5–7、注 2–6，印刷页 [469](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=470)。
+
+### 正文与头字段各用哪种身份
+
+发起方参与功能为未被拒绝的上述回呼类来件生成出站 SIP MESSAGE，包括业务回复类来件。
+
+参与功能须复制来件的 MCPTT 信息正文和资源列表，将出站 MCPTT 信息正文的 mcptt-calling-user-id 设为查出的主叫 MCPTT ID；出站 P-Asserted-Identity 则须设为发起方参与功能自己的 PSI。
+
+依据：§11.1.5.3.1 步骤 8–11，印刷页 [469](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=470)。
+
+### 声明 MCPTT 服务并发送
+
+发起方参与功能为未被拒绝的上述回呼类来件生成出站 SIP MESSAGE，包括业务回复类来件。
+
+参与功能须在 Accept-Contact 中加入 g.3gpp.mcptt 和 g.3gpp.icsi-ref=urn:urn-7:3gpp-service.ims.icsi.mcptt，两项都带 require 与 explicit；须在 P-Asserted-Service 中加入该 ICSI，并按 TS 24.229 发送 MESSAGE。
+
+依据：§11.1.5.3.1 步骤 12–15，印刷页 [469](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=470)、[470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
+### 把事务结果回给客户端
+
+发起方参与功能收到该出站回呼 SIP MESSAGE 的响应。
+
+收到 SIP 2xx 时须生成 SIP 200 并回给 MCPTT 客户端；收到 4xx、5xx 或 6xx 时须转发错误。原文 2xx 段引用步骤 13，但明确发送在步骤 15。此处只说明 MESSAGE 事务结果，不表示业务回呼确认或通话接通。
+
+依据：§11.1.5.3.1 步骤 15 后两段，印刷页 [470](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=471)。
+
 ## 目标端怎样处理回呼请求和取消
 
 ### 收到回呼请求：保存请求者记录
