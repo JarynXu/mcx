@@ -22,6 +22,7 @@ CSC-19 和 CSC-20 都列出 SIP-2 和 SIP-3，用于传送和路由订阅或通�
 
 ## 相关主题
 
+- [MCX-1：业务服务器协调，不是组或用户配置订阅](mcx-service-coordination-mcx-1.md)
 - [管理服务器之间共享配置的 CSC-16 与 CSC-17](cross-system-group-and-user-configuration-csc.md)
 - [迁移时终端如何取得和订阅用户配置档](partner-migration-profile.md)
 - [互联系统交换信息的保护要求](interconnected-system-exchange-safeguards.md)
