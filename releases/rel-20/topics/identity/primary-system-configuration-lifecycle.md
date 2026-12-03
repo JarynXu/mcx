@@ -49,3 +49,5 @@ MC 业务自身按业务配置运行，并在终端使用该业务的整个阶�
 - [Stage 3 主系统在线配置](primary-ue-online-configuration.md)
 - [Stage 3 默认档引用与校验](default-profile-reference-xcap.md)
 - [伙伴系统迁移配置](partner-migration-profile.md)
+
+[预选用户档如何更新及何时生效](update-preselected-user-profile.md)。
