@@ -43,3 +43,5 @@ EPS 提供点对点和点对多点承载服务，并支持 QoS。此处只说明
 - [SIP-1、SIP-2 和 SIP-3 的接口两端](sip-signalling-control-plane-reference-points.md)
 - [HTTP 代理和服务器的参考点](http-signalling-control-plane-reference-points.md)
 - [KMS 的密钥管理参考点](kms-security-information-csc-reference-points.md)
+
+[在网架构的 UE 1、UE 2 与中继角色](on-network-ue-relay-roles.md)。
