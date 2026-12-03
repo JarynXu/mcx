@@ -18,5 +18,6 @@ CSC-7 须使用 SIP-2 和 SIP-3 参考点传送和路由订阅或通知相关信
 
 ## 相关主题
 
+- [CSC-3：业务服务器向组管理服务器获取组信息](service-server-group-information-csc-3.md)
 - [CSC-16：不同安全域、不同 MC 系统之间的组配置](cross-system-group-and-user-configuration-csc.md)
 - [CSC-19：组管理服务器与网关之间的订阅和通知](gateway-configuration-subscription-csc.md)
