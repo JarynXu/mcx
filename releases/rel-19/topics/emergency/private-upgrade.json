@@ -143,11 +143,123 @@
     },
     {
       "id": "forward",
-      "clause": "11.1.1.4.5；6.3.3.1.19",
+      "clause": "11.1.1.4.5 导语、第 1、2 步",
       "conditions": [
-        "控制功能通过前置检查并进入升级转发"
+        "控制功能因 §11.1.1.4.3 的动作进入 §11.1.1.4.5，处理出站紧急私呼升级。"
       ],
-      "conclusion": "复制mcptt-info并为获准升级置emergency-ind=true。请求告警true且获准才按告警程序填充；转发条款对未提供告警或true但未授权写置false，不能反推前级组合校验允许缺alert-ind。Resource-Priority取紧急配置值，不是固定优先级数字。"
+      "conclusion": "控制功能须按 §6.3.3.1.9 生成 SIP re-INVITE。收到的重邀含 application/vnd.3gpp.mcptt-info+xml 时，须把该正文复制到出站重邀。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.5"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-emergency",
+      "clause": "11.1.1.4.5 第 3 步及 3(a)",
+      "conditions": [
+        "控制功能因 §11.1.1.4.3 的动作进入 §11.1.1.4.5，处理出站紧急私呼升级。",
+        "收到的重邀含按 §6.3.3.1.13.2 判定获准的紧急私呼请求。"
+      ],
+      "conclusion": "控制功能须把出站 MCPTT 信息正文中的 emergency-ind 置为 true。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.5"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-alert-authorized",
+      "clause": "11.1.1.4.5 第 3 步及 3(b)",
+      "conditions": [
+        "控制功能因 §11.1.1.4.3 的动作进入 §11.1.1.4.5，处理出站紧急私呼升级。",
+        "收到的重邀含按 §6.3.3.1.13.2 判定获准的紧急私呼请求。",
+        "来件告警指示为 true，且按 §6.3.3.1.13.1 判定告警获准。"
+      ],
+      "conclusion": "控制功能执行 §6.3.3.1.12。紧急私呼和告警须分别满足各自的授权条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.5"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-alert-false",
+      "clause": "11.1.1.4.5 第 3 步及 3(c)",
+      "conditions": [
+        "控制功能因 §11.1.1.4.3 的动作进入 §11.1.1.4.5，处理出站紧急私呼升级。",
+        "收到的重邀含按 §6.3.3.1.13.2 判定获准的紧急私呼请求。",
+        "来件未包含告警指示，或告警指示为 true 但按 §6.3.3.1.13.1 判定告警未获准。"
+      ],
+      "conclusion": "控制功能须把出站 alert-ind 置为 false。这里规定的是出站赋值，不能反推前置校验允许缺少 alert-ind。来件已有 false 时，本分支不另规定改写。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.5"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-priority-send",
+      "clause": "11.1.1.4.5 第 4、5 步",
+      "conditions": [
+        "控制功能因 §11.1.1.4.3 的动作进入 §11.1.1.4.5，处理出站紧急私呼升级。"
+      ],
+      "conclusion": "收到的重邀包含获准的紧急私呼请求时，控制功能须按 §6.3.3.1.19 加入取紧急私呼值的 Resource-Priority 头字段；本步骤不提供固定优先级数字。按第 5 步，须按 TS 24.229 将重邀发向核心网。第 4 步原文把授权判定指向“第 2 步”，但第 2 步是正文复制；原文引用保留。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.5"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forward-cache-contact",
+      "clause": "11.1.1.4.5 响应段",
+      "conditions": [
+        "控制功能因 §11.1.1.4.3 的动作进入 §11.1.1.4.5，处理出站紧急私呼升级。",
+        "收到该出站 SIP re-INVITE 的 SIP 200 OK。"
+      ],
+      "conclusion": "控制功能须缓存该响应的 Contact 头字段所载的 contact。§11.1.1.4.5 不附加“尚未向发起端发送 SIP 响应”条件；这个条件属于 §11.1.1.4.3 向发起端构造 200 OK 的分支。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.1.4.5"
+          ],
+          "printed_pages": [
+            461
+          ]
+        }
+      ]
     },
     {
       "id": "callee",
@@ -272,7 +384,8 @@
   "limitations": [
     "§11.1.1.2.1.5末段将INFO会话写成group，而§6.2.8.3.7明确private；§11.1.1.4.3/4.5授权步骤交叉引用有编号异常，保留疑义。",
     "取消授权FFS属于§6.3.3.1.13.4，不扩成升级授权FFS，也不能用升级规则消除取消FFS。",
-    "Annex G、TS24.229/24.380/24.484、INFO完整RFC及位置内容未全部核验；不提供完整状态机、超时重试或媒体算法。"
+    "Annex G、TS24.229/24.380/24.484、INFO完整RFC及位置内容未全部核验；不提供完整状态机、超时重试或媒体算法。",
+    "§11.1.1.4.5 第 3(b)、3(c) 步原文称 SIP INVITE，不引入初始 INVITE 或查找步骤；第 4 步的授权判定引用第 2 步，但第 2 步规定正文复制。"
   ],
   "related": [
     "private-downgrade.md",
