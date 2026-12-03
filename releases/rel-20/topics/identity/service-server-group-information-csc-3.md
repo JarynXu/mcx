@@ -25,3 +25,5 @@ CSC-3 须使用 SIP-2 和 SIP-3 参考点传送和路由此类信令。两个端
 - [CSC-2：在网组管理客户端与服务器之间的组配置](on-network-group-configuration-csc-2.md)
 - [CSC-7：两台组管理服务器之间的信令](same-security-domain-gms-signalling-csc-7.md)
 - [MCX-1：业务服务器与网关的协调参考点](mcx-service-coordination-mcx-1.md)
+
+[SIP-1／2／3：信令控制面各段连接的实体](sip-signalling-control-plane-reference-points.md)。
