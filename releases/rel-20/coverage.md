@@ -2995,3 +2995,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：两个条款列出的是网关侧配置订阅和通知的参考点。它们没有单列同一 SIP 核心的完整路由，也不定义 Stage 3 消息、鉴权或端到端跨系统路径。SIP-2 和 SIP-3 是参考点名，不是 SIP 版本。
 
 [配置订阅与通知：MC 网关的 CSC-19 与 CSC-20](topics/identity/gateway-configuration-subscription-csc.md)
+
+## 互联位置管理：区分网关订阅与 LMS 信令
+
+能回答：互联系统中，两个 MC 网关共享位置管理的订阅和通知，与 LMS 之间或 LMS 到网关的位置管理信令，各走什么参考点？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。CSC-21、CSC-22、CSC-23 的端点和用途各自定义。
+
+尚未建立：这三条定义不同参考点，不规定三段必然串联，不定义位置报文或端到端路由。不同安全域是 CSC-21 明列的条件，不能从这里加到 CSC-22 或 CSC-23。SIP-3、HTTP-1 至 HTTP-3 是参考点名，不是协议版本。
+
+[互联位置管理：区分网关订阅与 LMS 信令](topics/location/interconnected-lms-and-gateway-reference-points.md)
