@@ -29,3 +29,5 @@
 这不是分配 UE ID 或读取实时在线会话的流程，不规定协议端点、权限策略、逐目标失败返回或失败时列表必然缺失。
 
 [原文](https://www.3gpp.org/ftp/Specs/archive/23_series/23.280/23280-k51.zip) · [结构化记录](mc-service-ue-id-retrieval.json)
+
+[终端 ID 与终端标签的区别](mc-service-ue-id-and-label.md)。

@@ -3175,3 +3175,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：图中的映射是示例，不规定唯一基数、PSI 选择算法或 SIP 报文字段。业务终端 ID 与 GRUU 在不同条款中定义，不能据此互换。
 
 [组 ID 到 PSI、业务 ID 到终端 ID 的映射](topics/identity/group-psi-and-service-ue-id-mapping.md)
+
+## MC 业务终端 ID 与终端标签
+
+能回答：MC 业务终端 ID 和终端标签有什么区别？位置报告、禁用和重新启用分别用哪个？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）§§8.1.6、8.1.8。本节区分应用层的 MC 业务终端标签和 MC 业务终端 ID。
+
+尚未建立：这里不规定 ID 格式、生成算法、标签唯一性或位置报告的报文字段。
+
+[MC 业务终端 ID 与终端标签](topics/identity/mc-service-ue-id-and-label.md)
