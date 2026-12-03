@@ -3165,3 +3165,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：IMPI、IMPU、PSI 是条文引用的同功能标识；不能据此认定每项部署使用同一个值，也不能推断 SIP 头字段、凭据格式、绑定寿命或 GRUU 生成算法。未核验 TS 23.228 的具体版本和条款。本页不定义业务组 ID 到 PSI 的映射。
 
 [SIP 身份与 MC 业务 ID 的映射](topics/identity/sip-identities-and-service-id-mapping.md)
+
+## 组 ID 到 PSI、业务 ID 到终端 ID 的映射
+
+能回答：MC 业务组 ID 到 PSI 必须一对一吗？MC 业务用户 ID 到终端 ID 又由谁管理？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。§8.3.2 规定组 ID 到公有业务身份（PSI）的映射；§8.3.3 另规定 MC 业务 ID 到 MC 业务终端 ID 的映射。
+
+尚未建立：图中的映射是示例，不规定唯一基数、PSI 选择算法或 SIP 报文字段。业务终端 ID 与 GRUU 在不同条款中定义，不能据此互换。
+
+[组 ID 到 PSI、业务 ID 到终端 ID 的映射](topics/identity/group-psi-and-service-ue-id-mapping.md)

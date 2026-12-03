@@ -28,3 +28,5 @@ ProSe 组 IP 组播地址和 ProSe 二层组 ID 按 MC 业务组 ID 预配置并
 
 - [离网终端配置使用哪些接口](offline-ue-configuration.md)
 - [CSC-2：在网配置组数据的参考点](on-network-group-configuration-csc-2.md)
+
+[组 ID 到 PSI：SIP 信令控制面的映射](group-psi-and-service-ue-id-mapping.md)。
