@@ -3005,3 +3005,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这三条定义不同参考点，不规定三段必然串联，不定义位置报文或端到端路由。不同安全域是 CSC-21 明列的条件，不能从这里加到 CSC-22 或 CSC-23。SIP-3、HTTP-1 至 HTTP-3 是参考点名，不是协议版本。
 
 [互联位置管理：区分网关订阅与 LMS 信令](topics/location/interconnected-lms-and-gateway-reference-points.md)
+
+## CMS 配置接口：CSC-24 与 CSC-25
+
+能回答：LMS 或 GMS 需要非组配置相关信息时该用哪个参考点？哪个参考点供 CMS 核验离网组成员？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。限配置管理服务器（CMS）与位置管理服务器（LMS）或组管理服务器（GMS）之间的 CSC-24、CSC-25。
+
+尚未建立：核验某用户是否为离网组成员，不等于授权、加入该组或核验成功。两个条款规定参考点及信令类别，不给出 Stage 3 的消息、触发时点或鉴权流程。HTTP-1、HTTP-2 与 SIP-2 是参考点名，不是协议版本。
+
+[CMS 配置接口：CSC-24 与 CSC-25](topics/identity/cms-location-and-group-configuration-csc.md)
