@@ -1175,6 +1175,16 @@
 
 [环境监听：受邀端的容量拒绝与 480 响应](topics/calls/ambient-listening-terminating-capacity-rejection.md)
 
+### 环境监听：受邀端自动启动与角色缓存
+
+能回答：环境监听受邀端继续处理 INVITE 时，怎样启动会话并缓存本端角色和发起类型？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限受邀 MCPTT 客户端处理初始环境监听 INVITE，且请求未在前序步骤被拒绝，流程到达以下相应步骤。
+
+尚未建立：只说明自动启动入口和本地缓存，不把启动动作当成媒体已建立、话权已授予或其他参与方状态。此页不规定未识别类型的默认角色。
+
+[环境监听：受邀端自动启动与角色缓存](topics/calls/ambient-listening-terminating-commencement-and-cache.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

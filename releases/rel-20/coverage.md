@@ -2955,3 +2955,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：CSC-4 的在网取配置规则不定义录制上传，也不替代 A.12 的离线 CSC-11 路径。收到配置或订阅通知不表明录制已开始。HTTP-1 等为参考点名，不是协议版本。
 
 [MCRec 录制配置：CSC-4 终端路径与 CSC-5 服务端路径](topics/identity/mcrec-recording-config-csc-reference-points.md)
+
+## 离网配置接口：CSC-11 与 CSC-12
+
+能回答：离网配置的 CSC-11 和 CSC-12 连接谁，为什么不需要 SIP-1、SIP-2？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1。限 CSC-11 与 CSC-12 的离网配置参考点。
+
+尚未建立：条文取消的是这两个参考点的订阅／通知能力和对应 SIP-1／SIP-2 要求，不禁止系统其他交互使用 SIP，也不表示离网配置无需可用连接。
+
+[离网配置接口：CSC-11 与 CSC-12](topics/identity/offnetwork-csc-reference-points.md)
