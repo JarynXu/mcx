@@ -35,11 +35,61 @@
     },
     {
       "id": "target",
-      "clause": "11.1.5.2.2",
+      "clause": "11.1.5.2.2 首段步骤 1、2",
       "conditions": [
-        "目标客户端收到回呼请求MESSAGE"
+        "目标客户端收到供终接客户端处理的回呼请求 SIP MESSAGE。"
       ],
-      "conclusion": "保存请求者ID、待回呼状态、紧急程度与请求时间并通知用户，再以MESSAGE携回呼response类型回复请求者。回呼本身仍由目标用户随后决定发起，消息确认不等于通话建立。"
+      "conclusion": "目标客户端须用来件 MCPTT 信息正文的 mcptt-calling-user-id 作为请求者 MCPTT ID，保存目标端记录、待回呼状态、urgency-ind 和 time-of-request，并通知用户。此处原文把目标端的 private-call-pending 写作 PCCB-I2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.2.2"
+          ],
+          "printed_pages": [
+            467
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target-cancel",
+      "clause": "11.1.5.2.2 取消请求段",
+      "conditions": [
+        "目标客户端收到供终接客户端处理的回呼取消 SIP MESSAGE。按来件 mcptt-calling-user-id 找到关联记录，且原文所称状态为 PCCB-R2: private-call-pending。"
+      ],
+      "conclusion": "目标客户端须将状态设为 PCCB-R1: no-call-back，并删除该请求者的目标端记录。取消段写 PCCB-R2，上一段却将保存的待回呼状态写成 PCCB-I2。本页保留差异，不把两者当作可互换的状态码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.2.2"
+          ],
+          "printed_pages": [
+            467
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target-response",
+      "clause": "11.1.5.2.2 共同回复步骤 1–8",
+      "conditions": [
+        "目标客户端处理该节所述回呼请求或取消 SIP MESSAGE。"
+      ],
+      "conclusion": "目标客户端须另发 SIP MESSAGE，Request-URI 指向服务目标用户的参与功能 PSI，资源列表写来件 mcptt-calling-user-id 的 MCPTT ID。MCPTT 信息正文的 response-type 按来件分别设为 private-call-call-back-response 或 private-call-call-back-cancel-response。共同回复步骤不把删除记录写成发送取消回复的前提。回复类型也不证明实际删过记录或通话已建立。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "11.1.5.2.2"
+          ],
+          "printed_pages": [
+            467,
+            468
+          ]
+        }
+      ]
     },
     {
       "id": "fulfil",
