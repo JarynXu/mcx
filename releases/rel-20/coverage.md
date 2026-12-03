@@ -3135,3 +3135,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这三条定义参考点的两端和传输基础，不要求每次业务交互经过三段，不指定 TLS 版本或证书配置。是否有更具体的安全义务或是否要用某一段，查相应业务与安全条款；此处未核验 TS 23.002 中 Ut 的具体版本和条款。
 
 [HTTP 信令控制面：HTTP-1、HTTP-2、HTTP-3](topics/identity/http-signalling-control-plane-reference-points.md)
+
+## AAA 信令控制面：AAA-1 与 AAA-2
+
+能回答：AAA-1 和 AAA-2 都用 Cx，它们连接的实体和承担的事有什么不同？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）§7.5.3 的 AAA 信令控制面。AAA-1 与 AAA-2 是不同参考点。
+
+尚未建立：本页只到参考点的两端、用途及所用 Cx，不指定迁移顺序、Diameter 命令、认证凭据或注册结果；未核验 TS 23.002 中 Cx 的具体版本与条款。不能把 AAA-2 的迁移条件放到 AAA-1 上，也不能直接把这两段当成 CSC-1 用户认证。
+
+[AAA 信令控制面：AAA-1 与 AAA-2](topics/identity/aaa-signalling-control-plane-reference-points.md)
