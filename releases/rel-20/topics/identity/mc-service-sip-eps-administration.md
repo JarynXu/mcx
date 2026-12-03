@@ -48,3 +48,5 @@ MC 业务独立于 SIP 核心和 EPS 管理，且 MC 业务提供方要求对运
 
 - [在网架构的应用、SIP 与承载功能](on-network-application-sip-and-bearer-layers.md)
 - [SIP 身份与 MC 业务标识映射](sip-identities-and-service-id-mapping.md)
+
+[其余三种场景：SIP 核心管理与身份托管](sip-core-administration-and-identity-custody.md)。
