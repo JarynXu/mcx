@@ -2965,3 +2965,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：条文取消的是这两个参考点的订阅／通知能力和对应 SIP-1／SIP-2 要求，不禁止系统其他交互使用 SIP，也不表示离网配置无需可用连接。
 
 [离网配置接口：CSC-11 与 CSC-12](topics/identity/offnetwork-csc-reference-points.md)
+
+## LMS 位置接口：CSC-14 与 CSC-15
+
+能回答：LMC 向 LMS 上报、MC 服务服务器向 LMS 查位置，各走什么参考点？CSC-15 里哪类信令才走 SIP-2？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。限 LMC、LMS 与 MC 服务服务器之间的 CSC-14、CSC-15 参考点。
+
+尚未建立：SIP-2 的例外针对组动态数据的订阅和通知，不是位置订阅。本节未给出 Stage 3 的报文、端点地址、部署拓扑或鉴权规则。HTTP-1 和 HTTP-2 是参考点名称，不是 HTTP 协议版本。
+
+[LMS 位置接口：CSC-14 与 CSC-15](topics/location/lms-location-csc-reference-points.md)
