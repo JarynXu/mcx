@@ -24,3 +24,5 @@ SIP-3 连接两个 SIP 核心，须采用 TS 23.002 定义的 Mm 和 ICi 参考�
 
 - [CSC-2：在网组配置的 SIP 订阅与通知](on-network-group-configuration-csc-2.md)
 - [CSC-3：业务服务器取组信息的 SIP 接口选择](service-server-group-information-csc-3.md)
+
+[HTTP-1／2／3：HTTP 信令控制面各段的端点](http-signalling-control-plane-reference-points.md)。

@@ -3125,3 +3125,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这里列接口两端、所用参考点与用途，不规定每次业务交互必经三个接口，不等同于注册或认证的消息流程。没有核验 TS 23.002 或 TS 23.468 的外部版本和具体条款；CSC 等业务参考点何时使用哪一段，要查该业务条款。
 
 [SIP 信令控制面：SIP-1、SIP-2、SIP-3](topics/identity/sip-signalling-control-plane-reference-points.md)
+
+## HTTP 信令控制面：HTTP-1、HTTP-2、HTTP-3
+
+能回答：MCX 的 HTTP-1、HTTP-2、HTTP-3 分别连接什么？哪一段必须用 Ut？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）§7.5.3 的 HTTP 信令控制面。HTTP-1、HTTP-2、HTTP-3 是参考点名称，不是 HTTP 协议版本。
+
+尚未建立：这三条定义参考点的两端和传输基础，不要求每次业务交互经过三段，不指定 TLS 版本或证书配置。是否有更具体的安全义务或是否要用某一段，查相应业务与安全条款；此处未核验 TS 23.002 中 Ut 的具体版本和条款。
+
+[HTTP 信令控制面：HTTP-1、HTTP-2、HTTP-3](topics/identity/http-signalling-control-plane-reference-points.md)
