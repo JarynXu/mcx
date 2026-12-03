@@ -2,29 +2,79 @@
 
 TS24.379 V19.4.0 §11.1.5 的选定客户端、参与功能及控制功能流程。回呼请求者与稍后拨回的目标用户是两个角色；不把SIP事务成功等同业务确认。
 
-## 请求与取消各有权限
+## 原请求端怎样发送、确认并取消回呼请求
 
-适用条件：发起回呼请求或取消请求。
+### 请求和取消分别检查自己的权限
 
-客户端相应allow-request-private-call-call-back或allow-cancel-private-call-call-back缺失/false时通知用户并停止。主叫参与功能另查绑定，无绑定或过期404+141；相应请求无许可分别403+151或403+152。客户端检查不替代服务器检查。
+用户要求客户端发送私呼回呼请求，或发送私呼回呼取消请求。
 
-依据：§11.1.5.2.1；11.1.5.3.1 步骤2a–4。
+客户端检查 MCPTT 用户配置档 ruleset 中与动作对应的字段：回呼请求查 allow-request-private-call-call-back，取消查 allow-cancel-private-call-call-back。相应字段缺失或为 false，客户端须通知用户并退出该流程。
 
-## 发送前记录待确认状态
+依据：§11.1.5.2.1 开头两段，印刷页 [466](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=467)。
 
-适用条件：客户端获准发回呼请求或取消请求。
+### 客户端检查不替代发起参与功能的检查
 
-准备MESSAGE：资源列表为目标MCPTT ID，Request-URI为服务自身的参与功能PSI。回呼请求携urgency与time-of-request；请求者按目标ID存记录，先分别进入confirm-pending或cancel-pending，再发送MESSAGE。它还不是confirmed。
+发起参与功能继续处理回呼类 SIP MESSAGE，进入身份绑定和相应请求权限检查。
 
-依据：§11.1.5.1；11.1.5.2.1。
+发起参与功能另查身份绑定，无绑定或过期时回 404（Warning 141）；回呼请求与取消请求缺少对应许可时分别回 403（Warning 151 或 152）。业务回复不适用这两个请求权限分支。
 
-## 匹配业务消息才改变确认状态
+依据：§11.1.5.3.1 步骤 2a–4，印刷页 [468](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=469)、[469](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=470)。
 
-适用条件：请求者有对应目标记录。
+### MESSAGE 请求地址和正文里的目标身份不是一回事
 
-只有收到回呼response类型的MESSAGE，mcptt-calling-user-id匹配记录且状态为confirm-pending，才转confirmed。取消response的MESSAGE须匹配记录且处于cancel-pending，才转no-call-back并删记录。发送请求的MESSAGE收到4xx/5xx/6xx，则目标记录转no-call-back并删除；不能用普通MESSAGE的200替代上述业务确认。
+原请求客户端已成功授权用户发送私呼回呼请求或回呼取消请求。
 
-依据：§11.1.5.2.1。
+客户端须按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE。Request-URI 指向服务请求者的参与功能 PSI；目标用户的 MCPTT ID 写在 application/resource-lists+xml 正文的 resource-lists/list/entry 的 uri 属性中。
+
+依据：§11.1.5.2.1 生成段、步骤 4、5，印刷页 [466](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=467)。
+
+### 服务头字段必填，公有用户身份头字段可选
+
+原请求客户端为已授权的私呼回呼请求或取消请求生成 SIP MESSAGE。
+
+客户端须用 P-Preferred-Service 声明 MCPTT ICSI（值为 urn:urn-7:3gpp-service.ims.icsi.mcptt），并在 Accept-Contact 的 g.3gpp.icsi-ref 中使用同一 ICSI，带 require 和 explicit。可在 P-Preferred-Identity 中带公有用户身份。
+
+依据：§11.1.5.2.1 步骤 1–3，印刷页 [466](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=467)。
+
+### 回呼请求带紧急程度和时间，取消分支另有请求类型
+
+原请求客户端为已授权的私呼回呼请求或取消请求填写 application/vnd.3gpp.mcptt-info+xml 正文。
+
+在 §F.1 的 mcpttinfo/mcptt-Params/anyExt 中按动作填写 request-type。回呼请求分支还须把 urgency-ind 设为 low、normal 或 high，并按 §F.1.3 格式写 time-of-request；取消分支在此步骤只列出 private-call-call-back-cancel-request 作为请求类型。普通回呼请求的类型值为 private-call-call-back-request，见 §11.1.5.3.1 步骤 3。§11.1.5.2.1 步骤 6(a)(i) 中该值末尾的引号没有正确闭合，不把该行排版当作可复制的 XML。
+
+依据：§11.1.5.2.1 步骤 6，印刷页 [466](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=467)。 普通请求类型另见 §11.1.5.3.1 步骤 3，印刷页 [469](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=470)。
+
+### 发送之前，原请求端先存记录并设待处理状态
+
+原请求客户端已授权并准备发送私呼回呼请求或取消请求。
+
+客户端须保存带目标 MCPTT ID 的 PCCB requesting client entry：回呼请求设 PCCB-I2: confirm-pending，取消请求设 PCCB-I4: cancel-pending。完成记录后须按 TS 24.229 发送 SIP MESSAGE；发送不代表业务已确认。
+
+依据：§11.1.5.2.1 步骤 7、8，印刷页 [466](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=467)、[467](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=468)。
+
+### 发出的 MESSAGE 收到 4xx、5xx 或 6xx 时清理
+
+原请求客户端收到步骤 8 所发回呼请求或取消请求 SIP MESSAGE 的 SIP 4xx、5xx 或 6xx。
+
+客户端须把匹配目标用户 MCPTT ID 的 PCCB requesting client entry 状态设为 PCCB-I1: no-call-back，删除这条记录并退出流程。原文在本分支没有再限定待确认或待取消状态。
+
+依据：§11.1.5.2.1 步骤 8 后第 1 段，印刷页 [467](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=468)。
+
+### 回呼业务回复必须匹配待确认记录
+
+客户端收到供终接客户端处理的回呼业务回复 SIP MESSAGE；MCPTT 信息正文的 mcptt-calling-user-id 匹配已存的 PCCB requesting client entry，且状态为 PCCB-I2: confirm-pending。
+
+客户端须将该记录设为 PCCB-I3: confirmed。原请求 SIP MESSAGE 的 200 响应不是这里的业务回复。
+
+依据：§11.1.5.2.1 步骤 8 后第 2 段，印刷页 [467](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=468)。
+
+### 取消业务回复必须匹配待取消记录
+
+客户端收到供终接客户端处理的回呼取消业务回复 SIP MESSAGE；MCPTT 信息正文的 mcptt-calling-user-id 匹配已存的 PCCB requesting client entry，且状态为 PCCB-I4: cancel-pending。
+
+客户端须把请求端状态设为 PCCB-I1: no-call-back，并删除与目标用户关联的这条记录。
+
+依据：§11.1.5.2.1 步骤 8 后第 3 段，印刷页 [467](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf#page=468)。
 
 ## 发起方参与功能怎样转发回呼 MESSAGE
 
