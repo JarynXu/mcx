@@ -3155,3 +3155,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本页不规定组 URI 字段格式、临时组创建流程、映射冲突处理或离网建链的消息顺序。§8.1.3.2 注明确把 GMS 从 ProSe 功能取得离网信息的机制排除在本规范范围之外。未核验外部规范的版本和条款。
 
 [MC 业务组 ID 与离网 ProSe 映射](topics/identity/group-id-and-off-network-prose-mapping.md)
+
+## SIP 身份与 MC 业务 ID 的映射
+
+能回答：MCX 的私有用户身份、公有用户身份、PSI、GRUU 分别做什么？谁维护它们与 MC 业务 ID 的映射？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1（Stage 2）。§8.2 讲 SIP 信令控制面的身份用途；§8.3.1 讲 MC 业务 ID 与公有用户身份及 GRUU 的映射。
+
+尚未建立：IMPI、IMPU、PSI 是条文引用的同功能标识；不能据此认定每项部署使用同一个值，也不能推断 SIP 头字段、凭据格式、绑定寿命或 GRUU 生成算法。未核验 TS 23.228 的具体版本和条款。本页不定义业务组 ID 到 PSI 的映射。
+
+[SIP 身份与 MC 业务 ID 的映射](topics/identity/sip-identities-and-service-id-mapping.md)
