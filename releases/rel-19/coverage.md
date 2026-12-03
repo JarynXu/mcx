@@ -1165,6 +1165,16 @@
 
 [环境监听：受邀端验证并解封安全材料](topics/calls/ambient-listening-terminating-security.md)
 
+### 环境监听：受邀端的容量拒绝与 480 响应
+
+能回答：环境监听受邀端何时可因容量或资源拒绝 INVITE，何时可用不带 Warning 的 480？
+
+只到条件或接口：Rel-19 TS 24.379 V19.4.0。限受邀 MCPTT 客户端收到环境监听初始 SIP INVITE 后的容量与资源判断。
+
+尚未建立：满足容量或资源条件允许拒绝，并不强制。这里的 480 分支不适用于尚未走到的认证失败，媒体建立和服务器准入另有流程。
+
+[环境监听：受邀端的容量拒绝与 480 响应](topics/calls/ambient-listening-terminating-capacity-rejection.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

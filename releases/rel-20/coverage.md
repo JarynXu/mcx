@@ -2945,3 +2945,13 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：可部署在非 MC 服务 UE 不代表没有 MC 公共功能、没有认证要求或与服务器断开。两个 UE 模型是示例；本页不列图中的完整接口，也不把部署许可当成用户已获得录制或回放权限。
 
 [MCRec 部署：录制实体可选，管理与回放可独立于业务客户端](topics/identity/mcrec-optional-entities-and-dedicated-ues.md)
+
+## MCRec 录制配置：CSC-4 终端路径与 CSC-5 服务端路径
+
+能回答：录制配置经 CSC-4 和 CSC-5 分别交给谁，离网录制的配置何时取得？
+
+只到条件或接口：Rel-20 TS 23.280 V20.5.1。限 CSC-4 与 CSC-5 在录制配置中的用途和信令参考点。
+
+尚未建立：CSC-4 的在网取配置规则不定义录制上传，也不替代 A.12 的离线 CSC-11 路径。收到配置或订阅通知不表明录制已开始。HTTP-1 等为参考点名，不是协议版本。
+
+[MCRec 录制配置：CSC-4 终端路径与 CSC-5 服务端路径](topics/identity/mcrec-recording-config-csc-reference-points.md)
