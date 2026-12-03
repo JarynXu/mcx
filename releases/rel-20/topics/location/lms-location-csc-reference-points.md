@@ -26,6 +26,7 @@ SIP-2 的例外针对组动态数据的订阅和通知，不是位置订阅。�
 
 ## 相关主题
 
+- [Le：LMS 从 3GPP 核心网获取 MC 业务终端位置](core-network-location-service-le.md)
 - [位置报告的在网与离网需求](on-off-network-location-reporting.md)
 - [功能别名关联多用户时的位置报告需求](functional-alias-location-report-coverage.md)
 - [录制系统取位置事件的独立参考点 REC-6](../identity/mcrec-location-and-identity-event-reference-points.md)
