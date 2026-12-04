@@ -1,0 +1,107 @@
+{
+  "topic_id": "r20-calls-mbms-listening-status-and-suspension-reporting",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.7.2.2–10.7.2.3。监听状态报告从 MC 业务客户端发往服务器；暂停上报指令从服务器发往客户端。M 表示必填，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-listening-status-and-suspension-reporting-report-by-tmgi",
+      "title": "监听状态按 TMGI 上报，标明是哪名用户",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器报告 MBMS 监听状态。"
+      ],
+      "conclusion": "报告必须带上报用户的 MC 业务 ID、一个或多个 TMGI，以及每个 TMGI 对应的 MBMS 监听状态。用户 ID 标识上报人；监听状态按 TMGI 区分。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.2"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.7.2.2-1：MC service ID、TMGI(s)、MBMS listening status(s)（均为 M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-listening-status-and-suspension-reporting-quality-and-decision",
+      "title": "监听状态必填；每个 TMGI 的接收质量等级可选",
+      "conditions": [
+        "服务器判断是否从 MBMS 承载切到单播承载，或从单播切到 MBMS。"
+      ],
+      "conclusion": "监听状态报告是这项判断的输入。客户端可以附上按 TMGI 区分的接收质量等级；这些等级有助于保持业务连续，可能帮助选择另一承载。具体怎样使用质量等级由实现决定；没有质量等级并不意味着没有监听状态，收到报告也不等于已经切换。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.2"
+          ],
+          "items": [
+            "正文：MBMS 与单播两个切换方向",
+            "表 10.7.2.2-1：MBMS reception quality level(s)（O）及表注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-listening-status-and-suspension-reporting-instruct-via-unicast",
+      "title": "单播：给特定客户端打开或关闭暂停上报",
+      "conditions": [
+        "MC 业务服务器通过单播承载向 MC 业务客户端发送 MBMS 暂停上报指令。"
+      ],
+      "conclusion": "指令两项必填：MC 业务 ID 和 Suspension reporting。后者控制这个特定客户端是否上报 MBMS 暂停。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.3"
+          ],
+          "items": [
+            "单播信息流方向",
+            "表 10.7.2.3-1：MC service ID、Suspension reporting（均为 M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-listening-status-and-suspension-reporting-instruct-via-multicast",
+      "title": "组播：指明必须上报暂停的客户端子集",
+      "conditions": [
+        "MC 业务服务器通过组播承载向 MC 业务客户端发送 MBMS 暂停上报指令。"
+      ],
+      "conclusion": "表中只有一个必填项：Suspension reporting client subset。它给出一个可以唯一确定的客户端子集，子集内的客户端必须上报 MBMS 暂停。仅凭收到组播不能认定自己就是指定的上报者；组播表也没有单播表的两个字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.3"
+          ],
+          "items": [
+            "组播信息流方向",
+            "表 10.7.2.3-2：Suspension reporting client subset（M），shall report"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-on-network-application-sip-and-bearer-layers",
+    "r20-identity-mcptt-on-network-mbms-mbs-timers",
+    "r20-calls-mbms-bearer-sharing-and-announcement-fields",
+    "r20-calls-mbms-discovery-and-media-distribution-fields"
+  ],
+  "limitations": [
+    "监听状态报告为承载选择提供信息，不是切换命令。暂停上报指令管的是谁要报告 MBMS 暂停，不是要求客户端暂停承载，也不是客户端回报的暂停状态。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

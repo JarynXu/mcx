@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-calls-mbms-discovery-and-media-distribution-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.7.2.4–10.7.2.7：两组信息流都在 MC 业务服务器之间传递，一端承担 MBMS 承载控制角色。发现阶段按广播区和带宽查找；媒体分发阶段指明具体承载的 TMGI。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-discovery-and-media-distribution-fields-discover-request",
+      "title": "发现请求按区域和带宽查，不需要先知道 TMGI",
+      "conditions": [
+        "MC 业务服务器向另一个承担 MBMS 承载控制角色的 MC 业务服务器请求发现承载。"
+      ],
+      "conclusion": "请求必填适用 MBMS 广播区的服务区域标识列表、所需最大带宽；可填写期望的 QCI（服务质量类别标识）。发现请求的表里不列 TMGI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.4"
+          ],
+          "items": [
+            "信息流方向；表 10.7.2.4-1：区域列表、Bandwidth（M），QCI（O）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-discovery-and-media-distribution-fields-discover-response",
+      "title": "发现响应把 TMGI 和请求成功的区域对应起来",
+      "conditions": [
+        "承担承载控制角色的 MC 业务服务器向发起方答复发现请求。"
+      ],
+      "conclusion": "必填两项：TMGI 列表及相关信息，以及与所列 TMGI 对应、此次请求成功的 MBMS 广播区的服务区域标识列表。支持多载波时可附上频率标识。QCI 也可选，供 ProSe 终端到网络中继确定经 PC5 向远端终端转发组播分组时采用的逐包优先级。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.5"
+          ],
+          "items": [
+            "信息流方向；表 10.7.2.5-1：TMGIs、区域列表（M），Frequency、QCI（O）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-discovery-and-media-distribution-fields-distribution-request",
+      "title": "分发请求点名承载，并说明话权控制是否需要另用承载",
+      "conditions": [
+        "MC 业务服务器向拥有所需承载、承担 MBMS 承载控制角色的 MC 业务服务器请求媒体分发。"
+      ],
+      "conclusion": "必填四项：承载的 TMGI、所需最大带宽、话权控制是否需要独立承载，以及可使用此承载的组所适用的媒体与话权控制 SDP 信息（如编解码器、协议标识）。必填的是“是否需要”的答案，不是必须另建承载。期望 QCI 可选；针对特定组呼时可填写 MC 组 ID，表中仍标为可选。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.6"
+          ],
+          "items": [
+            "信息流方向；表 10.7.2.6-1：TMGI、Bandwidth、Separate floor control、SDP information（M），QCI、MC Group ID（O）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-discovery-and-media-distribution-fields-distribution-response",
+      "title": "分发响应里的 QCI 是实际值，发送指示不等于媒体已发",
+      "conditions": [
+        "拥有所需承载的承载控制方就媒体分发请求答复发起方。"
+      ],
+      "conclusion": "必填 TMGI、所需最大带宽，以及可使用此承载的组所适用的媒体与话权控制 SDP 信息。另有三项可选：实际 QCI、标识组呼所用 SDP 媒体流的标识（如 MBMS 子信道），以及告诉业务服务器当前组通信的媒体是否应发送的指示。最后一项说的是应不应该发，不是送达回执。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.7"
+          ],
+          "items": [
+            "信息流方向；表 10.7.2.7-1：TMGI、Bandwidth、SDP information（M），QCI、Media stream identifier、Media distribution indicator（O）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-mcptt-on-network-mbms-mbs-timers",
+    "r20-calls-mbms-bearer-sharing-and-announcement-fields",
+    "r20-calls-mbms-listening-status-and-suspension-reporting"
+  ],
+  "limitations": [
+    "四张表描述服务器之间交换的信息，不是终端的接收报告。发现成功的区域不等于所有请求区域；分发响应也不证明媒体已经发送。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
