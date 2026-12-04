@@ -1,0 +1,126 @@
+{
+  "topic_id": "r20-identity-partner-migration-authorization-ids-and-notifications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.6.3.1、10.6.3.2.1–10.6.3.2.4：MC 业务用户迁移到伙伴 MC 系统时的认证与业务授权。下文的主系统是该用户的主 MC 系统。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-migration-authorization-ids-and-notifications-migration-scope",
+      "title": "迁移为什么涉及跨域业务授权",
+      "conditions": [
+        "MC 业务用户要迁移到伙伴 MC 系统。"
+      ],
+      "conclusion": "本节处理用户认证和业务授权。为支持迁移，使用 TS 33.180 规定的跨域 MCX 用户业务授权流程。这里指明所依赖的流程，不展开它使用的凭据或协议。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.1"
+          ],
+          "items": [
+            "General，两段正文及引文 [25]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-ids-and-notifications-request-ids-and-index",
+      "title": "请求带两侧的用户业务 ID，以及用户选的那份档的索引",
+      "conditions": [
+        "迁移用户的 MC 业务客户端向伙伴 MC 业务服务器发送迁移业务授权请求；伙伴服务器再向该用户的主 MC 业务服务器发送该请求。"
+      ],
+      "conclusion": "三项均必填：伙伴系统提供的用户 MC 业务 ID、用户在主系统的 MC 业务 ID、所选 MC 业务用户配置档的索引。伙伴侧 ID 由伙伴身份管理服务器在认证迁移用户时提供；索引指向主系统提供、由用户选择来向伙伴请求迁移业务的配置档，不是配置档正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.2.1"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.6.3.2.1-1，三个 M 字段及注 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-ids-and-notifications-response-ids-and-result",
+      "title": "响应沿相反方向返回，Result 可以是成功，也可以是失败",
+      "conditions": [
+        "主 MC 业务服务器向伙伴 MC 业务服务器发送迁移业务授权响应；伙伴再向迁移用户的 MC 业务客户端发送。"
+      ],
+      "conclusion": "响应必须带回请求里的两个 MC 业务 ID，并用必填的 Result 表示这次迁移业务授权请求成功或失败。该响应按单个接收方寻址；规范写明可经单播或组播发送。不能只因消息名是“响应”就判为成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.2.2"
+          ],
+          "items": [
+            "信息流方向与寻址方式",
+            "表 10.6.3.2.2-1，两个 MC service ID、Result（均为 M）及表注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-ids-and-notifications-deauthorization-leaving-partner",
+      "title": "撤权通知发给用户正要离开的伙伴系统",
+      "conditions": [
+        "已迁移用户正从一个伙伴 MC 系统迁出。"
+      ],
+      "conclusion": "用户的主 MC 系统中的 MC 业务服务器向用户正要离开的伙伴 MC 系统发送迁移业务撤权通知。表中只有两项，均必填：该伙伴系统提供的用户 MC 业务 ID 和用户在主系统的 MC 业务 ID。伙伴侧 ID 由伙伴身份管理服务器在认证该用户时提供；表中没有 Result。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.2.3"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.6.3.2.3-1，两个 M 字段及注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-ids-and-notifications-authorization-success-notice",
+      "title": "业务授权成功通知只列伙伴侧用户 ID 和成功指示",
+      "conditions": [
+        "看的是用户迁移到伙伴系统之后，MC 业务用户业务授权成功完成的通知。"
+      ],
+      "conclusion": "表中两项均必填：伙伴系统提供的用户 MC 业务 ID，以及表示业务授权成功完成的指示。它不是前述既能报成功、又能报失败的迁移业务授权响应。本条没有列主系统用户 ID，也没有点名这条通知的发送方和接收方。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.2.4"
+          ],
+          "items": [
+            "信息流说明",
+            "表 10.6.3.2.4-1，MC service ID、Service authorization Indication（均为 M）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-partner-migration-connectivity-profile-references",
+    "r20-identity-partner-system-user-profile-retrieval",
+    "r20-identity-partner-migration-profile",
+    "r20-identity-primary-mc-user-authentication-registration-and-interconnection-authorization"
+  ],
+  "limitations": [
+    "四张表描述四种不同的信息流，不是所有迁移都依次发送四条消息的时序图。表中的 MC 业务 ID 标识用户，不是 MC 系统本身的标识。这里只核对本版 Stage 2 的字段、方向和用途，不据此推定撤权已经生效或终端已经收到通知。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

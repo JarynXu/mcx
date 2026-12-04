@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-identity-ue-to-network-relay-group-access-and-ip-routing",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.5.1–10.5.2：这里的 UE-to-network relay 是帮助远端终端接入网络的中继，不是两个离网终端之间的中继。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "ue-to-network-relay-group-access-and-ip-routing-capability-and-mechanism",
+      "title": "必须支持的是按组限制的能力；ProSe 服务码是一种做法",
+      "conditions": [
+        "MC 业务支持终端到网络中继的组通信。"
+      ],
+      "conclusion": "MC 业务必须支持让中继按组限制所中继的组通信。原文对这项能力用 shall；为实现它，可以采用 TS 23.303 所述的 ProSe 和适当的中继服务码。不能把可采用的机制读成所有中继都必须用同一种实现。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.5.1"
+          ],
+          "items": [
+            "首段的能力要求、第 2 段的实现选择"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-to-network-relay-group-access-and-ip-routing-announcement",
+      "title": "中继发通告时，由远端判断自己能否使用它",
+      "conditions": [
+        "采用 §10.5.1 的 ProSe 服务码方案。中继终端配置的是与获准使用该中继的 MC 业务组关联的中继服务码；远端终端配置的是与其 MC 业务用户所属组关联的中继服务码。 采用发现通告（Discovery Announcement）方式。"
+      ],
+      "conclusion": "中继广播与获准组关联的服务码，表明哪些组可以经它连接网络。远端终端检查这台中继的通告中是否带有与自己所属组关联的服务码，以判断能否连接该中继。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.5.1"
+          ],
+          "items": [
+            "中继接入控制第 1 项、远端中继选择第 1 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-to-network-relay-group-access-and-ip-routing-solicitation",
+      "title": "远端发发现请求时，由中继判断是否回应",
+      "conditions": [
+        "采用 §10.5.1 的 ProSe 服务码方案。中继终端配置的是与获准使用该中继的 MC 业务组关联的中继服务码；远端终端配置的是与其 MC 业务用户所属组关联的中继服务码。 采用发现请求（Discovery Solicitation）方式。"
+      ],
+      "conclusion": "远端终端在广播的发现请求中带上与其所属组关联的服务码。中继检查请求所带服务码是否在自己的允许列表里，据此决定是否回应。发现通告和发现请求是原文列出的两种方式，不是要求先后执行的两个步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.5.1"
+          ],
+          "items": [
+            "中继接入控制第 2 项、远端中继选择第 2 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-to-network-relay-group-access-and-ip-routing-routing-and-application-signalling",
+      "title": "失去蜂窝覆盖时，中继提供 IP 路由，应用层信令仍按在网方式工作",
+      "conditions": [
+        "远端终端失去蜂窝网络覆盖，并且该终端上的 MC 业务用户需要经 ProSe 终端到网络中继访问 MC 业务。"
+      ],
+      "conclusion": "此时中继提供的是纯三层 IP 数据路由。远端用户的 MC 业务应用层信令与在网终端用户的应用层信令相同；相同的是应用层信令，不是说接入路径也相同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.5.2"
+          ],
+          "items": [
+            "第 1 段：IP 路由的适用条件；第 2 段：应用层信令"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-on-network-ue-relay-roles",
+    "r20-calls-prose-ue-to-network-relay",
+    "r20-identity-group-id-and-off-network-prose-mapping"
+  ],
+  "limitations": [
+    "服务码用于发现中继和判断按组接入的条件。码匹配本身不能证明某个用户已经完成身份认证、连接已经建立或业务服务器已授权某次通话。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

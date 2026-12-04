@@ -1,0 +1,163 @@
+{
+  "topic_id": "r20-identity-primary-mc-user-authentication-registration-and-interconnection-authorization",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.6.1 给出主 MC 系统的高层流程；§10.6.2 另说明通过互连与伙伴 MC 系统通信时，用户授权在哪个系统办理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-user-authentication-timing",
+      "title": "用户身份认证不必排在 SIP 注册之前",
+      "conditions": [
+        "在主 MC 系统中，若采用图示流程，步骤 1 由身份管理客户端启动用户授权过程。"
+      ],
+      "conclusion": "用户提供凭据，由身份管理服务器验证；图中把这一步标为用户完成认证并取得访问令牌。正文允许步骤 1 发生在步骤 3 之前或之后。用户认证可独立于 SIP 注册，例如 SIP 核心在 MC 业务服务器所在域之外；也可能在 SIP 注册阶段内完成认证。图上的编号不是唯一时序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.1"
+          ],
+          "items": [
+            "图 10.6.1-1 的身份管理客户端与身份管理服务器",
+            "图前两段时序说明和步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-sip-and-optional-third-party-registration",
+      "title": "SIP 核心办理 SIP 注册；向 MC 业务服务器的第三方注册可选",
+      "conditions": [
+        "执行主系统图示流程的步骤 2、3。"
+      ],
+      "conclusion": "步骤 2，信令用户代理与 SIP 核心建立安全连接，供 SIP 层认证与注册使用。步骤 3，信令用户代理在 SIP 核心完成 SIP 层注册；向一个或多个 MC 业务服务器的第三方注册是可选项。图中步骤 2、3 只画信令用户代理与 SIP 核心，第三方注册见配套正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.1"
+          ],
+          "items": [
+            "图 10.6.1-1 的信令用户代理与 SIP 核心",
+            "步骤 2–3 正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-reuse-for-service-authorization",
+      "title": "一次用户身份认证可供多项业务授权使用，不代表每项都已获准",
+      "conditions": [
+        "同一 MC 系统提供多项 MC 业务，某个用户完成了步骤 1 的身份认证。"
+      ],
+      "conclusion": "该次认证可供同一用户的多项 MC 业务授权使用。MC 业务客户端利用本流程的结果，为用户执行相应的业务授权；身份认证结果是各项授权的输入，不是全部业务已获准的结论。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.1"
+          ],
+          "items": [
+            "步骤 1 末句",
+            "步骤 3 后的 NOTE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-third-party-registration-imsi",
+      "title": "通过运营商 LCS 取得位置信息时，第三方注册须共享 UE 的 IMSI",
+      "conditions": [
+        "进行第三方注册，且位置信息来自 PLMN 运营商的 LCS（定位服务）。"
+      ],
+      "conclusion": "MC 业务客户端必须在第三方注册期间把该 MC 业务 UE 的 IMSI 交给 MC 业务服务器。此条没有把 IMSI 列为每次 SIP 核心注册的必传信息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.1"
+          ],
+          "items": [
+            "步骤 3，PLMN operator via the LCS 条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-third-party-registration-l4s",
+      "title": "第三方注册须包含终端的 L4S 相关能力信息",
+      "conditions": [
+        "在向 MC 业务服务器进行第三方注册时，就 RFC 9330 定义的 L4S 能力而言。"
+      ],
+      "conclusion": "MC 业务客户端必须在这次注册中包含该 MC 业务 UE 与 L4S 有关的能力。报送能力不等于已开通 L4S。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.1"
+          ],
+          "items": [
+            "步骤 3，RFC 9330 / L4S 能力条款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-third-party-registration-prose",
+      "title": "已启用 ProSe 的 UE 须在第三方注册时共享关联的 User Info ID",
+      "conditions": [
+        "进行第三方注册，且该 MC 业务 UE 已启用 ProSe（邻近服务）。"
+      ],
+      "conclusion": "MC 业务客户端必须在第三方注册期间向 MC 业务服务器共享与该 UE 关联的 User Info ID。这里点名的是 User Info ID，不是前一项定位条件所要求的 IMSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.1"
+          ],
+          "items": [
+            "步骤 3，ProSe enabled MC service UE 条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-mc-user-authentication-registration-and-interconnection-authorization-interconnection-serving-system",
+      "title": "与伙伴系统互连时，在为用户提供服务的 MC 系统授权",
+      "conditions": [
+        "需要通过系统间互连与伙伴 MC 系统通信。"
+      ],
+      "conclusion": "用户授权在该 MC 业务用户的服务 MC 系统（serving MC system）进行，采用 TS 33.180 规定的 MCX 用户业务授权过程。判断归属看谁在为该用户提供服务，不能单凭通信对端是伙伴系统，就把授权移到伙伴一侧。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.2"
+          ],
+          "items": [
+            "本条唯一正文段，serving MC system 与 TS 33.180 过程指引"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-identity-authentication-csc-1",
+    "r20-calls-on-network-pre-established-session-setup-and-media-activation",
+    "r20-identity-partner-migration-profile",
+    "r20-identity-partner-migration-authorization-ids-and-notifications"
+  ],
+  "limitations": [
+    "图 10.6.1-1 是单域示例。图和正文没有给出具体 SIP 方法、消息字段或令牌交换细节；具体认证与授权架构由 TS 33.180 定义。这里讨论的系统间互连不是用户迁入伙伴系统。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
