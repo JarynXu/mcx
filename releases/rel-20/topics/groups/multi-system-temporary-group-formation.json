@@ -1,0 +1,161 @@
+{
+  "topic_id": "r20-groups-multi-system-temporary-group-formation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.2.4.2，图 10.2.4.2-1：主系统与伙伴系统各有组管理服务器和 MC 业务服务器。下文称主侧组管理服务器为 GMS1，伙伴侧为 GMS2。图示两个组成组，流程也适用于多于两个组。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "multi-system-temporary-group-formation-eligibility",
+      "title": "先看两边配置的业务，再看用户信息共享约定",
+      "conditions": [
+        "获授权用户的组管理客户端属于主系统，且已经取得各待重组组的配置。"
+      ],
+      "conclusion": "本条注释限定：组成组配置相同的 MC 业务（same MC service(s)）才适用。不要用单系统“至少共有一种业务”的口径替换。主、伙伴系统之间共享用户信息的安全事项须按服务提供商间的协议处理；图中采用伙伴不向主侧共享其用户信息的场景。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 图前正文、注释与前置条件 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-temporary-group-formation-checks",
+      "title": "两台组管理服务器分别检查自己管理的组成组",
+      "conditions": [
+        "MC 业务用户的组管理客户端向管理其中一个组成组的 GMS1 请求重组。"
+      ],
+      "conclusion": "请求必须列出待合并组的标识。客户端可指定临时组所需的安全级别和优先级，并指明是否广播重组。GMS1 按组策略检查用户是否获授权，并检查组 1 是否为临时组；若是则拒绝，否则可继续。GMS1 向 GMS2 转发涉及 GMS2 所管组成组的请求；GMS2 对组 2 做临时组检查，若是则拒绝，否则可继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-temporary-group-formation-partner-decision",
+      "title": "伙伴答复：违规必须否定；用户信息能否分享另看信任关系",
+      "conditions": [
+        "GMS2 向 GMS1 回复重组请求。"
+      ],
+      "conclusion": "违反 §10.2.4.4 规则的重组动作必须得到否定响应，原文指定流程转到步骤 15。本场景在此不共享伙伴所管各组的用户信息；若双方服务提供商之间有信任关系，伙伴可以在这一步向主侧分享。伙伴组成组成员后来变化时，针对临时组与主系统同步的过程不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 步骤 5 及其注释"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-temporary-group-formation-primary-record",
+      "title": "主侧建档：记下组属性，按原文条件设置缺省级别",
+      "conditions": [
+        "流程进入步骤 6，由 GMS1 创建并保存临时组信息。"
+      ],
+      "conclusion": "GMS1 保存临时组 ID、离网信息、组成组标识、优先级、安全级别和是否广播重组。步骤 6 把组成组标识写作“MC service IDs”，步骤 8 对伙伴记录则写作“MC service group IDs”。获授权用户未指定安全级别和优先级时，服务器须取组成组中较低的安全级别、较高的优先级；本步骤未单列只缺其中一项时的处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 步骤 6，标识用语对照步骤 8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-temporary-group-formation-partner-notify",
+      "title": "伙伴侧保存临时组，分别通知业务服务器和已归属成员",
+      "conditions": [
+        "GMS1 将重组操作通知 GMS2。"
+      ],
+      "conclusion": "GMS2 向 GMS1 确认，并保存临时组 ID、各组成组的组 ID、临时组优先级和安全级别。GMS2 将临时组及组成组的组 ID 通知伙伴 MC 业务服务器，后者确认。GMS2 还通知其所管组成组中已归属的成员，可随通知指明安全级别降低；这些成员逐一向 GMS2 回复。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 步骤 7–12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-temporary-group-formation-primary-notify",
+      "title": "有活动呼叫待合并时，主侧在通知中加入合并指示",
+      "conditions": [
+        "GMS1 向主系统的 MC 业务服务器通知临时组创建。"
+      ],
+      "conclusion": "通知给出临时组及组成组的组 ID。如果有要合并的活动呼叫，GMS1 加入合并活动呼叫的指示。主侧 MC 业务服务器确认通知；这个指示和确认不等于呼叫已合并。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 步骤 13–14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-temporary-group-formation-members-and-client",
+      "title": "成员逐一回通知、取配置；发起方另收重组响应",
+      "conditions": [
+        "图的步骤 15–18 涉及主侧成员通知、发起方响应及成员获取临时组配置。"
+      ],
+      "conclusion": "GMS1 通知其所管组成组的已归属成员，成员分别向 GMS1 回复。GMS1 另向发起重组的获授权用户的组管理客户端返回重组响应。在形成临时组的路径中，两侧组成组的已归属成员各自向组管理服务器申请临时组配置（§10.1.5.2），其中含安全、优先级等参数。成员回复重组通知与获取配置不是同一件事。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2"
+          ],
+          "items": [
+            "10.2.4.2-1 步骤 15–18"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-partner-gms-regroup-request-and-response",
+    "r20-groups-regroup-notification-and-response-levels",
+    "r20-groups-group-configuration-store-and-retrieve",
+    "r20-groups-single-system-group-creation-procedure",
+    "r20-groups-single-system-regroup-temporary-group-formation"
+  ],
+  "limitations": [
+    "这是跨系统形成临时组的流程，不是单系统重组或拆组。步骤 5 的否定响应明确跳到步骤 15；保留这个编号，不从跳转推定临时组已创建、已有状态已回滚或通知必然送达。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
