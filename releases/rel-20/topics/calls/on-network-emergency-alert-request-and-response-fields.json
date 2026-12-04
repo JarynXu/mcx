@@ -1,0 +1,125 @@
+{
+  "topic_id": "r20-calls-on-network-emergency-alert-request-and-response-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。这里读在网紧急告警请求和响应的信息元素表。区分三个角色：传递消息的客户端或服务器、发出告警的业务用户、告警关联的组或个人目标。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "on-network-emergency-alert-request-and-response-fields-services-and-operations",
+      "title": "这套在网告警流程供哪三项业务使用？",
+      "conditions": [
+        "查 §10.10.1 的在网紧急告警流程时，先确定业务和操作。"
+      ],
+      "conclusion": "总则把发起告警、取消告警、进入告警区域和离开告警区域列为后续流程，适用业务列为 MCPTT、MCVideo、MCData。下面两张表只讲告警请求与响应；取消和区域通知另有信息流。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1"
+          ],
+          "items": [
+            "总则引言及其 MCPTT、MCVideo、MCData 三项列表"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-request-and-response-fields-direction-and-alerting-party",
+      "title": "请求和响应都可双向传，必填 ID 始终标识告警方",
+      "conditions": [
+        "辨认紧急告警请求或响应时，不能只凭消息方向给 ID 命名。"
+      ],
+      "conclusion": "两条表前说明各自都列出两个方向：客户端到服务器，以及服务器到客户端。两张表第一项都是必填（M）的 MC service ID，含义是告警方的身份；响应由谁发送、告警指向谁，都不能仅凭这一项判断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.1",
+            "10.10.1.1A.2"
+          ],
+          "items": [
+            "两条表前的信息流方向；表 10.10.1.1A.1-1、表 10.10.1.1A.2-1 的 MC service ID（M）行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-request-and-response-fields-conditional-targets",
+      "title": "组或个人目标按告警关联对象填写，不取代告警方 ID",
+      "conditions": [
+        "两张表都把目标组的 MC service group ID 和目标个人的 MC service ID 列为 O（可选），分别附注 1、注 2。"
+      ],
+      "conclusion": "注 1 要求：消息请求与组关联的紧急告警时，目标组 ID 须出现。注 2 要求：消息请求与个人关联的紧急告警时，目标个人 ID 须出现。响应表的两条注也沿用“消息请求……告警”的措辞。O 不能覆盖这些条件；注中也没说条件不成立时相应字段禁止出现。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.1",
+            "10.10.1.1A.2"
+          ],
+          "items": [
+            "表 10.10.1.1A.1-1 的两行目标标识及注 1–2；表 10.10.1.1A.2-1 的两行目标标识及注 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-request-and-response-fields-request-details",
+      "title": "请求中的别名、组织名和位置属于谁？",
+      "conditions": [
+        "要解释请求里的三个可选资料项时，先找告警方，不是找目标。"
+      ],
+      "conclusion": "功能别名是告警方的别名；组织名是发出告警的 MC 业务用户所属的任务关键组织名称；位置是发出告警的 MC 业务客户端的位置。这三项在请求表中均为 O，不代替告警方必填的 MC 业务 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.1"
+          ],
+          "items": [
+            "表 10.10.1.1A.1-1 的 Functional alias、Organization name、Location（均为 O），对照 MC service ID（M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-request-and-response-fields-response-fields",
+      "title": "响应表列的是身份与目标，不要求照抄请求里的资料",
+      "conditions": [
+        "读紧急告警响应的信息元素表。"
+      ],
+      "conclusion": "响应表只列三行：告警方的 MC 业务 ID，以及按表注判定的目标组 ID 和目标个人 ID。请求表中的功能别名、组织名和位置没有列入响应表，不能据此要求响应回显这些值。表中也没有单列结果码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.2"
+          ],
+          "items": [
+            "表 10.10.1.1A.2-1 全部三行信息元素及注 1–2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ad-hoc-group-emergency-alert-notification",
+    "r20-identity-mcptt-mcvideo-user-profile-emergency-alert-permissions",
+    "r20-identity-mcdata-user-profile-emergency-alert-permissions",
+    "r20-calls-emergency-alert-area-notification-fields",
+    "r20-calls-on-network-emergency-alert-cancel-fields"
+  ],
+  "limitations": [
+    "两张表描述信息流，不是 Stage 3 报文格式，也不是建呼流程。看到响应不等于所有目标都已收到或确认告警。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

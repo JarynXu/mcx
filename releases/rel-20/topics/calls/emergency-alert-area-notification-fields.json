@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-emergency-alert-area-notification-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§10.10.1.1A.5。在网场景中，这条信息流从 MC 业务服务器发给 MC 业务客户端。表中两项都是必选：被通知用户的业务 ID，以及表示用户在告警区域内还是区域外的指示。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "emergency-alert-area-notification-fields-recipient",
+      "title": "业务 ID 标识接收通知的人",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端发送紧急告警区域通知。"
+      ],
+      "conclusion": "必选的 MC service ID 填被通知方的 MC 业务用户标识。读这个字段时，应按接收者理解，不能把它当作组 ID，或仅凭此字段认定该用户就是发起告警的人。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.5"
+          ],
+          "items": [
+            "信息流方向；表 10.10.1.1A.5-1，MC service ID 行（M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-alert-area-notification-fields-in-or-out",
+      "title": "区域指示是必选项，含义是在区内或区外",
+      "conditions": [
+        "客户端读取这条区域通知。"
+      ],
+      "conclusion": "Emergency Alert Area Indicator 为必选项（M），指明 MC 业务用户在紧急告警区域内还是区域外。表里给的是这两种含义，没有给出各自对应的数值编码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.5"
+          ],
+          "items": [
+            "表 10.10.1.1A.5-1，Emergency Alert Area Indicator 行（M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emergency-alert-area-notification-fields-separate-trigger-areas",
+      "title": "触发告警的区域和触发“区外”通知的区域通常不同",
+      "conditions": [
+        "判断紧急告警与“区外”通知各按哪个预定义区域触发时，要区分两个触发条件。"
+      ],
+      "conclusion": "表后注说明：触发紧急告警的预定义区域，与触发离开 MC 业务告警区域通知的预定义区域，通常不是同一区域。“通常”不是“必须不同”，也没有指定哪个区域更大。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.1A.5"
+          ],
+          "items": [
+            "表 10.10.1.1A.5-1 后的 NOTE（两个预定义区域）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ad-hoc-group-emergency-alert-notification",
+    "r20-location-emergency-location-update-triggers",
+    "r20-calls-on-network-emergency-alert-cancel-fields",
+    "r20-calls-on-network-emergency-alert-request-and-response-fields"
+  ],
+  "limitations": [
+    "本表描述区域通知，不是告警取消请求或取消确认。“区外”说明区域状态，单凭这个通知不能认定告警已取消，也不能还原用户坐标或判断系统怎样检测进出。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
