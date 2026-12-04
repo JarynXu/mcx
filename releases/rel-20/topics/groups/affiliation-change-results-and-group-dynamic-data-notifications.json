@@ -1,0 +1,127 @@
+{
+  "topic_id": "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.8.2.11–10.8.2.14。这里的归属指用户与业务组的归属关系。四张表分别说明变更请求、变更响应、解除归属通知和组动态数据更新请求；表内各字段都标为 M（必填）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "affiliation-change-results-and-group-dynamic-data-notifications-request-targets",
+      "title": "变更请求区分发起人、目标用户和每个目标的组列表",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器发起组归属变更。"
+      ],
+      "conclusion": "请求中的 MC 业务 ID 标识发起人；另一字段是一个或多个目标 MC 业务 ID 的列表。对每个列出的目标 ID，还要列出一个或多个 MC 业务组 ID，说明要变更这个用户与哪些组的归属关系。不能用发起人的 ID 代替目标列表。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.11"
+          ],
+          "items": [
+            "表 10.8.2.11-1 前的信息流方向",
+            "表中前三行（均为 M），包括 MC service group ID list (per listed MC service ID)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-change-results-and-group-dynamic-data-notifications-request-action-and-type",
+      "title": "每个组写“归属还是解除”；另一字段写“强制还是协商”",
+      "conditions": [
+        "客户端已在请求中列出目标及其业务组。"
+      ],
+      "conclusion": "对每个组 ID，Requested affiliation status 指示请求归属还是解除归属。另一个必填字段 Change request type 指示变更请求是强制型（mandatory）还是协商型（negotiated）。前一项是要求做什么，后一项是请求类型；两者都不是执行结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.11"
+          ],
+          "items": [
+            "表 10.8.2.11-1 后两行：Requested affiliation status (per group ID)、Change request type（均为 M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-change-results-and-group-dynamic-data-notifications-response-results",
+      "title": "变更响应逐组给结果，不照搬请求表的逐用户字段标注",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端回送组归属变更响应；响应可走单播或组播，均为单独寻址。"
+      ],
+      "conclusion": "响应带原请求发起人的 MC 业务 ID、一个或多个目标 MC 业务 ID、一个或多个 MC 业务组 ID，以及列表中每个组 ID 的归属关系变更结果。请求表在组列表字段名上写了“每个列出的 MC 业务 ID”；响应表的字段名只写组列表。不能仅依这两张表推出响应的编码或嵌套结构。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.12",
+            "10.8.2.11"
+          ],
+          "items": [
+            "表 10.8.2.12-1 前的寻址说明及四个 M 字段",
+            "对照表 10.8.2.11-1 的组列表字段名"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-change-results-and-group-dynamic-data-notifications-deaffiliation-notice",
+      "title": "解除归属通知写受影响用户，不是变更响应中的请求发起人字段",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端发送解除归属通知；通知可走单播或组播，均为单独寻址。"
+      ],
+      "conclusion": "通知带将被解除归属的用户的 MC 业务 ID、一个或多个 MC 业务组 ID，以及列表中每个组的解除归属结果。组列表的原文说明用的是“发起人打算解除归属”的组，没有在此说明发起人是谁。不能据此把受影响用户认作发起人，也不能仅凭发送方向认定服务器就是发起人。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.13"
+          ],
+          "items": [
+            "表 10.8.2.13-1 前的信息流方向与寻址",
+            "表中三行（均为 M）：用户、组列表、逐组解除归属结果"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-change-results-and-group-dynamic-data-notifications-dynamic-data-gms",
+      "title": "动态数据请求发给已订阅该组的组管理服务器",
+      "conditions": [
+        "某组的动态数据需要更新，组管理服务器（GMS）已订阅该组。MC 业务服务器向 GMS 发送通知组动态数据请求。"
+      ],
+      "conclusion": "请求用 MC 业务组 ID 指明哪个组，用 MC 业务 ID 指明要为谁更新动态数据，再用状态字段给出该组的归属或解除归属状态。接收方是 GMS，不是收到解除归属通知的客户端；本表描述的是请求，没有给出更新已完成的回执。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.14"
+          ],
+          "items": [
+            "表 10.8.2.14-1 前的信息流方向",
+            "表中三行（均为 M）：已订阅的组、需更新数据的业务 ID、归属或解除归属状态"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-group-information-query-membership-or-affiliation",
+    "r20-groups-deaffiliation-request-client-scope-and-per-group-result",
+    "r20-groups-group-affiliation-request-and-per-group-response-fields"
+  ],
+  "limitations": [
+    "这些是信息流，不是执行流程。请求的动作不等于执行结果；退出通知不是删除组成员或离开某通组呼的证明。发给组管理服务器的请求也不证明接收方已完成更新。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

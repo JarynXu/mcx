@@ -1,0 +1,147 @@
+{
+  "topic_id": "r20-groups-group-affiliation-request-and-per-group-response-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.8.1、§§10.8.2.1–10.8.2.5。一次请求属于一项 MC 业务，可列一个或多个业务组。请求标明发起者，响应按组给归属结果。M 表示该信息流的必填项。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-affiliation-request-and-per-group-response-fields-one-service",
+      "title": "单一业务不等于单一组",
+      "conditions": [
+        "判定这套组归属／解除归属流程适用于哪项业务。"
+      ],
+      "conclusion": "共同流程按单项 MC 业务使用。MCPTT、MCVideo、MCData 分别引用 TS 23.379、TS 23.281、TS 23.282；各业务特有的前提和功能实体执行后的行为，由相应业务规范规定。归属请求的组列表可以不止一项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.1",
+            "10.8.2.1"
+          ],
+          "items": [
+            "§10.8.1 的单项业务范围、三项规范引用及末段",
+            "表 10.8.2.1-1：MC service group ID list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-request-and-per-group-response-fields-client-request",
+      "title": "客户端请求：发起者 ID 加上打算归属的组列表",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器发送组归属请求。"
+      ],
+      "conclusion": "两项都必填：MC service ID 标识触发请求的发起者；MC service group ID list 列出该发起者打算归属的一个或多个组。这是请求的目标，不是已归属组的名单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.1"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.8.2.1-1：MC service ID（M）、MC service group ID list（M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-request-and-per-group-response-fields-server-request",
+      "title": "服务器间请求：组列表限于目的 MC 系统定义的组",
+      "conditions": [
+        "两台 MC 业务服务器之间传送组归属请求。"
+      ],
+      "conclusion": "MC service ID 仍是触发归属请求的发起者 ID，不能仅因消息由服务器发送就改填服务器 ID。组列表列出发起者打算归属、且在目的 MC 系统定义的一个或多个组。两项均为 M。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.2"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.8.2.2-1：MC service ID（M）、MC service group ID list（M），注意目的系统限定"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-request-and-per-group-response-fields-client-response",
+      "title": "给客户端的响应：逐个组给结果，针对个体寻址",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端发送归属响应。"
+      ],
+      "conclusion": "三项都必填：发起者的 MC 业务 ID、发起者打算归属的一个或多个组 ID、列表中每个组 ID 的归属结果。响应针对个体寻址（individually addressed），可以用单播或组播传送；不等于必须逐组各发一条消息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.3"
+          ],
+          "items": [
+            "表前正文：服务器到客户端、个体寻址及两种传送方式",
+            "表 10.8.2.3-1 全部三行：MC service ID、MC service group ID list、Affiliation status per MC service group ID（均为 M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-request-and-per-group-response-fields-server-response",
+      "title": "服务器间响应：也是逐组结果，组列表仍受目的系统限定",
+      "conditions": [
+        "两台 MC 业务服务器之间传送归属响应。"
+      ],
+      "conclusion": "必填发起者的 MC 业务 ID、发起者打算归属且在目的 MC 系统定义的一个或多个组 ID，以及列表中每个组 ID 的归属结果。不能只回一个不区分组的总体结果来替代逐组字段；本条没有重述面向客户端的寻址方式。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.4"
+          ],
+          "items": [
+            "服务器间信息流说明",
+            "表 10.8.2.4-1：发起者、目的系统定义的组列表、逐组归属状态（均为 M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-request-and-per-group-response-fields-void",
+      "title": "§10.8.2.5 是空条款",
+      "conditions": [
+        "查找四张归属请求和响应表之后的 §10.8.2.5。"
+      ],
+      "conclusion": "本版只标 Void，没有给出信息流、字段或处理步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.2.5"
+          ],
+          "items": [
+            "本条完整标题：Void；之后即为 §10.8.2.6"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-common-group-service-affiliation",
+    "r20-groups-group-information-query-membership-or-affiliation",
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-deaffiliation-request-client-scope-and-per-group-result"
+  ],
+  "limitations": [
+    "字段表不规定授权策略、状态码、同一请求各组要么全部成功要么全部失败，也不表示用户已加入组呼。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
