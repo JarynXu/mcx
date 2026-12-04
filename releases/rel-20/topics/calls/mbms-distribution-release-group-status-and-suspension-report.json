@@ -1,0 +1,108 @@
+{
+  "topic_id": "r20-calls-mbms-distribution-release-group-status-and-suspension-report",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.7.2.8–10.7.2.13。三条信息流分别按承载、业务组、上报用户及其各条承载说明字段。M 表示必填，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-distribution-release-group-status-and-suspension-report-release-bandwidth",
+      "title": "释放分发：向承载控制方说明释放哪条承载上的多少带宽",
+      "conditions": [
+        "使用了该承载的 MC 业务服务器，把媒体分发释放信息发给拥有该承载、承担 MBMS 承载控制角色的 MC 业务服务器。"
+      ],
+      "conclusion": "TMGI 和带宽（Bandwidth）必填。带宽指发送方在这条承载上释放的带宽，不是此前分发请求的“所需最大带宽”。如果针对特定组呼，可附 MC 组 ID；该字段标为 O，不是每次释放都必填。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.10"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.7.2.10-1：TMGI（M）、Bandwidth（M）、MC Group ID（O）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-distribution-release-group-status-and-suspension-report-group-has-call",
+      "title": "组状态通知：服务器告诉客户端该组有没有正在进行的通话",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端发送组状态通知。"
+      ],
+      "conclusion": "表中两项都必填：MC 业务组 ID 用来指明哪个组；组状态用来说明该组是否有正在进行的通话。这不是某个用户是否入会，也不是该组所用承载的暂停状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.12"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.7.2.12-1：MC service group ID（M）、Status of the group（M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-distribution-release-group-status-and-suspension-report-suspension-per-tmgi",
+      "title": "暂停报告：客户端标明上报用户，再按 TMGI 给出状态",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器发送 MBMS 暂停报告。"
+      ],
+      "conclusion": "报告必填三项：上报用户的 MC 业务 ID、一个或多个 TMGI，以及每个 TMGI 对应的 MBMS 暂停状态。客户端报告的是承载状态；这与服务器指定哪些客户端应该上报的暂停上报指令方向相反。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.13"
+          ],
+          "items": [
+            "信息流方向",
+            "表 10.7.2.13-1：MC service ID（M）、TMGI(s)（M）、MBMS suspension status(s)（M）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-distribution-release-group-status-and-suspension-report-void-headings",
+      "title": "三个标题不能当成已定义的请求或通知",
+      "conditions": [
+        "在本版中查找“识别组播参与者请求”（§10.7.2.8）、“从承载移除通话请求”（§10.7.2.9）或“媒体广播通知”（§10.7.2.11）。"
+      ],
+      "conclusion": "三个条款正文都标作 Void，没有字段表。不能从标题推定发送方向、必填项或执行效果。“从承载移除通话请求”是空条款，不是 §10.7.2.10 有字段定义的“媒体分发释放”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.2.8",
+            "10.7.2.9",
+            "10.7.2.11"
+          ],
+          "items": [
+            "三个标题下的完整正文：Void、Void、Void."
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mbms-discovery-and-media-distribution-fields",
+    "r20-calls-mbms-listening-status-and-suspension-reporting",
+    "r20-calls-mbms-dynamic-downlink-and-return-to-unicast",
+    "r20-calls-pre-established-mbms-bearer-session-and-delivery"
+  ],
+  "limitations": [
+    "字段表规定报告什么，不证明整条承载已拆除，也不规定客户端因收到通知就要切换承载。Void 只说明该版本的对应条款没有定义信息流。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
