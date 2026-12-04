@@ -48,3 +48,5 @@ MC 业务用户正在接收业务时，预选 MC 业务用户档发生变更。
 
 - [Stage 2 主系统如何设置活动用户档](primary-system-configuration-lifecycle.md)
 - [Stage 3 初始配置引用默认档](default-profile-reference-xcap.md)
+
+[§10.1.4.4：网络通知后，终端怎样取回更新数据](network-triggered-user-profile-fetch.md)。

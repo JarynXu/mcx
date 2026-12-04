@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-identity-network-triggered-user-profile-fetch",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.4.4：由网络发起的 MC 业务用户档数据更新。前提：用户已在身份管理服务器完成用户认证，终端可安全访问配置管理服务器且已取得一份或多份用户档，配置管理服务器可访问与用户的 MC 业务 ID 关联的用户档。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "network-triggered-user-profile-fetch-preconditions",
+      "title": "先有用户认证、安全访问、既有档和服务端可访问关联档",
+      "conditions": [
+        "网络发起 MC 业务用户档数据更新。"
+      ],
+      "conclusion": "用户已在身份管理服务器完成用户认证；终端可安全访问配置管理服务器且已取得一份或多份 MC 业务用户档；配置管理服务器可以访问与用户的 MC 业务 ID 关联的档案。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "前置条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-triggered-user-profile-fetch-notice",
+      "title": "配置管理服务器先取得更新数据，再通知客户端",
+      "conditions": [
+        "配置管理服务器能访问与用户 MC 业务 ID 关联的用户档。"
+      ],
+      "conclusion": "配置管理服务器取得新版 MC 业务用户档数据，然后给配置管理客户端发送用户档数据更新通知。后续仍有独立的请求和响应，不能把通知本身当成已取回更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-triggered-user-profile-fetch-fetch",
+      "title": "客户端带 MC 业务 ID 请求数据，服务器返回所请求的更新",
+      "conditions": [
+        "配置管理客户端收到网络侧的用户档数据更新通知。"
+      ],
+      "conclusion": "配置管理客户端向配置管理服务器发出获取更新的用户档数据请求，带 MC 业务 ID。服务器向该客户端发响应，包含步骤 3 请求的更新数据。本节没有把该 ID 说成档案索引。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-triggered-user-profile-fetch-scope",
+      "title": "更新可以只涉及某个参数，也可以覆盖多份档",
+      "conditions": [
+        "服务器在响应中返回该 MC 业务 ID 对应的更新数据。"
+      ],
+      "conclusion": "更新可以针对一份特定用户档、某一用户档中的特定参数、一组用户档，或该 MC 业务 ID 的全部用户档。用户档数据按 MC 业务分别定义；原文以 TS 23.379 定义的 MCPTT 用户档数据为例。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-update-preselected-user-profile",
+    "r20-identity-primary-system-configuration-lifecycle",
+    "r20-identity-primary-ue-online-configuration"
+  ],
+  "limitations": [
+    "只按正文和注说明角色、前提、步骤与数据范围，不从图推断额外报文。没有规定通知的完整载荷、传输协议、范围选择字段或当前活动档何时生效。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
