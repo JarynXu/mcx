@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-groups-regroup-eligibility-and-controlling-server-rules",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.2.4.4，按已有组重组。先查组成组本身，再按 MC 系统策略区分两种跨系统情形。下文“控制服务器”指对指定组承担控制角色的 MC 业务服务器，不是接收重组请求的组管理服务器。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "regroup-eligibility-and-controlling-server-rules-constituent-groups",
+      "title": "单系统和多系统都先排除两类组",
+      "conditions": [
+        "拟把已有组重组为一个临时组，不论涉及一个还是多个 MC 系统。"
+      ],
+      "conclusion": "每个待重组的组都不能是临时组，也不能已经并入另一个临时组。两项要同时满足：一个组自身不是临时组，不代表它尚未被并入别的临时组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.4"
+          ],
+          "items": [
+            "首组规则：组成组资格的前两项（and）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regroup-eligibility-and-controlling-server-rules-emergency-policy",
+      "title": "紧急状态是否排除，由系统策略决定",
+      "conditions": [
+        "MC 系统策略不允许临时组包含当前处于紧急状态的组。"
+      ],
+      "conclusion": "所有待重组的组都不处于紧急状态时，才满足这项条件。这里检查的是组的状态；本节没有不分策略地禁止紧急状态组参与重组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.4"
+          ],
+          "items": [
+            "首组规则：紧急状态与 MC 系统策略"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regroup-eligibility-and-controlling-server-rules-other-systems-groups",
+      "title": "允许纳入外系统的组：控制角色有三种备选",
+      "conditions": [
+        "MC 系统策略允许临时组纳入其他 MC 系统的组，本次要合并来自多个 MC 系统的组。以下条件还要结合前述组成组资格与紧急状态规则。"
+      ],
+      "conclusion": "满足以下任一项即可满足这一分支：① 临时组的控制服务器也是所有组成组的控制服务器；或 ② 它是至少一个组成组的控制服务器；或 ③ 它是由至少一个组成组归属的 MC 业务服务器（原文：homed by at least one of the MC service groups），且所涉组的 MC 系统（原文：the MC system of any involved MC service group）允许把这组重组对象的话权控制交给临时组的控制服务器。前两项在原文中分列；第三项的归属条件与话权控制策略缺一不可。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.4"
+          ],
+          "items": [
+            "允许纳入外系统组的规则及三个 or 分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regroup-eligibility-and-controlling-server-rules-members-across-systems",
+      "title": "禁止纳入外系统的组：成员仍可分布在多个系统",
+      "conditions": [
+        "MC 系统策略不允许临时组纳入外系统的组，但待重组各组的成员分布在多个 MC 系统。仍须满足前述共通条件。"
+      ],
+      "conclusion": "本节仍允许在两种情况下重组：① 临时组的控制服务器也是所有组成组的控制服务器；或 ② 它是至少一个组成组的控制服务器，且所有组成组的控制服务器都在同一 MC 系统内。第二项限定的是服务器同属一个系统，不是要求所有成员也在这个系统。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.4"
+          ],
+          "items": [
+            "不允许纳入外系统组、但成员跨系统的规则及两个 or 分支"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-single-system-regroup-temporary-group-formation",
+    "r20-groups-multi-system-temporary-group-formation",
+    "r20-groups-multi-system-temporary-group-teardown",
+    "r20-groups-single-system-temporary-group-teardown-and-active-call"
+  ],
+  "limitations": [
+    "本节要求应用以下规则；满足所列条件，原文说可以重组，不是要求系统一定重组。这里规定谁可承担控制角色，没有给出多个候选者之间的选举算法；把话权控制交给临时组控制服务器，也不是给某个用户授予话权。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "topic_id": "r20-groups-single-system-temporary-group-teardown-and-active-call",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.2.4.2a：同一 MC 系统内拆除按组重组形成的临时组。图 10.2.4.2a-1 画了两个组成组，多于两个组也适用。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "single-system-temporary-group-teardown-and-active-call-request-target",
+      "title": "带临时组 ID，找创建并保存该组的服务器",
+      "conditions": [
+        "目标临时组由多个 MC 业务组按 §10.2.4.1 重组而成。任务已完成、进入繁忙时段是使用例，不是必需的触发条件。"
+      ],
+      "conclusion": "MC 业务用户的组管理客户端向创建并保存临时组的组管理服务器请求拆组。请求必须带该临时组的 MC 业务组 ID；消息可以经过其他信令节点。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2a"
+          ],
+          "items": [
+            "图前说明及前置条件",
+            "图 10.2.4.2a-1，步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-temporary-group-teardown-and-active-call-policy-and-group-type",
+      "title": "按组策略查操作者，再查 ID 是否指向临时组",
+      "conditions": [
+        "组管理服务器收到拆组请求。"
+      ],
+      "conclusion": "服务器按组策略检查操作者是否为获授权的 MC 业务用户。步骤 2 在这项检查中用的是“group regroup operation”（组重组操作）。服务器还要核对所给 ID：不是临时组就拒绝拆组请求；是临时组则可继续，不表示已完成。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2a"
+          ],
+          "items": [
+            "图 10.2.4.2a-1，步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-temporary-group-teardown-and-active-call-teardown-vs-call",
+      "title": "移除临时组信息，不挂断该组正在进行的组呼",
+      "conditions": [
+        "拆组通过检查，目标是这个临时组。"
+      ],
+      "conclusion": "组管理服务器移除临时组相关信息，并通知 MC 业务服务器。该临时组若有正在进行的组呼，均保留到该通话结束。组信息被移除不代表这些通话已经结束。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2a"
+          ],
+          "items": [
+            "图 10.2.4.2a-1，步骤 3–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-temporary-group-teardown-and-active-call-member-vs-originator",
+      "title": "成员回复拆组通知；获授权的发起客户端收拆组确认",
+      "conditions": [
+        "向业务服务器通报拆组后，流程还区分组成员和请求发起方。"
+      ],
+      "conclusion": "组管理服务器向已归属的 MC 业务组成员发送拆组通知（6a），接收对应的通知响应（6b）。步骤 7 中，组管理服务器向发起请求的获授权用户的组管理客户端返回拆组确认。成员回复通知和服务器确认原请求，不是同一条响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.4.2a"
+          ],
+          "items": [
+            "图 10.2.4.2a-1，步骤 4、6（6a/6b）、7"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-single-system-regroup-temporary-group-formation",
+    "r20-groups-regroup-and-teardown-client-server-flows",
+    "r20-groups-group-creation-regroup-teardown-server-notifications",
+    "r20-groups-regroup-teardown-notification-and-response",
+    "r20-groups-multi-system-temporary-group-teardown",
+    "r20-groups-regroup-eligibility-and-controlling-server-rules"
+  ],
+  "limitations": [
+    "本节拆除的是临时组，不是删除组成它的各业务组，也不是释放通话的流程。没有规定拆组后能否再向该组发起新呼叫，也没有给出鉴权失败的响应码。跨系统拆组另有流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
