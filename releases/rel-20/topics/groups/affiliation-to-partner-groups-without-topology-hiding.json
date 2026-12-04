@@ -1,0 +1,148 @@
+{
+  "topic_id": "r20-groups-affiliation-to-partner-groups-without-topology-hiding",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.8.3.2.1–10.8.3.2.2。用户为一项 MC 业务显式请求归属伙伴系统定义的一个或多个组，且不要求隐藏拓扑。伙伴系统负责组授权，客户端向主系统提出请求并从主系统接收结果。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "affiliation-to-partner-groups-without-topology-hiding-authorization-scope",
+      "title": "伙伴系统授权是要求；主系统授权是否适用要看条件",
+      "conditions": [
+        "要归属的组定义在伙伴系统，本次归属不要求隐藏拓扑。"
+      ],
+      "conclusion": "功能描述规定，归属必须受定义该组的伙伴系统授权。是否还受主系统授权约束，则是有条件的。图示流程的步骤 2 明写主系统检查用户配置档和 N2：不能把该步骤改写成“主系统从不检查”，也不能由它推出所有情况都要求两套系统授权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2.1",
+            "10.8.3.2.2"
+          ],
+          "items": [
+            "功能描述中伙伴系统的 shall 和主系统的 conditional",
+            "图 10.8.3.2.2-1 主系统内的步骤 2 及其正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-to-partner-groups-without-topology-hiding-before-request",
+      "title": "用户显式触发；组配置信息和已有订阅各有前提",
+      "conditions": [
+        "准备执行伙伴组归属流程。"
+      ],
+      "conclusion": "客户端已通过静态或动态配置取得获准归属的组信息或其指针；用户显式触发本次归属。组管理服务器（GMS）已向组定义所在系统的业务服务器订阅归属状态更新。另三项只是可能已发生：主系统业务服务器缓存该用户的组归属状态；伙伴系统业务服务器从 GMS 取过组信息；客户端向伙伴系统的 GMS 表示希望收到其获准组的配置更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2.2"
+          ],
+          "items": [
+            "前提 1、5、6",
+            "前提 2–4 的 may have；前提 4 指向 §10.1.5.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-to-partner-groups-without-topology-hiding-primary-check-and-forward",
+      "title": "主系统查用户配置档和 N2，按请求中的组信息选择伙伴服务器",
+      "conditions": [
+        "客户端向主系统业务服务器请求归属一个或多个组。"
+      ],
+      "conclusion": "主系统业务服务器按用户配置档检查客户端是否获准归属所请求的组，同时检查用户可同时归属的组总数上限 N2。它根据请求中的组信息把归属请求发给伙伴系统对应的业务服务器。请求可以经过中间信令节点；图中的一条箭头不要求两个服务器物理直连。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2.2"
+          ],
+          "items": [
+            "图 10.8.3.2.2-1 与正文步骤 1–3；步骤 3 允许中间信令节点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-to-partner-groups-without-topology-hiding-policy-subscribe-and-notify",
+      "title": "伙伴系统本地没有组策略时，通过订阅和通知取得",
+      "conditions": [
+        "伙伴系统业务服务器收到归属请求，先检查本地是否缓存组策略。"
+      ],
+      "conclusion": "如未缓存，伙伴系统业务服务器向 GMS 订阅组配置中的组策略。GMS 通过通知交付策略，伙伴系统业务服务器在本地缓存收到的策略。这与前提 6 中 GMS 订阅归属状态的方向相反：前者是取得判断依据，后者是接收归属状态更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2.2"
+          ],
+          "items": [
+            "前提 6",
+            "图 10.8.3.2.2-1 的 4a/4b 及正文：订阅、通知及本地缓存"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-to-partner-groups-without-topology-hiding-partner-check-and-store",
+      "title": "伙伴系统根据组策略检查组和用户，并在授权条件成立时存状态",
+      "conditions": [
+        "伙伴系统业务服务器依据组策略处理所请求的组。"
+      ],
+      "conclusion": "它检查组是否未被禁用，以及客户端的用户是否获准归属所请求的组。用户获准时，由伙伴系统业务服务器保存该用户对所请求组的归属状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2.2"
+          ],
+          "items": [
+            "图 10.8.3.2.2-1 中伙伴服务器内的步骤 5、6",
+            "正文步骤 5–6：组状态、用户授权、保存方及条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affiliation-to-partner-groups-without-topology-hiding-two-notifications-and-return",
+      "title": "伙伴系统分别答复主系统、更新 GMS；主系统保存状态后回客户端",
+      "conditions": [
+        "伙伴系统业务服务器处理归属结果。"
+      ],
+      "conclusion": "7a 把所请求组的归属结果发给主系统业务服务器；7b 把用户对这些组的归属状态更新给 GMS，图中标为“通知组动态数据请求”。7a 与 7b 不规定先后，可以并行。主系统业务服务器保存该用户对所请求组的归属状态（8），再向客户端回送这些组的归属结果（9）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2.2"
+          ],
+          "items": [
+            "图 10.8.3.2.2-1 的 7a、7b、8、9",
+            "正文步骤 7–9 及步骤 7 后注：任意顺序或并行"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-affiliation-request-and-per-group-response-fields",
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-group-affiliation-trigger-policy-check-and-status-confirmation",
+    "r20-groups-partner-group-affiliation-with-topology-hiding"
+  ],
+  "limitations": [
+    "这是组归属，不是加入组呼。本节没有给出主系统授权适用条件的判定规则、N2 的数值或授权失败时的响应码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

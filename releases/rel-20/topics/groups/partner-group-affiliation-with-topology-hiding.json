@@ -1,0 +1,167 @@
+{
+  "topic_id": "r20-groups-partner-group-affiliation-with-topology-hiding",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.8.3.2a.1–10.8.3.2a.2。服务系统（serving MC system）是客户端当前获得业务服务的一侧；组归属系统（group home MC system）是该组所在的一侧。网关代转组归属消息，不取代伙伴系统对该组的授权。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-authorization-scope",
+      "title": "伙伴系统授权是必需的；服务系统授权是另一件事",
+      "conditions": [
+        "单项 MC 业务的客户端要归属伙伴系统定义的一个或多个组，并使用拓扑隐藏。"
+      ],
+      "conclusion": "功能描述要求接受定义该组的伙伴 MC 系统授权（shall）；客户端的服务 MC 系统也可能要求授权（may）。图示流程另有前提：客户端 1 已在服务系统获得业务授权，托管目标组的 MC 业务服务器（group host MC service server，下称组托管服务器）位于伙伴系统。已有业务授权不等于已取得目标组的归属授权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.1",
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "功能描述的 shall 和 may",
+            "图示流程引言及前提 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-serving-proxy",
+      "title": "服务侧先查用户配置档和 N2，再选代理",
+      "conditions": [
+        "图示流程中，两侧都要求拓扑隐藏，且都已作相应配置。"
+      ],
+      "conclusion": "客户端 1 代表用户向自己的服务 MC 业务服务器请求组归属。该服务器按用户配置档检查客户端能否归属所请求的组，并核对用户可同时归属的组数上限 N2 未被超过。服务器确定目标组的托管服务器；识别出组在另一系统、且服务侧要求隐藏拓扑时，它选服务侧网关充当该组托管服务器的代理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "前提 3–4",
+            "图 10.8.3.2a.2-1 及步骤 1–3；代理的选择条件见步骤 3 正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-request-via-gateways",
+      "title": "请求：服务侧先找组所在的系统，组归属侧再找具体服务器",
+      "conditions": [
+        "两侧均要求拓扑隐藏，服务 MC 业务服务器已选本侧网关作代理。"
+      ],
+      "conclusion": "服务 MC 业务服务器把请求交给本侧网关。该网关确定组归属系统并转给对侧网关；对侧网关找到负责该组的托管服务器，再转给它。注意步骤 5：正文称确定组的 group home system，图内方框写的是组的 primary MC system，两处指向的都是“组”，不是确定客户端的主系统。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "图 10.8.3.2a.2-1 的五个角色和步骤 4–8",
+            "步骤 5 的图内标签与正文措辞"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-request-bypass",
+      "title": "请求直达：先分清哪一侧不要求隐藏",
+      "conditions": [
+        "按流程注释判断请求是否需要经过某一侧的网关。"
+      ],
+      "conclusion": "服务侧不要求隐藏：服务 MC 业务服务器在步骤 4 可以直接发给组归属侧网关，省去步骤 5、6（注 1）。组归属侧不要求隐藏：来自服务系统的请求在步骤 4 或 6 直接发给组托管服务器，省去步骤 7、8（注 2）。两条注释指定的直接接收方不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "步骤 4 后注 1（服务侧）",
+            "步骤 6 后注 2（组归属侧）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-host-and-gms",
+      "title": "组托管服务器查归属权限：可订阅策略，必须更新 GMS",
+      "conditions": [
+        "请求到达伙伴系统中负责该组的 MC 业务服务器。"
+      ],
+      "conclusion": "组托管服务器按组配置核对该用户能否归属目标组。它可以订阅存有组配置的组管理服务器（GMS），接收组策略通知。另一个动作是必须的：组托管服务器须发送 notify group dynamic data request，将用户对目标组的归属状态更新给 GMS。图中只画了授权检查，没有画这条更新请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "步骤 9 的授权依据、可选订阅与 shall update",
+            "图 10.8.3.2a.2-1 步骤 9 与正文标出的未绘制请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-response-via-gateways",
+      "title": "响应：组托管服务器经两侧网关回到服务服务器，再交付客户端",
+      "conditions": [
+        "两侧均要求拓扑隐藏，组托管服务器向服务侧返回组归属响应。"
+      ],
+      "conclusion": "步骤 10–13 的顺序是：组托管服务器 → 组归属侧网关 → 服务侧网关 → 服务 MC 业务服务器 → 客户端 1。这些箭头传的是组归属响应，不是组呼媒体。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "图 10.8.3.2a.2-1 与步骤 10–13 的响应发送方、接收方及最终转发"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-affiliation-with-topology-hiding-response-bypass",
+      "title": "响应直达：组归属侧与服务侧分别有一条注释",
+      "conditions": [
+        "某一侧不要求拓扑隐藏，需判断归属响应的直接目的地。"
+      ],
+      "conclusion": "组归属侧不要求隐藏：响应直接发给客户端所在服务系统的网关（注 3）。服务侧不要求隐藏：响应直接发给客户端的服务 MC 业务服务器（注 4），后者再按步骤 13 转给客户端。这两条是响应的规则，不是请求注 1、2 的步骤编号。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.2a.2"
+          ],
+          "items": [
+            "步骤 10 后注 3（组归属侧）",
+            "步骤 11 后注 4（服务侧）；步骤 13"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-affiliation-request-and-per-group-response-fields",
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-affiliation-to-partner-groups-without-topology-hiding",
+    "r20-groups-group-affiliation-trigger-policy-check-and-status-confirmation"
+  ],
+  "limitations": [
+    "图示主流程假设两侧均要求并已配置拓扑隐藏；注 1–4 分别说明一侧不要求隐藏时的请求或响应去向。组归属响应本身不证明用户已加入组呼。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

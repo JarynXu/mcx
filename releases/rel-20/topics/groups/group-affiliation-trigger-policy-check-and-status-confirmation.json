@@ -1,0 +1,147 @@
+{
+  "topic_id": "r20-groups-group-affiliation-trigger-policy-check-and-status-confirmation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.8.3.1。客户端向 MC 业务服务器申请归属一个或多个业务组。业务服务器检查组是否启用、授权及同时归属组数的上限。用户获准时，服务器保存其归属状态；随后向客户端确认，并向组管理服务器更新状态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-affiliation-trigger-policy-check-and-status-confirmation-explicit-trigger",
+      "title": "客户端发起显式归属，不一定由用户手动触发",
+      "conditions": [
+        "客户端已通过静态或动态配置取得允许归属的组信息，或指向该信息的指针。"
+      ],
+      "conclusion": "显式归属既可由用户发起，也可由事件触发，例如终端进入某组允许的地理作业区域。两种情况都是客户端向 MC 业务服务器请求归属一个组或一组业务组；进入区域本身不等于服务器已经准予归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.1"
+          ],
+          "items": [
+            "前提 1、4",
+            "图 10.8.3.1-1 及步骤 1：归属请求方向与目标组范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-trigger-policy-check-and-status-confirmation-configuration-versus-status",
+      "title": "客户端希望收配置更新，与组管理服务器已订阅归属状态，是两件事",
+      "conditions": [
+        "判断图示流程开始前各方已经掌握哪些信息。"
+      ],
+      "conclusion": "业务服务器可能已取得用户配置档和组配置中的组策略，例如哪些用户获准归属哪些组、优先级等。客户端也可能已向组管理服务器（GMS）表示希望接收获授权组的配置更新。这两项都有“可能”的限定。另一个前提是：GMS 已向定义该组的 MC 系统内的业务服务器订阅归属状态更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.1"
+          ],
+          "items": [
+            "前提 2、3、5：may have retrieved、may have indicated 对照 has subscribed；注意订阅方向和数据对象"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-trigger-policy-check-and-status-confirmation-cache-miss",
+      "title": "有无本地组策略，决定是否向 GMS 取策略",
+      "conditions": [
+        "业务服务器收到组归属请求，检查本地是否已经缓存该组策略。"
+      ],
+      "conclusion": "没有缓存时，业务服务器向 GMS 请求组配置中的组策略，再从 GMS 收到策略。正文步骤 2a、2b 用“请求／收到”描述取策略；原图将这对箭头标作 Subscribe group policy 和 Notify group policy。不是每次归属都要重新取一遍组策略。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.1"
+          ],
+          "items": [
+            "图 10.8.3.1-1（2a、2b 的虚线箭头及方向）",
+            "步骤 2a–2b：缓存条件及请求、接收的对象"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-trigger-policy-check-and-status-confirmation-enablement-authorization-n2",
+      "title": "组是否启用、客户端是否获准、用户同时归属的组数是否超过 N2",
+      "conditions": [
+        "业务服务器根据组配置中的策略和用户配置档审查请求。"
+      ],
+      "conclusion": "服务器检查请求涉及的组是否启用、客户端是否获准归属这些组；还要检查该用户可同时归属的 MC 业务组总数上限 N2。N2 限的是同一用户同时归属多少组，不是每个组能有多少成员，也不只是本次请求里列了几个组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.1"
+          ],
+          "items": [
+            "步骤 3：enabled、authorised 及用户同时归属组总数的 maximum limit (N2)",
+            "图 10.8.3.1-1 的服务器内部检查框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-trigger-policy-check-and-status-confirmation-server-store",
+      "title": "保存的是该用户对所请求组的归属状态",
+      "conditions": [
+        "步骤 4 的条件是：该客户端的用户获准归属所请求的 MC 业务组。"
+      ],
+      "conclusion": "由 MC 业务服务器保存该用户对所请求组的归属状态；不是让客户端或 GMS 代替业务服务器做这次记录。步骤 4 没有列出检查不通过时的处置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.1"
+          ],
+          "items": [
+            "图 10.8.3.1-1 及步骤 4：保存者、保存对象及授权条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-affiliation-trigger-policy-check-and-status-confirmation-confirmation-and-update",
+      "title": "发给客户端的确认与发给 GMS 的更新，先后不限",
+      "conditions": [
+        "业务服务器报告归属结果，并更新所请求组中该用户的归属状态。"
+      ],
+      "conclusion": "5a 是业务服务器向客户端确认组归属；5b 是业务服务器向 GMS 更新该用户在所请求组的归属状态，图中标作 Notify group dynamic data request。两步可按任一顺序执行，也可并行。客户端收到确认，不能据此断定 GMS 已先收到或处理更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.3.1"
+          ],
+          "items": [
+            "图 10.8.3.1-1 两个不同接收方的 5a、5b",
+            "步骤 5 及步骤后的 NOTE：any order or in parallel"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-affiliation-request-and-per-group-response-fields",
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-configuration-and-policy-subscriptions",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-affiliation-to-partner-groups-without-topology-hiding",
+    "r20-groups-partner-group-affiliation-with-topology-hiding"
+  ],
+  "limitations": [
+    "这是组归属，不是加入某通组呼。该条没有给出 N2 的具体数值、超限时的响应码，或客户端收到确认时组管理服务器已经处理完成的保证。伙伴系统的授权和路由另有流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
