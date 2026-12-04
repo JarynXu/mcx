@@ -1,0 +1,141 @@
+{
+  "topic_id": "r20-calls-on-network-individual-emergency-alert-initiation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.10.1.2.1.3。客户端 1 是告警方，客户端 2 是指定的个人目标。本节区分随紧急私呼发起而发送的告警和单独发送的告警，图和步骤 1–7 描述后者。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "on-network-individual-emergency-alert-initiation-standalone-or-private-call",
+      "title": "不用先打电话，也不用事后补打一通",
+      "conditions": [
+        "客户端 1 要对指定的客户端 2 发个人紧急告警。"
+      ],
+      "conclusion": "告警可以单独发送，客户端 1 不必向客户端 2 发起私呼。也可以在发起紧急私呼时发送告警；这条分支原文指向 TS 23.379 §10.7.2.4.1，不能把下文这张独立告警流程图当成私呼建呼流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.3"
+          ],
+          "items": [
+            "图 10.10.1.2.1.3-1 前导段及注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-individual-emergency-alert-initiation-designated-target-and-alias",
+      "title": "目标要预先指定，功能别名不必有",
+      "conditions": [
+        "采用单独告警流程时，客户端 2 的 MC 业务 ID 已预先指定供客户端 1 做紧急通信。"
+      ],
+      "conclusion": "客户端 1 可使用已激活的功能别名，其用户可在发起告警时选择别名。MC 业务服务器可能已向本 MC 系统的功能别名控制服务器订阅别名激活和停用更新；该订阅并非必备前提。步骤 2 是客户端 1 向服务器请求向指定的客户端 2 发告警，不是两端直发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.3"
+          ],
+          "items": [
+            "前置条件 1–3，步骤 1–2；图 10.10.1.2.1.3-1 步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-individual-emergency-alert-initiation-initiator-state",
+      "title": "发起端先设紧急状态；影响的不止给目标的下一通电话",
+      "conditions": [
+        "客户端 1 的用户发起个人紧急告警。"
+      ],
+      "conclusion": "客户端 1 在步骤 1 设置自身的 MC 业务紧急状态，并保持到本端用户显式取消。在此状态期间，客户端 1 发起的所有 MC 业务组呼和私呼都按紧急呼叫发起；状态并不要求用户一定打电话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.3"
+          ],
+          "items": [
+            "步骤 1、注 1、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-individual-emergency-alert-initiation-server-check-and-first-response",
+      "title": "服务器先查授权，再向发起端确认请求",
+      "conditions": [
+        "服务器收到客户端 1 请求，准备按所示流程转达告警。"
+      ],
+      "conclusion": "步骤 3 检查客户端 1 的用户是否获准发起个人紧急告警；若请求提供了功能别名，还要检查该别名能否用于该用户，以及是否已为其激活。步骤 4 服务器向用户 1 确认告警请求，步骤 5 才向客户端 2 发请求。所以用户 1 收到的不是客户端 2 的回执。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.3"
+          ],
+          "items": [
+            "步骤 2–5；图 10.10.1.2.1.3-1 的两条请求及步骤 4 响应方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-individual-emergency-alert-initiation-forwarded-information-and-location",
+      "title": "向目标转发时，位置取自发起端或位置管理服务器",
+      "conditions": [
+        "服务器在步骤 5 向客户端 2 发送个人紧急告警请求。"
+      ],
+      "conclusion": "这一步的请求必须包含位置、MC 业务 ID 和告警用户所属的任务关键组织名称。若客户端 1 已在步骤 2 携带位置，服务器就用该位置；若没有，服务器向位置管理服务器取得客户端 1 用户的位置。位置是告警方的，不是目标的位置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.3"
+          ],
+          "items": [
+            "步骤 5 的必含信息与步骤 2 是否携带位置的两个分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-individual-emergency-alert-initiation-recipient-state-and-response",
+      "title": "目标端通知自己的用户，向服务器确认，但不因此进入紧急状态",
+      "conditions": [
+        "客户端 2 收到服务器转来的个人紧急告警请求。"
+      ],
+      "conclusion": "客户端 2 的用户收到通知；可以显示发起用户的功能别名，但不要求一定显示。仅仅收到该告警不会让客户端 2 设置自身的紧急状态。步骤 7 由客户端 2 向服务器发送告警响应，确认该告警；图中没有从客户端 2 直达客户端 1 的响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.3"
+          ],
+          "items": [
+            "步骤 6–7、注 2；图 10.10.1.2.1.3-1 步骤 4 与步骤 7 的不同端点"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-on-network-emergency-alert-request-and-response-fields",
+    "r20-identity-mcptt-user-profile-private-emergency-destination",
+    "r20-identity-mcvideo-mcdata-user-profile-private-emergency-destination",
+    "r20-calls-on-network-group-emergency-alert-initiation"
+  ],
+  "limitations": [
+    "这里只讲个人告警。客户端 2 的响应不是对私呼的接听；本流程不定义私呼如何建立，也没有规定授权检查失败的消息、状态回退或底层信令。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

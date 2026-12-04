@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-on-network-group-emergency-alert-initiation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。客户端用单播信令向组内已隶属成员告警；总则也涵盖对单个客户端的告警，本页只展开组流程。图以一个 MC 业务服务器合并表示用户归属服务器和组托管服务器，组管理服务器仍是单独角色。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "on-network-group-emergency-alert-initiation-target-group-and-affiliation",
+      "title": "目标是当前选中组还是专用紧急组？",
+      "conditions": [
+        "组管理服务器已定义用于紧急通信的组，接收方客户端 2、3 已隶属于该组，全体组成员属于同一 MC 系统。"
+      ],
+      "conclusion": "用户配置档决定告警所指的组：可以是用户当前选中的组，也可以是专用紧急组。客户端 1 已隶属于至少一个 MC 业务组，但不要求它事先对指定紧急组做过显式隶属。步骤 9 规定，若客户端尚未隶属于紧急组，MC 业务服务器为它建立对紧急组的隐式隶属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.2"
+          ],
+          "items": [
+            "图 10.10.1.2.1.2-1；注 1、前提 1–4（含注 2）；步骤 2、6、9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-emergency-alert-initiation-originator-state",
+      "title": "先改变的是发起客户端的状态",
+      "conditions": [
+        "客户端 1 的用户发起紧急告警；若该客户端还不在 MC 业务紧急状态，发起流程使它进入该状态。"
+      ],
+      "conclusion": "客户端 1 设置并保持紧急状态，直至显式取消。在此状态下，客户端 1 为该用户的所有任务关键应用获得较高的接入权限；客户端 1 在状态取消前发起的所有 MC 业务组呼和私呼都按紧急呼叫发送。这说的是它之后发出的呼叫，不是要求它当场发起一通。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.1",
+            "10.10.1.2.1.2"
+          ],
+          "items": [
+            "总则关于紧急状态与接入权限的说明；步骤 1、5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-emergency-alert-initiation-authorization-and-resolution",
+      "title": "服务器核发起权限，再查组成员的隶属状态",
+      "conditions": [
+        "客户端 1 请求服务器向指定紧急组告警。用户可为这次告警选用已激活的功能别名；业务服务器可能已向本系统的功能别名控制服务器订阅激活和停用更新。"
+      ],
+      "conclusion": "业务服务器检查发起用户是否有权对该组发起紧急告警；若提供了功能别名，还要检查该用户能否使用它、它是否已为该用户激活。随后根据组管理服务器的信息解析组 ID，确定成员及其隶属状态。不能把“是组成员”直接当作“本次接收告警”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.2"
+          ],
+          "items": [
+            "前提 5–6；步骤 1–4；图 10.10.1.2.1.2-1 步骤 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-emergency-alert-initiation-two-distinct-responses",
+      "title": "发给发起方的确认，不是接收方的回执",
+      "conditions": [
+        "服务器已解析目标组；图中客户端 1 是发起方，客户端 2、3 是已隶属的接收方示例。"
+      ],
+      "conclusion": "步骤 5：服务器向用户 1 确认其告警请求。步骤 6–8：服务器分别向每个已隶属组成员的客户端发告警请求。接收客户端通知各自用户，可显示发起用户的功能别名。各接收客户端再向服务器回响应，确认该告警。步骤 5 本身不能证明接收方已经收到。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.2"
+          ],
+          "items": [
+            "图 10.10.1.2.1.2-1 和步骤 4–8，区分两次响应的方向与用途"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-emergency-alert-initiation-onward-payload-and-location",
+      "title": "转发告警必须带哪些资料，位置从哪里取？",
+      "conditions": [
+        "这里看步骤 6 中服务器发给各目标客户端的组告警请求，不是步骤 2 中客户端 1 发给服务器的请求。"
+      ],
+      "conclusion": "转发请求须包含位置、告警用户的 MC 业务 ID、目标 MC 业务组 ID，以及该用户所属的任务关键组织名称。步骤 2 有位置，服务器就使用客户端 1 提供的位置；没有位置，服务器就从位置管理服务器取得发起用户的位置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.2"
+          ],
+          "items": [
+            "步骤 2、6，尤其是步骤 6 的必备信息和两条位置来源分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-emergency-alert-initiation-group-peer-and-follow-on-call",
+      "title": "只发告警，不会让全组进入紧急状态，也不必建呼",
+      "conditions": [
+        "区分发起客户端、组本身、组中其他 UE，以及后续的紧急组呼。"
+      ],
+      "conclusion": "若只发告警而未同时请求发起紧急呼叫，组不会因此进入“紧急进行中”状态；发送告警本身也不会让组内其他 UE 进入紧急状态。客户端 1 可以不发起组呼，例如配置只允许告警，或用户选择不呼叫。是否由客户端 1 自动触发后续紧急组呼，是配置项，不是发出告警的必然结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.1.2"
+          ],
+          "items": [
+            "步骤 9 后的注 3–6；编者注另列跨业务同步问题"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-on-network-emergency-alert-request-and-response-fields",
+    "r20-calls-on-network-emergency-alert-cancel-fields",
+    "r20-identity-mcptt-mcvideo-user-profile-emergency-alert-permissions",
+    "r20-calls-on-network-individual-emergency-alert-initiation"
+  ],
+  "limitations": [
+    "这是同一 MC 系统内的组告警流程，不是组呼建立流程。编者注把不同 MC 业务之间如何同步紧急告警列为待研究；不能从同一用户的应用获得较高接入权限，推出各业务间的告警同步机制。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
