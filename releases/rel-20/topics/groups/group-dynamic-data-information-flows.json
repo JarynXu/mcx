@@ -1,0 +1,130 @@
+{
+  "topic_id": "r20-groups-group-dynamic-data-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.5.6.0 和 §10.1.5.6.1.1–.6 的总述与信息流表。MC 业务客户端、组管理服务器和位置管理服务器是三类订阅方；与它们交换消息的一方是 MC 业务服务器。组动态数据不同于组配置与组策略。表中 M 为必填，O 为可选，须同时看表注。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-dynamic-data-information-flows-scope",
+      "title": "获授权用户可按需请求当前动态数据",
+      "conditions": [
+        "查 §10.1.5.6.0 总述，不是具体流程。"
+      ],
+      "conclusion": "获授权用户可请求某 MC 业务组的当前动态数据。组管理服务器可向 MC 业务服务器订阅归属、重组与紧急状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.5.6.0"
+          ],
+          "items": [
+            "正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-dynamic-data-information-flows-subscribe-request",
+      "title": "三类订阅方都带组 ID；两类管理服务器必须带类型",
+      "conditions": [
+        "MC 业务客户端、组管理服务器或位置管理服务器向 MC 业务服务器发订阅请求。"
+      ],
+      "conclusion": "MC 业务组 ID 必填。类型列表在表中为 O；表注要求组管理服务器和位置管理服务器发送时携带。MC 业务客户端省略时，表示请求全部组动态数据类型。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.5.6.1.1"
+          ],
+          "items": [
+            "10.1.5.6.1.1-1（表前正文引用）",
+            "10.1.5.6.1-1（原表题）",
+            "表注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-dynamic-data-information-flows-subscribe-response",
+      "title": "订阅响应表列组 ID 与结果",
+      "conditions": [
+        "MC 业务服务器向上述订阅方回复。"
+      ],
+      "conclusion": "两项均为必填：MC 业务组 ID、成功或失败。发给 MC 业务客户端的响应在单播或组播上单独寻址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.5.6.1.2"
+          ],
+          "items": [
+            "10.1.5.6.1.2-1",
+            "表前正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-dynamic-data-information-flows-notify",
+      "title": "通知携带所请求类型的数据，响应表仅列组 ID",
+      "conditions": [
+        "MC 业务服务器向上述接收方发组动态数据通知，接收方回响应。"
+      ],
+      "conclusion": "通知请求须带 MC 业务组 ID 和按所请求类型提供的组动态数据；响应须带收到数据的 MC 业务组 ID。发给 MC 业务客户端的通知可在单播或组播上单独寻址或按组寻址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.5.6.1.3",
+            "10.1.5.6.1.4"
+          ],
+          "items": [
+            "10.1.5.6.1.3-1",
+            "10.1.5.6.1.4-1",
+            "表前正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-dynamic-data-information-flows-cancel",
+      "title": "取消针对该组此前订阅的所有类型",
+      "conditions": [
+        "上述三类订阅方向 MC 业务服务器发取消请求，由服务器回复。"
+      ],
+      "conclusion": "取消请求的必填项为 MC 业务组 ID，表注说明取消影响此前订阅的所有组动态数据类型。响应须带 MC 业务组 ID 和成功或失败。发给 MC 业务客户端的响应在单播或组播上单独寻址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.5.6.1.5",
+            "10.1.5.6.1.6"
+          ],
+          "items": [
+            "10.1.5.6.1.5-1",
+            "10.1.5.6.1.6-1",
+            "表注",
+            "表前正文"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-configuration-and-dynamic-data",
+    "r20-location-lms-location-csc-reference-points"
+  ],
+  "limitations": [
+    "本页不定义 Stage 3 协议字段、传输绑定或更新触发流程。不把发给业务客户端的寻址方式套给两类管理服务器。不把省略类型时请求全部写成获准全部。§10.1.5.6.3.1 正文另提组管理服务器订阅响应中的类型列表；§10.1.5.6.1.2 的表不列该字段。保留两处原文的区别，不据此推定实际报文。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
