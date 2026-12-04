@@ -1,0 +1,106 @@
+{
+  "topic_id": "r20-groups-partner-pulls-group-configuration-procedure",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.2.7.3：主系统和伙伴系统均指该组的主系统和伙伴系统。这个拉取流程有六项前提。① 主系统已定义该组；② 伙伴系统至少一名 MC 业务用户的配置档列有该组；③ 伙伴系统中，列为该组成员的用户至少有一人已在伙伴 MC 业务服务器取得 MC 业务授权；④ 伙伴组管理服务器尚未保存该组配置；⑤ 伙伴系统已配置主系统组管理服务器的寻址信息；⑥ 伙伴系统已获准向主系统请求该组配置。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-pulls-group-configuration-procedure-request-chain",
+      "title": "伙伴业务服务器先找本地组管理服务器，后者再找主系统",
+      "conditions": [
+        "在上述前提下，伙伴系统需要取得这个组的配置。"
+      ],
+      "conclusion": "伙伴 MC 业务服务器先向伙伴组管理服务器请求组配置；伙伴组管理服务器再向主系统组管理服务器发起跨系统请求。伙伴侧配置的主系统地址可以是代理地址；若用代理，由主系统内部路由确定实际提供配置的组管理服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.3"
+          ],
+          "items": [
+            "前置条件 1–6、注 1",
+            "图 10.2.7.3-1 及配套正文，步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-pulls-group-configuration-procedure-primary-provides",
+      "title": "主系统回给伙伴组管理服务器，发送前可以按本地要求修改",
+      "conditions": [
+        "主系统组管理服务器处理伙伴组管理服务器发来的组配置请求。"
+      ],
+      "conclusion": "主系统组管理服务器向伙伴组管理服务器提供所请求的配置信息。主系统可以在提供前按本地策略和要求修改配置；规范不展开这种修改的做法。图中跨系统返回配置的是步骤 3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.3"
+          ],
+          "items": [
+            "图 10.2.7.3-1 及配套正文，步骤 3、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-pulls-group-configuration-procedure-partner-modifies-and-stores",
+      "title": "伙伴系统按自己的策略修改，保存修改后的配置",
+      "conditions": [
+        "伙伴组管理服务器收到主系统提供的组配置。"
+      ],
+      "conclusion": "步骤 4 由伙伴组管理服务器按伙伴系统的策略和本地配置信息修改配置。步骤 5 保存的是修改后的组配置。不要把主系统发送前“可以修改”的表述套到伙伴侧这两个流程步骤上。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.3"
+          ],
+          "items": [
+            "图 10.2.7.3-1 及配套正文，步骤 4–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-pulls-group-configuration-procedure-local-server-informed",
+      "title": "最后一步在伙伴系统内：组管理服务器把配置通报业务服务器",
+      "conditions": [
+        "伙伴组管理服务器已保存修改后的配置。"
+      ],
+      "conclusion": "步骤 6 的正文写伙伴组管理服务器通知本系统的 MC 业务服务器；同一步在图中标为 Group information response，箭头从伙伴组管理服务器指向伙伴业务服务器。这不是另一条跨系统响应，也不是业务服务器回送的收讫确认。伙伴组管理服务器负责向由伙伴系统提供服务的该组成员提供配置，但步骤 6 的收件方是业务服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.3"
+          ],
+          "items": [
+            "注 2",
+            "图 10.2.7.3-1 步骤 6 的箭头、标签及配套正文"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-partner-requests-group-configuration-from-primary",
+    "r20-groups-primary-to-partner-group-configuration-provision",
+    "r20-groups-partner-group-information-subscription-and-notifications",
+    "r20-groups-interconnected-group-configuration-sharing-and-primary-push",
+    "r20-groups-partner-subscription-and-primary-configuration-change-notification"
+  ],
+  "limitations": [
+    "流程写到伙伴组管理服务器向本系统业务服务器通报配置，不据此判定某个成员终端已经收到或使用了配置。本节是 Stage 2 流程，不指定传输协议。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

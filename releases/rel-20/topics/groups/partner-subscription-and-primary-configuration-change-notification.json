@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-groups-partner-subscription-and-primary-configuration-change-notification",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.2.7.4–10.2.7.5：通信双方是同一 MC 业务组的主系统和伙伴系统各自的组管理服务器。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-subscription-and-primary-configuration-change-notification-subscribe-after-configuration",
+      "title": "伙伴已收到组配置，再向主系统订阅",
+      "conditions": [
+        "该 MC 业务组已在主系统定义；伙伴系统中已定义至少一名该组成员；伙伴系统的组管理服务器已从主系统的组管理服务器收到该组配置。"
+      ],
+      "conclusion": "伙伴向主系统订阅主系统组管理服务器保存的该组配置信息。主系统向伙伴返回订阅响应，说明这次订阅请求成功还是失败。这里的订阅不负责首次取得组配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.4"
+          ],
+          "items": [
+            "图 10.2.7.4-1，前置条件及步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-subscription-and-primary-configuration-change-notification-notify-after-stored-change",
+      "title": "主系统发通知，组相关密钥材料可随通知发送",
+      "conditions": [
+        "伙伴系统的组管理服务器已向主系统订阅该组配置。主系统的组管理服务器已收到并保存该组的新配置，或已生成并保存新的密钥材料，或两者都已发生。"
+      ],
+      "conclusion": "主系统的组管理服务器向伙伴的组管理服务器发送组配置通知。通知请求可以携带供组管理客户端使用的组相关密钥材料。生成并保存了新密钥材料，不等于通知必须携带它。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.5"
+          ],
+          "items": [
+            "图 10.2.7.5-1，前置条件及步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-subscription-and-primary-configuration-change-notification-notify-response-and-storage",
+      "title": "伙伴回报通知结果；流程完成后保存收到的数据",
+      "conditions": [
+        "伙伴系统的组管理服务器已向主系统订阅该组配置。主系统的组管理服务器已收到并保存该组的新配置，或已生成并保存新的密钥材料，或两者都已发生。 主系统已向伙伴发送通知。"
+      ],
+      "conclusion": "伙伴的组管理服务器向主系统回复，说明本次通知成功还是失败。通知流程完成后，伙伴的组管理服务器保存该组的配置信息，并保存通知实际提供的密钥材料（如有）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.7.5"
+          ],
+          "items": [
+            "图 10.2.7.5-1，前置条件、步骤 2 及步骤后的存储说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-partner-group-information-subscription-and-notifications",
+    "r20-groups-group-configuration-and-policy-subscriptions",
+    "r20-groups-interconnected-group-configuration-sharing-and-primary-push",
+    "r20-groups-partner-pulls-group-configuration-procedure"
+  ],
+  "limitations": [
+    "订阅响应只说明订阅请求的结果，不说明后续通知成功。通知响应也不是终端回执；本流程不证明组管理客户端已收到或使用密钥材料。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
