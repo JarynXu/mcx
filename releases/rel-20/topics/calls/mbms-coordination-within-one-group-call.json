@@ -1,0 +1,161 @@
+{
+  "topic_id": "r20-calls-mbms-coordination-within-one-group-call",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.7.3.9.2.2。两台同类型 MC 业务服务器在同一地区服务用户，并已配置在该地区共享 MBMS 承载；两者参与同一组呼时，需要广播相同内容。本节流程可用于这种情形。以下 1、2、3 是图中的服务器编号；服务器 2 担任 MBMS 承载控制角色。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-coordination-within-one-group-call-discovery",
+      "title": "先按服务区判断是否需要组播，再查是否已有承载",
+      "conditions": [
+        "所有 MC 业务服务器预先配有可承担 MBMS 承载控制角色的服务器联系信息。服务器 1 根据成员位置、组附属状态等，逐个服务区评估是否需要组播。"
+      ],
+      "conclusion": "服务器 1 从预配名单向一台或多台服务器发送承载发现请求。服务器 2 答复指定服务区是否有满足所需带宽的承载；共享承载由响应里的 TMGI 标识。注 1 还允许同类型服务器共用一个发现目标，形成该 MC 业务的集中承载控制；也可让所有类型共用一个目标，为所有 MC 业务集中控制。这是配置选项，不是必需拓扑。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "适用情形、前提；图 10.7.3.9.2.2-1、步骤 1–3、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-coordination-within-one-group-call-capacity",
+      "title": "带宽不够与没有覆盖，是两个分支",
+      "conditions": [
+        "若已有承载带宽不够，发起查询的服务器 1 可以改用单播，也可以为拥塞区域另分配一条承载。"
+      ],
+      "conclusion": "如果同一区域因此出现重复承载，规范建议不要把这条重复承载共享给其他服务器；原承载不再拥塞时可以拆除重复承载。若其他服务器的承载没有覆盖该服务区，服务器 1 则为组播建立承载。新建的这条承载以后可供其他组的 MC 业务服务器（组控制角色）使用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "步骤 3：带宽不足、重复承载和未覆盖服务区"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-coordination-within-one-group-call-announcements",
+      "title": "代办公告需要位置授权；监听报告仍须发给双方",
+      "conditions": [
+        "通常由服务器 1 执行承载公告并处理监听报告。只有服务器 2 获准接收服务器 1 所服务用户的 MBMS 相关位置信息时，本步骤才给出代办选项。"
+      ],
+      "conclusion": "有该授权时，服务器 2 可代服务器 1 公告承载、处理监听报告；采用代办方式时，监听报告必须同时发给服务器 1 和 2。服务器 3 也执行步骤 1–4，只是图中省略了它的这一段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "图 10.7.3.9.2.2-1、步骤 4、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-coordination-within-one-group-call-two-distribution-requests",
+      "title": "客户端 2 发起组呼，服务器 1 和 3 分别申请分发",
+      "conditions": [
+        "客户端 2 发起这通使用组播的组呼。服务器 1 和 3 各自服务已附属该组、应接收组呼媒体的客户端。"
+      ],
+      "conclusion": "步骤 6a 和 6b 是两份请求：1→2 和 3→2。两份媒体分发请求都带 MC 组标识，表明请求用于这通特定组呼。这里写的是组标识，不是另加一个每通呼叫唯一的标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "图 10.7.3.9.2.2-1、步骤 5、6a、6b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-coordination-within-one-group-call-two-distribution-responses",
+      "title": "同一承载控制者，给两个申请方不同的答复",
+      "conditions": [
+        "服务器 2 分别回应服务器 1 和 3。正文将发给 1 的响应列为 7a、发给 3 的列为 7b；图中两条响应箭头均标 7b，须按接收方区分。"
+      ],
+      "conclusion": "对服务器 1：答复能否支持分发，并给出承载及广播所用媒体流的信息；组呼建立时，MC 业务服务器用这些信息发送 MapGroupToBearer。对服务器 3：告知已有其他服务器在该承载上传送这通组呼。若媒体已经在播，服务器 3 可以决定不再广播；不是由服务器 2 强制禁止它发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "图 10.7.3.9.2.2-1 的两条响应箭头；正文步骤 7a、7b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-coordination-within-one-group-call-media-routing",
+      "title": "各参与服务器选择传输方式，承载控制服务器执行这一路组播",
+      "conditions": [
+        "客户端 2 先把媒体发给服务器 1；正文 8a 明确 1 是本组的参与服务器。媒体再转给服务本次组呼用户的各服务器，图中 8b 画的是 1→3。"
+      ],
+      "conclusion": "按注 3，媒体送到本组所有参与服务器，由参与服务器决定用单播还是组播。图没有单独画出组参与与组控制的角色。在图示的组播路径上，服务器 1 把待广播媒体交给服务器 2；服务器 2 经 MBMS 组播下发给客户端 1。收到组呼媒体与再次广播它，是不同的动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "图 10.7.3.9.2.2-1、步骤 8a、8b、注 3、步骤 9–10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-coordination-within-one-group-call-release",
+      "title": "只有组呼终止时，服务器 1 才发容量释放请求",
+      "conditions": [
+        "步骤 11：服务器 1 通知承载控制服务器 2 释放所预留的容量；媒体分发释放请求只能在组呼终止时发送。这个条件限定何时可以发送，不是说一停止发话就释放。"
+      ],
+      "conclusion": "原文把预留容量回指步骤 5，但步骤 5 描述客户端发起组呼，分发请求见 6a/6b；不据此指定一个实际预留时点。步骤 12 的方向是 2→1：图标为释放响应（release response），正文写服务器 2 回应时发送释放请求（release request）。两种标法并存，不据此另造第二次释放。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.9.2.2"
+          ],
+          "items": [
+            "图 10.7.3.9.2.2-1：步骤 5、6a/6b、11→12 的方向及步 12 图标；正文步骤 5、6a/6b、11、12"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mbms-discovery-and-media-distribution-fields",
+    "r20-calls-mbms-distribution-release-group-status-and-suspension-report",
+    "r20-calls-pre-established-mbms-bearer-session-and-delivery",
+    "r20-calls-mbms-bearer-event-notification-readiness-and-unicast-decision",
+    "r20-calls-mbms-shared-bearer-for-independent-group-calls"
+  ],
+  "limitations": [
+    "本节区分 MC 组的参与服务器、组的控制服务器和 MBMS 承载控制角色；不能凭编号把服务器 2 认作组的控制服务器。避免重复广播不等于所有接收者都走组播。释放为本次分发预留的容量，不等于拆掉整个共享承载。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
