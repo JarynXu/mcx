@@ -1,0 +1,169 @@
+{
+  "topic_id": "r20-groups-negotiated-remote-affiliation-change-target-approval",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.8.5.1.2。对一项 MC 业务，用户 1 通过客户端 1 提议变更目标用户的组归属，图中以目标用户 2 和客户端 2 为例。是否有权接受、用户实际是否同意、归属状态是否需要改变，是三个不同的判断。 本节列在主系统定义的组之下（§10.8.5.1）；请求若还涉及伙伴系统定义的组，注 2、3 说明怎样走伙伴流程以及何时可以等待答复。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-request",
+      "title": "发起客户端要知道改谁、改哪个组、改成什么状态",
+      "conditions": [
+        "用户 1 要求一名或多名 MC 业务用户改变对一个组或一组业务组的归属。其客户端 1 已通过静态或动态配置取得目标用户的信息，以及该目标用户获准归属或解除归属的组信息。"
+      ],
+      "conclusion": "客户端 1 向主 MC 业务服务器发送组归属变更请求，必须带上目标用户 ID、业务组 ID 及所请求的归属状态。主服务器在流程开始前可能已取到用户配置档或组配置中的策略，例如归属／解除归属的授权、优先级和其他相关配置；这不是每次发请求前都必须重新获取。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "图 10.8.5.1.2-1 前两项前提（has already been provisioned；may have retrieved）",
+            "图及正文步骤 1；信息清单用 shall be included"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-authorization",
+      "title": "主服务器分开查发起权、目标用户的归属资格，以及组数上限",
+      "conditions": [
+        "主服务器收到用户 1 对特定目标用户与业务组的变更请求。"
+      ],
+      "conclusion": "它检查用户 1 是否有权发起这项变更；另根据用户配置档和组配置中的组策略，检查请求针对目标用户的归属关系是否获准。若没有所需组策略，主服务器向组管理服务器（GMS）取策略。它还检查该用户可同时归属的 MC 业务组总数上限 N2；N2 不是单次请求的组数上限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "正文步骤 2：发起权限、目标关系授权、缺少组策略时的来源、N2 总数上限",
+            "图 10.8.5.1.2-1 步骤 2 在主服务器内部"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-solicitation",
+      "title": "有权接受时转给目标客户端；状态不同时征求本人意见",
+      "conditions": [
+        "进入图中主服务器与目标客户端之间的协商段。"
+      ],
+      "conclusion": "若目标用户 2 有权接受所涉组归属的变更，主服务器把变更请求发给客户端 2。这只是有权作决定，不是本人已经同意。若所请求的归属状态与当前状态不同，客户端 2 通知用户 2，征求其对拟议变更的同意。图中步骤 3 的收件人是客户端 2，不是箭头经过的 GMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "图 10.8.5.1.2-1 步骤 3 的虚线箭头和步骤 4 的虚线框",
+            "正文步骤 3（有权接受）与步骤 4（状态不同）的两个条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-reply-or-timeout",
+      "title": "拒绝也要回给主服务器；没答复则超时中止",
+      "conditions": [
+        "客户端 2 已把拟议变更通知目标用户 2。"
+      ],
+      "conclusion": "用户答复接受或拒绝，客户端 2 都向主服务器发送归属变更响应。若用户没有在实现决定的时间内答复这次通知，流程中止。超时不是用户选择拒绝，也不是默认接受；本节没有给出固定秒数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "步骤 4 后注 1：implementation dependent time 与程序中止",
+            "图 10.8.5.1.2-1 步骤 5（客户端 2 → 主服务器）与正文步骤 5 首句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-accept-triggers-procedure",
+      "title": "明确接受触发归属或解除归属流程，不代表已经完成",
+      "conditions": [
+        "目标客户端回复主服务器，响应表明用户 2 接受了用户 1 提议的变更。"
+      ],
+      "conclusion": "主服务器按用户 1 所请求的方向，启动归属（§10.8.3.1）或解除归属（§10.8.4.2）流程。触发条件是响应表示接受，不是只要收到响应。若涉及伙伴 MC 系统定义的组，主服务器要与伙伴系统交互，分别按伙伴组归属（§10.8.3.2）或解除归属（§10.8.4.3）流程办理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "正文步骤 5 第二句：接受触发其指定的归属或解除归属流程",
+            "注 2：主服务器与伙伴系统交互及两个伙伴流程的交叉引用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-unchanged-result",
+      "title": "本来就是所请求的状态，主服务器给发起方回“接受”",
+      "conditions": [
+        "步骤 6 由主服务器向发起方客户端 1 返回组归属变更响应。"
+      ],
+      "conclusion": "若所请求的状态未发生变化（步骤 6 回指步骤 4 的状态比较），主服务器生成适当的接受响应发给客户端 1。例如，提议让用户归属 G 组，而该用户本来就已归属 G：状态相同，不走步骤 4 征求本人同意的分支，发起方仍可收到“接受”。这份响应不能证明目标用户亲自同意过；它也不是用户超时后的处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "图 10.8.5.1.2-1 步骤 6：主服务器 → 客户端 1",
+            "正文步骤 4 的状态差异条件及步骤 6 回指步骤 4 的 appropriate (accept) 响应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negotiated-remote-affiliation-change-target-approval-partner-wait",
+      "title": "多个组分属不同伙伴系统时，可以等齐答复",
+      "conditions": [
+        "步骤 1 的请求含多个 MC 业务组，而且这些组分属不同的伙伴 MC 系统。"
+      ],
+      "conclusion": "主服务器可以等到所有这些伙伴系统都返回 MC 业务组归属变更响应。这里是“可以等”，不是“必须等”；不能据此要求每次都等齐、按固定顺序收答复，或保证多组变更具备事务原子性。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.1.2"
+          ],
+          "items": [
+            "步骤 6 后注 3：multiple groups、different partner MC systems 以及 can wait until all"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-affiliation-trigger-policy-check-and-status-confirmation",
+    "r20-groups-client-deaffiliation-alias-guard-and-last-client-update",
+    "r20-groups-client-deaffiliation-from-partner-defined-groups",
+    "r20-groups-on-network-negotiated-remote-group-change",
+    "r20-groups-mandatory-remote-affiliation-change-for-partner-defined-groups",
+    "r20-groups-primary-system-mandatory-remote-group-affiliation-change"
+  ],
+  "limitations": [
+    "只说明协商变更组归属，不等于强制改组、切换发送组或加入通话。本文没有规定用户答复的固定时限，也没有规定多个伙伴系统的变更必须一并成功或失败。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

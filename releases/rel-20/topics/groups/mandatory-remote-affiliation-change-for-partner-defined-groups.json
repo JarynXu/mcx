@@ -1,0 +1,143 @@
+{
+  "topic_id": "r20-groups-mandatory-remote-affiliation-change-for-partner-defined-groups",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.8.5.2.1。对一项 MC 业务，获授权的用户 1 要求远程变更目标用户 2 对伙伴系统所定义组的归属。强制模式不要求目标用户批准，但主系统和伙伴系统各有权限检查。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mandatory-remote-affiliation-change-for-partner-defined-groups-actors",
+      "title": "两名用户的客户端和主业务服务器在同一系统，伙伴系统托管组",
+      "conditions": [
+        "在客户端 1 发起远程变更之前。"
+      ],
+      "conclusion": "客户端 1 已经通过静态或动态配置，取得目标用户 2 的信息及其获准归属或解除归属的组信息。客户端 1、目标客户端 2 与主 MC 业务服务器在同一系统。伙伴业务服务器可能已从组管理服务器（GMS）取得组数据；主服务器可能已取得含授权、优先级等信息的用户策略，并非这两项都须在本次请求前重新拉取。伙伴 GMS 已向定义该组的系统内的业务服务器订阅归属状态更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.2.1"
+          ],
+          "items": [
+            "图 10.8.5.2.1-1 前的前提 1–5；图中五条生命线区分主系统、组托管服务器与伙伴 GMS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandatory-remote-affiliation-change-for-partner-defined-groups-request-and-limit",
+      "title": "主系统按用户配置档核对权限和同时归属上限，再按组找伙伴",
+      "conditions": [
+        "用户 1 要求一个或多个目标用户变更对一个或多个组的归属。"
+      ],
+      "conclusion": "客户端 1 向主服务器发出强制模式的组归属变更请求。请求必须包含目标 MC 业务用户 ID、MC 业务组 ID 及所请求的归属状态。主服务器须检查用户 1 是否有权为目标用户和这些组发起变更，并须根据用户配置档检查目标用户是否有权建立所请求的归属关系；它还检查用户可同时归属的组总数上限 N2，而不是只数本次请求列了多少组。主服务器根据请求中的组信息，把请求发给对应的伙伴业务服务器（组托管服务器）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.2.1"
+          ],
+          "items": [
+            "图 10.8.5.2.1-1 与正文步骤 1–3；步骤 2 的两项授权检查及同时归属组数上限 N2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandatory-remote-affiliation-change-for-partner-defined-groups-partner-policy",
+      "title": "伙伴系统先查本地组策略；若无缓存则订阅",
+      "conditions": [
+        "伙伴业务服务器收到主服务器转来的请求。"
+      ],
+      "conclusion": "它先查本地有无组策略。没有缓存时，就向 GMS 订阅组配置中的组策略；收到 GMS 发来的策略通知后，保存在本地。这是伙伴业务服务器向 GMS 取策略，与前提中 GMS 向业务服务器订阅归属状态方向相反。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.2.1"
+          ],
+          "items": [
+            "图 10.8.5.2.1-1 的 4a（伙伴业务服务器→伙伴 GMS）与 4b（反向）；正文步骤 4a、4b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandatory-remote-affiliation-change-for-partner-defined-groups-partner-write",
+      "title": "步骤 5 写“归属”授权，步骤 6 有条件地保存归属或解除归属的结果",
+      "conditions": [
+        "伙伴业务服务器使用组策略处理目标用户 2 的归属变更。"
+      ],
+      "conclusion": "步骤 5 明写按组策略检查目标用户是否有权归属所请求的组；同一用户既可归属一个或多个组，也可同时解除对一个或多个组的归属。步骤 6 的措辞更宽：目标用户有权执行所请求的归属或解除归属，并且所请求状态不同于当前状态时，伙伴业务服务器为相应组保存新状态。不能把步骤 5 的“归属”改写成两项检查，也不能省去步骤 6 的状态比较。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.2.1"
+          ],
+          "items": [
+            "正文步骤 5（authorized to affiliate，及混合变更）、6（authorized to affiliate or de-affiliate 且状态不同）；图 10.8.5.2.1-1 伙伴服务器内的两项操作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandatory-remote-affiliation-change-for-partner-defined-groups-partner-outputs",
+      "title": "伙伴系统答复主系统，也更新伙伴 GMS；只有这两步明说可以并行",
+      "conditions": [
+        "伙伴业务服务器处理组归属变更。"
+      ],
+      "conclusion": "步骤 7，伙伴业务服务器向主服务器发送组归属变更响应。步骤 8，伙伴业务服务器把目标用户对相应组的归属状态更新给伙伴 GMS，图中消息是通知组动态数据请求。条文只说明步骤 7、8 不分先后、也可并行；不要求先响应再更新。步骤 8 本身没有写步骤 6 的状态差异条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.2.1"
+          ],
+          "items": [
+            "图 10.8.5.2.1-1 与正文步骤 7、8；紧随步骤 8 的注仅点名 7 和 8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mandatory-remote-affiliation-change-for-partner-defined-groups-target-and-no-change",
+      "title": "状态有变：写主系统并通知目标；状态未变：向发起人返回接受响应",
+      "conditions": [
+        "主服务器按请求状态和当前归属状态处理。"
+      ],
+      "conclusion": "两者不同，主服务器保存新状态（9），再把带强制标志的变更请求发给目标客户端 2（10a）。目标用户收到最新归属组信息；客户端 2 可以向 GMS 订阅这些组的信息。客户端 2 给主服务器的变更响应（10b）不是目标用户批准；本节也没有指定它是 SIP ACK。最后主服务器向发起客户端 1 返回变更响应（11）。如果请求状态本来就与当前状态相同，步骤 11 明写由主服务器创建相应的接受响应给客户端 1；收到接受响应不证明本次实际改写过归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.5.2.1"
+          ],
+          "items": [
+            "图 10.8.5.2.1-1 与正文步骤 9、10a、10b、11；步骤 9、10a 各有差异条件，步骤 11 明列无变更时的 accept"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-affiliation-to-partner-groups-without-topology-hiding",
+    "r20-groups-client-deaffiliation-from-partner-defined-groups",
+    "r20-groups-negotiated-remote-affiliation-change-target-approval",
+    "r20-groups-primary-system-mandatory-remote-group-affiliation-change"
+  ],
+  "limitations": [
+    "图中目标客户端标作“Target MCPTT user 2”，正文称目标 MC 业务用户，范围是一项 MC 业务，不能凭图中标签把流程限为 MCPTT。本节不规定多组变更的事务或回滚机制，也不把组归属变更等同于加入或挂断通话。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
