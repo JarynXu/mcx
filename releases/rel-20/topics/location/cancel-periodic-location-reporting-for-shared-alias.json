@@ -1,0 +1,104 @@
+{
+  "topic_id": "r20-location-cancel-periodic-location-reporting-for-shared-alias",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel-20 TS 23.280 V20.5.1 §10.9.3.8.3（Stage 2）。位置管理客户端（LMC）用目标功能别名向位置管理服务器（LMS）申请取消周期位置上报触发；LMS 把别名解析到已激活它的用户，再为相应客户端启动取消流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cancel-periodic-location-reporting-for-shared-alias-preconditions",
+      "title": "目标用户已激活同一别名；发起人不必有自己的别名",
+      "conditions": [
+        "图中客户端 2 和 3 的 MC 服务用户共享并已激活同一功能别名。"
+      ],
+      "conclusion": "LMS 已向本系统中控制该功能别名的 MC 服务服务器订阅别名激活和停用的更新。客户端 1 的用户可以有自己已激活的功能别名，但这不是发起请求的必要条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.8.3"
+          ],
+          "items": [
+            "引言、前提 1–4、图 10.9.3.8.3-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-periodic-location-reporting-for-shared-alias-request",
+      "title": "一次请求限一个 MC 业务，不限一个目标用户",
+      "conditions": [
+        "获授权的 MC 服务用户通过客户端 1 发起取消。"
+      ],
+      "conclusion": "客户端 1 向 LMS 发送上报触发取消请求，要求停用面向目标别名共享用户的周期位置上报。一次请求限一个 MC 业务；请求中还可以带上发起人自己已激活的别名，那不是用来选取目标的别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.8.3"
+          ],
+          "items": [
+            "图 10.9.3.8.3-1、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-periodic-location-reporting-for-shared-alias-resolve",
+      "title": "LMS 查发起人的权限，把目标别名解析到已激活它的用户",
+      "conditions": [
+        "LMS 收到客户端 1 的请求。"
+      ],
+      "conclusion": "LMS 检查客户端 1 是否有权针对激活了该别名的客户端的位置发起取消，并将目标别名解析为对应的 MC 服务 ID 列表。图例中是客户端 2、3 上已激活该别名的用户；不能只凭别名被分配给某人，就把他算进这次取消。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.8.3"
+          ],
+          "items": [
+            "图 10.9.3.8.3-1、步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-periodic-location-reporting-for-shared-alias-delegate",
+      "title": "LMS 分别为客户端 2、3 启动事件触发上报取消流程",
+      "conditions": [
+        "LMS 已完成针对目标的权限检查，并确定目标别名对应的 MC 服务 ID。"
+      ],
+      "conclusion": "LMS 为客户端 2 和 3 分别启动事件触发的位置上报取消流程（图中 3a、3b）。步骤 3a–3b 原文指向 §10.9.3.4；这不是向别名发送一条退订消息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.8.3"
+          ],
+          "items": [
+            "图 10.9.3.8.3-1、步骤 3a–3b（指向 §10.9.3.4）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-single-system-event-location-reporting-and-cancellation",
+    "r20-location-location-report-trigger-and-cancel",
+    "r20-location-single-system-cancel-location-subscription",
+    "r20-location-one-time-location-report-for-shared-functional-alias",
+    "r20-location-periodic-location-by-shared-functional-alias"
+  ],
+  "limitations": [
+    "取消的是上报触发，不是停用功能别名或取消位置订阅。本条止于 LMS 启动后续流程，不给出各目标已停报的回执，也不定义第三阶段报文。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
