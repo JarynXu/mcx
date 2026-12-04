@@ -1,0 +1,162 @@
+{
+  "topic_id": "r20-identity-partner-migration-authorization-checks-records-and-service-notice",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.6.3.3.1 描述一名用户从主 MC 系统迁入伙伴 MC 系统。流程有三个前提：用户想迁入该伙伴系统；客户端已配置 MC 业务用户配置档，内含连接该伙伴系统所需的参数；用户身份认证已完成，客户端已取得在该伙伴系统办理业务授权所需的凭据。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-partner-initial-check",
+      "title": "伙伴先查：该用户能否从其主系统迁到这里",
+      "conditions": [
+        "客户端向伙伴 MC 业务服务器请求迁移授权。"
+      ],
+      "conclusion": "客户端说明要使用的用户配置档，给出在伙伴系统身份认证时取得的 MC 业务 ID 和用户在主系统的 MC 业务 ID，并提供 TS 33.180 规定的认证凭据。伙伴业务服务器先检查该用户是否获准从其主系统迁入。预先配置一张预计会申请迁入的用户名单只是示例，不是规定算法。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "图 10.6.3.3.1-1 及步骤 1–2；注 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-gateway-or-direct",
+      "title": "请求按主系统的用户业务 ID 找路；不做拓扑隐藏时可直达",
+      "conditions": [
+        "伙伴业务服务器要把迁移授权请求送到用户的主业务服务器。"
+      ],
+      "conclusion": "图示去程是伙伴业务服务器 → 伙伴网关 → 主系统网关 → 主业务服务器。伙伴业务服务器及其网关用用户在主系统的 MC 业务 ID 识别主系统；主系统网关用该 ID 识别对应业务服务器。迁移授权响应沿相反方向返回。不使用拓扑隐藏时，两侧业务服务器直接交换这项请求和响应，不需要经过 MC 网关。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "图 10.6.3.3.1-1，步骤 3–5、8–10；直连分支见注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-primary-profile-check",
+      "title": "主系统再查：这个用户能否用所选配置档迁到这个伙伴",
+      "conditions": [
+        "主 MC 业务服务器收到伙伴系统送来的迁移授权请求。"
+      ],
+      "conclusion": "主业务服务器核验的是该用户使用所指明的 MC 业务用户配置档迁往该伙伴系统是否获准。这是主系统作出的判断，不能用伙伴在步骤 2 的初步检查代替。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "图 10.6.3.3.1-1，分别位于伙伴和主业务服务器的步骤 2、6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-stored-versus-redirectable",
+      "title": "两侧记录迁移信息，但记录在案并不启动通信重定向",
+      "conditions": [
+        "主业务服务器完成检查，伙伴业务服务器随后收到迁移授权响应。"
+      ],
+      "conclusion": "主业务服务器把用户标记为已迁移，记下目的伙伴系统并保存必要信息；伙伴业务服务器也保存必要信息。主、伙伴两侧 MC 业务 ID 的映射是信息示例。用户日后不再迁驻该伙伴系统时，伙伴侧迁移状态可用于把通信导回主系统。注 3 限定：只有在伙伴系统成功完成 MC 业务授权后，双方存下的这些信息才用于通信重定向。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "图 10.6.3.3.1-1，步骤 7、11；重定向的使用条件见注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-response-authorization-notification",
+      "title": "给客户端的响应、在伙伴侧办理业务授权、通知主系统，是三项不同动作",
+      "conditions": [
+        "伙伴业务服务器已在步骤 11 保存迁移信息。"
+      ],
+      "conclusion": "步骤 12：伙伴业务服务器给客户端迁移授权响应；正文说该响应确认迁移和业务授权均已成功。步骤 13：正文接着写，用户在迁入的伙伴系统与其 MC 业务服务器成功完成 MC 业务授权。步骤 14：伙伴业务服务器向主系统发送 MC 业务授权通知；图中通知经伙伴网关、主系统网关到达主业务服务器。注 4 的直连说明只写了迁移授权请求和响应，没有说明这条通知可以绕开网关。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "图 10.6.3.3.1-1 的步骤 12–14 及通知方向；步骤 12 的确认措辞和注 4 的直连范围见正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-initial-registration-l4s-capabilities",
+      "title": "向伙伴业务服务器初始注册时，须带上终端的 L4S 相关能力",
+      "conditions": [
+        "就 RFC 9330 定义的 L4S 能力而言，MC 业务客户端正在向伙伴 MC 系统的 MC 业务服务器办理初始注册。"
+      ],
+      "conclusion": "客户端须向伙伴业务服务器提供该 MC 业务 UE 的 L4S 相关能力。这里要求报告终端能力，并不等于要求已启用 L4S。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "步骤 13 正文，L4S capabilities 与 initial registration towards the MC service server of the partner MC system"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-migration-authorization-checks-records-and-service-notice-initial-registration-lcs-imsi",
+      "title": "从运营商 LCS 取得位置时，伙伴业务服务器的初始注册还须共享 IMSI",
+      "conditions": [
+        "位置信息通过 LCS 从 PLMN 运营商取得，且客户端正在向伙伴 MC 系统的 MC 业务服务器办理初始注册。"
+      ],
+      "conclusion": "MC 业务客户端须向伙伴业务服务器共享该 MC 业务 UE 的 IMSI。这个条件说的是位置从哪里取得，不是只要客户端能定位就必须共享 IMSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.1"
+          ],
+          "items": [
+            "步骤 13 正文，PLMN operator via the LCS、IMSI 及其初始注册对象"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-partner-migration-authorization-ids-and-notifications",
+    "r20-identity-partner-migration-connectivity-profile-references",
+    "r20-identity-partner-migration-profile",
+    "r20-identity-primary-mc-user-authentication-registration-and-interconnection-authorization",
+    "r20-identity-partner-switch-new-authorization-and-old-partner-deauthorization",
+    "r20-identity-return-to-primary-migration-deauthorization"
+  ],
+  "limitations": [
+    "这是图 10.6.3.3.1-1 的成功流程，不给出初步检查的具体准入规则或失败处置。步骤 12 对响应的表述和步骤 13 的业务授权动作均按原文保留；本条没有据此定义额外授权阶段。初始注册条款指向伙伴 MC 系统的 MC 业务服务器，不是对每次 SIP 核心注册的要求。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

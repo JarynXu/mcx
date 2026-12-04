@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-identity-partner-switch-new-authorization-and-old-partner-deauthorization",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel-20 TS 23.280 V20.5.1（Stage 2）§10.6.3.3.2.2：A 是用户的主系统，B 是迁出的伙伴，C 是迁入的伙伴；用户已在 C 的 MC 业务服务器成功完成 MC 业务授权。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-switch-new-authorization-and-old-partner-deauthorization-authorization-in-c",
+      "title": "先看授权发生在哪里",
+      "conditions": [
+        "用户从伙伴 B 迁往伙伴 C，而不是返回主系统 A。"
+      ],
+      "conclusion": "本流程的前提是用户已在 C 成功完成 MC 业务授权。步骤 2 引用的是另一流程的步骤 1–4，不是把“先在 A 完成授权”也带过来。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.2.2"
+          ],
+          "items": [
+            "Pre-conditions；图 10.6.3.3.2.2-1 的步骤 2 引用范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-switch-new-authorization-and-old-partner-deauthorization-notify-primary",
+      "title": "C 把授权成功通知发给 A，不是发给 B",
+      "conditions": [
+        "满足前提后，进入步骤 1。"
+      ],
+      "conclusion": "C 的 MC 业务服务器发送 MC 业务授权通知（MC service authorization notification），通知该用户的主系统 A。图中的箭头依次为 C 业务服务器 → C 网关 → A 网关 → A 业务服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.2.2"
+          ],
+          "items": [
+            "步骤 1；图 10.6.3.3.2.2-1 的发送方、网关和接收方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-switch-new-authorization-and-old-partner-deauthorization-deauthorize-old-b",
+      "title": "A 对原伙伴 B 发起迁移撤权",
+      "conditions": [
+        "步骤 2 针对用户迁出的伙伴 B。"
+      ],
+      "conclusion": "本图在步骤 2 只画了一个引用框。按其指向的图 10.6.3.3.2.1-1 步骤 1–4，A 的 MC 业务服务器发出迁移业务撤权通知，B 的 MC 业务服务器收到后更新该用户的相关存储信息（如业务 ID 映射）。这不是 C 再向 B 发送授权成功通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.6.3.3.2.2"
+          ],
+          "items": [
+            "步骤 2；图 10.6.3.3.2.2-1 的引用框，指向图 10.6.3.3.2.1-1 步骤 1–4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-partner-migration-authorization-ids-and-notifications",
+    "r20-identity-primary-mc-user-authentication-registration-and-interconnection-authorization",
+    "r20-identity-partner-migration-authorization-checks-records-and-service-notice",
+    "r20-identity-return-to-primary-migration-deauthorization"
+  ],
+  "limitations": [
+    "本节没有给出 B 停止提供业务的时点、撤权回执或进行中媒体是否连续；C 的授权成功通知不是 B 已撤权的证明。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
