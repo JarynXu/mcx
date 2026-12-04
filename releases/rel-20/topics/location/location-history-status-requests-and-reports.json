@@ -1,0 +1,128 @@
+{
+  "topic_id": "r20-location-location-history-status-requests-and-reports",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§§10.9.2.11–10.9.2.12。这里问的是已存位置报告的状态，不是报告里的位置。LMC 指位置管理客户端，LMS 指位置管理服务器。M 表示必填，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "location-history-status-requests-and-reports-return",
+      "title": "恢复上报后可以查存量；恢复链路不等于历史位置已上传",
+      "conditions": [
+        "状态请求的三种方向都写在恢复向 LMS 上报位置的场景下。"
+      ],
+      "conclusion": "状态报告的前提是 LMC 在未向 LMS 上报的那段时间保存了位置信息。LMC 与 LMS 的通信链路重建后，上报可以开始。这里的“可以”不是重建后立即上报的要求；三张状态报告表也没有列历史位置坐标。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.11",
+            "10.9.2.12"
+          ],
+          "items": [
+            "§10.9.2.11 三张请求表各自的引导段",
+            "§10.9.2.12 首段及表 10.9.2.12-1 至 10.9.2.12-3 的字段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-history-status-requests-and-reports-request-identities",
+      "title": "请求：被查人的 ID 三个方向都必填，请求人的 ID 不一定",
+      "conditions": [
+        "先分清“查谁的存储状态”和“是谁发起查询”。带两个 MC service ID 的请求表用的是两个同名字段。"
+      ],
+      "conclusion": "LMC → LMS：第一行是被查人的 ID，第二行是请求人的 ID，两行都标 M。LMS → LMC：只有被查人的 ID（M），没有单列请求人。MC 业务服务器 → LMS：被查人的 ID 标 M，请求人的 ID 标 O。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.11"
+          ],
+          "items": [
+            "表 10.9.2.11-1 两行 MC service ID",
+            "表 10.9.2.11-2 唯一一行 MC service ID",
+            "表 10.9.2.11-3 两行 MC service ID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-history-status-requests-and-reports-report-identities",
+      "title": "状态报告：LMC 上报一个人的业务 ID 列表，LMS 发给 LMC 时另写接收人",
+      "conditions": [
+        "这里按谁报告存储状态来标识报告人，不按谁发起查询来标识。"
+      ],
+      "conclusion": "LMC → LMS：必填的是同一报告人的业务身份列表（如 MCPTT ID、MCData ID、MCVideo ID），不是多人名单。LMS → LMC：两个单值 ID 都必填，第一行是报告人，第二行是应接收这份状态报告的用户。LMS → MC 业务服务器：只列报告人的单值 ID（M），不另列接收人 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.12"
+          ],
+          "items": [
+            "表 10.9.2.12-1 的 MC service ID list",
+            "表 10.9.2.12-2 的两行 MC service ID",
+            "表 10.9.2.12-3 的 MC service ID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-history-status-requests-and-reports-count-and-time",
+      "title": "条数可以明确为 0；起止时间是测量时间",
+      "conditions": [
+        "三张状态报告表都把报告条数、开始时间和结束时间标为 O。"
+      ],
+      "conclusion": "报告条数写 0 或可用报告的数量；没写条数，不等于写了 0。开始时间和结束时间分别指可用报告中第一次和最后一次位置测量的时刻，不是断网、重连、发送或接收状态报告的时刻。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.12"
+          ],
+          "items": [
+            "表 10.9.2.12-1、10.9.2.12-2、10.9.2.12-3 的 Number of stored reports、Start time、End time 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-history-status-requests-and-reports-one-per-criterion",
+      "title": "触发事件列表按条件列一次，不是每条历史记录列一次",
+      "conditions": [
+        "三张状态报告表都要求 Triggered event list（M），列出 LMC 在未上报期间因哪些条件生成了位置信息。"
+      ],
+      "conclusion": "每个已触发的条件只列一次，表注给出四种随附方式：该条件对应的报告条数、仅开始时间、开始和结束时间、仅结束时间。表注不是要求每个条件都同时带条数和两个时间。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.12"
+          ],
+          "items": [
+            "表 10.9.2.12-1、10.9.2.12-2、10.9.2.12-3 的 Triggered event list 行及各表表注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-location-location-report-identities-by-recipient",
+    "r20-location-location-history-cancel-requests-and-confirmations",
+    "r20-location-stored-location-history-request-and-report"
+  ],
+  "limitations": [
+    "六张表按发送方和接收方描述信息流，不是六个连续步骤。它们不规定存多久、怎样编码、怎样提取历史报告，也没有要求链路一恢复就上传全部历史位置。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
