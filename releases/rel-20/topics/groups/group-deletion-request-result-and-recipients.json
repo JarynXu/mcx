@@ -1,0 +1,87 @@
+{
+  "topic_id": "r20-groups-group-deletion-request-result-and-recipients",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.2.2.21–10.2.2.23：在网组管理中的业务组删除请求、响应与通知。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-deletion-request-result-and-recipients-request",
+      "title": "请求用组 ID 指定要删除的组",
+      "conditions": [
+        "组管理客户端向组管理服务器请求删除一个 MC 业务组。"
+      ],
+      "conclusion": "请求表只列 MC service group ID，必填，值是待删除组的 ID。收到请求不表示组已删除。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.21"
+          ],
+          "items": [
+            "10.2.2.21-1",
+            "信息流方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-deletion-request-result-and-recipients-result",
+      "title": "响应成功表示组已不存在；失败表示没有删除",
+      "conditions": [
+        "组管理服务器向请求方的组管理客户端返回删除响应。"
+      ],
+      "conclusion": "响应必须带请求删除的组 ID 和结果（Result）。成功表示该组已不存在；失败表示没有删除该组。授权失败是表中给的例子，不是唯一的失败原因。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.22"
+          ],
+          "items": [
+            "10.2.2.22-1",
+            "MC service group ID、Result"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-deletion-request-result-and-recipients-recipients",
+      "title": "通知发给 MC 业务服务器，也发给组成员的组管理客户端",
+      "conditions": [
+        "组管理服务器发出组删除通知。"
+      ],
+      "conclusion": "接收方包括 MC 业务服务器和该组成员所用的组管理客户端。原文按组成员身份（membership）确定客户端范围，没有把范围缩小为当前已归属（affiliated）的成员。通知表只列已删除组的 MC 业务组 ID，必填，不带成员名单或操作结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.23"
+          ],
+          "items": [
+            "信息流方向及客户端范围",
+            "10.2.2.23-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-regroup-and-teardown-client-server-flows",
+    "r20-groups-regroup-teardown-notification-and-response",
+    "r20-groups-group-information-query-membership-or-affiliation",
+    "r20-groups-group-membership-update-and-recipient-specific-notifications"
+  ],
+  "limitations": [
+    "删除业务组（Group deletion）与拆除按组重组形成的临时组（Group regroup teardown）是不同的信息流。这三张表不规定通知的确认方式；删除成功不等于每个接收方都已收到通知。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-groups-group-membership-update-and-recipient-specific-notifications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.2.2.18–10.2.2.20。在网组管理中，客户端请求改变成员名单；组管理服务器的操作响应与成员变更通知是不同的信息流。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-membership-update-and-recipient-specific-notifications-update-request",
+      "title": "更新请求：指定组、受影响用户和增删操作",
+      "conditions": [
+        "组管理客户端向组管理服务器发送成员更新请求。"
+      ],
+      "conclusion": "三个字段都必填：MC service group ID 标识目标组，MC service ID list 列出本次操作涉及的 MC 业务用户，Operations 表示将这些用户加入组或从组中移除。这里列的是受影响用户，不是整个组的成员名单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.18"
+          ],
+          "items": [
+            "10.2.2.18-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-membership-update-and-recipient-specific-notifications-update-response",
+      "title": "更新响应：返回组 ID 和操作结果",
+      "conditions": [
+        "组管理服务器向组管理客户端回复成员更新请求。"
+      ],
+      "conclusion": "响应必带目标组的 MC 业务组 ID 和 Result。Result 表示本次操作成功或失败；响应表不列受影响用户，也不为每位用户分别列结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.19"
+          ],
+          "items": [
+            "10.2.2.19-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-membership-update-and-recipient-specific-notifications-service-server-notice",
+      "title": "给 MC 业务服务器：通知列出哪些用户有变",
+      "conditions": [
+        "组管理服务器向 MC 业务服务器发送成员变更通知。"
+      ],
+      "conclusion": "通知必带组 ID、受影响用户的 MC 业务 ID 列表和增删操作。接收方从列表知道哪些用户受影响，从操作字段知道是加入还是移除。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.20"
+          ],
+          "items": [
+            "10.2.2.20-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-membership-update-and-recipient-specific-notifications-management-client-notice",
+      "title": "给组管理客户端：通知只列组和操作",
+      "conditions": [
+        "组管理服务器向组管理客户端发送成员变更通知。"
+      ],
+      "conclusion": "客户端方向的通知表只列两个必填字段：MC 业务组 ID 和增删操作，不列受影响用户的 MC 业务 ID 列表。不能把发给 MC 业务服务器的那张表套在客户端上。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.20"
+          ],
+          "items": [
+            "10.2.2.20-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-membership-change-notifications-and-transmit-selection",
+    "r20-groups-affiliated-member-roster-and-functional-aliases",
+    "r20-groups-group-deletion-request-result-and-recipients",
+    "r20-groups-group-information-query-membership-or-affiliation"
+  ],
+  "limitations": [
+    "这里更新的是成员身份，不是归属状态。这四张表没有给出请求方的授权条件，也不能证明终端已收到通知或用户已归属该组。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
