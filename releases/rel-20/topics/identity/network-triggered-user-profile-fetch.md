@@ -37,3 +37,5 @@ Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.4.4：由网络发起的 MC 业务
 - [预选档更新：由谁发起及何时生效](update-preselected-user-profile.md)
 - [Stage 2 主系统配置生命周期](primary-system-configuration-lifecycle.md)
 - [Stage 3 主系统在线配置](primary-ue-online-configuration.md)
+
+[另一方向：终端主动提交用户档更新](ue-initiated-user-profile-update.md)。
