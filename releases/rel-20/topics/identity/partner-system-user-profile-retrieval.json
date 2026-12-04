@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-identity-partner-system-user-profile-retrieval",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.4.3.2：用户获准迁移且主、伙伴两侧都配有相关授权；用户已在伙伴系统完成 MC 业务用户认证并取得取配置和请求业务授权所需的凭据；终端已获得访问伙伴配置管理服务器所需的地址信息。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-system-user-profile-retrieval-request",
+      "title": "终端向伙伴服务器取档，伙伴再向主服务器取档",
+      "conditions": [
+        "满足伙伴迁移取档的三项前提。"
+      ],
+      "conclusion": "终端的配置管理客户端向伙伴配置管理服务器请求迁移用用户档。伙伴配置管理服务器向主配置管理服务器请求该用户的用户档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "前置条件",
+            "步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-system-user-profile-retrieval-selection",
+      "title": "主系统用目标伙伴系统的标识选档",
+      "conditions": [
+        "主配置管理服务器收到伙伴侧请求。"
+      ],
+      "conclusion": "主服务器从本系统 MC 业务用户数据库取档；目标伙伴系统的标识用于选出迁移至该伙伴时应取的用户档。主服务器交给伙伴配置管理服务器，可同时请求验证经修改的档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-system-user-profile-retrieval-modify",
+      "title": "伙伴按本地配置修改，并在伙伴侧存档",
+      "conditions": [
+        "伙伴系统获得主系统提供的用户档。"
+      ],
+      "conclusion": "伙伴系统按本地配置修改用户档，将修改后的档存入伙伴系统的 MC 业务用户数据库。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-system-user-profile-retrieval-validation",
+      "title": "主系统请求验证时，伙伴可以送回改档",
+      "conditions": [
+        "主系统在步骤 4 请求验证。"
+      ],
+      "conclusion": "伙伴配置管理服务器可以把修改后的用户档发回主配置管理服务器，由主系统验证并向伙伴系统返回验证结果。这里的发送是可以，不是必发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 6–8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-system-user-profile-retrieval-delivery",
+      "title": "伙伴向终端交付；验证失败则不执行交付",
+      "conditions": [
+        "伙伴配置管理服务器处于交付步骤；若验证失败，不执行该步。"
+      ],
+      "conclusion": "伙伴配置管理服务器向迁移用户的配置管理客户端提供用户档。原文注规定验证失败时不执行步骤 9；没有把成功验证设为所有交付的前提。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 9",
+            "步骤 9 后注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-primary-system-user-profile-retrieval",
+    "r20-identity-partner-system-configuration-lifecycle",
+    "r20-identity-partner-migration-profile"
+  ],
+  "limitations": [
+    "本页依据正文及注。图未画用于隐藏拓扑的边缘代理，不表示没有代理。此节未定义具体消息字段、验证超时、验证失败后发给终端的响应或存储回滚。取到用户档不等于已完成业务授权。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
