@@ -79,3 +79,5 @@ success 表示被调用私呼发起过程成功，不额外证明媒体可听、
 [普通私呼控制与结果](control-routing-results.md)与[被叫接续](private-client-acceptance.md)解释被调用链的其他责任，不据此省略远程请求分支的条件。
 
 来源：[TS24.379 V19.4.0 官方原文](https://www.etsi.org/deliver/etsi_ts/124300_124399/124379/19.04.00_60/ts_124379v190400p.pdf)。
+
+[选项分支：优先级、接续模式及预建立起呼](remotely-initiated-private-options.md)。

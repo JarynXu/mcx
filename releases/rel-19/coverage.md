@@ -1205,6 +1205,16 @@
 
 [在网私呼 re-INVITE：发起侧的请求与响应](topics/calls/private-reinvite-originating-pf-request.md)
 
+### 远程请求私呼：可选优先级、接续模式和预建立起呼
+
+能回答：远程请求私呼时，优先级与接续模式怎样从控制 MESSAGE 传到 INVITE 或 REFER？预建立分支何时起呼、何时不提示？
+
+只到条件或接口：Rel‑19 TS 24.379 V19.4.0（Stage 3）在网远程请求私呼。A 是请求用户，B 是收到请求并起呼的远端用户，C 是被邀请的用户。
+
+尚未建立：只核请求端可选字段及远端起呼时的处理，不重述基本权限、服务器路由或结果回送。可带头域不等于保证优先权或已经接通；不推定预建立会话不足时自动退回按需，也不替规范决定两个优先级元素写法的关系。
+
+[远程请求私呼：可选优先级、接续模式和预建立起呼](topics/calls/remotely-initiated-private-options.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)
