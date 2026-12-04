@@ -1,0 +1,104 @@
+{
+  "topic_id": "r20-location-cancel-location-trigger-override-and-restore-configuration",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§10.9.3.12.3，仅适用于单个 MC 系统。位置管理客户端（LMC）2 要撤销对 LMC 1 的触发覆盖；位置管理服务器（LMS）恢复上报规则，向 LMC 3 发撤销指示。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cancel-location-trigger-override-and-restore-configuration-participants",
+      "title": "先辨认三个客户端：谁被覆盖，谁发起，谁已经订阅",
+      "conditions": [
+        "该取消流程以单系统运行为限，客户端编号是图中的角色。"
+      ],
+      "conclusion": "MC 业务客户端 3 已按 §10.9.3.5 订阅客户端 1，并按 §10.9.3.3 在客户端 1 上应用了位置上报触发。此前为客户端 1 发起触发覆盖的是 MC 业务客户端 2。客户端 3 在这里不是取消请求的发起方。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.12.3"
+          ],
+          "items": [
+            "开头适用范围注、前提 1–2；图 10.9.3.12.3-1 的四方角色"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-location-trigger-override-and-restore-configuration-request-and-check",
+      "title": "客户端 2 申请撤销，LMS 核对它对客户端 1 的覆盖权限",
+      "conditions": [
+        "先前发起覆盖的用户通过 LMC 2 请求取消。"
+      ],
+      "conclusion": "LMC 2（获授权的 MC 业务用户）向 LMS 发送位置上报触发，请求取消 LMC 1 的触发覆盖。步骤 2 查的是 LMC 2 是否有权覆盖 LMC 1 的现有触发；不是检查客户端 3 的位置接收权限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.12.3"
+          ],
+          "items": [
+            "正文步骤 1–2；图 10.9.3.12.3-1 中 2 → LMS 的请求和 LMS 内的授权检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-location-trigger-override-and-restore-configuration-retrieve-and-restore",
+      "title": "恢复的是 LMS 此刻取出的配置，不一定是覆盖开始那一刻的快照",
+      "conditions": [
+        "LMS 处理获准的撤销请求。"
+      ],
+      "conclusion": "LMS 从本地取出为 LMC 1 保存的位置上报配置，再为 LMC 1 启动事件触发的位置上报流程，恢复刚取出的触发。为何要区分“保存的配置”和“原封不动的旧值”？按相邻 §10.9.3.12.2 注 2，覆盖期间为 LMC 1 新发起的触发请求仅应用于保存的配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.12.3"
+          ],
+          "items": [
+            "正文步骤 3–4、图 10.9.3.12.3-1（LMS 取配置、为 LMC 1 启动流程）；保存配置的背景见 §10.9.3.12.2 注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-location-trigger-override-and-restore-configuration-notify-subscriber",
+      "title": "撤销指示从 LMS 发给客户端 3",
+      "conditions": [
+        "恢复步骤之后，LMS 要告知原先已订阅并应用触发的客户端 3。"
+      ],
+      "conclusion": "LMS 向 LMC 3 发送位置上报触发覆盖撤销指示。这里指明的接收方是 LMC 3；步骤 5 不是发给取消申请方 LMC 2 的回执，也没有列出广播给所有用户的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.12.3"
+          ],
+          "items": [
+            "正文步骤 5；图 10.9.3.12.3-1 的撤销指示箭头从 LMS 指向 LMC 3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-report-trigger-and-cancel",
+    "r20-location-location-trigger-override-and-cancel-indications",
+    "r20-location-single-system-event-location-reporting-and-cancellation",
+    "r20-location-apply-location-dissemination-restriction",
+    "r20-location-override-user-location-reporting-triggers"
+  ],
+  "limitations": [
+    "撤销的是触发覆盖，不是取消位置订阅、停掉全部上报或删除历史位置。流程中启动事件触发上报，不证明终端当场发出新的位置报告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
