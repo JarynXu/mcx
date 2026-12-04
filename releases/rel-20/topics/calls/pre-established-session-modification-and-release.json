@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-pre-established-session-modification-and-release",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.3.2.3–10.3.2.4：在网 MC 业务终端中的 MC 业务客户端与 MC 业务服务器之间已有预建会话。修改与释放是两套流程，不要求先修改再释放。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "pre-established-session-modification-and-release-modify-first-exchange",
+      "title": "客户端可发起修改；服务器也可以发起",
+      "conditions": [
+        "图中画的是客户端发起修改的流程。"
+      ],
+      "conclusion": "客户端按需要收集 ICE 候选，再向服务器发送修改请求。服务器执行必要的业务控制，获取所需媒体参数并收集所需的 ICE 候选，然后向客户端发送修改响应。与服务器的媒体分发功能交互只是获取参数的例子。注 1 说明服务器也可发起修改，图中没有另画服务器发起时的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "图 10.3.2.3-1 及配套正文，步骤 1–4、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-established-session-modification-and-release-ice-pair-follow-up",
+      "title": "候选对检查与候选对更新各自按需执行",
+      "conditions": [
+        "图示的客户端发起流程中，服务器已经发出步骤 4 的修改响应。"
+      ],
+      "conclusion": "步骤 5 在需要时做 ICE 候选对检查，例如由终端内的客户端与服务器的媒体分发功能进行。步骤 6 在需要更新候选对时，客户端再向服务器发送修改请求；这时步骤 7 由服务器回复，接受这次候选对更新。它不是对首条修改请求的第二个响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "图 10.3.2.3-1 及配套正文，步骤 4–7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-established-session-modification-and-release-media-state-and-bearer",
+      "title": "切换媒体活动状态属于会话修改",
+      "conditions": [
+        "需要让媒体会话从非活动变为活动，或从活动变回非活动。"
+      ],
+      "conclusion": "修改流程可用来做这两个方向的切换。会话修改会触发相应的保障比特率（GBR）承载特性变更，例如活动状态或带宽。把媒体切回非活动，不等于已经执行释放预建会话的流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.3.2.3"
+          ],
+          "items": [
+            "图 10.3.2.3-1 配套正文，注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-established-session-modification-and-release-release-directions",
+      "title": "谁先请求可以变，最后释放资源的都是服务器",
+      "conditions": [
+        "需要释放这条预建会话；请求可由客户端或服务器发起。"
+      ],
+      "conclusion": "客户端发起时，客户端向服务器请求释放，服务器向客户端回复。服务器发起时，服务器向客户端请求释放，客户端向服务器回复。两幅图的第 3 步相同：在释放响应之后，MC 业务服务器释放这条预建会话的全部资源。不能把第 2 步的响应当成第 3 步资源清理完成的确认。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.3.2.4"
+          ],
+          "items": [
+            "图 10.3.2.4-1 及配套正文，步骤 1–3",
+            "图 10.3.2.4-2 及配套正文，步骤 1–3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-rx-bearer-control-deployment",
+    "r20-identity-on-network-application-sip-and-bearer-layers",
+    "r20-calls-on-network-pre-established-session-setup-and-media-activation"
+  ],
+  "limitations": [
+    "图中消息名表示 Stage 2 的请求和响应，不给出 SIP 方法、会话标识或超时值。释放步骤针对这条预建会话的资源，不是释放该用户的所有会话。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

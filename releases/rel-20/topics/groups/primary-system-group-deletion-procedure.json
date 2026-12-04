@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-groups-primary-system-group-deletion-procedure",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.2.8：在主 MC 系统删除业务组。组管理客户端、组管理服务器和 MC 业务服务器属于同一 MC 系统。图示流程以发起用户具有删组权限为前提；步骤 2 的正文仍要求服务器检查该权限，并写明检查不通过时的分支。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "primary-system-group-deletion-procedure-authorization-branch",
+      "title": "服务器先核删组权限：通过才删除，未通过就返回失败",
+      "conditions": [
+        "MC 业务用户或 MC 业务管理员通过自己的组管理客户端发出删除请求，接收方是组管理服务器。"
+      ],
+      "conclusion": "组管理服务器检查该用户是否有权删除该组。有权限，服务器删除该组并进入步骤 3；没有权限，服务器不删除该组，直接转到步骤 5，向发起方返回删除失败的响应。发起方身份不能代替服务器对这次操作的检查。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.8"
+          ],
+          "items": [
+            "图前说明及前置条件 1–2",
+            "图 10.2.8-1 及配套正文，步骤 1–2、5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-system-group-deletion-procedure-service-server-notices-and-calls",
+      "title": "通知该组的业务服务器和订阅该组的服务器；通话影响由实现决定",
+      "conditions": [
+        "服务器已通过权限检查并删除业务组。"
+      ],
+      "conclusion": "组管理服务器向该组的 MC 业务服务器及订阅了该组的 MC 业务服务器发送删除通知。若该组配置了多种 MC 业务，所有订阅它的 MC 业务服务器都在通知范围内。与被删组相关的正在进行的通话是否受影响，由具体实现决定；不能据此断言会挂断或会继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.8"
+          ],
+          "items": [
+            "图 10.2.8-1 及配套正文，步骤 3、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-system-group-deletion-procedure-all-members-and-affiliations",
+      "title": "通知所有组成员，移除对该组的归属关系",
+      "conditions": [
+        "进入删除业务组后的成员通知步骤。"
+      ],
+      "conclusion": "组管理服务器把删除通知发给被删组所有成员的组管理客户端，而不只发给当前已归属该组的成员。MC 业务客户端对被删组的归属关系会被移除。通知按成员身份确定接收范围；移除的是对该组的归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.8"
+          ],
+          "items": [
+            "图 10.2.8-1 及配套正文，步骤 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primary-system-group-deletion-procedure-originator-response",
+      "title": "发起方收删除响应；图中不收成员通知，因为假定它不是组成员",
+      "conditions": [
+        "区分发起请求的组管理客户端和组成员的组管理客户端。"
+      ],
+      "conclusion": "图中假定发起方不是该组成员，所以不收步骤 4 的成员通知。这是画图采用的情形，不是说发起人一律不能是组成员。步骤 5 中，组管理服务器向发起方的组管理客户端返回删除响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.8"
+          ],
+          "items": [
+            "图 10.2.8-1 及配套正文，步骤 4、注 2、步骤 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-deletion-request-result-and-recipients",
+    "r20-groups-single-system-temporary-group-teardown-and-active-call"
+  ],
+  "limitations": [
+    "本节讲删除业务组，不是拆除按组重组形成的临时组。业务服务器收到通知后的动作不在图中，终端上的组管理客户端收到通知后的动作不在本流程范围内。删除响应也不是所有成员都已收到通知的证明。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
