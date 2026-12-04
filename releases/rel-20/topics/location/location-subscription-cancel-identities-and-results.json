@@ -1,0 +1,143 @@
+{
+  "topic_id": "r20-location-location-subscription-cancel-identities-and-results",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），在网位置订阅取消。先区分三个问题：谁发起取消、要取消谁的订阅、不再需要哪些人的位置。再看请求从哪里来，响应发给谁。LMC 是位置管理客户端，LMS 是位置管理服务器。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "location-subscription-cancel-identities-and-results-service-pair",
+      "title": "业务服务器取消：请求只列用户，回包列用户和结果",
+      "conditions": [
+        "MC 业务服务器向 LMS 取消位置订阅，LMS 向该服务器返回结果。"
+      ],
+      "conclusion": "请求只有一项：不再需要其位置信息的 MC 业务用户 ID 列表（M，必填）。响应有两项，均必填：请求取消订阅的 MC 业务用户 ID 列表、订阅取消结果。该响应表没有跨系统响应表中“针对关联请求所列每个 ID 给出状态”的表注。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.8",
+            "10.9.2.9"
+          ],
+          "items": [
+            "表 10.9.2.8-1：唯一信息元素",
+            "表 10.9.2.9-1：ID 列表及 Subscription cancel response 两行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-subscription-cancel-identities-and-results-client-request",
+      "title": "LMC 发起：请求人 ID 不能代替目标列表",
+      "conditions": [
+        "LMC 向 LMS 请求取消。表中有两行同名的 MC service ID，另有两种列表。"
+      ],
+      "conclusion": "第一行必填，写请求人的 ID；请求人是获授权或已订阅的 MC 业务用户。第二行可选，写订阅将被取消的用户 ID，仅用于获授权用户的情形。另须标明不再需要谁的位置：业务用户 ID 列表、业务组 ID 列表各标 O（可选），但至少要给其中一种。按组请求只针对当前已归属这些组的用户，并非组内所有登记成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.8"
+          ],
+          "items": [
+            "表 10.9.2.8-2：四行及表注 1–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-subscription-cancel-identities-and-results-client-response",
+      "title": "返回 LMC：原请求用过第二个用户 ID，响应就必须带回",
+      "conditions": [
+        "LMS 向 LMC 返回取消结果。"
+      ],
+      "conclusion": "请求人 ID、不再需要其位置的业务用户 ID 列表、订阅取消结果均必填。第二个单独的用户 ID 指其订阅被请求取消的用户：该行标 O，仅用于获授权用户的情形；关联请求用过它，响应就必须带上。响应列的是业务用户 ID 列表，没有业务组 ID 列表这一行。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.9"
+          ],
+          "items": [
+            "表 10.9.2.9-2：四行及表注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-subscription-cancel-identities-and-results-partner-request",
+      "title": "跨系统请求：主系统请求人、伙伴系统的用户分开填",
+      "conditions": [
+        "主系统 LMS 向伙伴系统 LMS 发送取消请求。"
+      ],
+      "conclusion": "主系统请求人的 ID 标 M，但注 1 限定只在请求由 MC 业务客户端发起时出现，请求人是获授权或已订阅用户。伙伴系统中订阅将被取消的用户 ID 标 O，只用于获授权用户的情形。第三行是伙伴系统中不再需要其位置的用户 ID 列表，必填；本表不能用组 ID 列表代替它。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.8"
+          ],
+          "items": [
+            "表 10.9.2.8-3：三行及表注 1、2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-subscription-cancel-identities-and-results-partner-response",
+      "title": "跨系统响应：逐个给出关联请求中所列 ID 的状态",
+      "conditions": [
+        "伙伴系统 LMS 向主系统 LMS 返回取消结果。"
+      ],
+      "conclusion": "主系统请求人 ID 标 M，但只在关联请求由 MC 业务客户端发起时出现。伙伴系统中订阅被请求取消的用户 ID 标 O，仅用于获授权用户；关联请求用了它，响应就必须带回。伙伴系统中不再需要其位置的用户 ID 列表和取消结果均必填；结果要给出关联请求所列每个 MC 业务 ID 的状态，不能只给一个整批结果而省去逐项状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.9"
+          ],
+          "items": [
+            "表 10.9.2.9-3：四行及表注 1–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-subscription-cancel-identities-and-results-void",
+      "title": "§10.9.2.10：空条款",
+      "conditions": [
+        "在取消响应之后按条款号查找时。"
+      ],
+      "conclusion": "本版 §10.9.2.10 只标 Void，不是另一种取消响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.10"
+          ],
+          "items": [
+            "完整条款标题：Void"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-location-interconnected-lms-and-gateway-reference-points",
+    "r20-location-location-report-trigger-and-cancel",
+    "r20-location-location-subscription-requests-results-and-notifications"
+  ],
+  "limitations": [
+    "这里取消的是位置订阅，不是取消客户端的位置上报触发条件。六张表描述三个方向的请求与对应响应，不是六个必经步骤，也不规定传输协议、结果码或每次请求必然成功。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

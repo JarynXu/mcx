@@ -1,0 +1,146 @@
+{
+  "topic_id": "r20-location-location-report-trigger-and-cancel",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。位置管理客户端（LMC）向位置管理服务器（LMS）发两种信息流：§10.9.2.4 发起上报触发，§10.9.2.4a 停止触发。先看目标是谁，再看要改的是触发条件还是对它的覆盖。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "location-report-trigger-and-cancel-requester-and-targets",
+      "title": "请求人的身份必填，不能用请求人的别名代替目标",
+      "conditions": [
+        "LMC 发起上报触发或停止触发时，先分清请求人和被请求人。"
+      ],
+      "conclusion": "两表都要求已获授权的请求人的 MC 业务 ID（M，必填）；请求人自己的功能别名可选（O）。请求人和被请求人的身份须属于同一 MC 业务，例如请求人用 MCPTT ID，被请求人也要用 MCPTT ID。目标有三种选法：用户 ID 列表、组 ID 列表、目标功能别名。三行虽各标 O，却不能全部省略。触发表列的是目标别名列表；停止触发表的目标行叫 Functional alias，与请求人别名同名但指向不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.4",
+            "10.9.2.4a"
+          ],
+          "items": [
+            "表 10.9.2.4-1 前五行及注 1、3",
+            "表 10.9.2.4a-1 前五行及注 1、2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-report-trigger-and-cancel-affiliated-now",
+      "title": "按组选择时，只作用于当前已归属该组的用户",
+      "conditions": [
+        "触发或停止触发请求用 MC 业务组 ID 列表选目标。"
+      ],
+      "conclusion": "组 ID 用来找到这些组中当前已归属的用户。发起触发只对这些用户生效；停止触发也只取消这些用户的上报触发。单凭用户列在组成员名单里，不能认定他在本次请求范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.4",
+            "10.9.2.4a"
+          ],
+          "items": [
+            "表 10.9.2.4-1 和表 10.9.2.4a-1 的 MC service group ID list 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-report-trigger-and-cancel-select-trigger",
+      "title": "指定目标之后，还须说明要怎样触发",
+      "conditions": [
+        "在 §10.9.2.4 的触发表中，注 2 适用于九行：立即报告指示、紧急和非紧急各自要报的位置项、两类发送条件、两类最小间隔、覆盖指示和撤销覆盖指示。"
+      ],
+      "conclusion": "这九行至少要出现一行。立即报告指示说明是否要求立即上报，不是每次都必须立即报。请求人身份、目标选择和覆盖原因都不在这九行里，不能单靠它们满足注 2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.4"
+          ],
+          "items": [
+            "表 10.9.2.4-1 九处 O（见注 2）及注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-report-trigger-and-cancel-emergency-default",
+      "title": "只配置紧急一侧，非紧急上报仍按默认配置",
+      "conditions": [
+        "触发请求可以带紧急、非紧急或两类配置。请求的位置项决定报什么；发送条件决定何时报；连续报告最短间隔限制更新频率。"
+      ],
+      "conclusion": "紧急位置项用于紧急呼叫、迫近危险呼叫或紧急告警，非紧急位置项排除这些场景。若只配一侧，另一侧须按默认配置中对应参数上报（表 A.8-1）。紧急连续报告最短间隔这一字段适用于紧急及迫近危险情况，字段缺省值为 0；本表没有给非紧急间隔规定同样的数值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.4"
+          ],
+          "items": [
+            "表 10.9.2.4-1 的立即报告、紧急／非紧急位置项、触发条件和最短间隔行及注 4（指向表 A.8-1）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-report-trigger-and-cancel-override",
+      "title": "覆盖已有触发时要写原因，不能同时撤销覆盖",
+      "conditions": [
+        "请求中的覆盖指示（override）表示用本信息流的触发条件替换上报端 LMC 已有的触发条件。"
+      ],
+      "conclusion": "请求覆盖时，描述原因的文本必须出现，虽然原因行标 O。覆盖指示与撤销覆盖指示不能同时出现。撤销覆盖针对上报端已有的覆盖；这种请求不得带请求的位置项、触发条件或连续报告最短间隔。表注列出的是这三类，不是禁止所有其他信息元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.4"
+          ],
+          "items": [
+            "表 10.9.2.4-1 的两个 override 指示、原因行及注 5、6、7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-report-trigger-and-cancel-stop-trigger",
+      "title": "要停止触发，用另一张表，不是给覆盖指示取反",
+      "conditions": [
+        "LMC 向 LMS 要求停止触发位置上报过程时，用 §10.9.2.4a 的信息流。"
+      ],
+      "conclusion": "这张表只列请求人 ID、请求人别名和三项目标标识，三项目标至少出现一项。它没有覆盖指示、撤销覆盖指示、替换条件或原因字段。不要拿 §10.9.2.4 的撤销覆盖指示代替这个请求，也不要把停止触发解释为取消所有人的订阅。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.4",
+            "10.9.2.4a"
+          ],
+          "items": [
+            "表 10.9.2.4a-1 方向、全表及注 2",
+            "表 10.9.2.4-1 的 Location reporting trigger cancel override indicator 行"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-location-immediate-location-request-participants-and-targets",
+    "r20-location-location-subscription-cancel-identities-and-results",
+    "r20-location-location-subscription-requests-results-and-notifications"
+  ],
+  "limitations": [
+    "这两张表说明请求携带什么，不证明请求已获服务器处理或终端已收到。撤销覆盖、停止触发和取消位置订阅不是同一件事；两张表也不定义 SIP/HTTP 报文。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
