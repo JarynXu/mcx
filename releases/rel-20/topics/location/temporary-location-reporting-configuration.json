@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-location-temporary-location-reporting-configuration",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§§10.9.2.17–10.9.2.18。主系统的一名获授权用户配置伙伴系统用户的位置上报。LMC 是位置管理客户端，LMS 是位置管理服务器。M 表示字段必填，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "temporary-location-reporting-configuration-direction",
+      "title": "请求从主系统发往伙伴系统，响应反向返回",
+      "conditions": [
+        "先看主系统和伙伴系统，再看各自的位置管理实体。"
+      ],
+      "conclusion": "请求从主系统的 LMC 和 LMS 发往伙伴系统的 LMS 和 LMC；响应从伙伴系统的 LMC 和 LMS 返回主系统的 LMS 和 LMC。主系统在请求和响应中都是配置方，伙伴系统在两者中都是配置目标所在方。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.17",
+            "10.9.2.18"
+          ],
+          "items": [
+            "表 10.9.2.17-1 与表 10.9.2.18-1 前的信息流方向说明及各表的用户身份行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporary-location-reporting-configuration-identities",
+      "title": "两行同名 ID：一行标识配置人，另一行标识目标用户",
+      "conditions": [
+        "请求和响应都有两行 MC service ID，也各有两行 Functional alias。"
+      ],
+      "conclusion": "第一组指主系统中已获授权并进行配置的 MC 业务用户；第二组指伙伴系统中位置上报待配置（请求）或已配置（响应）的用户。两项 ID 都标 M；两项功能别名都标 O，各自对应本组用户。另有可选的 MC service UE label，是目标业务终端的通用名称，不代替用户 ID。响应表中，伙伴侧 ID 和别名的说明原文写作“MS service user”，但 ID 行的字段名仍是 MC service ID；请求表对应说明写作“MC service user”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.17",
+            "10.9.2.18"
+          ],
+          "items": [
+            "表 10.9.2.17-1、10.9.2.18-1 前五行：两组用户 ID／别名及目标 UE 标签"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporary-location-reporting-configuration-parameters",
+      "title": "可以临时采用全部或部分上报参数，到期条件是另一项",
+      "conditions": [
+        "请求表中的 Temporary location reporting configuration 是 M；Configuration expiration criteria 是 O。"
+      ],
+      "conclusion": "临时配置可取 §10.9.2.1 所述位置上报参数的全部或一部分。到期条件描述何时恢复原参数，定时器只是例子，不是每份请求都必须设置的字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.17"
+          ],
+          "items": [
+            "表 10.9.2.17-1 的临时配置行、到期条件行及注 1 对 §10.9.2.1 的引用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporary-location-reporting-configuration-empty",
+      "title": "要立即恢复，临时配置字段仍要带，但参数集为空",
+      "conditions": [
+        "请求携带必填的临时配置字段，其中没有参数。"
+      ],
+      "conclusion": "此时立即使用原来的位置上报参数；即使另带了到期条件，也要忽略它。空参数集与省掉必填字段不是一回事，更不是等到定时器到期才恢复。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.17"
+          ],
+          "items": [
+            "表 10.9.2.17-1：Temporary location reporting configuration（M）、Configuration expiration criteria（O）、注 1 和注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporary-location-reporting-configuration-result",
+      "title": "响应按配置参数给出状态",
+      "conditions": [
+        "伙伴系统返回临时配置响应。"
+      ],
+      "conclusion": "Result 是必填项，表示每一项配置参数的状态。读取结果时要能区分各参数，不能只依据收到了响应就断言所有参数都已成功。表中没有规定状态码或其编码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.18"
+          ],
+          "items": [
+            "表 10.9.2.18-1 末行 Result（M）：每一项配置参数的状态"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-location-location-report-trigger-and-cancel",
+    "r20-location-location-dissemination-restriction-and-notification",
+    "r20-location-location-trigger-override-and-cancel-indications"
+  ],
+  "limitations": [
+    "两张表描述跨系统的信息流，不指定逐跳消息顺序、传输协议或鉴权步骤。配置响应返回的是参数状态，不是一份实际位置报告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

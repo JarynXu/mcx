@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-location-location-trigger-override-and-cancel-indications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§§10.9.2.22–10.9.2.23。在这两条信息流中，位置管理服务器（LMS）向位置管理客户端（LMC）发指示。一项说明上报触发规则被覆盖，另一项说明覆盖被撤销。M 表示必填，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "location-trigger-override-and-cancel-indications-override",
+      "title": "覆盖指示：用一个 ID 标明操作人，用 ID 列表标明受影响用户",
+      "conditions": [
+        "LMS 向 LMC 发位置上报触发覆盖指示（§10.9.2.22）。"
+      ],
+      "conclusion": "MC service ID（M）标识执行覆盖的 MC 业务用户；该用户的 Functional alias（O）可附带。MC service ID list（M）列出哪些 MC 业务用户的上报触发规则被覆盖；对应的 Functional alias list（O）是受影响用户的别名列表，不是操作人的别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.22"
+          ],
+          "items": [
+            "表 10.9.2.22-1：操作人 ID、操作人功能别名、受影响用户 ID 列表和功能别名列表"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-trigger-override-and-cancel-indications-reason",
+      "title": "覆盖指示可不带原因，不能照搬覆盖请求的规则",
+      "conditions": [
+        "读取由 LMS 发出的覆盖指示时，看该指示自己的字段表。"
+      ],
+      "conclusion": "Reason for override 是可选文本（O），不是指示的必填项。相反方向的覆盖请求有自己的条件：请求覆盖时须给出原因（见下方“位置上报触发请求”）。这个请求条件不能用来判定指示缺字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.22"
+          ],
+          "items": [
+            "表 10.9.2.22-1：Reason for override 行；请求侧对照见已核主题 §10.9.2.4 表注 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-trigger-override-and-cancel-indications-cancel",
+      "title": "撤销覆盖指示：单个 ID 标识撤销人，ID 列表给出受影响用户",
+      "conditions": [
+        "LMS 向 LMC 发撤销位置上报触发覆盖的指示（§10.9.2.23）。"
+      ],
+      "conclusion": "第一行 MC service ID（M）是撤销覆盖的用户；第三行 MC service ID list（M）列出哪些用户的触发覆盖被撤销。两行 Functional alias 都是 O：第二行对应撤销人，第四行对应受影响的用户。与覆盖指示不同，第四行原文叫 Functional alias，不带 list；这张表也没有原因字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.23"
+          ],
+          "items": [
+            "表 10.9.2.23-1：四行信息元素及其角色说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-trigger-override-and-cancel-indications-caption",
+      "title": "两张表题相同：按条款和字段区分两种指示",
+      "conditions": [
+        "核对表 10.9.2.23-1 时，会发现冒号后的表题与上一表相同。"
+      ],
+      "conclusion": "两张表的表题都写 Location reporting trigger override indication。但 §10.9.2.23 的条款标题和引导句写的是撤销覆盖，字段说明也分别指向撤销人和被撤销覆盖的用户。不能因为表题重复，就把 §10.9.2.23 当作第二份覆盖指示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.2.22",
+            "10.9.2.23"
+          ],
+          "items": [
+            "两条条款标题、两表引导段及表题",
+            "表 10.9.2.23-1 的两项身份说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-report-trigger-and-cancel",
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-location-location-dissemination-restriction-and-notification",
+    "r20-location-temporary-location-reporting-configuration"
+  ],
+  "limitations": [
+    "这里描述的是指示包含的信息，不是 LMC 向 LMS 提出的触发请求。两张表没有规定指示的传输协议、终端何时执行，也不把撤销触发覆盖等同于停止位置上报或取消位置订阅。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
