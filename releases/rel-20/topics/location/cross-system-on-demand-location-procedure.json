@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-location-cross-system-on-demand-location-procedure",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§§10.9.3.10.1–10.9.3.10.2。主系统是这次查询的发起侧，伙伴系统是目标用户所在的一侧。位置管理服务器（LMS）受理请求；两侧检查的权限不同。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cross-system-on-demand-location-procedure-interconnection",
+      "title": "两套 MC 系统怎样互通位置",
+      "conditions": [
+        "两个已互联的 MC 系统要共享位置信息。它们可以处在同一安全域，也可以处在不同安全域。"
+      ],
+      "conclusion": "总则列出两种路径：两侧的 LMS 直接相连，或经相连的 MC 网关服务器传递。条款没有把某种路径专门分配给同域或跨域情形。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.1"
+          ],
+          "items": [
+            "总则：互联系统的安全域与两种位置共享路径"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-on-demand-location-procedure-primary-check",
+      "title": "主系统先受理，再判断请求能否跨系统发出",
+      "conditions": [
+        "主系统的 MC 业务服务器或位置管理客户端（LMC）要查询伙伴系统中一名 MC 业务用户的位置。两者都可随时向主系统 LMS 发起按需请求。"
+      ],
+      "conclusion": "主系统 LMS 根据所提供的信息和配置判断请求能否继续。对 LMC 请求，查的是发起方能否请求目标 LMC 的位置。主系统 LMS 判断目标在另一系统后，将请求发给伙伴系统 LMS。图中步骤 3 标的是确定伙伴 LMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.2"
+          ],
+          "items": [
+            "引言、步骤 1–4、注 1；图 10.9.3.10.2-1 的请求方向与步骤 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-on-demand-location-procedure-partner-check",
+      "title": "伙伴系统查的是目标方能否分享，不是替主系统再查一遍发起权",
+      "conditions": [
+        "伙伴系统 LMS 收到跨系统按需请求。"
+      ],
+      "conclusion": "伙伴系统 LMS 也结合所提供的信息和配置判断能否继续。正文针对 LMC 的检查，是目标 LMC 能否向主系统的请求方 LMC 分享自己的位置。这与主系统检查请求方能否索取位置不同。两处说明都没有指定必须逐用户检查，还是采用一般策略。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.2"
+          ],
+          "items": [
+            "步骤 2、5，注 1–2；图 10.9.3.10.2-1 的两处授权检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-on-demand-location-procedure-obtain-position",
+      "title": "伙伴 LMS 可以取新位置，也可以使用已存位置",
+      "conditions": [
+        "伙伴系统 LMS 按按需请求的配置选取位置信息。"
+      ],
+      "conclusion": "它按 §10.9.3.2 的流程更新位置，或提供已经存储的位置信息。图中步骤 6 概括为获取最新位置；正文保留了使用已存数据的分支，不能据此断定每次都联系终端或保证位置的新鲜度。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.2"
+          ],
+          "items": [
+            "步骤 6 的配置与备选来源；图 10.9.3.10.2-1 的步骤 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-on-demand-location-procedure-report-destination",
+      "title": "第 7 步：正文和图对报告接收方的标注不同",
+      "conditions": [
+        "伙伴系统 LMS 发出 §10.9.2.2 所述的位置报告。"
+      ],
+      "conclusion": "正文第 7 步写接收方是主系统的 MC 业务服务器；图中第 7 步的箭头却从伙伴 LMS 指向主系统 LMS，不是指向左侧的请求方。条款没有解释这项差别，不能把两种标注拼成一条多出的转发链。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.2"
+          ],
+          "items": [
+            "步骤 7（引用 §10.9.2.2）；图 10.9.3.10.2-1 的第 7 步箭头终点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-on-demand-location-procedure-deliver-to-client",
+      "title": "第 8 步：回给客户端时仍须有接收权",
+      "conditions": [
+        "请求方是主系统的 LMC。"
+      ],
+      "conclusion": "如果该客户端此时仍获准接收位置报告，主系统 LMS 就把报告发给它。这是交付时的条件，不是只要最初有权发起请求就必然收到。图中第 8 步回到“MC 业务服务器或 LMC”的合并角色；正文这句话说的是请求方客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.2"
+          ],
+          "items": [
+            "步骤 8 的仍获授权条件；图 10.9.3.10.2-1 的第 8 步与请求方角色"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-on-demand-location-reporting-procedure",
+    "r20-location-immediate-location-request-participants-and-targets",
+    "r20-location-location-report-identities-by-recipient",
+    "r20-location-cross-system-location-subscription-and-notification",
+    "r20-location-cross-system-temporary-location-configuration-procedure"
+  ],
+  "limitations": [
+    "这里是按需查询，不是订阅。条款未规定按需请求必须取得一次新的终端测量，也没有给出具体信令协议、地址或失败响应。第 7 步的正文和图示给出不同的接收方，应分别引用。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

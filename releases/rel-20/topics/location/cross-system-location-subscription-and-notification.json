@@ -1,0 +1,126 @@
+{
+  "topic_id": "r20-location-cross-system-location-subscription-and-notification",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。主系统（primary）是订阅方所在的系统，伙伴系统（partner）是上报方所在的系统。建立和取消订阅的请求从主系统发起，由伙伴系统的位置管理服务器（LMS）执行；位置更新从伙伴系统向主系统流动。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cross-system-location-subscription-and-notification-primary-initiates",
+      "title": "订阅和退订都先找主系统的 LMS",
+      "conditions": [
+        "主系统中的 MC 业务服务器或位置管理客户端（LMC）要订阅伙伴系统 MC 业务用户的事件触发位置，或取消已有的这类订阅。"
+      ],
+      "conclusion": "请求方不直接联系上报用户，而是把请求交给本系统的 LMS。订阅请求用 §10.9.2.5 的信息流；已有订阅可随时从主系统提出取消，用 §10.9.2.8 的取消订阅请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.4",
+            "10.9.3.10.5"
+          ],
+          "items": [
+            "图 10.9.3.10.4-1 与图 10.9.3.10.5-1 的步骤 1；两条正文步骤 1；§10.9.3.10.5 引言"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-location-subscription-and-notification-both-check",
+      "title": "请求先后经过两端检查，主系统放行不替代伙伴系统检查",
+      "conditions": [
+        "主系统 LMS 收到订阅或取消订阅请求，目标用户在伙伴系统。"
+      ],
+      "conclusion": "主系统 LMS 用请求提供的信息和配置判断是否允许继续，确定目标在另一系统，并向伙伴系统 LMS 转发相应请求。伙伴系统 LMS 也用收到的信息和配置判断能否继续。两端各自按特定用户检查，还是按一般策略检查，这两条流程都未指定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.4",
+            "10.9.3.10.5"
+          ],
+          "items": [
+            "图 10.9.3.10.4-1、图 10.9.3.10.5-1；两条正文步骤 2–5 及各自的注 1、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-location-subscription-and-notification-apply-and-respond",
+      "title": "伙伴系统建立或取消订阅；经主系统向原请求方回执",
+      "conditions": [
+        "订阅或取消订阅请求通过相应检查后，伙伴系统 LMS 处理该请求。"
+      ],
+      "conclusion": "建立时，伙伴系统 LMS 应用订阅；取消时，它取消该订阅。两种响应都先从伙伴系统 LMS 回到主系统 LMS，再由主系统 LMS 发给原请求方。订阅响应见 §10.9.2.6，取消订阅响应见 §10.9.2.9。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.4",
+            "10.9.3.10.5"
+          ],
+          "items": [
+            "图 10.9.3.10.4-1 与正文步骤 6–8；图 10.9.3.10.5-1 与正文步骤 6–8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-location-subscription-and-notification-report-then-notify",
+      "title": "伙伴客户端发报告，伙伴 LMS 向主系统 LMS 发通知",
+      "conditions": [
+        "§10.9.3.10.3 列出的前提是：主系统 LMC 已按 §10.9.3.10.4 订阅伙伴系统客户端的位置报告。引言描述按配置提供周期位置信息；步骤 1 以配置的上报触发为起点。"
+      ],
+      "conclusion": "伙伴系统 LMC 按 §10.9.3.1 的触发条件向本系统 LMS 上报位置。伙伴系统 LMS 结合报告提供的信息和配置检查是否允许继续；本步骤不规定按特定用户还是按一般策略检查。它确定接收目标在另一系统后，向主系统 LMS 发送位置通知，使用表 10.9.2.7-3 的信息流。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.3"
+          ],
+          "items": [
+            "引言、前提 1、正文步骤 1–4 及注 1；图 10.9.3.10.3-1 的报告、检查和跨系统通知"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-location-subscription-and-notification-recipient-check",
+      "title": "主系统 LMS 转发通知时，要分清接收方是客户端还是业务服务器",
+      "conditions": [
+        "主系统 LMS 收到了伙伴系统的位置通知，准备把位置交给订阅方。"
+      ],
+      "conclusion": "接收方是 LMC 时，主系统 LMS 检查它有无接收该位置的权限，并按 §10.9.3.6.1 转发。图中接收方还列有 MC 业务服务器；步骤 5 后的注 2 把该服务器视为隐式受信，对它无需做这项接收授权检查。本注不是跳过伙伴侧报告检查或两端订阅、退订检查的依据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.3"
+          ],
+          "items": [
+            "正文步骤 5、注 2；图 10.9.3.10.3-1 的步骤 5 及主系统接收方角色"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-subscription-requests-results-and-notifications",
+    "r20-location-location-subscription-cancel-identities-and-results",
+    "r20-location-event-notification-and-on-demand-location-usage",
+    "r20-location-cross-system-on-demand-location-procedure",
+    "r20-location-cross-system-temporary-location-configuration-procedure"
+  ],
+  "limitations": [
+    "这里处理的是跨系统订阅和事件触发通知。订阅响应不是一份位置报告；取消订阅也不能据此判定上报端已停止采集、其他订阅已取消或历史记录已删除。本条不指定信令协议。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

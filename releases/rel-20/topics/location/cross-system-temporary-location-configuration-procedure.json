@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-location-cross-system-temporary-location-configuration-procedure",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§10.9.3.10.6。主系统和伙伴系统各有位置管理服务器（LMS）和位置管理客户端（LMC）：主系统 LMC 发起请求，两侧 LMS 分别检查，伙伴系统 LMC 应用配置。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cross-system-temporary-location-configuration-procedure-who-can-configure",
+      "title": "谁能发起，能配置哪些用户？",
+      "conditions": [
+        "主系统的一名 MC 业务用户已获授权，其负责的 MC 业务用户当前全部或部分在伙伴系统开展业务。"
+      ],
+      "conclusion": "该授权用户可随时发送参数，为这些用户配置基于事件的位置上报。流程中由主系统 LMC 发起，请求携带的是临时配置；目标是伙伴系统中的一个或多个相关用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.6"
+          ],
+          "items": [
+            "引言首句；正文步骤 1、图 10.9.3.10.6-1 的发起方和方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-temporary-location-configuration-procedure-two-checks",
+      "title": "主系统放行，不代替伙伴系统放行",
+      "conditions": [
+        "主系统 LMC 向主系统 LMS 发出请求。"
+      ],
+      "conclusion": "主系统 LMS 根据请求提供的信息和配置检查能否继续，确定目标在另一 MC 系统，把请求发给伙伴系统 LMS。伙伴系统 LMS 也根据所提供的信息和配置检查请求。两处授权检查是按具体用户还是按一般策略，规范在本条均未指定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.6"
+          ],
+          "items": [
+            "正文步骤 1–5、注 1–2；图 10.9.3.10.6-1 中的两处授权检查与步骤 4 的跨系统方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-temporary-location-configuration-procedure-apply-and-keep-original",
+      "title": "伙伴侧 LMS 可以调整参数，LMC 负责应用并保留原值",
+      "conditions": [
+        "请求到达伙伴系统 LMS，并通过该侧检查。"
+      ],
+      "conclusion": "伙伴系统 LMS 把请求转给本系统 LMC；LMS 可以调整配置参数，但不是每次都要改。伙伴系统 LMC 应用临时参数，同时保存原配置参数并设置配置到期条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.6"
+          ],
+          "items": [
+            "正文步骤 6–7；图 10.9.3.10.6-1 的步骤 6 接收方、步骤 7 执行方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-temporary-location-configuration-procedure-restore",
+      "title": "有两种情况恢复主系统原配置",
+      "conditions": [
+        "相关用户的位置上报正在使用临时参数。"
+      ],
+      "conclusion": "配置到期条件满足，或获授权的 MC 业务用户提出恢复请求时，重新使用主系统的原配置参数。恢复不只靠等到期；本条也没有限定到期条件只能是一个定时器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.6"
+          ],
+          "items": [
+            "引言第二句（两种恢复依据）；正文步骤 7 的原参数和到期条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-temporary-location-configuration-procedure-return-status",
+      "title": "只请求改一项，响应仍回报全部配置参数的状态",
+      "conditions": [
+        "伙伴系统 LMC 对临时配置请求发出响应。"
+      ],
+      "conclusion": "响应包含全部配置参数的完整状态报告，即使请求只要求调整其中一项。它从伙伴系统 LMC 返回伙伴系统 LMS，再到主系统 LMS，最后到发起请求的主系统 LMC。回报全部参数的状态，不等于全部参数都被修改。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.10.6"
+          ],
+          "items": [
+            "正文步骤 8–10，特别是步骤 8 的全部参数条件；图 10.9.3.10.6-1 的三段响应方向"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-temporary-location-reporting-configuration",
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-location-cross-system-location-subscription-and-notification",
+    "r20-location-cross-system-on-demand-location-procedure"
+  ],
+  "limitations": [
+    "本条说明的是事件触发位置上报的临时配置，不是一次取位置的请求。不据此推断鉴权算法、到期判定的实现或终端随后有没有实际发出位置报告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
