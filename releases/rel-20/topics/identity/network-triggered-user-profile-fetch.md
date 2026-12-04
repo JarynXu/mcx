@@ -39,3 +39,5 @@ Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.4.4：由网络发起的 MC 业务
 - [Stage 3 主系统在线配置](primary-ue-online-configuration.md)
 
 [另一方向：终端主动提交用户档更新](ue-initiated-user-profile-update.md)。
+
+[参考：通知和取更新请求的指针字段](user-profile-retrieval-and-update-information-elements.md)。

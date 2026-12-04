@@ -36,3 +36,5 @@ Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.4.5：用户已在身份管理服�
 
 - [网络触发：通知后由终端取回更新](network-triggered-user-profile-fetch.md)
 - [终端更新预选档：下次业务授权生效](update-preselected-user-profile.md)
+
+[参考：通用更新请求表另将 MC 业务 ID 列为 M](user-profile-retrieval-and-update-information-elements.md)。
