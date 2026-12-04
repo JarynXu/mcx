@@ -1,0 +1,126 @@
+{
+  "topic_id": "r20-calls-mbms-application-control-bearer-and-group-response",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.7.3.4.1–10.7.3.4.2。这里讨论应用层控制信令使用 MBMS 承载；流程图只画一个使用该承载的接收客户端。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-application-control-bearer-and-group-response-purpose-and-messages",
+      "title": "服务器可以用 MBMS 发送应用层控制消息，不要求所有信令都走这条路",
+      "conditions": [
+        "服务器选择应用层控制信令的传送方式。"
+      ],
+      "conclusion": "MC 业务服务器可以使用 MBMS。条文列出的用途是传输控制（例如呼叫建立、话权控制）、媒体承载的 MBMS 公告、组应用寻呼、组动态数据（例如组状态信息）和组状态（例如紧急告警）。除了节省资源，改善业务性能或应对高负载也是典型目的，不是性能保证。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.4.1"
+          ],
+          "items": [
+            "首段的 may use 及典型用途",
+            "五项消息清单"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-application-control-bearer-and-group-response-area-and-qos",
+      "title": "控制承载的服务区比媒体承载的估计服务区大，QoS 也更高",
+      "conditions": [
+        "按本场景激活应用层控制信令的 MBMS 承载。"
+      ],
+      "conclusion": "控制承载的激活区域大于为媒体承载估计的服务区；媒体承载的服务区主要根据各已定义服务区内的组成员数量来定。控制信令对丢包的要求更严，因此控制承载以优于 MBMS 媒体承载的 QoS 激活。比较对象都是媒体承载，不是要求全网覆盖或指定某个固定 QCI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.4.1"
+          ],
+          "items": [
+            "消息清单后的服务区与 QoS 段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-application-control-bearer-and-group-response-group-response-exception",
+      "title": "发给组的控制消息，未被指示或配置回复就不得回复",
+      "conditions": [
+        "MC 业务客户端收到的是以组为目的地址的应用层控制信令。"
+      ],
+      "conclusion": "除非客户端收到回复指示或已被配置为回复，否则不得发送响应。限制针对发给组的控制信令，不是禁止客户端发送监听状态报告。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.4.1"
+          ],
+          "items": [
+            "末段：group-addressed；shall not send responses；unless instructed or configured"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-application-control-bearer-and-group-response-activation-announcement-monitoring",
+      "title": "先激活并公告承载，再由客户端启动终端监听",
+      "conditions": [
+        "MC 业务服务器决定为应用层控制信令激活 MBMS 承载。"
+      ],
+      "conclusion": "服务器按 TS 23.468 在 MB2-C 参考点激活承载，随后向客户端发送该承载的业务描述信息。客户端从描述中取得标识承载的 TMGI，保存相关信息；图中包括服务区。客户端用 TMGI 和其他承载信息启动 MC 业务终端对该承载的监听。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.4.2"
+          ],
+          "items": [
+            "图 10.7.3.4.2-1：服务器本地步骤 1、服务器至客户端的公告 2、客户端本地步骤 3",
+            "正文步骤 1–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-application-control-bearer-and-group-response-listen-before-control",
+      "title": "客户端报告能接收后，服务器可以选择用该承载发控制消息",
+      "conditions": [
+        "客户端进入或已经处在所公告 TMGI 的服务区内。"
+      ],
+      "conclusion": "步骤 4：客户端向服务器报告能够在这条 MBMS 承载上接收应用层控制消息。还可以附上它在该承载上接收 MC 业务媒体时的 MBMS 接收质量等级；等级不是必报项。服务器据此可以决定用这条承载传送应用控制消息。步骤 5 才是服务器发送应用控制消息，报告本身不证明这些消息已送达。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.4.2"
+          ],
+          "items": [
+            "图 10.7.3.4.2-1：客户端至服务器的监听状态报告 4，服务器至客户端的应用控制消息 5",
+            "正文步骤 4–5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-pre-established-mbms-bearer-session-and-delivery",
+    "r20-calls-mbms-listening-status-and-suspension-reporting",
+    "r20-calls-mbms-bearer-sharing-and-announcement-fields",
+    "r20-calls-mbms-announce-additional-bearer-over-control-bearer",
+    "r20-calls-mbms-quality-detection-and-listening-report-triggers"
+  ],
+  "limitations": [
+    "监听状态报告说明客户端能接收，不是对群发控制消息的回执。这里没有规定所有组成员都必须走这条承载，也没有给出服务区算法、QoS 数值或无丢包保证。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

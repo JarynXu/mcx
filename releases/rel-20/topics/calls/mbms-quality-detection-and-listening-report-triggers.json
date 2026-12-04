@@ -1,0 +1,149 @@
+{
+  "topic_id": "r20-calls-mbms-quality-detection-and-listening-report-triggers",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.7.3.6.1、10.7.3.6.2。这里判断的是：特定 MC 业务的媒体走这条 MBMS 承载时，这个客户端能否以足够的质量接收。监听状态和接收质量等级不是一回事。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-quality-detection-and-listening-report-triggers-ability-despite-idle",
+      "title": "没在发数据，也要知道承载还能不能用",
+      "conditions": [
+        "MC 业务客户端监听 MBMS 承载来接收媒体。该流程要求客户端向服务器指明其接收能力。"
+      ],
+      "conclusion": "客户端要让服务器知道媒体接收质量是否足够；它还可以告知具体的接收质量等级。即使承载上暂时没有数据（例如两次 MCPTT 组呼之间），客户端仍需要估计质量。否则，移入接收状况严重恶化区域的客户端可能没察觉通信已开始，而服务器仍以为它收得到广播媒体。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.6.1",
+            "10.7.3.6.2"
+          ],
+          "items": [
+            "描述前两段：接收能力、可选等级及空闲时估计的原因",
+            "流程首句：shall indicate the ability"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-quality-detection-and-listening-report-triggers-radio-inputs",
+      "title": "先确认所在区域、承载状态和 UE 的监听条件",
+      "conditions": [
+        "执行图示质量检测前，MBMS 承载已激活，承载信息已向客户端公告，客户端位于 MBMS 广播区域。"
+      ],
+      "conclusion": "UE 监听 SIB‑13（或 SIB‑20）及 (SC-)MCCH 以取得调制与编码方案（MCS），并监听小区专用参考信号；使用 MBSFN 传输时还监听 MBSFN 专用参考信号。估计时，MBSFN 传输要用 MBSFN 参考信号，SC‑PTM 要用小区专用参考信号。用测得的参考信号可以计算参考信号接收质量（RSRQ）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.6.2"
+          ],
+          "items": [
+            "四项前提",
+            "注 2：MBSFN 与 SC-PTM 的参考信号、RSRQ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-quality-detection-and-listening-report-triggers-estimation",
+      "title": "数据块错误率是可选办法；空闲期的估计由实现决定",
+      "conditions": [
+        "图中步骤 1 是客户端在本地判断质量；可以从无线层或传输层评估接收质量。"
+      ],
+      "conclusion": "有接收数据时，可用数据块错误率（BLER）；没有数据时，估计方法由实现决定，例如结合参考信号测量值和 MCS 估算等效 BLER。规范也举了 RTP 丢包这一其他指标。UE 还可用速度、方向等信息预测质量将恶化，提前告知服务器。预测不是已经发生的接收失败。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.6.1",
+            "10.7.3.6.2"
+          ],
+          "items": [
+            "描述第 1、3 段：质量层次、等效 BLER 及其他指标",
+            "图 10.7.3.6.2-1 及步骤 1：测量与预测"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-quality-detection-and-listening-report-triggers-threshold-status",
+      "title": "质量达到阈值，客户端发监听状态报告",
+      "conditions": [
+        "客户端确定的 MBMS 承载质量达到用于判定监听状态的阈值。"
+      ],
+      "conclusion": "客户端向 MC 业务服务器发送 MBMS 监听状态报告，说明承载质量对接收这项业务媒体是否可接受。这个阈值取决于业务类型（MCPTT、MCVideo 或 MCData）和所用指标；规范不规定采用哪个指标或相应阈值是多少。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.6.2"
+          ],
+          "items": [
+            "图 10.7.3.6.2-1 中步骤 2 指向服务器；步骤 2 前两句",
+            "注 4：业务类型、指标和阈值范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-quality-detection-and-listening-report-triggers-mapped-level",
+      "title": "质量映射到不同等级时，可以另报该等级",
+      "conditions": [
+        "客户端可以把测得的承载质量映射为 MBMS 接收质量等级；等级集合和映射办法由实现决定。"
+      ],
+      "conclusion": "等级描述接收媒体时的承载质量。如果映射到不同等级，客户端可以发送带该等级的监听状态报告。这不同于达到监听状态阈值时发送报告。服务器可据等级决定改用另一承载，或先为切换做准备；收到等级不等于已经切换。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.6.2"
+          ],
+          "items": [
+            "步骤 1 末段及注 1：映射、等级集合及可能的服务器决策",
+            "步骤 2 末句：等级变化时可发送报告"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-quality-detection-and-listening-report-triggers-alternative-and-proposal",
+      "title": "服务器可以建议再测，而非必须回执或改用单播",
+      "conditions": [
+        "客户端准备发送质量报告，或服务器在步骤 2 后考虑要不要请客户端再测。"
+      ],
+      "conclusion": "注 3 提到，报告可附上其他选择的信息，例如另一条 MBMS 承载的质量更好，可能比转到单播更合适。步骤 3 则由服务器向客户端提出额外测量建议，例如提供相邻 MBMS 承载的信息。这一步可选，也可以用承载公告传递；图中的反向虚线不是必发的确认消息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.6.2"
+          ],
+          "items": [
+            "注 3：报告时可考虑其他承载",
+            "步骤 3 及图 10.7.3.6.2-1：服务器到客户端的可选消息"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mbms-listening-status-and-suspension-reporting",
+    "r20-calls-mbms-dynamic-downlink-and-return-to-unicast",
+    "r20-calls-mbms-announce-additional-bearer-over-control-bearer",
+    "r20-calls-mbms-application-control-bearer-and-group-response"
+  ],
+  "limitations": [
+    "本流程不为所有业务指定统一的指标、阈值或等级表，也不把某个客户端的质量报告当作整组切换命令。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
