@@ -50,3 +50,5 @@ MC 业务用户正在接收业务时，预选 MC 业务用户档发生变更。
 - [Stage 3 初始配置引用默认档](default-profile-reference-xcap.md)
 
 [§10.1.4.4：网络通知后，终端怎样取回更新数据](network-triggered-user-profile-fetch.md)。
+
+[参考：预选与已选用户档的消息端点及字段](user-profile-selection-information-elements.md)。

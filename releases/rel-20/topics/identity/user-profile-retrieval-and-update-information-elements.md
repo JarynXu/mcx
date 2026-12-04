@@ -31,3 +31,5 @@ CMC→CMS 的更新请求必选发起用户的 MC 业务 ID 和待更新的用�
 - [程序：主系统取用户档](primary-system-user-profile-retrieval.md)
 - [程序：网络通知后终端取更新](network-triggered-user-profile-fetch.md)
 - [程序：终端主动改档](ue-initiated-user-profile-update.md)
+
+[另查：更新预选档或已选档的消息字段](user-profile-selection-information-elements.md)。
