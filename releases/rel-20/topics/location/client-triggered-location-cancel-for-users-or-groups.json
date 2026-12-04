@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-location-client-triggered-location-cancel-for-users-or-groups",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "TS 23.280 V20.5.1 的这两个流程只适用于单个 MC 系统。发起方先找位置管理服务器（LMS），目标是用户还是组，决定 LMS 检查哪项权限、为谁启动取消流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "client-triggered-location-cancel-for-users-or-groups-user-target",
+      "title": "按用户取消：客户端 1 请求，服务器检查它对客户端 2 的权限",
+      "conditions": [
+        "在图示流程中，位置管理客户端 1（LMC1）此前已为客户端 2（LMC2）提供上报触发。"
+      ],
+      "conclusion": "授权的 MC 服务用户通过 LMC1 向 LMS 请求停用获取 LMC2 位置的上报流程。LMS 检查 LMC1 是否有权针对 LMC2 的位置信息发送该取消请求；通过后，为 LMC2 启动 §10.9.3.4 的事件触发上报取消流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.4a"
+          ],
+          "items": [
+            "前提、图 10.9.3.4a-1、步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-triggered-location-cancel-for-users-or-groups-other-triggers",
+      "title": "还有其他触发时，服务器可以更新配置",
+      "conditions": [
+        "除了 LMC1，其他位置管理客户端也提供了触发，而且 LMC2 已按这些触发配置上报。"
+      ],
+      "conclusion": "LMS 可以更新 LMC2 的位置上报配置，而不取消其位置上报。一个请求方撤销触发，不等于其他请求方的触发一并失效。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.4a"
+          ],
+          "items": [
+            "注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-triggered-location-cancel-for-users-or-groups-other-originator",
+      "title": "触发由其他授权客户端提供，也可以取消",
+      "conditions": [
+        "在以用户为目标的流程中，触发最初由另一个位置管理客户端（授权 MC 服务用户）提供。"
+      ],
+      "conclusion": "注 3 说明，授权 MC 服务用户的客户端也可以取消其他获授权的客户端提供的触发。因此不能把图示前提当成“只有原发起方才可取消”的通则；步骤 2 仍由 LMS 检查针对目标位置信息的取消权限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.4a"
+          ],
+          "items": [
+            "步骤 2、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-triggered-location-cancel-for-users-or-groups-group-preconditions",
+      "title": "按组取消：客户端 2 发起，组动态数据订阅是前提",
+      "conditions": [
+        "在组场景中，LMC2 此前已为目标 MC 服务组提供了上报触发，LMS 也已经订阅这些组的动态数据。"
+      ],
+      "conclusion": "此处 LMC2 是请求方，不是用户场景中的被定位方。授权用户通过它向 LMS 请求停用获取目标组已关联成员位置的上报流程。步骤 1 不是请求退订组动态数据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.4b"
+          ],
+          "items": [
+            "前提、图 10.9.3.4b-1、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-triggered-location-cancel-for-users-or-groups-affiliated-users",
+      "title": "服务器按目标组鉴权，再为已关联用户的客户端启动取消",
+      "conditions": [
+        "LMS 收到 LMC2 针对一个或多个 MC 服务组的触发取消请求。"
+      ],
+      "conclusion": "LMS 检查 LMC2 是否有权针对这些组发起取消请求。通过后，为步骤 1 所指组中已关联（affiliated）的 MC 服务用户的位置管理客户端启动 §10.9.3.4 流程。不能仅凭组成员身份就把未关联用户也算进去。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.4b"
+          ],
+          "items": [
+            "图 10.9.3.4b-1、步骤 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-report-trigger-and-cancel",
+    "r20-location-location-subscription-cancel-identities-and-results",
+    "r20-location-client-triggered-location-reporting-by-target",
+    "r20-location-on-demand-location-reporting-procedure",
+    "r20-location-single-system-event-location-reporting-and-cancellation"
+  ],
+  "limitations": [
+    "这里取消的是位置上报触发，不是取消位置订阅。LMS 启动后续流程不等于目标已停止上报；这两节也不规定第三阶段的消息编码或失败响应。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
