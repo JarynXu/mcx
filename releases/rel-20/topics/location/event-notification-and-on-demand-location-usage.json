@@ -1,0 +1,146 @@
+{
+  "topic_id": "r20-location-event-notification-and-on-demand-location-usage",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），两条流程都只适用于单个 MC 系统。这里讲位置管理服务器（LMS）怎样把位置交给使用方，不是终端上报位置的流程。MC 业务服务器或位置管理客户端（LMC）可以是位置的使用方。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "event-notification-and-on-demand-location-usage-event-trigger",
+      "title": "事件通知：先有订阅，配置触发后才通知",
+      "conditions": [
+        "MC 业务服务器或 LMC 已订阅目标 MC 业务用户的位置。"
+      ],
+      "conclusion": "LMS 根据配置触发通知，例如订阅、周期性位置信息定时器或通信发起。LMS 已核实订阅方有权接收目标用户的位置；这里没有要求每次触发都重新鉴权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.6.1"
+          ],
+          "items": [
+            "注 1、前提 1",
+            "图 10.9.3.6.1-1 步骤 1；正文步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-notification-and-on-demand-location-usage-event-target",
+      "title": "通知带一名用户的最新位置；按组订阅只看当前已归属成员",
+      "conditions": [
+        "LMS 向已订阅的 MC 业务服务器或 LMC 发送位置通知。"
+      ],
+      "conclusion": "一份通知包含一名 MC 业务用户的最新位置，来源是 §10.9.3.1 的位置上报流程或 PLMN 运营商（如 LCS 网络）。如果是 LMC 通过 MC 业务组 ID 订阅，LMS 只报告当前已归属该组的成员位置，不把组内全部成员都列入。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.6.1"
+          ],
+          "items": [
+            "图 10.9.3.6.1-1 步骤 2；正文步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-notification-and-on-demand-location-usage-demand-request",
+      "title": "按需：请求发给 LMS；已获上报配置的是目标客户端",
+      "conditions": [
+        "已向被请求位置的 LMC 提供位置上报配置信息。本流程没有把请求方事先订阅列为前提。"
+      ],
+      "conclusion": "MC 业务服务器或 LMC 可随时向 LMS 发送位置请求。请求可能触发 LMS 立即报告；发送请求本身不等于已经拿到位置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.6.2"
+          ],
+          "items": [
+            "注 1 后首段、前提",
+            "图 10.9.3.6.2-1 步骤 1；正文步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-notification-and-on-demand-location-usage-demand-authority",
+      "title": "LMC 请求时查两件事：能不能问、能不能向这个请求方共享",
+      "conditions": [
+        "LMS 收到 MC 业务服务器或 LMC 的位置请求。"
+      ],
+      "conclusion": "若由 LMC 请求，LMS 检查它是否有权请求位置，还检查目标 LMC 是否获准向它共享位置。若请求方是 MC 业务服务器，它受隐式信任，LMS 不必检查对该服务器的授权；这不是说所有 LMC 都免检。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.6.2"
+          ],
+          "items": [
+            "图 10.9.3.6.2-1 步骤 2；正文步骤 2、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-notification-and-on-demand-location-usage-demand-acquire-send",
+      "title": "按需：先取最新位置，取得之后立即回报",
+      "conditions": [
+        "LMS 处理位置请求，需要获取目标 LMC 的最新位置。"
+      ],
+      "conclusion": "LMS 可按请求中的位置信息要求（如有）触发 §10.9.3.2 的按需上报流程，也可向 PLMN 运营商（如 LCS 网络）取位置。随后 LMS 立即将取得的一名 MC 业务用户的最新位置作为位置报告发给请求的 MC 业务服务器或 LMC。目标终端不是唯一来源。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.6.2"
+          ],
+          "items": [
+            "图 10.9.3.6.2-1 步骤 3、4；正文步骤 3、4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-notification-and-on-demand-location-usage-label-recipient",
+      "title": "同一条标签规则：MC 业务用户可收到，MC 业务服务器不接收",
+      "conditions": [
+        "事件通知或按需位置报告中存在可选的 MC 业务 UE 标签。"
+      ],
+      "conclusion": "LMS 将标签随对应的通知或报告发送给 MC 业务用户。两条流程都说明 MC 业务服务器不接收这个标签；服务器可以收到位置，不等于能收到标签。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.6.1",
+            "10.9.3.6.2"
+          ],
+          "items": [
+            "图 10.9.3.6.1-1 步骤 2；正文步骤 2、注 2",
+            "图 10.9.3.6.2-1 步骤 4；正文步骤 4、注 3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-on-demand-location-reporting-procedure",
+    "r20-location-single-system-event-location-reporting-and-cancellation",
+    "r20-location-location-subscription-requests-results-and-notifications",
+    "r20-location-single-system-cancel-location-subscription",
+    "r20-location-single-system-location-subscription-procedure"
+  ],
+  "limitations": [
+    "“已提供上报配置”不承诺其有效时长；两个位置来源没有规定固定优先级。“最新”没有数值时效保证，“立即发送”也不是从请求发出到返回的固定时限。本页不规定接口协议。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
