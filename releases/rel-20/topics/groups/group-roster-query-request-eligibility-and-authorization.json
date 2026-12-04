@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-groups-group-roster-query-request-eligibility-and-authorization",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.2.5.1–10.2.5.2：MC 业务用户通过组管理客户端查询指定业务组的成员名单或已归属成员名单。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-roster-query-request-eligibility-and-authorization-eligibility",
+      "title": "发起请求不以入组或归属为前提",
+      "conditions": [
+        "MC 业务用户想查询某个业务组的两种名单之一。"
+      ],
+      "conclusion": "无论该用户是不是目标组成员、是否已归属该组，都可以请求查询。这里说的是发起请求的资格。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.5.1"
+          ],
+          "items": [
+            "General：请求者的组成员关系和归属状态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-roster-query-request-eligibility-and-authorization-request-type",
+      "title": "客户端在请求中指明要查哪份名单",
+      "conditions": [
+        "用户要查组成员名单，或要查已归属该组的成员名单。"
+      ],
+      "conclusion": "该用户的组管理客户端向组管理服务器发送组信息查询请求，带上对应的查询类型。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.5.2"
+          ],
+          "items": [
+            "图 10.2.5.2-1，步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-roster-query-request-eligibility-and-authorization-check-retrieve-reply",
+      "title": "服务器先查权限，再按类型取名单并回给请求方",
+      "conditions": [
+        "组管理服务器收到带有查询类型的请求。"
+      ],
+      "conclusion": "服务器检查该 MC 业务用户是否获准执行这次查询。若获准，服务器按查询类型读取组信息，再向发起请求的组管理客户端发送查询响应，带回读到的信息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.5.2"
+          ],
+          "items": [
+            "图 10.2.5.2-1，步骤 2–3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-information-query-membership-or-affiliation",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-authorized-user-group-membership-update",
+    "r20-groups-group-membership-change-notice-and-local-configuration"
+  ],
+  "limitations": [
+    "能发起查询，不等于有权取得名单。本节给出获授权时的取数和响应流程，没有指定未获授权时的响应码或消息内容。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
