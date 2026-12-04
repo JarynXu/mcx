@@ -1,0 +1,104 @@
+{
+  "topic_id": "r20-location-stored-location-history-status-procedures",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），§§10.9.3.9.3.1–10.9.3.9.3.3。三条流程都以被查的位置管理客户端（LMC）已恢复向位置管理服务器（LMS）上报位置、且存有位置报告为前提。传递的是这些报告的存储状态，不是历史位置记录本身。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "stored-location-history-status-procedures-client-reports-without-request",
+      "title": "终端可以主动报，不必等服务器查询",
+      "conditions": [
+        "在 LMC 与 LMS 有通信链路时，LMC 恢复上报位置。"
+      ],
+      "conclusion": "此后 LMC 随时可以上报已存位置的状态，不需要先收到状态请求。图中的步骤 2 只有一条消息，从 LMC 指向 LMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.9.3.1"
+          ],
+          "items": [
+            "引言、前提 1、步骤 1–2；图 10.9.3.9.3.1-1 的状态报告方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stored-location-history-status-procedures-server-requests-status",
+      "title": "LMS 自己要查：先发请求，再收状态",
+      "conditions": [
+        "在 LMC 与 LMS 有通信链路、LMC 已恢复上报位置后，LMS 可以随时发起这项查询。"
+      ],
+      "conclusion": "LMS 向 LMC 请求已存位置的状态，LMC 再报告该状态。对照图中箭头：步骤 2 为 LMS → LMC 的状态请求，步骤 3 为 LMC → LMS 的状态报告。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.9.3.2"
+          ],
+          "items": [
+            "引言、前提 1、步骤 1–3；图 10.9.3.9.3.2-1 的请求和返回方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stored-location-history-status-procedures-recipient-wording",
+      "title": "两处正文和配图对接收方的叫法不同",
+      "conditions": [
+        "核对客户端主动报的步骤 2，或 LMS 按需查询的步骤 3 时，要区分正文用词与图中角色。"
+      ],
+      "conclusion": "两处正文都把状态报告的接收方写成 location information server；对应两幅图只列 LMC 与 location management server（LMS），报告箭头都终止于 LMS。不能据此在消息路径上另加一台服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.9.3.1",
+            "10.9.3.9.3.2"
+          ],
+          "items": [
+            "§10.9.3.9.3.1 步骤 2 与图 10.9.3.9.3.1-1；§10.9.3.9.3.2 步骤 3 与图 10.9.3.9.3.2-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stored-location-history-status-procedures-requester-via-lms",
+      "title": "业务服务器或客户端 2 要查：经 LMS 查客户端 1，再由 LMS 回送",
+      "conditions": [
+        "客户端 1 是存有报告且已恢复上报的一方。MC 业务服务器或 LMC 2 可以在此后随时发起状态查询。"
+      ],
+      "conclusion": "步骤 1 要查的是 LMC 1 的存储状态；图中请求先到 LMS，不是直接发给 LMC 1。LMS 检查这次请求的授权，按 §10.9.3.9.3.2 向 LMC 1 请求并取得状态报告，再把这份状态转给发起请求的 MC 业务服务器或 LMC 2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.9.3.9.3.3"
+          ],
+          "items": [
+            "引言、前提 1、步骤 1–4（步骤 3 引用 §10.9.3.9.3.2）；图 10.9.3.9.3.3-1 的三方角色和往返方向"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-location-history-status-requests-and-reports",
+    "r20-location-stored-location-history-request-and-report",
+    "r20-location-cancel-ongoing-location-history-transmission",
+    "r20-location-stored-location-history-on-demand-procedure"
+  ],
+  "limitations": [
+    "收到状态报告不代表已取回历史位置。这三条流程没有规定恢复上报后必须立即发送，也没有说明请求未获授权时返回什么错误。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
