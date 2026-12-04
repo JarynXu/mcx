@@ -1,0 +1,169 @@
+{
+  "topic_id": "r20-groups-server-initiated-group-deaffiliation-local-and-partner",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.8.4.4–10.8.4.5。两条流程都由 MC 业务服务器发起，不是客户端申请。前提是用户此前已归属该组，MC 业务服务器已保存归属状态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-trigger-and-decision",
+      "title": "越界是触发示例，不是解除完成的证据",
+      "conditions": [
+        "有相关触发事件，例如用户移出组的允许作业区域，或区域调整后用户位于范围之外。"
+      ],
+      "conclusion": "MC 业务服务器据此判断是否需要解除该用户的组归属。两图的步骤 1 是服务器上的判断，不是客户端发出的请退消息；归属状态在后续步骤才改变。伙伴组的图把作判断的服务器标在主系统一侧。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.4",
+            "10.8.4.5"
+          ],
+          "items": [
+            "两节各自的前提 1–2 和步骤 1",
+            "图 10.8.4.4-1、10.8.4.5-1 的步骤 1 方框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-subscriptions",
+      "title": "一般流程：两项订阅方向相反",
+      "conditions": [
+        "§10.8.4.4 的服务器发起流程另列两个已有订阅。"
+      ],
+      "conclusion": "组管理服务器（GMS）已向定义该组的 MC 系统内的 MC 业务服务器订阅归属状态更新；MC 业务服务器已向本系统的功能别名控制服务器订阅别名激活／停用更新。后者是流程前提，不是要求此次解除时停用别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.4"
+          ],
+          "items": [
+            "前提 3–4",
+            "图 10.8.4.4-1 与步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-local-updates",
+      "title": "本侧改状态后：归属状态给 GMS，带组信息的通知给客户端",
+      "conditions": [
+        "§10.8.4.4 中，MC 业务服务器已决定解除用户的组归属。"
+      ],
+      "conclusion": "步骤 2 的正文说服务器改变该用户的归属状态，图内写“存储组归属状态”。步骤 3 由该服务器用组动态数据通知请求（图中的 Notify group dynamic data request）向 GMS 更新用户对所涉组的解除状态；步骤 4 给 MC 业务客户端的是带组信息的解除通知，不是返回给 GMS 的响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.4"
+          ],
+          "items": [
+            "图 10.8.4.4-1 步骤 2 的方框及步骤 3、4 的两条箭头",
+            "步骤 2–4 正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-partner-selection",
+      "title": "伙伴组：主服务器按已存组信息找对侧，允许经过中间节点",
+      "conditions": [
+        "组定义在伙伴 MC 系统。主、伙伴 MC 业务服务器均已向 GMS 订阅组信息，并保存目标组的数据；GMS 已向定义该组的系统内的 MC 业务服务器订阅归属状态更新。"
+      ],
+      "conclusion": "主 MC 业务服务器根据已存组信息，决定将解除请求发给相应的伙伴 MC 业务服务器。图把请求画成主到伙伴的一根箭头，正文允许经过中间信令节点（may），不要求物理直连，也不指定必须经过哪种网关。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.5"
+          ],
+          "items": [
+            "前提 3–4",
+            "图 10.8.4.5-1 与步骤 2 的可选路由"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-partner-guard",
+      "title": "伙伴服务器检查策略，符合条件才移除归属状态",
+      "conditions": [
+        "伙伴 MC 业务服务器收到解除请求，使用已存的组配置中的组策略。"
+      ],
+      "conclusion": "步骤 3 检查三件事：组是否未被禁用、用户是否已归属所请求的组、用户是否获准解除归属。步骤 4 的条件句只重述后两项，满足后伙伴服务器移除该用户对所请求组的归属状态。不能因此省略步骤 3 的禁用检查；此处没有规定检查失败的响应细节。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.5"
+          ],
+          "items": [
+            "图 10.8.4.5-1 的伙伴服务器检查、移除方框",
+            "步骤 3 的三项检查与步骤 4 的条件句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-partner-response-and-update",
+      "title": "伙伴服务器分两路发送：响应给主服务器，状态更新给 GMS",
+      "conditions": [
+        "伙伴组解除流程进入步骤 5。"
+      ],
+      "conclusion": "伙伴 MC 业务服务器向主 MC 业务服务器发解除响应（5a），并向 GMS 更新该用户对所请求组的解除状态（5b，图标作组动态数据通知请求）。图把 5a 画在 5b 上方，但注释明说两步可按任一顺序或并行，无须先发响应再更新 GMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.5"
+          ],
+          "items": [
+            "图 10.8.4.5-1 步骤 5a、5b 的接收方",
+            "步骤 5 及紧随其后的 NOTE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server-initiated-group-deaffiliation-local-and-partner-primary-changes-and-notifies",
+      "title": "最后由主服务器改本侧状态并通知客户端",
+      "conditions": [
+        "伙伴组流程的最后两步位于主系统一侧。"
+      ],
+      "conclusion": "步骤 6 由主 MC 业务服务器改变该用户的归属状态（图内方框写“存储”）；步骤 7 的正文只称 MC 业务服务器，图示发送方是主服务器，接收方是 MC 业务客户端，发送的是带组信息的解除通知。步骤 5a 的伙伴响应只到主服务器，不直接发给客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.5"
+          ],
+          "items": [
+            "图 10.8.4.5-1 的步骤 5a、6、7 及角色",
+            "步骤 6–7 正文"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-deaffiliation-request-client-scope-and-per-group-result",
+    "r20-groups-client-deaffiliation-alias-guard-and-last-client-update",
+    "r20-groups-client-deaffiliation-from-partner-defined-groups"
+  ],
+  "limitations": [
+    "这里只改变用户对指定组的业务归属，不据此断言撤销组成员资格、结束通话或切断媒体。流程未说明同一身份下全部客户端是否一并解除、每个客户端是否收到通知，也没有规定地理边界如何检测。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "topic_id": "r20-groups-client-deaffiliation-alias-guard-and-last-client-update",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.8.4.1–10.8.4.2。用户可以针对单项 MC 业务撤销组归属。客户端发起请求；业务服务器按授权和现有归属状态决定是否移除，可只移除请求客户端的归属，也可涵盖该用户登录的全部客户端。多端同时登录时，只有该业务 ID 从最后一个客户端取消对所涉组的归属，才向组管理服务器更新该用户的取消归属状态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "client-deaffiliation-alias-guard-and-last-client-update-user-or-geographic-trigger",
+      "title": "用户没点退出，客户端也可以显式请求取消归属",
+      "conditions": [
+        "对单项 MC 业务，用户不再希望与某个组通信，或客户端遇到触发取消归属的事件。"
+      ],
+      "conclusion": "用户可以撤销对该组的归属。客户端发起的是显式请求：既可由用户要求，也可由事件触发，例如终端移出组允许的地理作业区域。客户端向业务服务器请求取消对一个或多个组的归属。为免用户在边缘来回触发，退出所用的地理区域可以比允许归属的区域更大；条文没有要求必须设两条不同的边界。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.1",
+            "10.8.4.2"
+          ],
+          "items": [
+            "§10.8.4.1 总则；§10.8.4.2 前提 2 及其地理区域注",
+            "图 10.8.4.2-1 及步骤 1：客户端向业务服务器请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-alias-guard-and-last-client-update-three-subscriptions",
+      "title": "三个订阅的方向和用途不同",
+      "conditions": [
+        "进入图示流程前，业务服务器要掌握组信息及功能别名状态，组管理服务器（GMS）要跟踪归属状态。"
+      ],
+      "conclusion": "① 业务服务器已向 GMS 订阅业务组信息，并已保存该用户所归属组的数据。② GMS 已向定义该组的 MC 系统内的业务服务器订阅归属状态更新。③ 业务服务器已向该 MC 系统内的功能别名控制服务器订阅别名的激活／停用更新。三者都是已有订阅，不是收到这次取消请求后才发起。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.2"
+          ],
+          "items": [
+            "前提 1、3、4：各自的订阅方、数据提供方、信息种类及已有数据"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-alias-guard-and-last-client-update-authorization-and-functional-alias",
+      "title": "两个别名条件都可能拦住取消归属，但“最后”的是人，不是设备",
+      "conditions": [
+        "业务服务器收到请求，依据用户配置档和已保存的组配置策略进行检查。"
+      ],
+      "conclusion": "服务器既查用户是否获准取消，也查用户是否已归属所请求的组。授权检查包括两种阻止条件：用户已激活某个会阻止取消归属的功能别名；或用户是最后一个把某个特定功能别名绑定到该组的人。不能把条件改成“任何已激活的别名都阻止退出”，也不能把最后一名绑定用户当作最后一个登录客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.2"
+          ],
+          "items": [
+            "图 10.8.4.2-1 的业务服务器检查框；步骤 2：用户配置档、已存组策略、现有归属和两个别名条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-alias-guard-and-last-client-update-one-or-all-clients",
+      "title": "只撤销当前客户端，还是撤销该用户登录的全部客户端？",
+      "conditions": [
+        "对所请求的组，用户既已归属，也获准取消归属。"
+      ],
+      "conclusion": "业务服务器移除该用户在这些组上的归属状态。范围是发起请求的特定客户端，或该用户已登录的所有 MC 业务客户端。例如甲、乙两个客户端都归属同一组：选择只撤销甲，乙不在本次移除范围内；选择全部则涵盖两端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.2"
+          ],
+          "items": [
+            "图 10.8.4.2-1 与步骤 3：移除状态、所涉组和客户端范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-alias-guard-and-last-client-update-gms-last-client",
+      "title": "多个客户端同时登录，GMS 关注的是该业务 ID 在这些组上的最后一个客户端",
+      "conditions": [
+        "业务服务器办理所请求组的取消归属，需要判断是否向 GMS 更新该用户的状态。"
+      ],
+      "conclusion": "用户只登录一个客户端时，业务服务器向 GMS 更新该用户在所请求组的取消归属状态。多端同时登录时，只有该 MC 业务 ID 从最后一个客户端取消对所涉组的归属，服务器才向 GMS 更新该状态。例如只撤销甲而乙仍归属该组，就不向 GMS 报告该用户已取消对该组的归属；不必等甲乙退出账号。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.2"
+          ],
+          "items": [
+            "步骤 4 的单客户端和多客户端分支；图 10.8.4.2-1 的 4b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-alias-guard-and-last-client-update-client-response-and-gms-update",
+      "title": "客户端的响应与 GMS 的更新没有固定先后顺序",
+      "conditions": [
+        "业务服务器向请求客户端返回结果；本次取消若满足向 GMS 更新的条件，还涉及第二条消息。"
+      ],
+      "conclusion": "4a 是业务服务器发给客户端的取消组归属响应；4b 是业务服务器发给 GMS 的组动态数据通知请求，原图用虚线箭头表示。两步可任一先行，也可并行。因而客户端收到响应，并不能证明 GMS 已收到或处理更新。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.2"
+          ],
+          "items": [
+            "图 10.8.4.2-1：4a 实线、4b 虚线 Notify group dynamic data request",
+            "步骤 4 及其注：any order or in parallel"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-deaffiliation-request-client-scope-and-per-group-result",
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-group-affiliation-trigger-policy-check-and-status-confirmation",
+    "r20-groups-client-deaffiliation-from-partner-defined-groups",
+    "r20-groups-server-initiated-group-deaffiliation-local-and-partner"
+  ],
+  "limitations": [
+    "这里撤销的是单项业务的组归属，不是删除群组、从成员名单除名、退出账号或结束某通组呼。这两条不规定检查失败的响应码、地理阈值数值或组管理服务器何时处理完成。跨系统流程另列。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

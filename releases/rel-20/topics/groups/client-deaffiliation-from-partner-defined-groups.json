@@ -1,0 +1,125 @@
+{
+  "topic_id": "r20-groups-client-deaffiliation-from-partner-defined-groups",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.8.4.3。对一项 MC 业务，客户端通过主系统业务服务器请求解除伙伴系统定义的一个或多个组的归属。要区分客户端范围内的归属记录与组管理服务器（GMS）收到的用户组归属状态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "client-deaffiliation-from-partner-defined-groups-subscriptions",
+      "title": "两路订阅方向不同：业务服务器取组信息，GMS 收归属状态",
+      "conditions": [
+        "开始处理伙伴系统所定义组的解除归属请求之前。"
+      ],
+      "conclusion": "主系统和伙伴系统的业务服务器已向 GMS 订阅组信息，并已保存用户要解除归属的组数据。另一方向上，GMS 已向定义这些组的系统内的业务服务器订阅归属状态更新；在这里，定义组的是伙伴系统。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.3"
+          ],
+          "items": [
+            "图 10.8.4.3-1 前的前提 1、2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-from-partner-defined-groups-primary-check",
+      "title": "主系统先查用户配置档和既有归属，再按组选择伙伴系统",
+      "conditions": [
+        "客户端向主系统业务服务器请求解除一个或多个组的归属。"
+      ],
+      "conclusion": "主系统业务服务器根据用户配置档检查客户端是否有权解除所请求组的归属，并检查该用户是否已归属这些组。它根据请求中的组信息把请求发给相应的伙伴业务服务器。请求可以经过中间信令节点，图上的箭头不要求物理直连。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.3"
+          ],
+          "items": [
+            "图 10.8.4.3-1 与正文步骤 1–3；步骤 2 明写两项检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-from-partner-defined-groups-partner-check-and-scope",
+      "title": "伙伴系统按已存组策略检查，按客户端范围删除归属",
+      "conditions": [
+        "伙伴业务服务器收到请求，使用组配置中已保存的组策略。"
+      ],
+      "conclusion": "它检查组是否未被禁用、客户端的用户是否已归属所请求的组，以及该用户是否有权解除归属。步骤 5 规定：用户已归属且获准解除时，伙伴业务服务器移除该用户在所请求组的归属状态。范围是仅发起请求的客户端，或该用户已登录的全部 MC 业务客户端，不是组里所有用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.3"
+          ],
+          "items": [
+            "图 10.8.4.3-1 伙伴服务器内的步骤 4、5；正文步骤 4 的组状态检查与步骤 5 的删除条件及范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-from-partner-defined-groups-response-and-gms",
+      "title": "伙伴系统答复主系统；GMS 只在该业务 ID 对这些组不再有客户端归属时更新",
+      "conditions": [
+        "伙伴业务服务器处理所请求组的解除归属。"
+      ],
+      "conclusion": "6a 是伙伴业务服务器给主系统业务服务器的解除归属响应。6b 是从伙伴业务服务器发给 GMS 的通知组动态数据请求：用户只登录一个客户端时，更新 GMS；并发登录多个客户端时，仅当该 MC 业务 ID 从最后一个对相应组仍有归属的客户端解除归属时才更新。例如，同一用户在 A、B 两台客户端均归属同一组，只解除 A 而 B 仍归属，不触发该组的 6b。6a、6b 都发生时，任意一项都可先发，也可以并行。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.3"
+          ],
+          "items": [
+            "图 10.8.4.3-1 的 6a 向主系统、6b 向 GMS；正文步骤 6 的单客户端／并发客户端条件",
+            "步骤 6 后的注：6a、6b 可任意排序或并行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-deaffiliation-from-partner-defined-groups-primary-cleanup-and-return",
+      "title": "主系统按实际解除范围清理，再答复发起客户端",
+      "conditions": [
+        "伙伴系统向主系统返回解除归属响应。"
+      ],
+      "conclusion": "主系统业务服务器清理已存的该用户对所请求伙伴组的归属信息，区分仅解除发起客户端与解除该用户对这些组有归属的全部客户端。不能把单客户端退出当成该用户在每台客户端上都已退出。最后，由主系统业务服务器向发起客户端发送解除归属响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.8.4.3"
+          ],
+          "items": [
+            "图 10.8.4.3-1 及正文步骤 7、8：主系统清理时须考虑客户端范围，再向客户端响应"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-deaffiliation-request-client-scope-and-per-group-result",
+    "r20-groups-affiliation-change-results-and-group-dynamic-data-notifications",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-affiliation-to-partner-groups-without-topology-hiding",
+    "r20-groups-client-deaffiliation-alias-guard-and-last-client-update",
+    "r20-groups-server-initiated-group-deaffiliation-local-and-partner"
+  ],
+  "limitations": [
+    "本节讨论组归属，不规定释放正在进行的通话；也没有把是否隐藏拓扑列为本流程的适用条件。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
