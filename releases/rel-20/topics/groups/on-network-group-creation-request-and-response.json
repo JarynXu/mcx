@@ -1,0 +1,126 @@
+{
+  "topic_id": "r20-groups-on-network-group-creation-request-and-response",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）：§10.2.1 区分在网建组与按组重组；§§10.2.2.1–10.2.2.2 定义组管理客户端与组管理服务器之间的建组请求、响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "on-network-group-creation-request-and-response-scope",
+      "title": "按用户建组与按组重组的对象不同",
+      "conditions": [
+        "本节组管理流程仅适用于在网 MC 业务。"
+      ],
+      "conclusion": "建组把个人 MC 业务用户编入专用组，供一种或多种 MC 业务通信；既包括管理员常规建组，也包括获授权用户或调度员按用户重组。另一种操作是按组重组（group regroup）：调度员或获授权用户临时合并多个 MC 业务组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.1"
+          ],
+          "items": [
+            "正文"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-creation-request-and-response-creator-participation",
+      "title": "亲自建组不等于可以直接参加",
+      "conditions": [
+        "获授权的 MC 业务用户希望参加自己创建的新组，或自己按组重组形成的临时组。"
+      ],
+      "conclusion": "参加自建的新组，需要自己已被列为该组成员，并已归属该组。若是自己按组重组形成的临时组，需要原先是至少一个组成组的成员且已归属该组成组，还要归属新临时组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.1"
+          ],
+          "items": [
+            "注 1、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-creation-request-and-response-request-lists",
+      "title": "成员业务 ID 列表必须带，可以为空；多业务组必须列业务种类",
+      "conditions": [
+        "组管理客户端向组管理服务器发送建组请求。"
+      ],
+      "conclusion": "MC service ID list 必带，列出对应配置业务、拟加入该组的 MC 业务 ID；空列表也符合此项要求，省略字段则不符合。另一个字段 MC service list 指定组要启用哪些 MC 业务：表内标为可选，但创建配置了多种 MC 业务的组时必须提供。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.1"
+          ],
+          "items": [
+            "10.2.2.1-1",
+            "注 1、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-creation-request-and-response-proposed-group-and-config",
+      "title": "组 ID 是提议值，组配置可后补",
+      "conditions": [
+        "组管理客户端填写建组请求的可选信息。"
+      ],
+      "conclusion": "客户端可提议一个 MC 业务组 ID，也可带组配置数据。若本次未带配置数据，可在随后通过组配置存储请求（Store group configuration request，§10.1.2.1）提供。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.1"
+          ],
+          "items": [
+            "10.2.2.1-1",
+            "注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-group-creation-request-and-response-response",
+      "title": "失败响应也带组 ID，但该值没有意义",
+      "conditions": [
+        "组管理服务器向组管理客户端返回建组响应。"
+      ],
+      "conclusion": "Result 和 MC service group ID 都是必带字段。Result 指示成功或给出失败原因。成功时组 ID 标识该组；若 Result 指示失败，规范明确组 ID 的值没有意义，不能凭字段存在认定组已建成。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.2"
+          ],
+          "items": [
+            "10.2.2.2-1",
+            "表注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-configuration-store-and-retrieve",
+    "r20-groups-service-group-administration",
+    "r20-groups-dynamic-regrouping-temporary-group-management",
+    "r20-groups-group-creation-regroup-teardown-server-notifications",
+    "r20-groups-regroup-and-teardown-client-server-flows"
+  ],
+  "limitations": [
+    "这些条款不把发送请求等同于建组成功，也不把建组成功等同于创建者已归属。此处的业务 ID 列表是建组请求字段，不是按组重组请求中的组成组 ID 列表。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

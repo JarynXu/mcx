@@ -1,0 +1,108 @@
+{
+  "topic_id": "r20-groups-regroup-and-teardown-client-server-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.2.2.3–§10.2.2.6：在网组管理客户端向组管理服务器请求临时合并若干组或拆除临时组，服务器向该客户端回复。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "regroup-and-teardown-client-server-flows-group-and-service-lists",
+      "title": "组列表必填，业务列表省略时取交集",
+      "conditions": [
+        "组管理客户端发起按组重组。"
+      ],
+      "conclusion": "请求必须列出待合并各组的 MC 业务组 ID。可选的 MC 业务列表从这些组共有的业务中选取；省略该列表时，全部共有业务适用于临时组，而不是各组业务的并集。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.3"
+          ],
+          "items": [
+            "10.2.2.3-1",
+            "MC service group ID list、MC service list；注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regroup-and-teardown-client-server-flows-requested-settings",
+      "title": "安全级别、优先级与广播重组标志均可选",
+      "conditions": [
+        "客户端为临时组指定重组条件。"
+      ],
+      "conclusion": "安全级别指附录 A.4 表 A.4-1 所列的媒体和话权控制保护参数配置。优先级表示临时组所需的优先级。广播重组（Broadcast regroup）表明只有获授权的 MC 业务用户可以在该临时组发送。这些是请求元素，不是已授予话权或已启用保护的证明。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.3"
+          ],
+          "items": [
+            "10.2.2.3-1",
+            "Security level、Priority level、Broadcast regroup；注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regroup-and-teardown-client-server-flows-regroup-result",
+      "title": "重组响应：成功必须带临时组 ID，失败不得带",
+      "conditions": [
+        "组管理服务器向请求方返回重组结果。"
+      ],
+      "conclusion": "结果必填，表示重组成功或失败。临时组的 MC 业务组 ID 在表中标为可选，表注明确限定：结果成功时必须带，失败时不得带。响应还可列出要在临时组启用通信的 MC 业务。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.4"
+          ],
+          "items": [
+            "10.2.2.4-1",
+            "MC service group ID 表注、MC service list、Result"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regroup-and-teardown-client-server-flows-teardown-ids",
+      "title": "拆组的请求和响应都必须带临时组 ID",
+      "conditions": [
+        "客户端请求组管理服务器拆除一个临时组。"
+      ],
+      "conclusion": "请求必须用该临时组的 MC 业务组 ID 指定拆除对象。响应必须同时给出临时组 ID 和拆组成功或失败的结果；不存在重组响应那种失败时不带 ID 的规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.5",
+            "10.2.2.6"
+          ],
+          "items": [
+            "10.2.2.5-1",
+            "10.2.2.6-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-regroup-inputs-and-notifications",
+    "r20-groups-group-regroup-settings-and-defaults",
+    "r20-groups-group-creation-regroup-teardown-server-notifications",
+    "r20-groups-on-network-group-creation-request-and-response"
+  ],
+  "limitations": [
+    "这四张表给出请求和响应的信息元素，不规定线上的编码或所有终端何时获知结果。发给 MC 业务服务器的通知不属于这四张表。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

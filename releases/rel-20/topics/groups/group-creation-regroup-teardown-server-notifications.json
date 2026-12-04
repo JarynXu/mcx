@@ -1,0 +1,85 @@
+{
+  "topic_id": "r20-groups-group-creation-regroup-teardown-server-notifications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.2.2.7–10.2.2.9。三种通知均由组管理服务器发给 MC 业务服务器，不是给发起客户端的操作响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-creation-regroup-teardown-server-notifications-creation",
+      "title": "建组：新组 ID 和成员的业务 ID 列表都必填",
+      "conditions": [
+        "组管理服务器发送建组通知。若该组配置了多种 MC 业务，通知发给为该组配置的各 MC 业务服务器。"
+      ],
+      "conclusion": "通知必带创建的 MC 业务组 ID，以及属于该新组的 MC 业务 ID 列表。后者列的是成员的业务 ID，不是组成组的组 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.7"
+          ],
+          "items": [
+            "正文及注释",
+            "10.2.2.7-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-creation-regroup-teardown-server-notifications-regroup",
+      "title": "重组：列出组成组的 ID，再给出临时组的 ID",
+      "conditions": [
+        "组管理服务器向 MC 业务服务器发送重组通知。"
+      ],
+      "conclusion": "必带组成组的 MC 业务组 ID 列表，以及新临时组的 MC 业务组 ID。另有两个可选字段：MC 业务列表列出要在该临时组启用的业务；广播重组指示表示只有获授权的 MC 业务用户可以在该临时组内发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.8"
+          ],
+          "items": [
+            "10.2.2.8-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-creation-regroup-teardown-server-notifications-teardown",
+      "title": "拆组：只列正在拆除的临时组 ID",
+      "conditions": [
+        "组管理服务器向 MC 业务服务器发送重组拆除通知。"
+      ],
+      "conclusion": "该表只有一个字段：必填的 MC 业务组 ID，指正在拆除的临时组；不列组成组 ID 列表或操作结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.9"
+          ],
+          "items": [
+            "10.2.2.9-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-regroup-inputs-and-notifications",
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-on-network-group-creation-request-and-response",
+    "r20-groups-regroup-and-teardown-client-server-flows"
+  ],
+  "limitations": [
+    "多业务建组的接收方规则来自 §10.2.2.7 的注释，不能据此推定重组或拆组通知也按同一规则分发。这三张表不规定终端是否收到通知或拆组何时完成。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
