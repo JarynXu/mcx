@@ -1215,6 +1215,26 @@
 
 [远程请求私呼：可选优先级、接续模式和预建立起呼](topics/calls/remotely-initiated-private-options.md)
 
+### 临时组接入正在通话的组：为什么用 SIP INFO 转交当前发言者信息
+
+能回答：组成组已有发言者时，谁把信息交给临时组，谁决定能否继续说？为何用 INFO，包名和正文类型怎么区分？
+
+只到条件或接口：Rel‑19 TS 24.379 V19.4.0（Stage 3）资料性附录 J。§J.1 给出这个 SIP INFO 包的 IANA 注册资料和设计理由；实际构造消息的程序另见 §6.3.4.1.3。
+
+尚未建立：这里不证明 IANA 登记状态或实际部署结果。转交请求不等于授予话权；正文类型需区分包说明、示例与消息构造程序。此包的发送时点不适用于所有 SIP INFO。
+
+[临时组接入正在通话的组：为什么用 SIP INFO 转交当前发言者信息](topics/signalling/floor-request-info-package.md)
+
+### 紧急呼叫获准，但告警被拒：客户端怎样从 SIP INFO 得知实际结果？
+
+能回答：紧急呼叫与随附告警的结果能否只看 200 OK？迫近危险组呼遇到正在进行的紧急组呼时，谁用哪个 INFO 包告诉客户端？
+
+只到条件或接口：Rel‑19 TS 24.379 V19.4.0（Stage 3）资料性附录 J 解释 g.3gpp.mcptt-info 的用途和登记信息：呼叫获准不等于随附告警也获准。
+
+尚未建立：按资料性登记说明解释这两种情况，不把它当作独立的操作规程；不从发出 INFO 推断客户端已收到或媒体已接通，不据此确认 IANA 登记状态。
+
+[紧急呼叫获准，但告警被拒：客户端怎样从 SIP INFO 得知实际结果？](topics/signalling/mcptt-info-package-emergency-indications.md)
+
 ## 组管理与MCPTT组呼入口
 
 [查看本域全部主题](topics-groups.json)

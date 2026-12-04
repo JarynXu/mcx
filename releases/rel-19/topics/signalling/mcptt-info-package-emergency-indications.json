@@ -1,0 +1,168 @@
+{
+  "topic_id": "r19-signalling-mcptt-info-package-emergency-indications",
+  "release": 19,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑19 TS 24.379 V19.4.0（Stage 3）资料性附录 J 解释 g.3gpp.mcptt-info 的用途和登记信息：呼叫获准不等于随附告警也获准。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v19.4.0",
+  "claims": [
+    {
+      "id": "mcptt-info-package-emergency-indications-direction",
+      "title": "方向是控制方到客户端",
+      "conditions": [
+        "控制 MCPTT 功能需要向 MCPTT 客户端传达紧急呼叫、迫近危险或紧急告警的指示。"
+      ],
+      "conclusion": "这些指示从控制方发往客户端，不是客户端用 INFO 再申请一次呼叫。§J.2.1 给出 RFC 6086 所需的 IANA 包登记资料。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "J.2.1",
+            "J.2.2.1",
+            "J.2.2.2"
+          ],
+          "items": [
+            "登记范围、总体说明及适用方向"
+          ],
+          "printed_pages": [
+            809
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-info-package-emergency-indications-independent-outcomes",
+      "title": "同一请求里的呼叫与告警分别判定",
+      "conditions": [
+        "客户端发起紧急呼叫时可以一并请求发起紧急告警；请求取消紧急呼叫时也可以一并请求取消告警。"
+      ],
+      "conclusion": "只要控制方接受此处的呼叫发起或取消请求，就须发送 SIP 200 OK，即使它拒绝了随附的告警请求。单看 200 不能判断告警成功。控制方另用指示反馈被拒的动作，让客户端通知用户并更新紧急和迫近危险状态机；这不是每个请求都返回 200 的规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "J.2.2.1",
+            "J.2.2.2"
+          ],
+          "items": [
+            "总体说明第一段；适用方向"
+          ],
+          "printed_pages": [
+            809
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-info-package-emergency-indications-ongoing-emergency",
+      "title": "请求获准，加入的却是已有紧急组呼",
+      "conditions": [
+        "客户端请求迫近危险组呼，但目标 MCPTT 组已处于紧急呼叫进行中状态。"
+      ],
+      "conclusion": "附录描述的结果是呼叫请求获准，用户将加入正在进行的紧急组呼，而不是开始所请求的迫近危险组呼。客户端需要获知实际呼叫类型，才能正确更新紧急和迫近危险状态机。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "J.2.2.1",
+            "J.2.2.2"
+          ],
+          "items": [
+            "总体说明第二段；适用方向"
+          ],
+          "printed_pages": [
+            809
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-info-package-emergency-indications-transport-and-rate",
+      "title": "为什么选 INFO，以及何时发送",
+      "conditions": [
+        "附录比较三种传递同一批指示的办法。"
+      ],
+      "conclusion": "把数据加进 INVITE 的 200 OK 可能导致分片；用 SIP MESSAGE 会超出该场景所引用的建议大小。附录选择可在现有 SIP 会话里发送的 INFO；频率栏写作会话建立后生成一个 INFO 请求。这里没给出 SIP MESSAGE 建议大小的具体字节数；一条 INFO 的说法只针对这个包，不是所有 INFO 的限额。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "J.2.2.3",
+            "J.2.2.9"
+          ],
+          "items": [
+            "三种候选及评估；INFO 请求频率"
+          ],
+          "printed_pages": [
+            809,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-info-package-emergency-indications-package-and-body",
+      "title": "抓包时分清包名、正文类型与用途",
+      "conditions": [
+        "识别该 INFO 包及其关联正文时，看三个不同的值。"
+      ],
+      "conclusion": "包名是 g.3gpp.mcptt-info。§J.2.2.7 将承载参与者标识的正文类型写为 application/vnd.3gpp.mcptt-info+xml；承载 MCPTT 信息的正文与此包关联时，Content-Disposition 的值是 info-package。未定义包参数或 SIP 选项标签。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "J.2.2.4",
+            "J.2.2.5",
+            "J.2.2.6",
+            "J.2.2.7"
+          ],
+          "items": [
+            "包名、参数、选项标签、MIME 与正文处置值"
+          ],
+          "printed_pages": [
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcptt-info-package-emergency-indications-restrictions-security",
+      "title": "没有另设包级限制或安全机制",
+      "conditions": [
+        "核对该包的使用限制与安全说明时，两栏要分开读。"
+      ],
+      "conclusion": "使用限制栏没有另列限制。安全依赖底层 SIP 信令提供的通用安全机制；没有为这个包定义额外机制，并非不用保护信令。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v19.4.0",
+          "clauses": [
+            "J.2.2.8",
+            "J.2.2.10"
+          ],
+          "items": [
+            "使用限制；安全考虑"
+          ],
+          "printed_pages": [
+            810
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r19-emergency-group-imminent-request-feedback",
+    "r19-emergency-group-inprogress-upgrade",
+    "r19-signalling-floor-request-info-package"
+  ],
+  "limitations": [
+    "按资料性登记说明解释这两种情况，不把它当作独立的操作规程；不从发出 INFO 推断客户端已收到或媒体已接通，不据此确认 IANA 登记状态。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
