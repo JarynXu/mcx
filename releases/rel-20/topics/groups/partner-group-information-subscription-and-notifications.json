@@ -1,0 +1,107 @@
+{
+  "topic_id": "r20-groups-partner-group-information-subscription-and-notifications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.2.2.28–10.2.2.31。在网组管理：通信双方是该 MC 业务组的主系统和伙伴系统各自的组管理服务器。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "partner-group-information-subscription-and-notifications-subscribe-request",
+      "title": "订阅请求由伙伴发向主系统，只列组 ID",
+      "conditions": [
+        "伙伴系统的组管理服务器请求订阅某个 MC 业务组的信息。"
+      ],
+      "conclusion": "伙伴向主系统的组管理服务器发送订阅请求。表中只有一个字段：目标组的 MC 业务组 ID，必填，不带组配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.28"
+          ],
+          "items": [
+            "10.2.2.28-1",
+            "信息流方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-information-subscription-and-notifications-subscribe-response",
+      "title": "主系统回复伙伴，说明订阅请求是否成功",
+      "conditions": [
+        "主系统的组管理服务器回复伙伴的订阅请求。"
+      ],
+      "conclusion": "主系统向伙伴返回组 ID 和 Result，两项均必填。这里的 Result 表示订阅请求成功或失败，不是随后某次配置通知的结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.29"
+          ],
+          "items": [
+            "10.2.2.29-1",
+            "信息流方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-information-subscription-and-notifications-notify-request",
+      "title": "通知改由主系统发起，并携带组配置",
+      "conditions": [
+        "主系统的组管理服务器向伙伴系统的组管理服务器发组信息通知请求。"
+      ],
+      "conclusion": "请求必须同时带 MC 业务组 ID 和该组的配置信息（MC service group configuration information）。不是只告知伙伴有配置可取。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.30"
+          ],
+          "items": [
+            "10.2.2.30-1",
+            "信息流方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner-group-information-subscription-and-notifications-notify-response",
+      "title": "伙伴回复主系统，说明这次通知请求是否成功",
+      "conditions": [
+        "伙伴系统的组管理服务器回复主系统的通知请求。"
+      ],
+      "conclusion": "伙伴向主系统返回组 ID 和 Result，两项均必填。Result 针对这次通知请求的成功或失败；仅凭它不能证明配置已持久保存或已下发到终端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.2.2.31"
+          ],
+          "items": [
+            "10.2.2.31-1",
+            "信息流方向"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-management-server-dynamic-data-subscription",
+    "r20-groups-group-configuration-and-policy-subscriptions",
+    "r20-groups-partner-requests-group-configuration-from-primary",
+    "r20-groups-primary-to-partner-group-configuration-provision"
+  ],
+  "limitations": [
+    "这四张表给出消息方向和字段，不规定订阅响应与通知之间的先后、补发或持久保存。不能把两台组管理服务器之间的组配置通知，当成向 MC 业务服务器订阅组动态数据，也不能由表推定具体协议编码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
