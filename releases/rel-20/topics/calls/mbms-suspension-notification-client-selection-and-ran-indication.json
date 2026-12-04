@@ -1,0 +1,128 @@
+{
+  "topic_id": "r20-calls-mbms-suspension-notification-client-selection-and-ran-indication",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.7.3.8.1、10.7.3.8.2。图示流程假设至少有一条活动的 MBMS 承载。MC 业务服务器选择上报者，无线接入网（RAN）决定是否暂停；收到上报指令的客户端把检测到的暂停报告给服务器。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mbms-suspension-notification-client-selection-and-ran-indication-reporting-subset",
+      "title": "可以只指定部分终端上报；选谁要考虑终端位置",
+      "conditions": [
+        "MC 业务服务器要确定 MBMS 广播区内哪些终端承担暂停上报。"
+      ],
+      "conclusion": "服务器可以从广播区内的终端中选出应上报暂停的子集。若选择子集，必须考虑终端的位置。由于终端会移动，可能需要定期更新上报指令；条文没有要求每次移动都更新，也没有给出更新周期。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.8.1",
+            "10.7.3.8.2"
+          ],
+          "items": [
+            "描述：服务器可以只向部分客户端提出请求",
+            "流程图前正文：UE subset、位置的 shall 条件及按移动性更新的可能性"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-suspension-notification-client-selection-and-ran-indication-reporting-instruction",
+      "title": "服务器先发上报指令；指令可以随承载公告发送",
+      "conditions": [
+        "服务器向需要承担上报的 MC 业务客户端下达指令。"
+      ],
+      "conclusion": "图中步骤 1 的方向是服务器到客户端。指令可以放在 MBMS 承载公告中，通过单播或组播承载发送；条文没有要求这两条传送路径都使用。指令要求的是检测到暂停后上报，不是让客户端把承载停掉。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.8.1",
+            "10.7.3.8.2"
+          ],
+          "items": [
+            "描述的请求与承载公告",
+            "图 10.7.3.8.2-1 及正文步骤 1、步骤 1 的注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-suspension-notification-client-selection-and-ran-indication-ran-decision-and-indication",
+      "title": "暂停由 RAN 决定，暂停指示由 RAN 发给客户端",
+      "conditions": [
+        "已具备图示前提，RAN 按 TS 36.300 的既有流程决定暂停 MBMS 承载。"
+      ],
+      "conclusion": "步骤 2 是 RAN 的本地决定。步骤 3，RAN 在 MSI（MCH Scheduling Information，MCH 调度信息）中发出 MBMS 暂停指示；图中箭头从 RAN 指向客户端。这不是 RAN 向 MC 业务服务器发送报告。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.8.2"
+          ],
+          "items": [
+            "图 10.7.3.8.2-1：RAN 的本地步骤 2、指向客户端的步骤 3",
+            "正文步骤 2–3：TS 36.300 及 MSI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-suspension-notification-client-selection-and-ran-indication-detect-versus-report",
+      "title": "未被要求上报，也必须检测；不得用监听报告替代",
+      "conditions": [
+        "RAN 已发出暂停指示，判断当前客户端有没有收到服务器的暂停上报指令。"
+      ],
+      "conclusion": "收到上报指令的客户端检测到暂停后，向 MC 业务服务器发送 MBMS 暂停报告（步骤 4）。未被要求发送暂停报告的客户端，仍必须检测步骤 3 的 RAN 指示。在这种情况下不得发送其他类型的报告，例如 MBMS 监听报告。这条限制针对这次暂停事件，不是禁止该客户端以后发送监听报告。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.8.2"
+          ],
+          "items": [
+            "图 10.7.3.8.2-1：步骤 4 从客户端指向服务器",
+            "步骤 4 及图后对未获指令客户端的两项 shall 约束"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mbms-suspension-notification-client-selection-and-ran-indication-reuse-on-resumption",
+      "title": "恢复和其他可检测事件可以复用该流程",
+      "conditions": [
+        "发生 MBMS 恢复，或发生 MC 业务客户端能检测到的其他 MBMS 事件。"
+      ],
+      "conclusion": "规范允许对这些事件采用同一流程，并未规定每次恢复都必须上报。不能把“可以复用”当成图中还有一个由业务服务器命令恢复的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.7.3.8.2"
+          ],
+          "items": [
+            "本条末段：MBMS resumption 或客户端可检测的其他 MBMS 事件"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mbms-listening-status-and-suspension-reporting",
+    "r20-calls-mbms-distribution-release-group-status-and-suspension-report",
+    "r20-calls-mbms-continuity-between-overlapping-mbsfn-areas",
+    "r20-calls-mbms-continuity-via-ue-to-network-relay"
+  ],
+  "limitations": [
+    "上报指令不是暂停承载的命令；客户端的暂停报告也不是 RAN 发出的暂停指示。本节不规定客户端改用单播、服务器收到报告后的动作或业务恢复时间。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
