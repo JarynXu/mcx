@@ -36,3 +36,5 @@ MC 业务服务器→MC 业务客户端响应必选 Result，指示成功或失�
 
 - [过程：终端更新预选用户档](update-preselected-user-profile.md)
 - [字段：取档、通知与用户档数据更新](user-profile-retrieval-and-update-information-elements.md)
+
+[业务进行中切换活动档的过程](update-active-selected-user-profile.md)。

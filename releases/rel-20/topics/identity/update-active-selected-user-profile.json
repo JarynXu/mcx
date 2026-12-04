@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-identity-update-active-selected-user-profile",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.1.4.7：一名用户在接收一项 MC 业务时，为一台终端更新该业务的已选档。适用于规范列出的 MCPTT、MCVideo、MCData。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "update-active-selected-user-profile-prerequisites",
+      "title": "已认证、可安全访问、有多份档、已授权，且客户端受触发",
+      "conditions": [
+        "要在正在接收的这项 MC 业务中切换活动用户档。"
+      ],
+      "conclusion": "用户已在 IdMS 认证，终端可安全访问该 MC 业务服务器，已取得多份用户档并完成 MC 业务授权；业务客户端受触发选择某份档为活动档。用户交互和自动化都是触发示例。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.7"
+          ],
+          "items": [
+            "前置条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update-active-selected-user-profile-select",
+      "title": "业务客户端带 ID 与索引请求，服务器为该客户端存索引",
+      "conditions": [
+        "符合前提，业务客户端发起更新已选用户档。"
+      ],
+      "conclusion": "请求发给 MC 业务服务器，带用户的 MC 业务 ID 和指向该客户端当前拟激活档的索引。服务器若未存该用户的用户档数据，就先获取；随后为该业务客户端保存所选索引。同一用户的不同业务客户端可以有不同活动档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.7"
+          ],
+          "items": [
+            "步骤 1–3",
+            "注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update-active-selected-user-profile-server-group-config",
+      "title": "服务器未存组配置才取并订阅；与确认可并行",
+      "conditions": [
+        "业务服务器未存所选档的组配置数据时，适用步骤 4；步骤 5 是独立的响应动作。"
+      ],
+      "conclusion": "步骤 4：服务器按所选档获取组配置（§10.1.5.2），并订阅其更新（§10.1.5.3）。步骤 5：服务器响应客户端，确认活动档已设置。注 2 允许两步任意顺序或并行，不要求先取完组配置再确认。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.7"
+          ],
+          "items": [
+            "步骤 4–5",
+            "注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update-active-selected-user-profile-client-group-config",
+      "title": "客户端未存组配置时也取并订阅",
+      "conditions": [
+        "业务客户端未存成功选定的用户档所对应的组配置数据。"
+      ],
+      "conclusion": "业务客户端按成功选定的档获取组配置并订阅更新，对应 §10.1.5.2 与 §10.1.5.3。这是客户端的条件分支，不用服务器有无缓存代替。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.7"
+          ],
+          "items": [
+            "步骤 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update-active-selected-user-profile-apply",
+      "title": "服务器和终端成功协商后，双方清理旧业务状态并处理新档",
+      "conditions": [
+        "MC 业务服务器和 MC 业务终端都已成功协商选定用户档。"
+      ],
+      "conclusion": "双方按选定档清除由先前已选或预选档产生的当前活动业务状态，包括从相关组去附属和断开 MC 业务通话；随后处理协商成功的用户档数据，例如执行所需附属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.4.7"
+          ],
+          "items": [
+            "步骤 6 后正文"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-update-preselected-user-profile",
+    "r20-identity-user-profile-selection-information-elements"
+  ],
+  "limitations": [
+    "只核本节正文及注。不套用修改预选档在下次业务授权生效的规则；不从响应推断已取完组配置、双方已清理旧状态或其他客户端也切换。不定义协议字段编码、事务回滚或清理的实现顺序。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
