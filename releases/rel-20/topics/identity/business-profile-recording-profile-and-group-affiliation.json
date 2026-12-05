@@ -1,0 +1,161 @@
+{
+  "topic_id": "r20-identity-business-profile-recording-profile-and-group-affiliation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。有用户档、是组成员、已归属某组的某项业务，是三件事。身份认证是配置用户档的条件；组成员还须有相应的归属，才能以已归属成员身份接收该业务的组媒体或通知。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-ordinary-profile",
+      "title": "普通业务用户档：索引只需在同一用户的各份档之间唯一",
+      "conditions": [
+        "为一个 MC 业务用户配置普通业务用户档时。"
+      ],
+      "conclusion": "配置以身份管理服务器认证该用户为条件。档须关联一个 MC 业务用户，带索引区分该用户的各份档；在配置管理服务器上须可用，在相应的 MC 业务服务器上须有对应的用户档信息。档可以在配置管理服务器上修改，本款没有给用户本人修改档内容的权限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.4"
+          ],
+          "items": [
+            "开头五项 shall 要求及末段 may be modified"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-profile-selection",
+      "title": "预选哪份与当前选哪份，都可由用户更改",
+      "conditions": [
+        "同一个 MC 业务用户关联了一组普通业务用户档。"
+      ],
+      "conclusion": "其中必须有一份向 MC 业务客户端和 MC 业务服务器标明为预选档。系统须让该用户能更改预选档，也能更改已选档。这里改的是选哪一份，不是改档内的参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.4"
+          ],
+          "items": [
+            "用户档集合中的 pre-selected 指示；用户须能作的两类更改"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-recording-profile",
+      "title": "录制管理／回放档：仅在归属系统有效，本人不能改自己的档",
+      "conditions": [
+        "对象是录制管理和／或回放业务用户档，而非普通业务用户档。"
+      ],
+      "conclusion": "配置同样以身份管理服务器认证该用户为条件。档须绑定 MC 业务用户（MC ID），存于配置管理服务器，供录制服务器获取。用户迁移到另一 MC 系统后，这份档失效。获授权的用户可在配置管理服务器修改该档，但录制管理／回放业务用户不得修改自己的档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.4a"
+          ],
+          "items": [
+            "录制档五项 shall 要求；末段 authorized user 与不得自改条款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-group-service",
+      "title": "先是组成员，才可能成为该组的已归属成员；还要看是哪项业务",
+      "conditions": [
+        "同一个 MC 业务组可配置多项业务，用户要归属或取消归属。"
+      ],
+      "conclusion": "系统须支持一项或多项业务的归属和取消归属；客户端须指出对组中哪一项或多项业务感兴趣。多业务组按用户实际选择的业务办理，本规范未规定把同一组的多项业务合并成一次归属。成员资格先于归属，但有成员资格本身并不表示已归属。各项业务的专属要求见对应业务规范。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.5"
+          ],
+          "items": [
+            "首段、注 1（同组多业务组合归属）、注 2（成员资格）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-affiliation-actor",
+      "title": "显式归属不一定靠人点；隐式归属由服务器执行",
+      "conditions": [
+        "要判断对一个或多个组的归属由哪一端发起、哪一端决定。"
+      ],
+      "conclusion": "显式归属由客户端向 MC 业务服务器表明对哪些组感兴趣，可由使用 UE 的用户发起，也可由该客户端自动发起。获授权的 MC 业务用户可远程更改另一用户对某个组的归属。隐式归属则由业务内的配置和策略决定，由关联的 MC 业务服务器执行。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.5"
+          ],
+          "items": [
+            "两种归属方法 a) Explicit affiliation、b) Implicit affiliation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-refusal-and-exit",
+      "title": "拒绝归属只针对所请求的组业务；退出是一台还是全部客户端，看组配置",
+      "conditions": [
+        "服务器处理归属请求，或既有归属被取消时。"
+      ],
+      "conclusion": "服务器可拒绝归属请求：用户无法参与该组中所请求的业务，客户端宜告知用户尚未归属。服务器也可在相关触发条件出现后取消客户端的组归属。取消可源自客户端显式请求，或由服务器因另一动作隐式处理。其影响按组配置限于该客户端或覆盖所有客户端；在受影响的范围，用户不能再执行已归属成员的动作，例如接收组媒体或通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.5"
+          ],
+          "items": [
+            "拒绝与触发取消段（may／should）；取消范围、原因与影响段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-profile-recording-profile-and-group-affiliation-logout-and-return",
+      "title": "退出业务时须撤销全部归属；下次授权不是无条件恢复全部",
+      "conditions": [
+        "用户已退出这项 MC 业务，随后再次成功取得业务授权。"
+      ],
+      "conclusion": "退出时，即使没有显式取消信令，该 MC 业务服务器也须撤销该用户的全部归属。下次业务授权成功时，对配置为授权后隐式归属的所有组，服务器会重新归属，不需要显式归属信令。另一条路是客户端可记住退出前已归属的组，下次授权后再显式归属；标准把这一客户端功能列在范围之外。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.5"
+          ],
+          "items": [
+            "退出业务的强制撤销；注 3 授权后的隐式归属；注 4 可选的客户端记忆与显式归属"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-read-configuration-tables-and-route-profile-ue-and-service-data",
+    "r20-identity-user-profile-selection-information-elements",
+    "r20-identity-mcrec-profile-pull-and-update-flows",
+    "r20-groups-group-affiliation-trigger-policy-check-and-status-confirmation",
+    "r20-groups-client-deaffiliation-from-partner-defined-groups"
+  ],
+  "limitations": [
+    "这里说的是要求，不是报文顺序。用户身份认证不是业务授权，业务注销也不是明确指定的 SIP 注销。录制用户档迁移后失效，不表示普通业务用户档也按同一规则失效；取消组归属不等于删除组成员资格。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

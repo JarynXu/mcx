@@ -1,0 +1,121 @@
+{
+  "topic_id": "r20-calls-gcs-as-role-and-lte-mbms-bearer-selection",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§5.2.6 讨论 LTE 在网 MC 业务。LTE MBMS 提供点到多点广播，适合组通信；本节说明 MC 业务服务器的角色、媒体的承载方向，以及它可用哪些信息作决定。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "gcs-as-role-and-lte-mbms-bearer-selection-server-role-not-deployment",
+      "title": "MC 业务服务器承担 GCS AS 功能；画在同一网元不是部署要求",
+      "conditions": [
+        "阅读在网架构和图 5.2.6-1 时，要区分功能归属与网元部署。"
+      ],
+      "conclusion": "这套架构部分基于 TS 23.468，MC 业务服务器承担 GCS AS（组通信业务应用服务器）的功能。图把两者画在同一网元，正文明确说这样画是为了简化。图中 UE 内的 MC 业务客户端经 GC1 连接 MC 业务服务器；不能仅凭同一个框推出必须同机部署。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.6"
+          ],
+          "items": [
+            "开头的架构说明、图 5.2.6-1 及图后第一段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcs-as-role-and-lte-mbms-bearer-selection-uplink-unicast-downlink-options",
+      "title": "上行只用单播；下行可用单播、MBMS 或两者",
+      "conditions": [
+        "判断 MC 业务服务器与 MC 业务 UE 之间的 LTE 媒体承载，不是判断 GC1 上的控制信息。"
+      ],
+      "conclusion": "媒体承载的两端是 MC 业务服务器和 MC 业务 UE。上行承载始终按单播分配；下行可分配单播承载、MBMS 承载，或两类都分配。图中 UE 经 Uu 连到 E-UTRAN，分别画出单播路径（Rx、SGi）和 MBMS 路径（MB2-C、MB2-U）。图上同时有两条路径，不等于每次组通信都必须同时分配二者。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.6"
+          ],
+          "items": [
+            "图 5.2.6-1；图后第二段对媒体承载端点及上下行分配的说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcs-as-role-and-lte-mbms-bearer-selection-bearer-id-and-mb2-request",
+      "title": "MB2 用来请求创建承载；唯一标识有两种形式",
+      "conditions": [
+        "标识一个 MBMS 承载时，网络部分和无线部分都在本节所说的范围内。"
+      ],
+      "conclusion": "唯一标识可以是 TMGI（临时移动组标识），也可以是 TMGI 与流标识的组合。MC 业务服务器具备通过 MB2 请求创建 MBMS 承载并关联上述标识的能力；它发的是创建请求，不是由它保证承载已经建成。正文将标识指向 TS 23.246，将创建请求及关联能力指向 TS 23.468。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.6"
+          ],
+          "items": [
+            "末段前两句；图 5.2.6-1 标出的 MB2-C 和 MB2-U"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcs-as-role-and-lte-mbms-bearer-selection-gc1-cells-for-broadcast-area",
+      "title": "定广播区域：可用已关联组成员的小区标识",
+      "conditions": [
+        "MC 业务服务器要确定 MBMS 广播区域。"
+      ],
+      "conclusion": "服务器可依据经 GC1 收到的已关联组成员的小区标识，确定 MBMS 广播区域。这里给出的是服务器可以使用的信息，不是必须采用的小区筛选算法。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.6"
+          ],
+          "items": [
+            "末段第三句（广播区域、已关联组成员、小区标识和 GC1）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcs-as-role-and-lte-mbms-bearer-selection-gc1-report-for-user-fallback",
+      "title": "定回切：可用 GC1 的上报为单个用户作决定",
+      "conditions": [
+        "判断是否为某个用户从 MBMS 承载切回单播承载。"
+      ],
+      "conclusion": "MC 业务服务器可依据 GC1 上报的信息决定该用户的回切。本句没有把上报信息限定为前一句的小区标识，也没说收到报告就必须切换，更不是令全组切回单播。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.6"
+          ],
+          "items": [
+            "末段末句（单个用户、MBMS 到单播、GC1 上报信息）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-pre-established-mbms-bearer-session-and-delivery",
+    "r20-calls-mbms-dynamic-downlink-and-return-to-unicast",
+    "r20-calls-choose-access-points-and-bearers-for-sip-http-and-mbms"
+  ],
+  "limitations": [
+    "图 5.2.6-1 是简化架构图，不是建链或切换时序。本节没有规定物理部署、切换门限、GC1 的具体消息格式，也不把 LTE 的结论扩展到 5G MBS 或离网通信。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
