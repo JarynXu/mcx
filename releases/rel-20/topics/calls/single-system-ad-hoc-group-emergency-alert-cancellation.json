@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-single-system-ad-hoc-group-emergency-alert-cancellation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。客户端 1 发起本次取消，不一定是原告警发起端。客户端 2、3 是同一临时组的其他参与者示例。以下按单一 MC 系统内的临时组告警取消流程说明。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "single-system-ad-hoc-group-emergency-alert-cancellation-initiator-and-target",
+      "title": "谁能提出取消？代他人取消要带谁的 ID？",
+      "conditions": [
+        "临时组的紧急告警正在进行。客户端 1 已按用户配置档获准取消临时组紧急告警，且它是这个临时组的参与者。"
+      ],
+      "conclusion": "客户端 1 的用户发起取消，由客户端 1 把请求发给业务服务器。如果要取消的是另一名用户发起的这次告警，请求必须包含那名原发起用户的 MC 业务 ID。不能把“有权发起取消”理解成“必须是原告警发起人”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.2"
+          ],
+          "items": [
+            "图前说明、前置条件 1–2、步骤 1–2；图 10.10.3.3.2-1 的请求方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-group-emergency-alert-cancellation-alert-versus-group-state",
+      "title": "请求取消告警，不表示全组的紧急状态也已解除",
+      "conditions": [
+        "客户端 1 向服务器请求取消临时组紧急告警。"
+      ],
+      "conclusion": "请求还可以附带指示，请服务器取消组的“紧急进行中”状态。服务器可以分别接受或拒绝这两个请求：一项针对客户端 1 提出的告警取消，另一项针对组状态。前一项获准不能推出后一项也获准。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.2"
+          ],
+          "items": [
+            "步骤 1 后注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-group-emergency-alert-cancellation-authorization-gate",
+      "title": "服务器先返回授权结果；未获授权就不能继续",
+      "conditions": [
+        "业务服务器已收到临时组告警取消请求。"
+      ],
+      "conclusion": "服务器检查请求用户是否有取消告警的权限，也检查是否支持该请求。步骤 4 由服务器向客户端 1 返回授权结果（cancel request return）。如果未获授权，服务器和客户端 1 均不得执行余下步骤。即使已获授权，这个返回也不是步骤 9 的取消成功响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.2"
+          ],
+          "items": [
+            "图 10.10.3.3.2-1 和步骤 3–4、9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-group-emergency-alert-cancellation-original-client-state",
+      "title": "原发起端的状态：自己取消和他人代取消不同",
+      "conditions": [
+        "进入步骤 5，服务器按临时组 ID 选取组内参与者。这里要看谁发起了原告警，不只是看谁在请求取消。"
+      ],
+      "conclusion": "如果客户端 1 就是原告警发起端，且它已设置 MC 业务紧急状态，该状态在此清除。若客户端 1 不是原发起端，原发起客户端在本地保留其紧急状态，直到 MC 业务用户显式手动取消。由临时组紧急告警或临时组通信产生的客户端紧急状态，与由紧急组呼或组紧急告警设置的状态，应分开看。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.2"
+          ],
+          "items": [
+            "步骤 5、注 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-group-emergency-alert-cancellation-notifications-and-responses",
+      "title": "参与者回执和取消成功通知各发给谁？",
+      "conditions": [
+        "服务器已选出与这次告警关联的临时组参与者。"
+      ],
+      "conclusion": "步骤 6 向参与者发送取消请求，图中从服务器分别发往客户端 2、3。步骤 7 原文写明通知用户告警已取消，并清除 MC 业务紧急状态；不能据此抹去注 2 对代取消时原发起端本地状态的明确限定。步骤 8 是接收客户端向服务器确认取消；步骤 9 才是服务器向客户端 1 报告取消成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.2"
+          ],
+          "items": [
+            "图 10.10.3.3.2-1 和步骤 6–9；注 2 关于代取消的限定"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-group-emergency-alert-cancellation-when-group-is-removed",
+      "title": "组内通信还没结束，不因告警取消就立刻移除组",
+      "conditions": [
+        "紧急告警取消后，判断服务器何时移除这个临时组。"
+      ],
+      "conclusion": "组内没有正在进行的通信，服务器就移除临时组；若有通信仍在进行，则在该通信终止后移除。取消成功响应不是强制中断正在进行的通信的命令。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.2"
+          ],
+          "items": [
+            "步骤 9 及其后的注 4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ad-hoc-group-emergency-alert-request-cancel-fields",
+    "r20-calls-on-network-group-emergency-alert-cancellation",
+    "r20-calls-ongoing-ad-hoc-emergency-alert-member-entry-and-exit",
+    "r20-calls-single-system-ad-hoc-emergency-alert-participant-criteria-modification",
+    "r20-calls-single-system-ad-hoc-group-emergency-alert-initiation"
+  ],
+  "limitations": [
+    "取消告警、清除客户端本地状态、取消组的“紧急进行中”状态、移除临时组是不同操作。本节不规定回执数量门槛或底层协议，也不把取消告警等同于终止组内通信。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

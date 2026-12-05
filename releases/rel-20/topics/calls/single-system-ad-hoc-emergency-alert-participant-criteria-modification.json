@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-single-system-ad-hoc-emergency-alert-participant-criteria-modification",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.10.3.3.5。一个 MC 系统内已有按条件建立的临时组紧急告警。客户端 1 的用户申请修改条件；图中的客户端 2、3 用来分别说明有人加入和退出。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "single-system-ad-hoc-emergency-alert-participant-criteria-modification-authorization-and-stop",
+      "title": "服务器先回答“是否有权修改”，拒绝就停",
+      "conditions": [
+        "客户端 1 的用户已获服务器授权；服务器和客户端 1 都知道当前告警的选人条件。"
+      ],
+      "conclusion": "这两个前提不取代逐次检查。用户 1 要修改条件，客户端 1 向服务器发修改请求。服务器核对修改权限，向客户端 1 返回授权结果（modify request return）。若本次请求未获授权，服务器和客户端 1 均不得继续余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.5"
+          ],
+          "items": [
+            "前置条件 1–2、步骤 1–4；图 10.10.3.3.5-1 的修改请求及授权返回方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-emergency-alert-participant-criteria-modification-reform-and-modify-response",
+      "title": "授权通过后，才根据新条件重算名单并报告修改成败",
+      "conditions": [
+        "流程通过步骤 4 的授权检查；图中客户端 2 符合新条件，客户端 3 不再符合。"
+      ],
+      "conclusion": "步骤 5 由服务器分析新条件，确定用户列表并据此更新临时组。步骤 6 由服务器向客户端 1 发修改响应（modify response），说明修改请求是否成功。这与步骤 4 的授权结果不同，也不是客户端 2 或 3 已收到告警或取消的回执。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.5"
+          ],
+          "items": [
+            "图前说明、步骤 4–7；图 10.10.3.3.5-1 步骤 5–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-emergency-alert-participant-criteria-modification-enter-exchange",
+      "title": "加入的一方收告警请求、通知本地用户，再回告警响应",
+      "conditions": [
+        "按更新后的条件，客户端 2 要加入正在进行的告警。"
+      ],
+      "conclusion": "步骤 7a：服务器向客户端 2 发临时组紧急告警请求。7b：用户 2 收到进入当前告警的通知。7c：客户端 2 向服务器回告警响应。它回复的是告警请求，不是客户端 1 提交的修改请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.5"
+          ],
+          "items": [
+            "步骤 7a–7c；图 10.10.3.3.5-1 中服务器与客户端 2 的请求、通知及响应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-emergency-alert-participant-criteria-modification-leave-exchange",
+      "title": "退出的一方收告警取消请求，不是取消整个临时组",
+      "conditions": [
+        "按更新后的条件，客户端 3 要退出正在进行的告警。"
+      ],
+      "conclusion": "步骤 7d：服务器向客户端 3 发临时组紧急告警取消请求。7e：用户 3 收到离开当前告警的通知。7f：客户端 3 向服务器回取消响应。这里是对客户端 3 的处理；客户端 2 走的是加入流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.5"
+          ],
+          "items": [
+            "步骤 7d–7f、步骤 9；图 10.10.3.3.5-1 中服务器与客户端 3 的请求、通知及响应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-emergency-alert-participant-criteria-modification-list-notification-and-members",
+      "title": "客户端 1 收到现有名单和新条件；名单通知可以重复",
+      "conditions": [
+        "例中两个客户端已分别收到加入和退出告警的通知，并向服务器响应。"
+      ],
+      "conclusion": "步骤 8：服务器把当前临时组用户的 MC 业务 ID 和新条件通知客户端 1 的获授权用户。告警期间有人加入或离开时，服务器可以多次发这项通知，不是只能发一次。步骤 9 的正文另行写明，服务器将客户端 2 加入此告警、将客户端 3 移出。图末的组更新不是一条新的客户端请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.5"
+          ],
+          "items": [
+            "步骤 7–9；图 10.10.3.3.5-1 步骤 8 的通知方向及步骤 9 的组更新框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-system-ad-hoc-emergency-alert-participant-criteria-modification-continuous-check-and-call",
+      "title": "告警继续检查资格；已进行的组呼只在给定条件下跟着改",
+      "conditions": [
+        "选人条件已变更，临时组紧急告警仍在进行。"
+      ],
+      "conclusion": "服务器持续检查：其他客户端是否符合条件，已参与的客户端是否不再符合。如果该告警关联了一通临时组呼，且改条件导致告警参与者名单发生变化，进行中的组呼也随之修改。只收到修改请求或授权通过，不足以推出组呼已经变化。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.3.5"
+          ],
+          "items": [
+            "步骤 9 后的持续检查说明和结尾注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ad-hoc-group-emergency-alert-modify-fields",
+    "r20-calls-ad-hoc-emergency-alert-participant-list-information-flows",
+    "r20-calls-ongoing-ad-hoc-emergency-alert-member-entry-and-exit",
+    "r20-calls-single-system-ad-hoc-group-emergency-alert-cancellation",
+    "r20-calls-single-system-ad-hoc-group-emergency-alert-initiation"
+  ],
+  "limitations": [
+    "本节描述同一系统内的流程，不规定具体报文编码、名单写入是否原子，也未规定每次改条件都必须恰好新增和移除各一人。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
