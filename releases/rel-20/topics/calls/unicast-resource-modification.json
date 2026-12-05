@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-calls-unicast-resource-modification",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.11.3。在网 MC 业务会话已经开始；图中该会话已在使用单播承载。本节讲修改已有会话的资源，不是初建会话时申请资源。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "unicast-resource-modification-change-request",
+      "title": "服务器决定改哪些参数，再经 SIP 核心发往终端",
+      "conditions": [
+        "MC 业务服务器决定修改单播承载参数。步骤 1 的例子是有人请求把现有呼叫升级为紧急呼叫或即将发生危险的呼叫；这不是唯一触发条件。"
+      ],
+      "conclusion": "修改单播媒体承载时，服务器必须通过呼叫控制协议，经 SIP 核心向 UE 发送资源修改请求。步骤 2 把请求放在会话更新里，带上要修改的参数；图示顺序是服务器先把更新发给 SIP 核心。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.3"
+          ],
+          "items": [
+            "首段、前置条件、步骤 1–2；图 10.11.3-1 顶部状态及步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unicast-resource-modification-use-cases",
+      "title": "三种用例：调单播优先级、在两次呼叫之间收放资源、终端改收组播",
+      "conditions": [
+        "标准列出可以使用本流程的场景，不要求每次都修改承载。"
+      ],
+      "conclusion": "一是修改单播资源的分配与保留优先级（ARP）；二是采用 chat 呼叫模型时，在两次 MC 业务呼叫之间释放、恢复资源；三是 UE 能以组播方式接收该呼叫时，释放、恢复单播资源。若呼叫已转为组播传输，单播资源可以暂时释放，并非必须释放。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.3"
+          ],
+          "items": [
+            "可能场景三项、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unicast-resource-modification-pcc-and-return",
+      "title": "代理发起 PCC，客户端确认会话更新",
+      "conditions": [
+        "SIP 核心已收到服务器发来的会话更新。"
+      ],
+      "conclusion": "本地入站/出站代理经 Rx 发起 TS 23.203 的策略与计费控制（PCC）流程，随后把会话更新转给 MC 业务客户端。客户端用 OK 确认呼叫控制请求，代理再把 OK 转回服务器。图把 PCC 画在 SIP 核心与 EPS（PCRF）两栏之间；返回服务器的 OK 来自客户端，不是 PCRF 的资源分配回执。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.3"
+          ],
+          "items": [
+            "步骤 3–6；图 10.11.3-1 的 PCC 处理框与两段 OK 箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unicast-resource-modification-media-versus-session",
+      "title": "图中会话继续，不代表释放媒体时一律保持会话",
+      "conditions": [
+        "图示流程走到步骤 7，MC 业务会话使用修改后的单播资源继续。"
+      ],
+      "conclusion": "另有一条针对释放媒体面资源的建议：应当允许选择拆除或保留 SIP 会话。释放媒体资源不能直接当成拆会话，也不能从图中会话继续推成一律不得拆除。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.3"
+          ],
+          "items": [
+            "前置条件之前关于释放媒体面资源的段落、步骤 7；图 10.11.3-1 末端状态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unicast-resource-modification-multiple-audio-streams",
+      "title": "多路音频可能要加资源，不要求建会话时一律预留",
+      "conditions": [
+        "向同一 UE 发送多路音频流。"
+      ],
+      "conclusion": "已经建立的会话可能需要额外的承载资源。标准说在建立会话时预先分配这些额外资源可能有用，并未要求每次预分配，也没有规定每路音频对应一条承载。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.3"
+          ],
+          "items": [
+            "注 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-rx-bearer-control-deployment",
+    "r20-calls-mbms-dynamic-downlink-and-return-to-unicast",
+    "r20-calls-mc-service-server-based-unicast-resource-establishment",
+    "r20-calls-sip-core-based-unicast-resource-establishment"
+  ],
+  "limitations": [
+    "此处规定逻辑角色及顺序，不指定会话更新对应哪种 SIP 方法，也不给出 5GS 中的等效流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

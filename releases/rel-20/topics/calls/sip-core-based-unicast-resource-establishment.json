@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-calls-sip-core-based-unicast-resource-establishment",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.11.1 的通用承载规则，以及 §10.11.2 的 SIP 核心网申请模式。本流程适用于建立时需要申请网络资源的会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "sip-core-based-unicast-resource-establishment-bearers-and-parameters",
+      "title": "通信建立后，还能改哪些媒体承载特性？",
+      "conditions": [
+        "在网 MCPTT、MCVideo 或 MCData 采用本章的资源管理流程。"
+      ],
+      "conclusion": "MC 业务服务器建立媒体承载，在通信已经建立后也可能需要修改承载。可能的变更包括启用或停用承载、调整服务质量（QoS，例如承载优先级），以及因媒体编解码器改变而调整保证比特率（GBR）。一通组呼可同时使用单播和组播承载，同一事件可能使两类承载都需要修改。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.1"
+          ],
+          "items": [
+            "首段及三项业务；承载特性列表、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sip-core-based-unicast-resource-establishment-retry-and-ie-origin",
+      "title": "建承载失败后能否重试？字段从哪里来？",
+      "conditions": [
+        "媒体承载建立失败，或需要查清资源管理流程使用的信息元素。"
+      ],
+      "conclusion": "建立失败后，MC 业务服务器可依据收到的信息或其他条件重试；这里没有指定必重试或固定重试次数。资源管理的信息元素来自各业务自己的通信建立流程：MCPTT 查 TS 23.379，MCVideo 查 TS 23.281，MCData 查 TS 23.282。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.1"
+          ],
+          "items": [
+            "注 2；末段及首段的业务与规范对应关系"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sip-core-based-unicast-resource-establishment-sharing-and-request-content",
+      "title": "哪些资源信息要送给 PCRF？并发会话一定共享吗？",
+      "conditions": [
+        "会话建立时需要申请单播资源，采用 SIP 核心网模式。"
+      ],
+      "conclusion": "送往策略与计费规则功能（PCRF）的 Rx 请求包含媒体类型、带宽、优先级、应用标识和资源共享信息。若有并发会话，MC 业务服务器可利用 TS 23.203 的资源共享能力；请求带有共享信息，不等于并发会话一定共享。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.2"
+          ],
+          "items": [
+            "开头两段；步骤 2 和 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sip-core-based-unicast-resource-establishment-decision-versus-rx",
+      "title": "步骤 2 至 4：业务服务器评估，SIP 核心网代理发起 PCC",
+      "conditions": [
+        "客户端发出会话建立请求。图中步骤 1 的逻辑接收方是 MC 业务服务器。"
+      ],
+      "conclusion": "MC 业务服务器评估是否需要网络资源、是否使用媒体资源共享（步骤 2），随后向 SIP 核心网发含资源申请的会话进展请求（步骤 3）。向 PCRF 经 Rx 发起 PCC 流程的是 SIP 核心网本地入站／出站代理（步骤 4），不是本模式下的 MC 业务服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.2"
+          ],
+          "items": [
+            "步骤 1–4；图 10.11.2-1 的四个参与方、步骤 3 箭头和步骤 4 的 PCC 框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sip-core-based-unicast-resource-establishment-progress-ok-and-outcome",
+      "title": "客户端的 OK 确认会话进展，不是 PCRF 的资源答复",
+      "conditions": [
+        "SIP 核心网代理已发起 PCC 流程。"
+      ],
+      "conclusion": "代理向客户端转发呼叫控制请求（步骤 5，图中标为会话进展）。客户端用 OK 确认该请求，由代理转给 MC 业务服务器（步骤 6–7）。步骤 8 才记载这个流程的结果：MC 业务会话已建立、网络资源已分配；图中明确是使用单播承载的会话。不要把客户端的 OK 当成 PCRF 对资源申请的答复。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.2"
+          ],
+          "items": [
+            "步骤 5–8；图 10.11.2-1 中会话进展、两段 OK 箭头及步骤 8 的结果框"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mcx-network-access-and-bearer-priority-controls",
+    "r20-calls-mbms-bearer-event-notification-readiness-and-unicast-decision",
+    "r20-calls-mc-service-server-based-unicast-resource-establishment",
+    "r20-calls-unicast-resource-modification"
+  ],
+  "limitations": [
+    "这里只讲 SIP 核心网发起策略与计费控制（PCC）的模式。图中的会话进展和 OK 是流程消息名称，本节没有给出具体 SIP 方法、状态码或 Rx 消息编码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
