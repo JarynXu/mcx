@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-choose-the-controlling-system-for-interconnected-calls",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§5.2.10.4–.7。设 A、B 是互联的 MC 系统：A 的用户向正在 B 接受业务的用户发起私呼，由 A 控制；若该用户在 A 参加归属 B 的组呼，且 A 是该组归属系统的伙伴，则由 B 控制。前一个判断以主叫用户为准，后一个以组为准。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "choose-the-controlling-system-for-interconnected-calls-private-call",
+      "title": "私呼：由正在为主叫提供业务的系统控制",
+      "conditions": [
+        "主被叫分别在不同的 MC 系统接受 MC 业务，使用系统互联进行私呼。"
+      ],
+      "conclusion": "向主叫用户提供 MC 业务的系统为这次私呼提供控制功能。定位它时要问“主叫现在由谁服务”，而不是“主叫的归属系统是谁”或“谁服务被叫”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.10.4"
+          ],
+          "items": [
+            "私呼条款唯一正文句：两端接受业务的系统不同；控制功能随主叫的服务系统"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-the-controlling-system-for-interconnected-calls-group-call",
+      "title": "组呼：伙伴系统中的用户参呼，控制功能仍在组的归属系统",
+      "conditions": [
+        "MC 业务用户在某个组的归属 MC 系统的伙伴系统中，参加该组的组呼。"
+      ],
+      "conclusion": "由这个组的归属系统（group home MC system）为组呼提供控制功能。参加者在哪个伙伴系统接受服务，并不改变这里指定的组呼控制方。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.10.5"
+          ],
+          "items": [
+            "组呼条款唯一正文句：伙伴系统中的参呼者；提供控制功能的是组的归属系统"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-the-controlling-system-for-interconnected-calls-local-configuration",
+      "title": "组配置：主系统提供，伙伴可以应用本地配置",
+      "conditions": [
+        "伙伴 MC 系统已从主 MC 系统收到一个 MC 业务组的配置。此处“主系统”指该组的归属系统。"
+      ],
+      "conclusion": "伙伴系统可以对收到的组配置应用本地配置（may），并非每次收到后都必须修改。这个许可针对伙伴收到的配置，不授予它修改组归属系统原配置的权利。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.10.6"
+          ],
+          "items": [
+            "组配置条款唯一正文句：配置的来源、伙伴的 may 和对 primary 的括注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-the-controlling-system-for-interconnected-calls-topology-hiding",
+      "title": "隐藏内部拓扑：信令面用代理，应用面用网关 MC 业务服务器",
+      "conditions": [
+        "一个 MC 系统要求隐藏自己的内部网络拓扑。"
+      ],
+      "conclusion": "该系统必须在本系统内用代理处理信令面功能，用网关 MC 业务服务器处理应用面功能。这是条件成立后对两个面的分别要求，不是二选一，也不是要求所有互联系统一律隐藏拓扑。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "5.2.10.7"
+          ],
+          "items": [
+            "首句的 if 与 shall；并列两项分别点名信令面和应用面"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-interconnected-group-call-local-configuration-enforcement",
+    "r20-groups-interconnected-group-configuration-sharing-and-primary-push",
+    "r20-calls-interconnected-call-with-topology-hiding",
+    "r20-identity-connectivity-for-interconnected-mc-systems-and-migrated-users"
+  ],
+  "limitations": [
+    "这里指定的是哪个系统提供呼叫控制功能，不是说每条信令或媒体都要经该系统中的同一台服务器。伙伴采用本地组配置、网关隐藏内部拓扑，也不等于伙伴或网关取得组呼控制权。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
