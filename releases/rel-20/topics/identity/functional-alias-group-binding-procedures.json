@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-identity-functional-alias-group-binding-procedures",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.13.11.1–.3：同一 MC 系统内，客户端把功能别名与组关联，用于组内通信。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-group-binding-procedures-binding-lifetime",
+      "title": "绑定由组控制服务器保存；取消组归属不会解绑，退出 MC 业务会清除该用户的绑定",
+      "conditions": [
+        "MC 业务客户端为功能别名与组建立关联。"
+      ],
+      "conclusion": "绑定由客户端建立，存放在控制该组的 MC 服务器。别名一经绑定便保持到解绑；办理组归属或取消组归属（affiliation / de-affiliation）不会改变绑定。另一个明确的清理时机是 MC 业务退出登录（log-off）：退出后，该用户的功能别名与组的绑定会被删除，不是删除全组所有用户的绑定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.11.1"
+          ],
+          "items": [
+            "首段关于创建、存储、解绑和 log-off 的说明；注中关于 affiliation 与 de-affiliation 的说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-procedures-alias-controller-subscription",
+      "title": "两项流程都以服务器已订阅别名启停更新为前提",
+      "conditions": [
+        "准备处理功能别名与组的绑定或解绑。"
+      ],
+      "conclusion": "MC 业务服务器已向同一 MC 系统内承担功能别名控制角色的服务器订阅别名激活和停用的更新。该角色是订阅的对端；两张流程图中的业务请求却都发往控制该组的 MC 业务服务器。这里区分的是角色，不要求部署成两台机器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.11.2",
+            "10.13.11.3"
+          ],
+          "items": [
+            "两节的前置条件；图 10.13.11.2-1 和图 10.13.11.3-1 的右侧参与方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-procedures-bind-request-result",
+      "title": "要把别名用于组内通信，客户端向组控制服务器请求绑定",
+      "conditions": [
+        "要为组内通信绑定功能别名。"
+      ],
+      "conclusion": "步骤 1 由 MC 业务客户端向组控制 MC 业务服务器发送绑定请求。步骤 2 由组控制服务器向请求客户端发回绑定响应，说明请求成功还是失败。发出请求并不表示绑定已生效。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.11.2"
+          ],
+          "items": [
+            "步骤 1–2；图 10.13.11.2-1 的绑定请求、响应及箭头方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-procedures-unbind-request-result",
+      "title": "不再用于组内通信时，客户端向组控制服务器请求解绑",
+      "conditions": [
+        "功能别名不再用于相关组内的通信，需要解除相应绑定。"
+      ],
+      "conclusion": "步骤 1 由 MC 业务客户端向组控制 MC 业务服务器发送解绑请求。步骤 2 由组控制服务器向客户端发回解绑响应，说明请求成功还是失败。图中返程箭头表示这份响应，不是向组内其他用户广播。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.11.3"
+          ],
+          "items": [
+            "步骤 1–2；图 10.13.11.3-1 的解绑请求、响应及箭头方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-procedures-last-binding-client",
+      "title": "服务器还要检查：请求方是不是把这个别名绑定到这个组的最后一个客户端？",
+      "conditions": [
+        "服务器处理功能别名与组的解绑请求。"
+      ],
+      "conclusion": "步骤 2 正文说，服务器还要检查请求客户端是不是将该别名绑定到该组的最后一个客户端。这项检查可能使解绑无法进行。条款没有给出“是／否”各自对应的准许或拒绝规则；这里查的也不是谁最后加入了组。图只画请求和响应，没有为这项检查单画分支。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.11.3"
+          ],
+          "items": [
+            "步骤 2 最后一句的检查对象和 may prevent；对照图 10.13.11.3-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-group-binding-information-flows",
+    "r20-identity-functional-alias-user-profile-group-binding",
+    "r20-identity-functional-alias-subscribe-and-unsubscribe-information-flows",
+    "r20-identity-functional-alias-activator-list-subscription"
+  ],
+  "limitations": [
+    "这里核对的是流程正文和两张流程图。信息流表前对响应方向的表述不同，见关联条目；不能把任一处文字直接当作实际传输协议。解除的是别名与组之间的绑定，不等于停用或删除别名本身。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
