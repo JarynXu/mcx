@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-location-request-current-location-from-mcptt-client",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.2.3.1：参与 MCPTT 功能（PF）请求 MCPTT 客户端上报自身位置。这里构造的是按需位置请求，不是下发上报规则。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "request-current-location-from-mcptt-client-address-and-user",
+      "title": "SIP 请求投给客户端，业务正文标识 MCPTT 用户",
+      "conditions": [
+        "PF 需要请求 MCPTT 客户端上报它自己的位置。"
+      ],
+      "conclusion": "PF 须按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE 请求。请求行的 `Request-URI` 填与客户端身份对应的 URI；`application/vnd.3gpp.mcptt-info+xml` 正文中的 `<mcptt-request-uri>` 填该用户的 MCPTT ID。本步没有把请求行 URI 进一步限定为公共用户身份（PUI）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.3.1"
+          ],
+          "items": [
+            "首段及步骤 1、3：生成 MESSAGE、客户端的 URI、用户的 MCPTT ID"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "request-current-location-from-mcptt-client-request-element",
+      "title": "位置正文用 Request，表示向终端索取位置",
+      "conditions": [
+        "除标识用户的 MCPTT 信息正文外，PF 还须写入位置消息体。"
+      ],
+      "conclusion": "位置正文的 MIME 类型是 `application/vnd.3gpp.mcptt-location-info+xml`。根元素 `<location-info>` 内须含 `<Request>`。这里发的是索取位置的请求，不是用 `<Configuration>` 改动以后何时上报的规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.3.1"
+          ],
+          "items": [
+            "步骤 4：位置正文类型、根元素和 Request 子元素"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "request-current-location-from-mcptt-client-service-and-send",
+      "title": "两个头字段标明 MCPTT 业务，然后发出 MESSAGE",
+      "conditions": [
+        "PF 构造这份发往目标客户端的位置请求。"
+      ],
+      "conclusion": "`Accept-Contact` 的 `g.3gpp.icsi-ref` 须设为 `urn:urn-7:3gpp-service.ims.icsi.mcptt`，并按 RFC 3841 带上 `require` 和 `explicit`。另一个头字段 `P-Asserted-Service` 须填写同一个 URN。PF 须按 TS 24.229 发出请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.3.1"
+          ],
+          "items": [
+            "步骤 2、5、6：Accept-Contact、P-Asserted-Service、发送"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "request-current-location-from-mcptt-client-functional-alias",
+      "title": "若线索是功能别名，可先找出激活它的用户",
+      "conditions": [
+        "PF 要识别激活了某个功能别名的用户时。"
+      ],
+      "conclusion": "条末注说明，PF 可以先识别这些用户；要了解某个 MCPTT ID 激活了哪些功能别名，可参考 §9A.2.2.2.8 的过程。这是查找用户的线索，不是要求每次发位置请求前都查别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.3.1"
+          ],
+          "items": [
+            "条末 NOTE：别名激活关系及所指过程"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-mcptt-location-reporting-configuration-to-client",
+    "r20-location-mcptt-location-configuration-at-service-authorization-and-reporting-roles",
+    "r20-location-on-demand-location-reporting-procedure",
+    "r20-location-mcptt-target-client-receives-location-information-request",
+    "r20-location-handle-authorized-client-location-information-request",
+    "r20-location-answer-location-request-from-another-mcptt-server"
+  ],
+  "limitations": [
+    "本条止于 PF 发出请求，不规定终端须在多久内回报，也不能据此判定已收到位置。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
