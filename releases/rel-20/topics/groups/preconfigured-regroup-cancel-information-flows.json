@@ -1,0 +1,115 @@
+{
+  "topic_id": "r20-groups-preconfigured-regroup-cancel-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.15.2.7–10.15.2.12：按方向读取预配置重组取消请求和响应。必填指表中标为 M 的信息元素。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "preconfigured-regroup-cancel-information-flows-required-envelope",
+      "title": "三种请求都带两个必填 ID；三种响应还要带结果",
+      "conditions": [
+        "读取预配置重组的取消信息流，先区分请求和响应。"
+      ],
+      "conclusion": "取消请求的表中只有 MC 业务 ID 和 MC 业务组 ID，两项均必填。取消响应的表中还列了必填的 Result，共三项。六张表中的 MC 业务组 ID 都指重组形成的那个组（regroup group），不是提供配置的组，也不是待合并的原组列表。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.2.7",
+            "10.15.2.8",
+            "10.15.2.9",
+            "10.15.2.10",
+            "10.15.2.11",
+            "10.15.2.12"
+          ],
+          "items": [
+            "表 10.15.2.7-1、10.15.2.8-1、10.15.2.9-1、10.15.2.10-1、10.15.2.11-1、10.15.2.12-1 的 MC service group ID、Status 列；请求和响应的信息元素列"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-cancel-information-flows-request-identities",
+      "title": "取消请求：客户端发给服务器或两台服务器间传递时填请求人；服务器发给客户端时填目标",
+      "conditions": [
+        "确定取消请求中的 MC service ID 代表谁。"
+      ],
+      "conclusion": "客户端 → 服务器（.7）：请求人的 MC 业务 ID。服务器 → 客户端（.8）：目标 MC 业务用户或目标 MC 业务组成员的 ID。服务器 → 服务器（.9）：仍为请求人的 MC 业务 ID，不是转发服务器的标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.2.7",
+            "10.15.2.8",
+            "10.15.2.9"
+          ],
+          "items": [
+            "表 10.15.2.7-1、10.15.2.8-1、10.15.2.9-1 各自的表前方向及 MC service ID 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-cancel-information-flows-response-identities",
+      "title": "取消响应：从客户端发出时填响应客户端，从服务器发出时填请求移除重组的人",
+      "conditions": [
+        "确定取消响应中的 MC service ID 代表谁。"
+      ],
+      "conclusion": "客户端 → 服务器（.10）填写作出响应的 MC 业务客户端的 ID。服务器 → 客户端（.11）和服务器 → 服务器（.12）都填写请求移除重组的一方的 MC 业务 ID。因此即使响应由服务器发出，这个字段也不标识发送服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.2.10",
+            "10.15.2.11",
+            "10.15.2.12"
+          ],
+          "items": [
+            "表 10.15.2.10-1、10.15.2.11-1、10.15.2.12-1 各自的表前方向及 MC service ID 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-cancel-information-flows-response-result-wording",
+      "title": "结果都必填，但只有服务器间响应明确写「移除重组」的结果",
+      "conditions": [
+        "需要解释取消响应中 Result 的含义。"
+      ],
+      "conclusion": "客户端 → 服务器（.10）和服务器 → 客户端（.11）的字段说明都写「重组操作的结果」。服务器 → 服务器（.12）的说明则写「移除重组操作的结果」。前两张的标题仍是取消响应，不能因字段说明的用词就把它们读成新建重组的响应。三表都没有列出结果的具体取值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.2.10",
+            "10.15.2.11",
+            "10.15.2.12"
+          ],
+          "items": [
+            "表 10.15.2.10-1、10.15.2.11-1、10.15.2.12-1 的标题及 Result 行"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-regroup-and-teardown-client-server-flows",
+    "r20-groups-regroup-teardown-notification-and-response",
+    "r20-groups-preconfigured-regroup-reject-user-removal-and-request-return",
+    "r20-groups-preconfigured-regroup-request-and-response-information-flows",
+    "r20-groups-preconfigured-regroup-scope-and-configuration-source"
+  ],
+  "limitations": [
+    "这六张表给出信息流的方向和字段，不规定结果码、取消生效的时机或传输协议。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-groups-preconfigured-regroup-scope-and-configuration-source",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.15.1：用另一 MC 业务组的配置，把一批组或一批用户编成新的重组组。下文称提供配置的组为“配置来源组”。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "preconfigured-regroup-scope-and-configuration-source-group-or-user-input",
+      "title": "先看重组对象：按组就预先给有关组成员配置，按人就给有关用户",
+      "conditions": [
+        "要用预配置方式形成一个新的重组组。"
+      ],
+      "conclusion": "按组重组时，输入是若干 MC 业务组；重组操作前，要把重组组的配置提供给这些待重组业务组的相关成员。按用户重组时，输入换成待重组的 MC 业务用户，配置同样要在操作前提供给这些相关用户。两种方式都可以使用另一预配置 MC 业务组的配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.1"
+          ],
+          "items": [
+            "开头两段：group regroup、user regroup 及各自的 in advance 条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-scope-and-configuration-source-source-and-regroup-group",
+      "title": "配置来源组不是重组组；同一份来源配置可供多个重组组使用",
+      "conditions": [
+        "实施预配置重组时，需要区分提供配置的组和实际形成的新组。"
+      ],
+      "conclusion": "预配置业务组只提供配置，不拿它本身来充当重组组。它可为一个或多个重组组提供配置。本节通则写明，进行重组时，由获授权用户提供重组组的 MC 业务组 ID；这不是在指配置来源组的 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.1"
+          ],
+          "items": [
+            "注 3 后一段：配置来源、one or more、重组组 ID 的提供者和时机"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-scope-and-configuration-source-configuration-source-options",
+      "title": "专门供配置的组有标记；也可选所有相关用户档案里都已配置的组",
+      "conditions": [
+        "选择配置来源，并让获授权用户的客户端知道哪些组或用户适合编到哪个重组组。"
+      ],
+      "conclusion": "若预配置组专为重组提供配置，组配置中的一个参数会标识这一用途。也可改用另一种来源：选一个已配置在所有相关待重组用户档案里的 MC 业务组，用它的配置。至于怎样让客户端知道合适的重组组，按组织结构预先定义只是一种办法，也可用其他方式。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.1"
+          ],
+          "items": [
+            "注 1 的专用组参数、注 2 的备选配置来源、注 3 的组织结构示例"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-scope-and-configuration-source-broadcast-rights",
+      "title": "广播重组只有获授权用户可发，非广播重组的成员可双向通信",
+      "conditions": [
+        "重组请求指定从哪个 MC 业务组取配置。"
+      ],
+      "conclusion": "新组可按所指定组的配置设为广播或非广播。广播型用于单向通信：只有获授权的 MC 业务用户可发送，其余重组成员只能接收。非广播型用于双向通信：所有重组成员都可以收发，类似普通非广播组呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.1"
+          ],
+          "items": [
+            "注 3 后第二段：broadcast / non-broadcast 与成员的收发权限"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-scope-and-configuration-source-notified-already-regrouped",
+      "title": "按组重组：已从组管理服务器获知其中一个组已经重组，就必须拒绝请求",
+      "conditions": [
+        "MC 业务服务器收到按组重组请求；组管理服务器此前已通知它，本次请求中的某个 MC 业务组已经重组。"
+      ],
+      "conclusion": "MC 业务服务器必须拒绝这次重组请求。原文把触发条件写成服务器已收到组管理服务器的通知，并且通知涉及本次请求中的组；不是要求服务器在每次收到请求后都另发一次查询。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.1"
+          ],
+          "items": [
+            "以 For group regrouping 开头的一段：通知来源、受影响的组和 shall reject"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-regroup-scope-and-configuration-source-ongoing-ad-hoc-groups",
+      "title": "正通信的临时组也可按组重组，但只允许合并以相同方式建立的临时组通信",
+      "conditions": [
+        "对 MCPTT、MCVideo 或 MCData 中正进行的 ad hoc 组通信，拟用预配置方式重组这些临时组。"
+      ],
+      "conclusion": "获授权用户必须提供待重组的临时组各自的 MC 业务组 ID，并建议一个预配置组 ID 作为配置来源。若建议的组不合适，MC 业务服务器必须给出实际用来取配置的预配置组 ID。可合并的通信必须以相同方式建立，例如都通过提供用户名单建立，或都通过提供呼叫条件建立；“相同”指建立方式，不是要求各组的用户名单相同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.1"
+          ],
+          "items": [
+            "末段：ongoing ad hoc group communications、两个 shall、same method 及两类示例"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-single-system-regroup-temporary-group-formation",
+    "r20-groups-regroup-eligibility-and-controlling-server-rules",
+    "r20-groups-preconfigured-regroup-cancel-information-flows",
+    "r20-groups-preconfigured-regroup-reject-user-removal-and-request-return",
+    "r20-groups-preconfigured-regroup-request-and-response-information-flows"
+  ],
+  "limitations": [
+    "这里说明预配置重组的通则，不把配置来源组当成重组组，也不从通则推断每条消息里哪些 ID 必填。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
