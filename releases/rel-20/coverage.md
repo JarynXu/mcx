@@ -5995,3 +5995,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：模板不是 IANA 注册库的实时记录；它不能证明当前登记状态，也不是一条 SIP 消息示例。
 
 [MCPTT 位置正文：媒体类型怎么拼，charset 必须带吗？](topics/location/read-location-info-media-type-template.md)
+
+## MCPTT 位置上报：平时和紧急时各报什么，两次发送至少隔多久？
+
+能回答：怎样在 MCPTT 位置配置中分别指定非紧急和紧急状态的上报内容？最小间隔是不是上报周期？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3：读 Configuration 里两组位置上报参数。它们选的是终端要报什么，不是终端已经测到了什么。
+
+尚未建立：本页按 F.3.3 的语义正文解释字段及其可选、必填和可重复条件，不是 F.3.2 的 XSD 校验规则。触发上报的条件另行配置。
+
+[MCPTT 位置上报：平时和紧急时各报什么，两次发送至少隔多久？](topics/location/configure-mcptt-location-report-fields-and-minimum-interval.md)
+
+## 怎样读 MCPTT 非紧急位置触发条件：换小区、走多远、登录和越界？
+
+能回答：在非紧急状态，怎样从配置分清任意变化、进出指定区域、周期、移动距离和信令事件？哪些地方要写 TriggerId？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3 定义 Configuration 中的 TriggeringCriteria。本页读其 a)–l) 项：配置描述什么情况算触发，不是一次实际上报的记录。
+
+尚未建立：不含其后的自适应触发和紧急状态配置。实际何时发送报告要另看 §13.3.4；不能从一个字段的出现推断客户端已经发送了报告。
+
+[怎样读 MCPTT 非紧急位置触发条件：换小区、走多远、登录和越界？](topics/location/read-non-emergency-mcptt-location-triggers.md)
+
+## 自适应位置上报：移动多远才重报？不动时等多久？
+
+能回答：MCPTT 非紧急位置配置用了 AdaptiveTrigger，距离上报和时间上报哪一个先发？RRC_INACTIVE 下什么时候用另一组参数？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3，Configuration 的第 3) 项是非紧急状态的位置上报触发条件。本页只读其中的 m) AdaptiveTrigger：从上次发送报告算起，满足距离条件就可以先报；未按距离发出，则到指定时间上报。
+
+尚未建立：这里只解释自适应触发器的字段、时间起点和判据。不规定定位采样频率或测距方法。紧接 m) 的第 4) 项开启紧急状态触发配置，不是 AdaptiveTrigger 的子项。
+
+[自适应位置上报：移动多远才重报？不动时等多久？](topics/location/when-adaptive-time-or-distance-triggers-an-mcptt-location-report.md)
+
+## MCPTT 客户端处于紧急状态时，哪些变化可以配置成位置上报触发条件？
+
+能回答：紧急上报规则放在哪一层？怎样匹配指定小区、区域或信令事件，哪些项要带 TriggerId？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3：只读位置配置 Configuration 第 4)a) 项下的紧急上报条件 I) 至 XII)。这里的“紧急”指 MCPTT 客户端上报时所处的状态。
+
+尚未建立：触发条件说明何事引起上报，不列出报告要带哪些位置字段，也不表示终端已进入紧急状态或已发出报告。
+
+[MCPTT 客户端处于紧急状态时，哪些变化可以配置成位置上报触发条件？](topics/location/read-mcptt-emergency-location-reporting-triggers.md)
+
+## MCPTT 位置报告：哪些字段标 Normal，哪些要带密文？
+
+能回答：解析 MCPTT 位置 XML 时，怎样区分明文与密文、哪些加密信息可以省略、遇到未识别的元素或属性怎么办？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3 允许加密 Report/CurrentLocation 子元素的内容。对下列已携带的字段，是否要求保密决定其表示方式；不是每份报告都必须加密。
+
+尚未建立：本段规定字段在 XML 中怎么写，不规定何时策略要求保密，也不是密钥分配或完整安全规程。分支中列出某字段，不等于报告必须携带该字段。
+
+[MCPTT 位置报告：哪些字段标 Normal，哪些要带密文？](topics/location/read-confidentiality-and-unknown-fields-in-mcptt-location-reports.md)
