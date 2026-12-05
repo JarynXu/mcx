@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-calls-gateway-mbms-suspension-indication-and-listening-status",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§11.5.3.3.3、11.5.3.3.4。MC 客户端运行在非 3GPP 设备上，由 MC 网关 UE 监听 MBMS 承载。暂停是无线接入网（RAN）的决定；监听状态回答的是该承载的质量是否足以接收特定业务媒体。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "gateway-mbms-suspension-indication-and-listening-status-suspension-selection",
+      "title": "服务器可以指定上报暂停的客户端；网关通知的范围不受这项选择限制",
+      "conditions": [
+        "RAN 暂停承载，非 3GPP 设备上的客户端由网关服务。"
+      ],
+      "conclusion": "服务器可以只指示部分客户端上报。指令可放在 MBMS 承载公告里，可经单播或组播承载传送。即使所服务的客户端不需要向服务器上报，网关仍可选择通知它们；客户端只有受过服务器指示，才走暂停上报流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.3.3.3"
+          ],
+          "items": [
+            "图 11.5.3.3.3-1；正文首段、步骤 1 及其注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-mbms-suspension-indication-and-listening-status-suspension-hops",
+      "title": "RAN 指示网关，网关通知客户端，客户端经网关上报服务器",
+      "conditions": [
+        "客户端已受指示上报；RAN 决定暂停 MBMS 承载。"
+      ],
+      "conclusion": "RAN 在 MSI（MCH Scheduling Information）中向网关发送暂停指示。网关检测到暂停，向客户端发送本地暂停指示。图中步骤 4 名为 MC GW MBMS bearer suspension indication，正文称 MC GW MBMS suspension indication。步骤 5 才是客户端发往 MC 业务服务器的暂停报告：图画出客户端到服务器的箭头，正文明确报告经网关传送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.3.3.3"
+          ],
+          "items": [
+            "图 11.5.3.3.3-1 步骤 2–5；正文步骤 2–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-mbms-suspension-indication-and-listening-status-listening-monitor-and-recipients",
+      "title": "监听状态由网关判定，发给要求它监听这条承载的所有客户端",
+      "conditions": [
+        "该承载已激活，承载信息已向网关公告，网关位于 MBMS 广播区内。"
+      ],
+      "conclusion": "网关监测 SIB-13（或 SIB-20）及 (SC-)MCCH 以取得调制编码方案，也监测小区专用参考信号；采用 MBSFN 传输时还监测 MBSFN 专用参考信号。步骤 1 让网关按 §10.7.3.6.2 针对 MC 业务 UE 的步骤 1 判定状态和质量，再把相应信息交给所有曾要求它监听该特定承载的客户端。监听状态要报，承载质量信息本身可选；接收方按这项监听请求划定，不按网关服务的设备名单一概发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.3.3.4"
+          ],
+          "items": [
+            "四项前置条件；图 11.5.3.3.4-1 步骤 1；正文首段、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-mbms-suspension-indication-and-listening-status-listening-triggers",
+      "title": "质量达到阈值要报监听状态，映射到另一接收质量等级则可带等级再报",
+      "conditions": [
+        "网关正在监听特定 MBMS 承载，评估其接收质量。"
+      ],
+      "conclusion": "质量达到相应阈值时，网关向客户端发送 MC GW MBMS listening status report，说明质量对于接收特定业务媒体是否可接受。若承载质量映射到另一接收质量等级，网关可以发送带该等级的报告。阈值取决于业务类型（MCPTT、MCVideo 或 MCData）及所用指标；本规范不规定具体指标或阈值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.3.3.4"
+          ],
+          "items": [
+            "图 11.5.3.3.4-1 步骤 2；正文步骤 2 及其注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-mbms-suspension-indication-and-listening-status-client-relay-and-additional-measurement",
+      "title": "客户端把网关报告中的信息送到服务器；追加测量是可选项",
+      "conditions": [
+        "客户端收到网关发来的 MBMS 监听状态报告。"
+      ],
+      "conclusion": "客户端经网关向 MC 业务服务器发送自己的 MBMS 监听状态报告，其中包含网关报告提供的信息。服务器可以再提出测量建议，例如提供相邻 MBMS 承载的信息；这项建议可以用 MBMS 承载公告传送。图中步骤 4 写作服务器发送追加建议，正文则明确为可选，不是每份报告都必须得到回应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.3.3.4"
+          ],
+          "items": [
+            "图 11.5.3.3.4-1 步骤 3–4；正文步骤 3–4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mbms-suspension-notification-client-selection-and-ran-indication",
+    "r20-calls-mbms-quality-detection-and-listening-report-triggers",
+    "r20-identity-gateway-ue-relayed-reference-points-and-gw-local",
+    "r20-calls-gateway-mbms-listening-suspension-and-unmap-fields",
+    "r20-calls-gateway-mbms-announcement-group-mapping-and-unmapping"
+  ],
+  "limitations": [
+    "本页不把质量不达标当成 RAN 已暂停承载，也不把网关的本地通知当成客户端已经上报。这两条流程均未要求服务器收到报告就切换承载或改用单播。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
