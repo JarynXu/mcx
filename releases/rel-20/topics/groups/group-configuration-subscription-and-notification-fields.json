@@ -1,0 +1,85 @@
+{
+  "topic_id": "r20-groups-group-configuration-subscription-and-notification-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.1.2.5–10.1.2.8 中不带后缀 a 的四条信息流。组管理客户端发起订阅，组管理服务器发起通知。这两类请求都标识同一个业务对象：MC 业务组。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-configuration-subscription-and-notification-fields-select-services",
+      "title": "订阅请求：组 ID 必带；不列业务，就订阅这个组定义的全部业务",
+      "conditions": [
+        "组管理客户端向组管理服务器订阅指定组的配置。"
+      ],
+      "conclusion": "MC service group ID 是必带项（M）。MC services requested 是可选项（O）：填写时，可从 MCPTT、MCVideo、MCData 中指定一种或多种；省略时，请求的是该组已定义的所有业务，不是没有业务，也不等于这个组一定支持三种业务。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.2.5"
+          ],
+          "items": [
+            "表 10.1.2.5-1 的组 ID、所请求业务两行及省略业务选择的注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-configuration-subscription-and-notification-fields-notify-content",
+      "title": "通知请求：组 ID 之外，组信息引用和组密钥材料至少带一项",
+      "conditions": [
+        "组管理服务器向组管理客户端发组配置通知。"
+      ],
+      "conclusion": "组 ID 是必带项。另有两个各自标为 O 的项：指向已存组信息的引用、供该组使用的密钥材料。表注要求两者至少出现一个。因此只带引用、只带密钥材料、两项都带均符合这条组合要求；只带组 ID 不符合。这里的引用指向信息，并不要求在通知里附上完整组配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.2.7"
+          ],
+          "items": [
+            "表 10.1.2.7-1 的三个信息项及至少出现一项的注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-configuration-subscription-and-notification-fields-response-direction",
+      "title": "两种响应都带组 ID 和结果，但确认的不是同一个请求",
+      "conditions": [
+        "收到一条带 MC 业务组 ID 和 Result 的响应，要判断它答复哪一次操作。"
+      ],
+      "conclusion": "订阅响应由组管理服务器发给客户端，Result 表示该订阅请求成功或失败。通知响应方向相反，由客户端发回组管理服务器，Result 表示该通知请求成功或失败。两张表中，组 ID 和 Result 都是必带项；不能只看这两个字段认定是订阅响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.1.2.6",
+            "10.1.2.8"
+          ],
+          "items": [
+            "表 10.1.2.6-1 与表 10.1.2.8-1 的消息方向说明、组 ID 与 Result 行"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-group-configuration-and-policy-subscriptions",
+    "r20-groups-group-configuration-store-and-retrieve",
+    "r20-groups-group-configuration-store-and-get-information-elements",
+    "r20-groups-group-policy-subscription-and-notification-fields"
+  ],
+  "limitations": [
+    "这些表说明信息项，不指定协议报文或状态码。通知中的组信息引用不是组配置内容本身；订阅何时生效、客户端何时另取配置，看订阅流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
