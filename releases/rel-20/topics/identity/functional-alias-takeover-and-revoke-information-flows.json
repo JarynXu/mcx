@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-identity-functional-alias-takeover-and-revoke-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），在网 MC 业务的功能别名接管请求、接管响应和撤销通知。下文的“必填”指信息流表中的 M。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-takeover-and-revoke-information-flows-takeover-request",
+      "title": "请求带发起人 ID，以及他想接管的一个或多个别名",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器发送接管请求。"
+      ],
+      "conclusion": "两项都必填：MC service ID 是触发本次接管请求的用户 ID；Functional alias list 是该用户想接管的别名列表，至少有一个。该表没有把别名原使用人的 ID 列作请求字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.8"
+          ],
+          "items": [
+            "表前信息流方向；表 10.13.2.8-1 的两个 M 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-takeover-and-revoke-information-flows-takeover-response",
+      "title": "响应按别名分别给出接受或拒绝",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端返回接管响应。"
+      ],
+      "conclusion": "响应仍须带接管请求发起人的 MC 业务 ID，以及发起人打算接管的一个或多个别名；列表不是只列获准的别名。第三项也是必填项：每个别名的接管结果标为接受或拒绝，只给一个整批状态不能代替各别名的结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.9"
+          ],
+          "items": [
+            "表前方向；表 10.13.2.9-1 的两项标识及逐别名接管状态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-takeover-and-revoke-information-flows-revoke-notification",
+      "title": "撤销通知里，用户 ID 指接管发起人，别名指被撤销的那一个",
+      "conditions": [
+        "MC 业务服务器向 MC 业务客户端发送撤销通知。"
+      ],
+      "conclusion": "表中两项都必填：MC service ID 仍指触发接管请求的用户，不是按“通知收件人”定义的字段；Functional alias 是被撤销的那一个别名。这里没有接管列表或逐项接受／拒绝状态，不能用这条通知当作整批接管结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.10"
+          ],
+          "items": [
+            "表前方向；表 10.13.2.10-1 的 MC service ID 和 Functional alias 两行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-takeover-and-revoke-information-flows-addressing",
+      "title": "逐个寻址不等于只能走单播",
+      "conditions": [
+        "发送的是接管响应或撤销通知，两者都是服务器发往客户端的信息流。"
+      ],
+      "conclusion": "两张表前的说明都写明：面向具体接收方寻址，可以走单播，也可以走组播。接管请求的小节只写了客户端到服务器的方向，不能把响应和通知的寻址说明直接套给请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.8",
+            "10.13.2.9",
+            "10.13.2.10"
+          ],
+          "items": [
+            "三张表 10.13.2.8-1、10.13.2.9-1、10.13.2.10-1 各自的表前说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-sharing-and-takeover",
+    "r20-identity-mcdata-user-profile-query-takeover-other-user-functional-alias",
+    "r20-identity-functional-alias-activation-and-deactivation-information-flows",
+    "r20-identity-functional-alias-query-information-flows"
+  ],
+  "limitations": [
+    "这三张表定义参与方和信息元素，不给出接管权限的判定规则、通知的触发顺序或协议编码。收到接管请求不等于请求已经获准。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

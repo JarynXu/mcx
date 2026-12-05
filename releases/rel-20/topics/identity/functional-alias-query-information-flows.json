@@ -1,0 +1,146 @@
+{
+  "topic_id": "r20-identity-functional-alias-query-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.13.1 及 §§10.13.2.1、10.13.2.1a、10.13.2.2、10.13.2.2a。以下比较两组请求和响应；M 表示该信息元素必填。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-query-information-flows-on-network-scope",
+      "title": "本组流程只适用于在网 MC 业务",
+      "conditions": [
+        "先判断能否用这些信息流解释当前场景。"
+      ],
+      "conclusion": "§10.13.1 把功能别名管理流程限定在在网 MC 业务。这里查询的是别名的激活关系，不是用户可选或获准使用的别名清单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.1",
+            "10.13.2.2",
+            "10.13.2.2a"
+          ],
+          "items": [
+            "§10.13.1 适用范围；表 10.13.2.2-1、表 10.13.2.2a-1 的 Query result"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-query-information-flows-by-user-request",
+      "title": "按用户查别名：请求里的两个 ID 扮演不同角色",
+      "conditions": [
+        "想知道指定 MC 业务用户当前有哪些已激活的功能别名。"
+      ],
+      "conclusion": "MC 业务客户端向 MC 业务服务器发请求。MC service ID 标识执行查询的人，MC service ID(s) 标识要查询的一名或多名用户，两项都是 M。前一项不能替代目标用户字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.1"
+          ],
+          "items": [
+            "表 10.13.2.1-1 表前方向、MC service ID 和 MC service ID(s) 两行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-query-information-flows-by-user-result",
+      "title": "按用户返回结果：某人没有已激活别名时，该人的结果为 Null",
+      "conditions": [
+        "服务器向客户端返回按用户查询的响应。"
+      ],
+      "conclusion": "响应必填查询人的 MC 业务 ID、被查询用户的 MC 业务 ID 和 Query result。结果给出服务器取到的每名被查用户的已激活功能别名信息。某位用户没有处于激活状态的别名，该用户的结果就是 Null；不是省略必填的结果字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.2"
+          ],
+          "items": [
+            "表 10.13.2.2-1 表前方向及三个 M 字段，尤其是 Query result 的逐用户说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-query-information-flows-by-alias-request",
+      "title": "按别名反查用户：请求把目标换成别名列表",
+      "conditions": [
+        "想知道哪些用户激活了指定功能别名。"
+      ],
+      "conclusion": "请求同样由 MC 业务客户端发给 MC 业务服务器。MC service ID 仍是执行查询者的标识；另一项改为 Functional alias(es)，即待查的功能别名列表。这两项都是 M。这次请求不用先列出想找的那些用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.1a"
+          ],
+          "items": [
+            "表 10.13.2.1a-1 表前方向、MC service ID 和 Functional alias(es) 两行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-query-information-flows-by-alias-result",
+      "title": "按别名返回结果：没有任何人激活该别名时，结果为 Null",
+      "conditions": [
+        "服务器向客户端返回按别名查询的响应。"
+      ],
+      "conclusion": "响应必填查询人的 MC 业务 ID、被查询的功能别名和 Query result。对被查别名，结果给出已激活它的用户的 MC 业务 ID 列表；若没有任何用户激活该别名，结果为 Null。这里查的是谁在使用该别名，不是再返回这些用户的其他别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.2a"
+          ],
+          "items": [
+            "表 10.13.2.2a-1 表前方向及三个 M 字段，尤其是 Query result 对名单和 Null 的说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-query-information-flows-individually-addressed-response",
+      "title": "两种响应都单独寻址，不等于必须单播",
+      "conditions": [
+        "MC 业务服务器向客户端发上述任一种查询响应。"
+      ],
+      "conclusion": "两个响应小节都写明：响应单独寻址，承载方式可以是单播或组播。不能因为可以走组播就把它理解成通知全组；两份请求的表前说明只给出客户端到服务器的方向，没有同样的传送方式说明。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.1",
+            "10.13.2.1a",
+            "10.13.2.2",
+            "10.13.2.2a"
+          ],
+          "items": [
+            "表 10.13.2.2-1 和 表 10.13.2.2a-1 的表前寻址说明；对照两个请求的表前说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-interrogation-and-authorization",
+    "r20-identity-functional-alias-activation-selection",
+    "r20-identity-functional-alias-activation-and-deactivation-information-flows",
+    "r20-identity-functional-alias-takeover-and-revoke-information-flows"
+  ],
+  "limitations": [
+    "四张表定义信息流，不规定协议编码、查询授权怎样判断或失败时怎样重试。表中的 Null 是指定条件下的查询结果，不代表请求失败。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
