@@ -1,0 +1,83 @@
+{
+  "topic_id": "r20-location-participating-function-receives-mcptt-client-location-report",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.2.4.1：参与 MCPTT 功能（PF）收到来自 MCPTT 客户端的位置报告。本条处理终端上报，不是另一台服务器转发报告。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "participating-function-receives-mcptt-client-location-report-match-and-authorize",
+      "title": "识别与授权：两项都匹配，才按收到的 MCPTT ID 核查",
+      "conditions": [
+        "PF 收到 SIP 请求。其 Content-Type 是 application/vnd.3gpp.mcptt-location-info+xml，且同类型 MIME 正文的根元素 `<location-info>` 中含有 `<Report>`。"
+      ],
+      "conclusion": "PF 须依据收到的 MCPTT ID 核查该用户是否获准发送位置报告。仅凭 MIME 类型不能把请求认作报告，还得看正文中的元素。条文写的是 SIP 请求，不限于 SIP MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.4.1"
+          ],
+          "items": [
+            "接收条件 1)、2)；then 分支的上报授权"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participating-function-receives-mcptt-client-location-report-report-content-and-use",
+      "title": "报告带触发事件标识，不保证带坐标",
+      "conditions": [
+        "PF 处理来自终端的报告；使用位置信息的前提是该 MCPTT 用户获准上报。"
+      ],
+      "conclusion": "条末注说明：终端报告的 `<Report>` 含触发事件标识（event triggering identity），也可以含位置信息。这里没有说每份报告都带经纬度。用户获准上报时，PF 须按需使用位置信息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.4.1"
+          ],
+          "items": [
+            "获授权后的步骤 1)；条末 NOTE：事件标识与可含的位置信息"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participating-function-receives-mcptt-client-location-report-area-transitions",
+      "title": "同是进入或离开区域，区域类型决定后续条款",
+      "conditions": [
+        "MCPTT 用户获准上报；客户端已经进入或离开相应区域。"
+      ],
+      "conclusion": "进入或离开紧急告警区域（emergency alert area）时，PF 须执行 §6.3.2.4.1；进入或离开组地理区域（group geographic area）时，PF 须执行 §6.3.2.4.2。两项各有自己的条件，不是每收到一份位置报告就依次执行两项流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "13.2.4.1"
+          ],
+          "items": [
+            "获授权后的步骤 2)：紧急告警区域；步骤 3)：组地理区域"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-mcptt-target-client-receives-location-information-request",
+    "r20-location-mcptt-location-configuration-at-service-authorization-and-reporting-roles",
+    "r20-location-send-mcptt-location-report-on-another-request-or-standalone"
+  ],
+  "limitations": [
+    "这里核查的是该 MCPTT 用户能否发送位置报告，不是他人能否查询其位置。本条没有指定从哪个头字段或正文元素取得用于这项核查的 MCPTT ID。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -5895,3 +5895,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这是请求方的报文，不是目标终端的位置报告，也不是修改目标终端的上报配置。
 
 [授权客户端查位置：请求发给谁，怎样指定目标、限定区域、对上返回的报告？](topics/location/mcptt-client-request-position-by-user-list-or-activated-alias.md)
+
+## PF 收到终端位置报告：先查上报权限，再按区域事件处理
+
+能回答：参与 MCPTT 功能如何识别终端的位置报告、核查上报权限，并区分紧急告警区域和组地理区域的进出事件？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.2.4.1：参与 MCPTT 功能（PF）收到来自 MCPTT 客户端的位置报告。本条处理终端上报，不是另一台服务器转发报告。
+
+尚未建立：这里核查的是该 MCPTT 用户能否发送位置报告，不是他人能否查询其位置。本条没有指定从哪个头字段或正文元素取得用于这项核查的 MCPTT ID。
+
+[PF 收到终端位置报告：先查上报权限，再按区域事件处理](topics/location/participating-function-receives-mcptt-client-location-report.md)
+
+## 另一台 MCPTT 服务器发回位置报告：PF 检查哪些字段，报告转给谁？
+
+能回答：参与 MCPTT 功能怎样识别另一台服务器转来的位置报告？是改 Request-URI 送给请求人，还是回给被定位终端？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.2.4.2 处理报告的回程：另一台服务器已经发来位置报告，接收侧的参与 MCPTT 功能（PF）要把报告交给原请求客户端。
+
+尚未建立：本条指定转发对象，没有规定新 Request-URI 的具体值或推导方法。
+
+[另一台 MCPTT 服务器发回位置报告：PF 检查哪些字段，报告转给谁？](topics/location/forward-location-report-from-another-mcptt-server.md)
+
+## PF 何时从出站 SIP 请求中移除位置正文？
+
+能回答：收到带位置请求或配置的 SIP 请求时，PF 查哪两个身份线索和哪些消息字段？它移除的是哪个正文？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.2.5。参与 MCPTT 功能（PF）收到 SIP 请求，先查身份，再查服务标记和位置正文。身份层两项满足任一；消息层三项必须全满足。
+
+尚未建立：本条规定的是移除出站请求中的位置正文，不是拒绝整条请求。适用对象写的是 SIP request，不限于 SIP MESSAGE。
+
+[PF 何时从出站 SIP 请求中移除位置正文？](topics/location/strip-location-request-or-configuration-from-outgoing-sip-request.md)
+
+## MCPTT 终端什么时候报位置：触发规则要看计时器，显式请求走另一条路
+
+能回答：位置上报条件刚刚触发，终端是否马上就发？如果是参与 MCPTT 功能主动来要位置，也要等计时器吗？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.3.1 与 §13.3.4.1。主体是 MCPTT 客户端。两种事件会让它上报位置：已有的上报条件满足，或参与 MCPTT 功能（PF）显式请求一份报告。
+
+尚未建立：§13.3.4.1 写明运行中的计时器怎么处理，没有为“触发时计时器未运行”另写分支，也没有给出固定等待时长。
+
+[MCPTT 终端什么时候报位置：触发规则要看计时器，显式请求走另一条路](topics/location/mcptt-client-decides-when-to-send-location-report.md)
+
+## MCPTT 终端发位置报告：何时随其他 SIP 请求发送，何时单独发 MESSAGE？
+
+能回答：位置报告一定要单发吗？单发的投递地址从哪条消息取，报告又怎样对应位置请求和上报触发条件？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§13.3.4.2。MCPTT 客户端已要发送位置报告。先看它是否还要为别的事情发 SIP 请求，再决定用哪条消息携带报告。
+
+尚未建立：本条规定报告的发送步骤，不规定什么位置事件触发上报。出站地址取自哪条消息，与报告编号取自哪条消息，是两个问题。
+
+[MCPTT 终端发位置报告：何时随其他 SIP 请求发送，何时单独发 MESSAGE？](topics/location/send-mcptt-location-report-on-another-request-or-standalone.md)
