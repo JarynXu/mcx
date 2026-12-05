@@ -1,0 +1,125 @@
+{
+  "topic_id": "r20-calls-separate-transmission-control-and-media-resources",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.11.6.1、10.11.6.2。在网组呼采用将控制与媒体资源分开申请的可选流程。下文的控制资源指话权控制信令所需的资源，在 MCVideo 和 MCData 中对应传输控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "separate-transmission-control-and-media-resources-when-separation-applies",
+      "title": "这是可选模式，不是所有组呼都要分两次申请",
+      "conditions": [
+        "判断是否需要把控制信令与媒体分开申请资源。"
+      ],
+      "conclusion": "本流程适合预建立会话；在 chat 模型中也可以按通建立和拆除媒体面。两类资源申请都用 Rx，接收方都是 PCRF（策略与计费规则功能）：建通信会话时由 SIP 核心申请控制资源，建组呼时才由 MC 业务服务器直接申请媒体资源。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.6.1",
+            "10.11.6.2"
+          ],
+          "items": [
+            "总则三段；步骤 4、7；图 10.11.6.2-1 的两条资源请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-transmission-control-and-media-resources-affiliation-and-session",
+      "title": "客户端先请求组归属，再请求建立通信会话",
+      "conditions": [
+        "客户端按图中流程发起通信。"
+      ],
+      "conclusion": "步骤 1 是组归属请求，图画向 MC 业务服务器，不是归属成功的通知。步骤 2 正文把建立通信会话的请求写为客户端发给 MC 业务服务器；图在这条线上画出 SIP 核心和服务器两个接收箭头。此时不是步骤 6 的组呼建立。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.6.2"
+          ],
+          "items": [
+            "步骤 1–2、6；图 10.11.6.2-1 前两条请求的方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-transmission-control-and-media-resources-control-allocation",
+      "title": "建通信会话：只按控制信令需要的带宽申请",
+      "conditions": [
+        "通信会话正在建立。控制资源申请使用 TS 23.228 的 IMS 流程；会话描述必须含适用于控制流量的带宽信息。"
+      ],
+      "conclusion": "步骤 3 正文说服务器应答建立请求并调整会话描述中的带宽：请求的带宽须压到满足控制信令所需的水平。图中同一步是服务器发往 SIP 核心的箭头，却标作会话建立请求，不据此指定 SIP 请求或响应。步骤 4 是 SIP 核心向 PCRF 申请控制资源；步骤 5 完成会话建立请求，响应发向客户端（图示由 SIP 核心发出）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.6.1",
+            "10.11.6.2"
+          ],
+          "items": [
+            "总则第二段；步骤 3–5；图 10.11.6.2-1 步骤 3 的方向与标注、步骤 4–5 的接收方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-transmission-control-and-media-resources-media-allocation",
+      "title": "建组呼：这次由业务服务器直接申请媒体资源",
+      "conditions": [
+        "客户端按既有流程发送呼叫建立消息（步骤 6），图中接收方是 MC 业务服务器。"
+      ],
+      "conclusion": "这次组呼建立触发媒体面资源申请。步骤 7 由 MC 业务服务器经 Rx 直接向 PCRF 申请，带上与媒体面有关的媒体描述，由此建立媒体面。步骤 8 才是组呼在该通信会话中进行。步骤 4 的控制资源申请与步骤 7 的媒体资源申请不是同一件事。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.6.1",
+            "10.11.6.2"
+          ],
+          "items": [
+            "总则第一、二段；步骤 4、6–8；图 10.11.6.2-1 步骤 7 的媒体承载资源请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-transmission-control-and-media-resources-release-retain-repeat",
+      "title": "释放的是本次媒体，保留的是传输控制资源",
+      "conditions": [
+        "组呼已在通信会话上进行，需要结束本次媒体面。"
+      ],
+      "conclusion": "步骤 9 是 MC 业务服务器向 PCRF 发媒体资源释放请求，由此终止媒体面。步骤 10 由 PCRF 按 TS 23.203 执行会话终止过程，步骤 11 由 PCRF 向业务服务器回释放响应。这里保留传输控制资源，不是把整个通信会话都拆了。在同一次通信会话的生命周期内，注 2 明确可重复的是步骤 6–9：建立组呼、请求媒体、进行组呼、释放媒体。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.6.2"
+          ],
+          "items": [
+            "步骤 6–11、注 1–2；图 10.11.6.2-1 步骤 9–11 的释放对象和返回方向"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-sip-core-based-unicast-resource-establishment",
+    "r20-calls-unicast-resource-modification",
+    "r20-calls-multicast-media-bearer-management",
+    "r20-calls-shared-eps-bearer-priority"
+  ],
+  "limitations": [
+    "这里只说明本流程的两次资源申请及媒体释放，不规定具体 SIP 方法或 Rx 命令，也不据此改写其他会话建立流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

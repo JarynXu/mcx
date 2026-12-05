@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-calls-shared-eps-bearer-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.11.5.1–10.11.5.2。在网 MC 组呼中，区分各会话的应用层优先级与共用 EPS 承载的优先级。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "shared-eps-bearer-priority-grouping",
+      "title": "按同一份优先级共享信息归组，不要求应用层优先级相同",
+      "conditions": [
+        "MC 业务服务器支持同时进行多场会话，若干组呼在应用层可以使用不同优先级，但可能需要共用承载级优先级。"
+      ],
+      "conclusion": "发往策略与计费规则功能（PCRF）的 Rx 资源请求带上优先级共享信息。关联相同共享信息的会话由一条 EPS 承载处理，其优先级依据这些会话中请求的最高优先级确定。共用的是承载，不是把每通组呼在应用层的优先级改成相同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.5.1"
+          ],
+          "items": [
+            "总则首段：资源请求、共享分组与最高请求优先级"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-eps-bearer-priority-policy-and-preconditions",
+      "title": "运营商策略、网络支持和先前请求是三个不同条件",
+      "conditions": [
+        "准备采用 §10.11.5.2 的共享优先级调整流程。"
+      ],
+      "conclusion": "是否使用该流程取决于运营商策略；它需要增强的策略与计费控制（PCC），只有 EPC 和 IMS 都支持时才能使用。流程还列出一个前置条件：该 MC 业务此前发出的所有资源请求都包含优先级共享信息，不是只在本次更新时补上即可。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.5.1",
+            "10.11.5.2"
+          ],
+          "items": [
+            "总则末段；过程前置条件、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-eps-bearer-priority-update-direction",
+      "title": "业务服务器决定调优先级，SIP 核心代理发起 PCC 更新",
+      "conditions": [
+        "MC 业务服务器根据客户端的请求，判定需调整一通正在进行的呼叫的优先级。这是步骤 1 正文给的起因；图从服务器作出决定画起，没有画出此前的客户端请求。"
+      ],
+      "conclusion": "服务器向 SIP 核心发送会话更新请求，携带优先级共享信息。本地入站／出站代理经 Rx 发起 TS 23.203 的 PCC 更新；随后 SIP 核心将会话更新转发给客户端。图中步骤 3 是跨 SIP 核心与 EPS（PCRF）的处理框，不是业务服务器直发 PCRF 的箭头。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.5.2"
+          ],
+          "items": [
+            "步骤 1–4；图 10.11.5.2-1 的决策方、更新请求方向与 PCC 框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-eps-bearer-priority-which-priority",
+      "title": "取同组业务数据流中最高优先级，即最低 ARP；不增建承载",
+      "conditions": [
+        "PCC 更新承载优先级时，找出关联同一优先级共享信息的业务数据流（SDF）。"
+      ],
+      "conclusion": "承载这些 SDF 的 EPS 承载采用其中最高的优先级，也就是最低的分配与保留优先级（ARP）数值。这一步不增建承载；默认承载的优先级也相应更新。比较范围是这组 SDF，不是终端所有业务流。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.5.2"
+          ],
+          "items": [
+            "步骤 3 的 SDF 范围、最高优先级、默认承载与不增建承载"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-eps-bearer-priority-unsupported",
+      "title": "不支持共享和共享成功是两条分支",
+      "conditions": [
+        "EPC 和 IMS 不支持来自 MC 系统的优先级共享。"
+      ],
+      "conclusion": "此时不采用共享优先级处理，按服务质量等级标识（QCI）与 ARP 的组合新建 EPS 承载。这是标准针对网络不支持给出的结果；运营商有能力但决定不启用，不是本条说明的条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.11.5.2"
+          ],
+          "items": [
+            "注 1–2；对照步骤 3 的不增建承载"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-unicast-resource-modification",
+    "r20-calls-mcx-network-access-and-bearer-priority-controls",
+    "r20-calls-multicast-media-bearer-management",
+    "r20-calls-separate-transmission-control-and-media-resources"
+  ],
+  "limitations": [
+    "本节描述 EPS、IMS 与 Rx 的资源流程；不规定共享信息的线上编码、具体 SIP 方法或 5GS 中的对应做法。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
