@@ -1,0 +1,143 @@
+{
+  "topic_id": "r20-calls-ongoing-ad-hoc-list-call-reinvite-after-migration",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.16.7.1、10.16.7.2.1、10.16.7.3。这里的临时（ad hoc）组呼已经建立，不是给已迁移用户首次建呼。图例中 A、B、C 互联；客户端 1 的用户以各参与者的主系统业务 ID 提供名单，A 的服务器托管呼叫。用户 1、2、3 的主系统是 A，用户 4 的主系统是 B。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "ongoing-ad-hoc-list-call-reinvite-after-migration-list-versus-criteria",
+      "title": "原始建呼方式决定回来的条件",
+      "conditions": [
+        "某成员迁入伙伴系统，仍要参与发起人主系统托管的同一场临时组呼。"
+      ],
+      "conclusion": "按发起人给的参与者名单建呼时，托管服务器用目的系统给迁移用户分配的业务 ID 再次邀请。若原本按发起人给的条件选人，则伙伴系统须先告知托管服务器：该用户符合条件，应邀回当前呼叫。目的系统分配了新 ID，不等于用户已经符合选人条件。下面的时序只展开按名单建呼的情形。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.7.1",
+            "10.16.7.3"
+          ],
+          "items": [
+            "§10.16.7.1 两种建呼方式及重邀条件；§10.16.7.3 图前适用说明、前置条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ongoing-ad-hoc-list-call-reinvite-after-migration-leave-and-call-continues",
+      "title": "成员说明为何离开，其余人的呼叫继续",
+      "conditions": [
+        "已在通话中的客户端 3 决定从 A 迁到 B，或客户端 4 决定从 B 迁到 C。相应用户会收到提示，为可能的业务中断作准备。"
+      ],
+      "conclusion": "迁移客户端向托管服务器 A 发离开请求，带临时组 ID，离开原因是用户迁移。图将 2a/7a 的离开请求和反向 2b/7b 的离开响应分开画出。呼叫移除该客户端，仍同其余客户端继续；不是把整场呼叫搬到 B 或 C。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.7.3"
+          ],
+          "items": [
+            "步骤 1–3、6–8；图 10.16.7.3-1 的 2a/2b、7a/7b 和 3、8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ongoing-ad-hoc-list-call-reinvite-after-migration-two-identities-and-caller",
+      "title": "重定向通知有三个必填业务 ID，只有原因字段可选",
+      "conditions": [
+        "要解释重定向通知的内容和方向，先区分通用信息表与这条示例流程。"
+      ],
+      "conclusion": "通用信息流可以从业务服务器发给另一业务服务器，也可以从业务服务器发给发起客户端。表中同名的三个 MC service ID 都是 M：发起人的 ID、目标在迁移前从主系统取得的 ID、目标在迁移后从目的系统取得的 ID。各按业务使用 MCPTT、MCVideo 或 MCData ID。重定向原因是 O；本例步骤 4a、12、13 对实际发送的通知描述了目标的新旧 ID 和“用户迁移”原因。字段可选与整条通知是否可选要分别判断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.7.2.1",
+            "10.16.7.3"
+          ],
+          "items": [
+            "表 10.16.7.2.1-1 前的方向说明、表内四行及 M/O；步骤 4a、12、13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ongoing-ad-hoc-list-call-reinvite-after-migration-home-is-host",
+      "title": "用户 3：托管服务器 A 本身就是归属方，用 B 分配的新 ID 重邀",
+      "conditions": [
+        "客户端 3 离开后按 §10.6.3 迁到 B，由 B 分配新业务 ID。"
+      ],
+      "conclusion": "A 作为用户 3 的主系统，获知 B 分配的新 ID 和用户在 B 的业务授权成功。A 可以发重定向通知给发起客户端 1，然后 A 用 B 分配的 ID 重邀客户端 3。通知发起人是可选步骤 4a；执行重邀的是 A，不需要发起人根据通知重新建呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.7.3"
+          ],
+          "items": [
+            "步骤 4、4a、5；图 10.16.7.3-1 的虚线 4a 及步骤 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ongoing-ad-hoc-list-call-reinvite-after-migration-home-is-not-host",
+      "title": "用户 4：B 先把新去向告诉 A，仍由 A 用 C 分配的 ID 重邀",
+      "conditions": [
+        "客户端 4 离开后从自己的主系统 B 迁到 C。B 获知 C 分配的新业务 ID 和用户在 C 的业务授权成功；托管这场呼叫的仍是 A。"
+      ],
+      "conclusion": "A 决定重邀后，先用 B 分配的原 ID 向 B 发请求。B 查明迁移，向 A 发重定向通知，指出用户 4 从 B 的原 ID 换到 C 的新 ID。A 可以再通知发起客户端 1，但真正的重邀由 A 用 C 分配的 ID 发出。不要把 B 给 A 的通知（12）与 A 可发给客户端 1 的通知（13）当成同一跳。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.7.3"
+          ],
+          "items": [
+            "步骤 9–14；图 10.16.7.3-1 的步骤 10 请求、实线 12 与虚线 13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ongoing-ad-hoc-list-call-reinvite-after-migration-implementation-and-outcome",
+      "title": "重邀何时发由实现决定，目的系统仍可按本地策略拒绝",
+      "conditions": [
+        "托管服务器需要判断什么时候把已迁移的名单成员邀回来。"
+      ],
+      "conclusion": "服务器如何作出重邀决定留给实现。注 1、2 举定时器或策略等例子；注 1 也举查询迁移状态为例，不要求一定轮询。图里两名用户都重新加入，但目的系统可以按本地策略拒绝发给迁移用户的临时组呼请求。用户确实被加入后，已获授权且配置为接收本次组呼参与者信息的用户会收到加入通知；这不是发给发起人的可选重定向通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.7.3"
+          ],
+          "items": [
+            "步骤 5、10 及注 1、2；步骤 14 后注 3、4；图 10.16.7.3-1 未画配置为接收参与者信息的用户"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-partner-migration-authorization-ids-and-notifications",
+    "r20-groups-ongoing-group-communication-migration-to-partner-system",
+    "r20-calls-ad-hoc-group-call-setup-toward-migrated-users",
+    "r20-calls-ongoing-ad-hoc-call-migration-criteria-based-reinvitation"
+  ],
+  "limitations": [
+    "本节讲 MCPTT、MCVideo、MCData 共用的业务流程，各自的建呼和加入细节仍依 TS 23.379、TS 23.281、TS 23.282。示例中的重新加入成功，不保证所有迁移都成功或业务不中断；这里没有规定具体信令编码或重邀时限。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
