@@ -1,0 +1,108 @@
+{
+  "topic_id": "r20-identity-functional-alias-group-binding-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），功能别名与 MC 业务组的绑定、解绑信息流。下文的“必填”指表中标为 M 的信息元素。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-group-binding-information-flows-binding-request",
+      "title": "绑定请求列“组 ID → 别名”：多个组可共用别名，一个组不能同时绑两个别名",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器请求绑定。"
+      ],
+      "conclusion": "两项必填：MC service ID 是触发本次绑定请求的发起人 ID；另一项是组 ID 到功能别名的绑定关系列表。例如，组甲和组乙可以都绑别名 A；组甲不能同时绑 A 和 B。这不要求每个组都必须绑定一个别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.17"
+          ],
+          "items": [
+            "表 10.13.2.17-1 的 MC service ID、MC service group ID to functional alias bindings 两行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-information-flows-unbinding-request",
+      "title": "解绑请求列要解绑的组 ID，不是列别名",
+      "conditions": [
+        "MC 业务客户端向 MC 业务服务器请求解绑。"
+      ],
+      "conclusion": "两项必填：触发本次解绑请求的发起人 MC 业务 ID，以及他请求解绑的 MC 业务组 ID 列表。表中没有单列功能别名，也没有像绑定请求那样列“组 ID → 别名”的对应关系。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.17",
+            "10.13.2.19"
+          ],
+          "items": [
+            "表 10.13.2.19-1 的 MC service ID、MC service group ID list 两行；对照表 10.13.2.17-1 的绑定关系列表"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-information-flows-response-fields",
+      "title": "两个响应都带原请求发起人 ID 和成功／失败结果，不列逐组状态",
+      "conditions": [
+        "所读信息流是绑定响应或解绑响应。"
+      ],
+      "conclusion": "两张表都只列两个必填项：MC service ID 指触发相应绑定或解绑请求的发起人，Result 表示成功或失败。两表均未定义逐组结果，也未要求回显请求列表；不能据此推断一组失败时其他组的绑定是否回滚。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.18",
+            "10.13.2.20"
+          ],
+          "items": [
+            "表 10.13.2.18-1 和表 10.13.2.20-1 的 MC service ID、Result 两行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-group-binding-information-flows-literal-flow-direction",
+      "title": "翻这四节查方向时，连两个“响应”也写作客户端到服务器",
+      "conditions": [
+        "要核对本版四个信息流的方向，而不是从“响应”这个名字反推收发方。"
+      ],
+      "conclusion": "绑定请求、绑定响应、解绑请求、解绑响应的表前说明都写 MC 业务客户端 → MC 业务服务器。其中两个响应的表前说明并未写成反方向；这是该版这两段文字的记载，不是对实际协议收发的判断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.17",
+            "10.13.2.18",
+            "10.13.2.19",
+            "10.13.2.20"
+          ],
+          "items": [
+            "表 10.13.2.17-1、10.13.2.18-1、10.13.2.19-1、10.13.2.20-1 各自的表前方向说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-user-profile-group-binding",
+    "r20-identity-functional-alias-activation-and-deactivation-information-flows",
+    "r20-identity-functional-alias-notify-information-flows",
+    "r20-identity-functional-alias-subscribe-and-unsubscribe-information-flows"
+  ],
+  "limitations": [
+    "这里只读四张信息流表和各自的表前说明，不据此判定用户是否有权操作、整批是否原子生效，也不推定实际协议报文的收发方向或编码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-identity-functional-alias-notify-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.13.2.13、10.13.2.14。这里是服务器之间的功能别名通知请求和响应。M 表示该信息元素必填。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-notify-information-flows-request-direction",
+      "title": "请求由控制别名的服务器发出，目的端可为 MC 业务服务器或位置管理服务器",
+      "conditions": [
+        "确定 Notify functional alias request 的发送方与接收方。"
+      ],
+      "conclusion": "表前列出两条方向：控制功能别名的 MC 业务服务器 → MC 业务服务器；控制功能别名的 MC 业务服务器 → 位置管理服务器（LMS）。这不是由 MC 业务客户端接收的别名状态通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.13"
+          ],
+          "items": [
+            "表 10.13.2.13-1 表前两组发送方和接收方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-notify-information-flows-request-alias-and-activated-ids",
+      "title": "请求必填两个元素：请求订阅的别名、激活该别名的用户 ID 列表",
+      "conditions": [
+        "控制别名的服务器向接收服务器发通知请求。"
+      ],
+      "conclusion": "Functional alias 是被请求订阅的功能别名。List of MC service IDs 列出激活该别名的 MC 业务用户 ID，不是订阅通知的用户清单。两行状态均为 M。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.13"
+          ],
+          "items": [
+            "表 10.13.2.13-1 Functional alias、List of MC service IDs 两行及 M 状态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-notify-information-flows-mandatory-empty-list",
+      "title": "名单可以没有成员，但名单这个元素不能省",
+      "conditions": [
+        "通知中的激活名单没有任何成员。"
+      ],
+      "conclusion": "请求表把 List of MC service IDs 标为 M，表注又明确允许空列表。空指列表有零个成员，不是说可以省略这个必填元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.13"
+          ],
+          "items": [
+            "表 10.13.2.13-1 List of MC service IDs 的 M 状态及 NOTE 的 empty list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-notify-information-flows-response-direction-and-alias",
+      "title": "响应回到控制别名的服务器，响应表仅列一个必填别名",
+      "conditions": [
+        "MC 业务服务器或 LMS 对上述功能别名通知作响应。"
+      ],
+      "conclusion": "两条响应方向分别为 MC 业务服务器 → 控制功能别名的 MC 业务服务器、LMS → 控制功能别名的 MC 业务服务器。响应表唯一一行是 Functional alias（M）：它标识请求获取激活用户名单时所针对的那个别名，不是名单本身。该表未列用户名单或结果状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.14"
+          ],
+          "items": [
+            "表 10.13.2.14-1 表前两条方向、唯一信息元素及其说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-activation-and-deactivation-information-flows",
+    "r20-identity-functional-alias-query-information-flows",
+    "r20-identity-functional-alias-group-binding-information-flows",
+    "r20-identity-functional-alias-subscribe-and-unsubscribe-information-flows"
+  ],
+  "limitations": [
+    "两张表给出信息流方向和内容，不规定何时触发通知、是否同时通知两方、使用哪种协议或怎样编码空列表。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

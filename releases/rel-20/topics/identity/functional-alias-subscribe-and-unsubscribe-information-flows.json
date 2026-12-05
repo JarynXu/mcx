@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-identity-functional-alias-subscribe-and-unsubscribe-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）在网功能别名订阅与取消订阅的四张信息流表。下文的“必填”指表中标为 M 的信息元素。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-subscribe-and-unsubscribe-information-flows-subscribe-request",
+      "title": "订阅时既要指定别名，也要选择一次或连续通知",
+      "conditions": [
+        "MC 业务服务器或位置管理服务器（LMS）是请求方。两者都向负责控制该功能别名的 MC 业务服务器发请求，不是先经一方再转给另一方。"
+      ],
+      "conclusion": "请求有两个必填项：Functional alias 标明要订阅哪个别名；Subscription type 标明要一次通知（one-time notification）还是连续通知（continuous notification）。表中没有通知间隔字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.11"
+          ],
+          "items": [
+            "表 10.13.2.11-1 前的两个请求方向；Functional alias、Subscription type 两个 M 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-subscribe-and-unsubscribe-information-flows-subscribe-response",
+      "title": "订阅响应报告请求成败，不是别名的激活状态",
+      "conditions": [
+        "负责控制该别名的 MC 业务服务器向 MC 业务服务器或 LMS 返回订阅响应。"
+      ],
+      "conclusion": "Functional alias 和 Status 都必填。前者标明所请求订阅的别名，后者说明这次订阅请求成功或失败；成功不表示通知已经送达。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.12"
+          ],
+          "items": [
+            "表 10.13.2.12-1 前的两个响应方向；Functional alias、Status 两个 M 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-subscribe-and-unsubscribe-information-flows-unsubscribe-request",
+      "title": "取消订阅时，请求表只列别名",
+      "conditions": [
+        "MC 业务服务器或 LMS 向负责控制该别名的 MC 业务服务器发取消订阅请求。"
+      ],
+      "conclusion": "唯一列出的信息元素是 Functional alias，必填，指要取消订阅的那个别名。与订阅请求不同，这张表不列 Subscription type，不需要按这张表重选一次或连续通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.15"
+          ],
+          "items": [
+            "表 10.13.2.15-1 前的两个请求方向；Functional alias 是唯一数据行，状态为 M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-subscribe-and-unsubscribe-information-flows-unsubscribe-response",
+      "title": "取消订阅响应也返回别名和请求结果",
+      "conditions": [
+        "负责控制该别名的 MC 业务服务器向 MC 业务服务器或 LMS 返回响应。"
+      ],
+      "conclusion": "两项必填：Functional alias 指请求取消订阅的别名；Status 指该请求成功或失败。原文用词有一处不一致：节标题和表题写 Unsubscribe functional alias response，表前一句却写 subscribe functional alias response；别名字段的说明写的是取消订阅。这不是另一次订阅成功的凭据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.2.16"
+          ],
+          "items": [
+            "节标题、表前方向说明与表 10.13.2.16-1 的表题；Functional alias、Status 两个 M 行"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-configuration-subscription",
+    "r20-identity-functional-alias-activation-and-deactivation-information-flows",
+    "r20-identity-functional-alias-group-binding-information-flows",
+    "r20-identity-functional-alias-notify-information-flows"
+  ],
+  "limitations": [
+    "四张表规定信息流的参与方和字段，不规定连续通知的频率、通知何时送达或具体协议编码。取消的是对别名的订阅，不是要停用该别名。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
