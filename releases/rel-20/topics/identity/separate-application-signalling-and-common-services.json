@@ -1,0 +1,144 @@
+{
+  "topic_id": "r20-identity-separate-application-signalling-and-common-services",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。这里按功能职责读架构：应用面提供用户可用的业务，信令控制面帮助建立参与用户之间的关联；在网架构的公共业务核心（common services core）是应用面内跨业务共用的部分。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "separate-application-signalling-and-common-services-independent-service-consumers",
+      "title": "各面预期独立运行，但可以向其他面请求服务",
+      "conditions": [
+        "判断 MC 架构为什么分面，或“独立”是否意味着一个面不能调用另一个面。"
+      ],
+      "conclusion": "分面是为了把架构的职责分别描述。模型预期每个面独立运行：相连的面发来请求时，它提供服务；自己需要时，也向其他面请求服务。这里写的是预期的运行方式（expected），不是要求各面在物理上隔离。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.1"
+          ],
+          "items": [
+            "开头两段：分面的目的、独立运行的预期、按需提供和请求服务"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-application-signalling-and-common-services-identity-and-security-responsibility",
+      "title": "谁负责一个面的身份隐私？安全服务能否向另一个面借用？",
+      "conditions": [
+        "一个面使用本面的身份，或要决定怎样满足本面的安全需要。"
+      ],
+      "conclusion": "每个面宜自行管理身份的使用和本面的安全（should），并对本面身份的隐私负责。它可以向另一面请求安全服务；采用对方提供的服务，还是采用本面自己的机制，决定权在提出需要的这个面。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.1"
+          ],
+          "items": [
+            "a) 身份使用与隐私；b) 安全职责和是否使用另一面提供的安全服务"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-application-signalling-and-common-services-functional-entities-not-hosts",
+      "title": "“客户端”“服务器”是功能角色，不是机器清单",
+      "conditions": [
+        "把功能实体的名称或 §7.4 的分节对照到实际部署。"
+      ],
+      "conclusion": "“客户端”“服务器”等用语不指定功能实体的物理实现；每一小节描述一个功能实体，也不意味着它就是一个物理实体。不能按功能名称或小节数量推算需要几台机器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.1",
+            "7.4.1"
+          ],
+          "items": [
+            "§7.1 注：客户端与服务器用语；§7.4.1：功能实体描述与物理实体的区别"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-application-signalling-and-common-services-application-versus-signalling",
+      "title": "控制什么决定归哪一面：话权控制在应用面，参与用户的关联由信令控制面支持",
+      "conditions": [
+        "分辨业务本身与支撑业务的信令。"
+      ],
+      "conclusion": "应用面提供用户所需的业务及其支撑功能。呼叫、话权、视频和数据控制都列在应用面；MCPTT 的媒体会议、提示音和通告也是该面的例子。应用面使用信令控制面的服务；后者为业务参与用户建立关联提供必要信令，也提供跨 MC 业务的业务访问与控制，并使用承载面的服务。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.2"
+          ],
+          "items": [
+            "a) 应用面的职责、依赖和 MCPTT 示例；b) 信令控制面的职责及其与承载面的关系"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-application-signalling-and-common-services-lte-bearers-and-multicast",
+      "title": "要查 LTE 承载、资源控制或多播建立，入口不在同一份规范",
+      "conditions": [
+        "从 §7.2 追查支撑这些面的承载及其资源控制，而不是查某次呼叫已经分到了什么资源。"
+      ],
+      "conclusion": "LTE 的支撑承载见 TS 23.401，所需资源控制见 TS 23.203。应用面还依赖多播承载；建立这种承载的过程见 TS 23.468 和 TS 23.246。引用多播过程不表示每项通信都必须走多播。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.2"
+          ],
+          "items": [
+            "末段依次引用的 LTE 承载、资源控制和多播承载建立规范"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-application-signalling-and-common-services-shared-functions-versus-service-specific-model",
+      "title": "公共业务核心只指共用部分；具体业务的功能实体去该业务规范查",
+      "conditions": [
+        "阅读在网 MC 业务的应用面模型，判断哪些职责可跨业务复用，哪些要按业务查。"
+      ],
+      "conclusion": "每种 MC 业务都可以用应用面功能模型表示。各业务的模型可能相似，但仍由各自的功能实体和参考点描述。应用面内跨业务共用的那组功能和参考点称为公共业务核心；它不是整个应用面，也不是信令控制面的别称。应用面实体为一种或多种 MC 业务提供应用控制和媒体专用功能；某种业务的功能实体描述见该业务自己的 TS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.3.1.1",
+            "7.4.2.1"
+          ],
+          "items": [
+            "§7.3.1.1：业务各自的模型与共用功能、参考点；§7.4.2.1：应用面实体的职责和业务规范入口"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-sip-signalling-control-plane-reference-points",
+    "r20-calls-gcs-as-role-and-lte-mbms-bearer-selection",
+    "r20-identity-architecture-boundaries-for-plmn-selection-and-group-relay",
+    "r20-calls-read-the-off-network-two-ue-functional-model",
+    "r20-groups-distinguish-configuration-and-group-management-roles"
+  ],
+  "limitations": [
+    "这些条款解释功能边界和服务依赖。它们没有指定服务器数量、进程边界、请求先后顺序或接口的报文格式。§7.3.1.1 关于公共业务核心的说明属于在网模型。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
