@@ -1,0 +1,162 @@
+{
+  "topic_id": "r20-calls-multi-system-ad-hoc-group-emergency-alert-initiation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.10.3.4.1。系统 A 与 B 已互联。发起用户 1 属于 A，告警涉及两边的用户；下文 A、B 分别指各系统的 MC 业务服务器，客户端以 1–4 表示。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-request-and-originator-state",
+      "title": "客户端 1 提交选人条件，它自己的紧急状态另算",
+      "conditions": [
+        "用户 1 向符合指定条件的人发起告警，可补充原因，也可为告警选用功能别名。"
+      ],
+      "conclusion": "客户端 1 向 A 发告警请求，提交供 A 确定参与者名单的条件。客户端 1 可以设置自己的 MC 业务紧急状态，并非必须设置；如果它处于该状态，就保持到显式取消。发出告警不是给其他用户设置紧急状态的操作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "前置条件、步骤 1–2、注 4；图 10.10.3.4.1-1 步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-authorization-return",
+      "title": "步骤 4 回的是授权结果；未获授权就到此为止",
+      "conditions": [
+        "A 已收到客户端 1 的请求。"
+      ],
+      "conclusion": "A 检查用户 1 是否有权发起临时组紧急告警，以及是否支持这个请求。若提供了功能别名，A 还检查该用户能否使用这个别名、别名是否已经为该用户激活。A 把授权结果返回给用户 1（图中收件端是客户端 1）。告警请求未获授权，服务器和客户端 1 都不得继续余下步骤；这时还没有向 B 要名单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "步骤 3–6；图 10.10.3.4.1-1 步骤 4 的 request return"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-local-selection-and-group-id",
+      "title": "A 确定伙伴系统、挑本地成员，什么情况下生成组 ID？",
+      "conditions": [
+        "通过授权后，A 根据客户端 1 给的信息判断要涉及伙伴系统 B，并确定 A 系统内要邀请的参与者。"
+      ],
+      "conclusion": "选人信息可以给条件本身、标识预设条件的指示，或两者兼有。A 将临时组 ID 与告警关联；客户端 1 未给 ID，或它创建的 ID 不被接受时，由 A 生成。A 在告警持续期间保存组 ID 和参与者名单。条件字段的具体内容、预设条件细节和服务器选人方法留给实现决定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "步骤 5、注 1；图 10.10.3.4.1-1 步骤 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-partner-selection-and-affiliation",
+      "title": "B 返回的是符合条件的参与者，不是已确认告警的人",
+      "conditions": [
+        "A 要确定 B 系统内有哪些人参与，在取用户名单请求中把选择条件发给 B。"
+      ],
+      "conclusion": "B 确定本系统符合条件的参与者时可以应用本地策略（如有），随后把名单回给 A。A 合并两边名单，并把图例中的客户端 2、3、4 视为隐式隶属于告警关联的临时组。此时还没有向这些客户端发告警，它们也还没有回执。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "步骤 6–8、10–12；图 10.10.3.4.1-1 中 A→B 请求、B→A 名单响应、A 汇总"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-grant-before-delivery",
+      "title": "步骤 9 通知发起方获准；步骤 12 才是受邀端发回响应",
+      "conditions": [
+        "A 已汇总两边名单。图中客户端 2 属于 A，客户端 3、4 属于 B；步骤 10 正文将客户端 2 所在系统写作 partner MC system A，图和前置条件把 A 标作发起用户所在系统。"
+      ],
+      "conclusion": "A 先向客户端 1 发告警响应，确认请求已获准（步骤 9），再向客户端 2、3、4 发告警请求（步骤 10）。用户 2、3、4 收到通知后，各自的客户端向 A 发回告警响应（步骤 12）。步骤 9 不以收齐这些响应为前提；图示方向不规定跨系统传输必须经由或绕过 B。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "前置条件、步骤 4、8–12；图 10.10.3.4.1-1 双系统边界及步骤 9、10、12 的箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-follow-on-call-and-states",
+      "title": "步骤 9 后谁能开始组呼？只发告警会改变谁的状态？",
+      "conditions": [
+        "配置决定 MC 业务客户端是否可以用这次告警的临时组 ID 建立后续临时组通信。"
+      ],
+      "conclusion": "按该配置，发起客户端 1 在步骤 9 后即可开始后续临时组呼，不必等步骤 12 的接收端响应。只发送紧急告警而未同时请求发起紧急呼叫，不会使组进入“紧急进行中”状态；发告警本身也不会把其他参与者置于 MC 业务紧急状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "步骤 9、12–13、注 2–4；图 10.10.3.4.1-1 步骤 13 的后续组通信虚线框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-ad-hoc-group-emergency-alert-initiation-ongoing-criteria-check",
+      "title": "首次汇总名单之后，还会检查哪些变化？",
+      "conditions": [
+        "临时组紧急告警仍在进行。"
+      ],
+      "conclusion": "MC 业务服务器持续检查两类变化：其他客户端是否变得符合告警条件，以及已经参与的客户端是否不再符合条件。本节末句没有把这项持续检查限指为 A 或 B 单独负责，也没有在这里给出更新名单的完整流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.1"
+          ],
+          "items": [
+            "注 4 后末段；与步骤 5–8 的初次选人和名单汇总区分"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-single-system-ad-hoc-group-emergency-alert-initiation",
+    "r20-calls-ad-hoc-emergency-alert-participant-list-information-flows",
+    "r20-calls-ad-hoc-group-emergency-alert-request-cancel-fields",
+    "r20-calls-cross-system-ad-hoc-group-emergency-alert-cancellation",
+    "r20-calls-multi-system-ad-hoc-emergency-alert-participant-criteria-modification",
+    "r20-calls-multi-system-ad-hoc-emergency-alert-participant-updates"
+  ],
+  "limitations": [
+    "只讲跨系统临时组紧急告警的发起。这里没有规定具体传输跳数、报文编码、超时或重试策略。不要把单系统的重发规则或后续组呼时机直接搬到本节。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

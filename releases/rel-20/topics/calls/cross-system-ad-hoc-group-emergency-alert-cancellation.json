@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-calls-cross-system-ad-hoc-group-emergency-alert-cancellation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。系统 A、B 已互联，同一临时组的紧急告警正在进行，两边都有参与者。图中客户端 1、2 属于 A，客户端 3、4 属于 B。以下称两边的 MC 业务服务器为服务器 A、B。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cross-system-ad-hoc-group-emergency-alert-cancellation-whose-alert",
+      "title": "代他人取消，请求写原告警发起人的 ID",
+      "conditions": [
+        "用户 1 决定取消正在进行的临时组紧急告警。客户端 1 向服务器 A 发取消请求。"
+      ],
+      "conclusion": "如果这次取消针对另一名用户发起的告警，请求必须包含那名原告警发起用户的 MC 业务 ID。这里要求标识的是原发起人，不是用请求者 1 的 ID 取代原发起人的 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.3"
+          ],
+          "items": [
+            "前置条件、步骤 1–2；图 10.10.3.4.3-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-ad-hoc-group-emergency-alert-cancellation-authorization-return",
+      "title": "先答复能不能取消，未获准就停止",
+      "conditions": [
+        "服务器 A 收到客户端 1 的取消请求。"
+      ],
+      "conclusion": "服务器 A 检查客户端 1 是否有权取消。请求若带功能别名，A 还要检查该别名是否可用、是否已为该用户激活。步骤 4 把授权结果返回给用户 1（图画到客户端 1）。请求未获授权，服务器和客户端 1 均不得执行余下步骤。即使获准，这次返回也不是步骤 9 的取消响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.3"
+          ],
+          "items": [
+            "步骤 3–4、9；图 10.10.3.4.3-1 的步骤 4 和 9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-ad-hoc-group-emergency-alert-cancellation-partner-and-clients",
+      "title": "服务器 B 收通知，客户端 2、3、4 收请求",
+      "conditions": [
+        "请求通过授权，服务器 A 开始通知其他参与方。"
+      ],
+      "conclusion": "步骤 5 是 A 向合作系统的服务器 B 发取消通知。步骤 6 是 A 分别向客户端 2、3、4 发取消请求，其中 3、4 在系统 B。流程没有把给这两个客户端的请求写成 B 的转发动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.3"
+          ],
+          "items": [
+            "步骤 5–6；图 10.10.3.4.3-1 的系统分界与箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-ad-hoc-group-emergency-alert-cancellation-notifications-and-responses",
+      "title": "用户收到什么通知？客户端向谁回执？",
+      "conditions": [
+        "客户端 2、3、4 已收到服务器 A 的取消请求。"
+      ],
+      "conclusion": "步骤 7 正文写的是用户 2、3、4 都获知告警取消；图中客户端 2 的提示标有 cancel，客户端 3、4 的提示只写 alert notification，少了 cancel，不能据此断言远端又发起了告警。步骤 8 由三个客户端分别向 A 发取消响应；步骤 9 再由 A 向客户端 1 发取消响应。本节未把服务器 B 列为回执方。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.3"
+          ],
+          "items": [
+            "步骤 7–9；图 10.10.3.4.3-1 的步骤 7 标签及步骤 8–9 箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-ad-hoc-group-emergency-alert-cancellation-group-lifetime",
+      "title": "告警取消不等于立即拆组",
+      "conditions": [
+        "紧急告警取消时，还要看该临时组里有没有其他通信。"
+      ],
+      "conclusion": "临时组内没有其他通信，该组就不再存在；若仍有通信，则等该通信终止后，组才不再存在。正文没有指定谁执行删除，也没有要求为撤组而终止通信。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.4.3"
+          ],
+          "items": [
+            "步骤 8 的撤组条件；步骤 9 是给客户端 1 的响应"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ad-hoc-group-emergency-alert-request-cancel-fields",
+    "r20-calls-single-system-ad-hoc-group-emergency-alert-cancellation",
+    "r20-calls-multi-system-ad-hoc-emergency-alert-participant-criteria-modification",
+    "r20-calls-multi-system-ad-hoc-emergency-alert-participant-updates",
+    "r20-calls-multi-system-ad-hoc-group-emergency-alert-initiation"
+  ],
+  "limitations": [
+    "这里只描述 Stage 2 参与方和消息方向，不规定跨系统的实际转发路径、回执超时或失败处理。本节没有规定任何客户端在本地清除或保留紧急状态；不能把单系统取消流程中的本地状态规则移到这里。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
