@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-identity-gateway-ue-client-placement-and-authentication-model",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§11.2.1。先看 MC 客户端运行在哪里，再选图：应用面说明谁提供和使用业务；信令面说明信令用户代理和 HTTP 客户端怎样接入网络。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "gateway-ue-client-placement-and-authentication-model-application-auth",
+      "title": "设备能运行客户端：网关转发应用层信令，不代它作业务认证",
+      "conditions": [
+        "MC 客户端位于非 3GPP 设备上，需要通过网关与相应的 MC 服务器通信。"
+      ],
+      "conclusion": "MC 客户端按 TS 33.180 的流程认证与授权。网关的作用是把客户端与相应 MC 服务器之间的应用层信令原样转发。正文注释另说，网关 UE 与非 3GPP 设备二者之间的认证与授权不在 3GPP 规定范围内；这不表示本地无需认证。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.1"
+          ],
+          "items": [
+            "第 2 段及其后 NOTE：客户端所在位置、原样转发和本地认证边界"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-placement-and-authentication-model-device-application-plane",
+      "title": "图 11.2.1-1：业务路径穿过网关，本地路径止于网关",
+      "conditions": [
+        "要看设备自带 MC 客户端时，各应用功能放在哪里。"
+      ],
+      "conclusion": "设备上的 MC 业务客户端经 MCX-n 连到 MC 业务服务器，公共服务核心（CSC）客户端经 CSC-n 连到 CSC 服务器。图中这两条线都穿过网关；设备侧 GW client 的 GW-local 连线则止于网关内的 GW server，不是第三条到远端业务服务器的线。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.1"
+          ],
+          "items": [
+            "图 11.2.1-1 及图前说明：设备侧三个客户端、网关功能框与远端服务器"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-placement-and-authentication-model-device-signalling-plane",
+      "title": "图 11.2.1-2：SIP 核心、HTTP 代理不是网关 UE",
+      "conditions": [
+        "仍是设备自带 MC 客户端，但现在要查信令实体。"
+      ],
+      "conclusion": "信令用户代理和 HTTP 客户端画在非 3GPP 设备中。SIP-1 把用户代理连向网络侧 SIP 核心，HTTP-1 把 HTTP 客户端连向网络侧 HTTP 代理。图中另画了网关 UE 内的 HTTP server，不能把它当成图中的网络侧 HTTP 代理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.1"
+          ],
+          "items": [
+            "图 11.2.1-2 及图前说明：设备、网关 UE、SIP core 与 HTTP proxy 的边界"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-placement-and-authentication-model-gateway-hosted-client",
+      "title": "图 11.2.1-3：设备不能运行 MC 客户端时，网关托管客户端",
+      "conditions": [
+        "非 3GPP 设备不能承载 MC 客户端，通过非 3GPP 连接使用 MC 网关 UE。"
+      ],
+      "conclusion": "图中 MC 业务客户端和 CSC 客户端都在网关 UE 内，分别经 MCX-n、CSC-n 连接对应服务器。网关上托管的 MC 客户端同样按 TS 33.180 认证与授权；成功后才可通过该网关接入 MC 服务器。图左侧的非 3GPP 连接本身不表示业务认证已经成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.1"
+          ],
+          "items": [
+            "首段及图 11.2.1-3：网关托管客户端、认证授权成功与服务器接入"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-placement-and-authentication-model-hosted-signalling-reference",
+      "title": "查网关托管时的信令控制面：按正文的交叉引用读",
+      "conditions": [
+        "图 11.2.1-3 只画网关托管时的应用面；图 11.2.1-2 对应的是客户端在非 3GPP 设备上的情形。"
+      ],
+      "conclusion": "本节末句写明图 7.3.1-2 描述的信令控制面模型适用于图 11.2.1-3。查图时须留意：本版 §7.3.1.2 中，标题为“Functional model for signalling control plane”的图标作 7.3.1.2-2，与末句的图号不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.1"
+          ],
+          "items": [
+            "图 11.2.1-2、11.2.1-3 的图题及本节末句；查图提示对照本版 §7.3.1.2 的信令控制面图题"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-on-network-application-sip-and-bearer-layers",
+    "r20-identity-http-signalling-control-plane-reference-points",
+    "r20-identity-sip-signalling-control-plane-reference-points",
+    "r20-identity-mc-gateway-ue-access-and-client-placement",
+    "r20-identity-gateway-ue-relayed-reference-points-and-gw-local"
+  ],
+  "limitations": [
+    "本节描述功能实体和参考点，不是逐包流程。MC 客户端使用 MC 业务的认证授权与非 3GPP 设备接入网关的本地认证授权是两件事；此处未规定本地使用什么凭据或协议。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-identity-mc-gateway-ue-access-and-client-placement",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§11.1、11.2.0。这里的 MC 网关 UE 是终端：一侧连接非 3GPP 设备，另一侧经 3GPP 网络访问 MC 服务器。同一台网关可为多个 MC 客户端提供接入。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mc-gateway-ue-access-and-client-placement-where-client-runs",
+      "title": "先找客户端：设备能运行，就由网关提供连接；不能运行，就由网关代办",
+      "conditions": [
+        "非 3GPP 设备通过 MC 网关 UE 接入业务时，要区分两种客户端位置。"
+      ],
+      "conclusion": "设备能承载 MC 客户端时，网关提供到 MC 服务器的连通性；设备不能承载客户端时，网关替它创建并运行 MC 客户端。图 11.2.0-1 中，前一种客户端画在设备框内，后一种画在网关框内。为访问 MC 业务，客户端和承载它的设备都需要附录 A 定义的相应配置。网关通过 3GPP 网络取得业务接入，所用过程引用 TS 33.180。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.0"
+          ],
+          "items": [
+            "图 11.2.0-1 及图前两段；图后关于网关取得接入、代设备创建客户端的段落"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-access-and-client-placement-share-not-merge",
+      "title": "多个客户端共享什么？哪些仍分别处理？",
+      "conditions": [
+        "多个 MC 客户端关联到同一 MC 网关 UE。"
+      ],
+      "conclusion": "客户端共享网关的 3GPP 传输资源，但客户端识别、授权和业务配置档关联分别进行；共享接入并不合并用户权限。网关还支持关联的客户端处理与 3GPP 接入网有关的位置信息和触发条件，并把组通信的下行 MBMS 数据交给使用非 3GPP 设备的用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.1"
+          ],
+          "items": [
+            "功能清单：3GPP transport resources、MC client identification、Location Management、MBMS delivery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-access-and-client-placement-unaltered-forwarding",
+      "title": "透明转发保留什么？设备自己运行客户端时，四类流量各有什么端点？",
+      "conditions": [
+        "网关承载 MC 流量；下面四组端点专指客户端在非 3GPP 设备上运行的情形。"
+      ],
+      "conclusion": "网关保持 MC 系统与客户端之间的信令、媒体内容及流量属性不变，属性例如优先级和 QoS；无论设备是否承载客户端，向设备转发 MC 流量都不修改内容。设备自己承载客户端时，网关双向转发未修改的信令和媒体：① MC 客户端与 MC 业务服务器或 CSC 服务器之间的信令；② 设备上的用户代理与 SIP 核心之间的信令；③ 设备上的 HTTP 客户端与 HTTP 代理之间的信令；④ MC 业务服务器与设备上 MC 客户端之间的媒体。这里不要求链路上每个包头都不变。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.1",
+            "11.2.0"
+          ],
+          "items": [
+            "§11.1 的通信完整性、透明转发及四项端点；§11.2.0 图 11.2.0-1 后关于双向转发的段落"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-access-and-client-placement-one-gateway-per-service",
+      "title": "一个用户可同时用两台网关，但同一项业务只能用一台",
+      "conditions": [
+        "同一非 3GPP 设备上的用户同时使用多项 MC 业务。"
+      ],
+      "conclusion": "多项业务可以共用一台网关，也可以分到多台；限制按业务计，不是按用户或设备计。图 11.2.0-2 的例子是 MCPTT 经网关 1，MCData 经网关 2，并非把同一业务拆到两台网关。图画的是设备能承载客户端的情形，注 2 明确：不能承载客户端的设备也适用同一原则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.0"
+          ],
+          "items": [
+            "图 11.2.0-2、图前关于每项业务只用一台网关的限制、图后注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-access-and-client-placement-plmn-notice",
+      "title": "网关附着到 PLMN 后，通知的不是“用户已鉴权”",
+      "conditions": [
+        "MC 网关 UE 已附着到公众陆地移动网（PLMN）。"
+      ],
+      "conclusion": "网关把附着情况通知 MC 客户端。客户端随后可进行用户鉴权和业务授权；如有需要，之后还可办理迁往另一 MC 系统的业务授权。附着通知本身不授予业务访问权，也不表示已经迁移。如何把这条通知送到客户端，不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.2.0"
+          ],
+          "items": [
+            "图 11.2.0-2 后注 3：附着通知、后续授权的顺序及通知方式的范围界限"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-gateway-mcx-ue-access-and-service-selection",
+    "r20-identity-gateway-configuration-subscription-csc",
+    "r20-identity-gateway-ue-client-placement-and-authentication-model",
+    "r20-identity-mc-gateway-client-identities-and-ims-subscriptions"
+  ],
+  "limitations": [
+    "非 3GPP 设备与网关之间的连接不属 3GPP 规范范围，具体流量交换取决于实现。尤其在客户端由网关代为运行时，本规范不定义该客户端与设备如何互通。本节把路由能力和网关选择分别指向附录 E、D，没有给出本地传输协议或选路算法。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

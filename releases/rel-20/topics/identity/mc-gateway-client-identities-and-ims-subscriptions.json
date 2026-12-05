@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-identity-mc-gateway-client-identities-and-ims-subscriptions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§11.3.1–11.3.3。先区分 MC 业务身份与 IMS/SIP 签约，再区分客户端运行在非 3GPP 设备上还是由网关代为运行。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mc-gateway-client-identities-and-ims-subscriptions-service-identity",
+      "title": "经过同一个网关，不会把 MC 业务身份合并",
+      "conditions": [
+        "MC 客户端可以运行在非 3GPP 设备上，也可以由 MC 网关 UE 承载。"
+      ],
+      "conclusion": "设备自己运行客户端时，它使用的 MC 业务身份透明通过网关。对于网关承载的客户端，总则明确说它们也使用各自的 MC 业务身份，并介绍了共用同一份网关 IMS 签约的情形。共享的是接入 IMS 的签约，不是 MC 业务身份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.3.1"
+          ],
+          "items": [
+            "总则两段：设备侧身份透明传递；网关内客户端的唯一 MC 业务身份与共同 IMS 签约"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-client-identities-and-ims-subscriptions-dedicated-subscription",
+      "title": "独立签约：客户端放在网关上，也可以属于这个分支",
+      "conditions": [
+        "采用 §11.3.2 的独立 IMS 签约模式；正文明确列出两种客户端位置：非 3GPP 设备内、MC 网关 UE 内。"
+      ],
+      "conclusion": "与客户端对应的 MC 业务用户使用专用 IMS/SIP 签约，与网关 UE 自身的签约无关。用户的 MC 业务配置档也独立于网关的 MC 业务用户配置档。因此不能只凭“客户端在网关内”就判断它必定共用网关凭据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.3.2"
+          ],
+          "items": [
+            "独立签约首段：两种托管位置与专用签约；图后末段：业务用户配置档独立"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-client-identities-and-ims-subscriptions-read-imc-figure",
+      "title": "怎样读图中的 IMC 和虚线框？",
+      "conditions": [
+        "独立签约图展示按 TS 23.228 使用的 IMS Credential（IMC）应用。"
+      ],
+      "conclusion": "图 11.3.2-1 的图题写“IMC per MC service client”，图内虚线框标的是 IMS subscription。有的框画一个 MC client，有的画两个。图题说的是 IMC，不能据此把每个客户端图标都换算成一份独立签约；签约与网关有无关联，应按本节正文判断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.3.2"
+          ],
+          "items": [
+            "图 11.3.2-1 前引文、图题、非 3GPP 设备和网关内的虚线框与客户端图标"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-client-identities-and-ims-subscriptions-share-gateway-credentials",
+      "title": "共享签约：网关代不能运行客户端的设备接入",
+      "conditions": [
+        "在 §11.3.3 的共享模式下，非 3GPP 设备不能运行 MC 客户端，由网关 UE 代表这些设备创建客户端。"
+      ],
+      "conclusion": "这些客户端依赖网关提供的 IMS 签约，共享该签约的凭据。图 11.3.3-1 画出两台设备分别连到网关内的两个客户端；两个客户端同在网关的一个 IMS 签约框内。结合总则，业务侧仍能区分这些客户端的 MC 业务身份。图中两台是示例，不是设备数上限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.3.1",
+            "11.3.3"
+          ],
+          "items": [
+            "§11.3.1 第二段；§11.3.3 正文、图 11.3.3-1 及图题：实例所在位置与共享签约的凭据"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-sip-identities-and-service-id-mapping",
+    "r20-identity-gateway-configuration-subscription-csc",
+    "r20-identity-mc-gateway-ue-access-and-client-placement"
+  ],
+  "limitations": [
+    "本节没有规定从某个 MC 业务 ID 到某个 SIP 地址、注册绑定或凭据槽位的一一映射。共享 IMS 凭据不等于免做 MC 业务鉴权；本节也不是注册或鉴权流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
