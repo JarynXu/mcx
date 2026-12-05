@@ -1,0 +1,85 @@
+{
+  "topic_id": "r20-identity-active-functional-alias-usage-query-procedure",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.13.7：在网 MC 业务中，授权用户以功能别名为查询条件，找出激活该别名的 MC 业务用户。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "active-functional-alias-usage-query-procedure-query-by-alias",
+      "title": "输入是一个或多个别名，输出要找的是激活者",
+      "conditions": [
+        "授权的 MC 业务用户想知道谁激活了一个或多个指定的功能别名。"
+      ],
+      "conclusion": "查询人的 MC 业务客户端向 MC 业务服务器发送 active functional alias information usage query request，带上待查别名。查的是激活这些别名的用户，不是哪些人有资格激活，也不是某名用户激活了哪些别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.7"
+          ],
+          "items": [
+            "首段、步骤 1；图 10.13.7-1 步骤 1 客户端到服务器的请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "active-functional-alias-usage-query-procedure-check-requester",
+      "title": "先检查请求人的查询权限，获准后才查激活者",
+      "conditions": [
+        "MC 业务服务器收到反查请求。"
+      ],
+      "conclusion": "服务器检查发起请求的 MC 业务用户是否获准执行这次查询。若获准，服务器查找激活了待查别名的 MC 业务用户信息。这里核验的是查询人的权限，不是逐一核验结果名单中的用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.7"
+          ],
+          "items": [
+            "步骤 2 的查询授权条件及检索对象；图 10.13.7-1 步骤 2 的服务器内部处理框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "active-functional-alias-usage-query-procedure-return-user-information",
+      "title": "服务器把用户信息返回查询客户端",
+      "conditions": [
+        "服务器已按待查别名取到相应的 MC 业务用户信息。"
+      ],
+      "conclusion": "MC 业务服务器向发起查询的 MC 业务客户端发送 active functional alias information usage query response，内含 MC 业务用户信息。这是发给查询方的一次响应，不是对激活者的状态通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.7"
+          ],
+          "items": [
+            "步骤 3 的响应、内容和接收方；图 10.13.7-1 步骤 3 的服务器到客户端箭头"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-functional-alias-query-information-flows",
+    "r20-identity-active-functional-alias-user-query-procedure",
+    "r20-identity-automatic-functional-alias-activation",
+    "r20-identity-automatic-functional-alias-deactivation",
+    "r20-identity-functional-alias-takeover"
+  ],
+  "limitations": [
+    "本节说明成功查询的流程；未指定无查询权限时的响应或状态码，也不规定传输协议。无人激活某别名时怎样表示结果，见反查的信息流表，而不是从失败分支推断。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

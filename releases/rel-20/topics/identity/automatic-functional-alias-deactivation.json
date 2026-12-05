@@ -1,0 +1,108 @@
+{
+  "topic_id": "r20-identity-automatic-functional-alias-deactivation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.13.9：一个 MC 系统内，MC 业务服务器按触发条件自动停用功能别名。此流程不以客户端的显式停用请求开始。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "automatic-functional-alias-deactivation-scope-wording",
+      "title": "本节是自动停用；首句却写成自动激活",
+      "conditions": [
+        "读条款开头时，要区分首句与本节的标题和流程。"
+      ],
+      "conclusion": "首句写的是服务器可以自动“activate”（激活）功能别名，并举出位置、计划、定时器等内外部触发条件。节标题、下一句、图题和编号步骤说的都是自动停用。这里保留这处用词差异，不把它解释成先激活再停用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.9"
+          ],
+          "items": [
+            "节标题、开头两句、图题",
+            "图 10.13.9-1、步骤 1 至 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automatic-functional-alias-deactivation-trigger",
+      "title": "条件满足可触发停用，外部系统要已接入并获授权",
+      "conditions": [
+        "流程开始前，MC 业务服务器已经从配置（功能别名）管理服务器取得相关别名信息，并保存了该用户已激活的相关别名数据。"
+      ],
+      "conclusion": "步骤 1 以停用条件满足为起点，例如定时条件满足或用户当前位置符合条件。触发方可以是 MC 系统本身，也可以是已接入该 MC 系统且获授权的外部系统。图把条件画在 MC 业务服务器栏，未把客户端请求列为前一步。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.9"
+          ],
+          "items": [
+            "前提 1、步骤 1",
+            "图 10.13.9-1 服务器栏的触发条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automatic-functional-alias-deactivation-client-then-store",
+      "title": "先通知客户端已停用，再记录状态和对应的 MC 业务 ID",
+      "conditions": [
+        "MC 业务服务器已停用相关别名。"
+      ],
+      "conclusion": "步骤 2 由服务器通知该 MC 业务客户端别名已停用。这是停用通知，不是请客户端执行停用。步骤 3 才描述服务器保存相关别名的状态（例如已停用）和对应的一个或多个 MC 业务 ID。图中存储框只写状态；对应的 ID 见步骤 3 正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.9"
+          ],
+          "items": [
+            "流程说明、步骤 2 和 3",
+            "图 10.13.9-1 停用通知箭头和状态存储框"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automatic-functional-alias-deactivation-other-sharers",
+      "title": "再向共享同一别名的所有其他用户发状态通知",
+      "conditions": [
+        "区分收到步骤 2 停用通知的客户端，与步骤 4 的其他接收者。"
+      ],
+      "conclusion": "步骤 4 由服务器告知共享同一功能别名的所有其他 MC 业务用户；图将这条状态通知画到其他 MC 业务客户端。此处按是否共享同一别名确定接收者，未把订阅服务器列为本步骤的接收者，也没有说其他共享者的别名一并停用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.13.9"
+          ],
+          "items": [
+            "步骤 4",
+            "图 10.13.9-1 右侧状态通知箭头"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-explicit-functional-alias-deactivation",
+    "r20-identity-functional-alias-activation-and-deactivation-information-flows",
+    "r20-identity-active-functional-alias-usage-query-procedure",
+    "r20-identity-automatic-functional-alias-activation",
+    "r20-identity-functional-alias-takeover"
+  ],
+  "limitations": [
+    "这里只说明别名自动停用的参与方和流程步骤，不规定报文协议、数据库事务或通知回执。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
