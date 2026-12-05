@@ -1,0 +1,106 @@
+{
+  "topic_id": "r20-calls-off-network-emergency-alert-announcement-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。离网告警通告列四项，取消通告列两项。解读 MC service ID 时先看是哪种通告：告警表指告警人，取消表指取消操作的用户。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "off-network-emergency-alert-announcement-fields-services-and-direction",
+      "title": "哪些业务使用这两种通告？通告发给谁？",
+      "conditions": [
+        "读离网紧急告警的发起或取消流程。"
+      ],
+      "conclusion": "总则列出 MCPTT、MCVideo、MCData 三项业务。两张表给出的方向相同：一个 MC 业务客户端向其他 MC 业务客户端发送通告，不是客户端向 MC 业务服务器提交请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.2.1",
+            "10.10.2.1A.1",
+            "10.10.2.1A.2"
+          ],
+          "items": [
+            "总则关于发起和取消的说明及业务清单；表 10.10.2.1A.1-1、10.10.2.1A.2-1 各自的表前方向说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-emergency-alert-announcement-fields-alert-required",
+      "title": "告警通告：告警人、关联组和告警人的组织名都必带",
+      "conditions": [
+        "构造或读取离网紧急告警通告。"
+      ],
+      "conclusion": "三个必选项（M）各指不同对象：MC service ID 标识发出告警的业务用户；MC service group ID 标识这次告警关联的业务组；Organization name 是告警人所属的任务关键组织名称，不是组名或接收方的组织。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.2.1A.1"
+          ],
+          "items": [
+            "表 10.10.2.1A.1-1 的 MC service ID、MC service group ID、Organization name 三个 M 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-emergency-alert-announcement-fields-alert-location",
+      "title": "位置是告警客户端的位置；未知并不缺少必选项",
+      "conditions": [
+        "判断离网告警通告是否需要附位置。"
+      ],
+      "conclusion": "Location 标为 O（可选），指告警客户端的位置，原文限定为“若已知”。没有位置仍满足这张表对位置项的要求；也不能把它解释成每次告警前都必须先取得位置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.2.1A.1"
+          ],
+          "items": [
+            "表 10.10.2.1A.1-1 的 Location（O）行和位置说明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-emergency-alert-announcement-fields-cancel-identity-and-group",
+      "title": "取消通告：只列两项，用户 ID 指取消人",
+      "conditions": [
+        "构造或读取离网紧急告警取消通告。"
+      ],
+      "conclusion": "MC service ID 和 MC service group ID 均为 M：前者指执行取消操作的业务用户，后者指原告警关联的业务组。与告警表相比，这里没有单列原告警人的 ID，也没有位置或组织名。这是字段含义的区别，不是授权他人代为取消的规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.2.1A.1",
+            "10.10.2.1A.2"
+          ],
+          "items": [
+            "表 10.10.2.1A.2-1 的全部两行（均为 M）；对照表 10.10.2.1A.1-1 的 MC service ID（M）行"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-on-network-emergency-alert-request-and-response-fields",
+    "r20-calls-on-network-emergency-alert-cancel-fields",
+    "r20-calls-off-network-group-emergency-alert-cancellation",
+    "r20-calls-off-network-group-emergency-alert-initiation"
+  ],
+  "limitations": [
+    "这两张表描述离网通告的信息元素，不定义回执、重发时机或线上报文编码。不要把在网请求、响应或其他流程的字段补进来。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
