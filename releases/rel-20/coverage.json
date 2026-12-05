@@ -10070,6 +10070,86 @@
               ]
             }
           ]
+        },
+        {
+          "domain": "groups",
+          "title": "组所属 MCPTT 服务器：从组查用户和客户端，归属相关信息存在哪一层？",
+          "can_answer": "在拥有组的 MCPTT 服务器上，哪些流程管归属状态，哪些管组动态数据？组状态、最后修改人、用户的到期时间和客户端 ID 各该去哪里找？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§§9.2.2.3.1–.2。对象是拥有 MCPTT 组的服务器。按“组 → 该组下的用户 → 该用户下的客户端”读记录。",
+          "not_established": "流程清单不是消息时序；记录层级不是数据库设计。本节没有展开组状态的取值、到期时间如何计算，或 CSC-3 部分怎样使用。为用户服务的服务器有自己的记录结构，见相关主题。",
+          "read": [
+            {
+              "title": "组所属 MCPTT 服务器：从组查用户和客户端，归属相关信息存在哪一层？",
+              "path": "topics/groups/group-owning-mcptt-server-affiliation-roles-and-stored-state.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "组所属服务器收到归属变更 PUBLISH：回了 200，组里的用户条目就一定改了吗？",
+          "can_answer": "组所属服务器怎样区分收件地址、目标组和目标用户？何时回 423、403 或 200，何时删除或更新用户条目？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.3.3，组所属 MCPTT 服务器接收逐组归属信息。下述步骤按原文顺序执行；写明停止的分支不进入后续步骤。",
+          "not_established": "本条在步骤 6 写回 200，又在步骤 10)a0) 的特定分支写拒绝并回 403；删除键的用字也与非零分支不同。保留两处原文差异，不把它们改写成一套发包或修正标识的实现建议。",
+          "read": [
+            {
+              "title": "组所属服务器收到归属变更 PUBLISH：回了 200，组里的用户条目就一定改了吗？",
+              "path": "topics/groups/group-owner-receives-mcptt-group-affiliation-change.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "组所属服务器接收归属订阅：为什么有时回 423，有时回 403？",
+          "can_answer": "一个 SUBSCRIBE 要查某用户在某组的归属：请求、组和用户靠哪些字段对应？组所属服务器按什么顺序检查有效期、组和成员身份？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.3.4。接收方是组所属的 MCPTT 服务器。这里处理的是按用户过滤的组归属状态订阅，不是用 PUBLISH 改变归属。",
+          "not_established": "本版不支持用一条 SIP SUBSCRIBE 订阅同一 MCPTT 服务器所服务的多名用户的归属状态变化。下列响应规则针对匹配入口条件的请求；本条未指定不匹配时的响应。",
+          "read": [
+            {
+              "title": "组所属服务器接收归属订阅：为什么有时回 423，有时回 403？",
+              "path": "topics/groups/group-owner-receives-per-user-affiliation-subscription.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "组所属服务器发归属 NOTIFY：报告整组成员，还是订阅者在该组的归属？",
+          "can_answer": "组所属 MCPTT 服务器发 NOTIFY 时选哪个组、哪个用户？正文的 expires 和 p-id 分别在什么条件下要带？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.3.5：组所属 MCPTT 服务器向订阅者通报所服务组的归属状态变化。一个组是查询范围；生成通知用的是该组内与订阅者 MCPTT ID 匹配的用户条目，不是全组成员名单。",
+          "not_established": "为用户服务的服务器发送逐用户通知是另一条流程（§9.2.2.2.5）。不要把那里的过期条目排除、已解除归属条目排除和逐客户端过滤搬到本条。这里说的是逻辑角色，不要求两个角色部署在不同机器上。",
+          "read": [
+            {
+              "title": "组所属服务器发归属 NOTIFY：报告整组成员，还是订阅者在该组的归属？",
+              "path": "topics/groups/group-owner-notifies-per-group-affiliation-for-subscribing-user.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "组所属服务器怎样区分“可隐式归属”和“执行隐式归属”？",
+          "can_answer": "收到目标用户尚未归属的组的 SIP 请求时，控制 MCPTT 功能何时只检查资格，何时更新哪条记录、设置到期时间并调用通知流程？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§§9.2.2.3.6–.7。两条流程均供其他流程调用，处理方是组所属服务器的控制 MCPTT 功能。共同前提是收到针对该组的 SIP 请求，并且该 MCPTT 用户当前未归属该组；调用方要求检查资格还是实际执行归属，决定适用哪条。",
+          "not_established": "资格通过不等于已写入；这两条没有规定每次检查通过都自动进入执行流程，也没有指定 SIP 方法或响应码。执行流程没有显式写入名为 affiliated 的状态值，没有给固定到期时长，也没有在这里规定取消条件。",
+          "read": [
+            {
+              "title": "组所属服务器怎样区分“可隐式归属”和“执行隐式归属”？",
+              "path": "topics/groups/check-and-apply-implicit-affiliation-at-group-owner.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
         }
       ]
     }

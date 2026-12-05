@@ -1,0 +1,83 @@
+{
+  "topic_id": "r20-groups-check-and-apply-implicit-affiliation-at-group-owner",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§§9.2.2.3.6–.7。两条流程均供其他流程调用，处理方是组所属服务器的控制 MCPTT 功能。共同前提是收到针对该组的 SIP 请求，并且该 MCPTT 用户当前未归属该组；调用方要求检查资格还是实际执行归属，决定适用哪条。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "check-and-apply-implicit-affiliation-at-group-owner-check",
+      "title": "只查资格：沿用普通组归属的资格判定",
+      "conditions": [
+        "收到的 SIP 请求要求控制 MCPTT 功能检查用户能否隐式归属目标组。"
+      ],
+      "conclusion": "控制功能须执行 §9.2.2.3.8 的归属资格检查。若该流程判定用户可归属此组，控制功能须据此认定用户有资格隐式归属此组。资格检查本身不写入客户端 ID，也不调用归属状态通知流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.3.6"
+          ],
+          "items": [
+            "引导段及步骤 1)–2)；资格判定委托 §9.2.2.3.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-and-apply-implicit-affiliation-at-group-owner-locate",
+      "title": "执行归属：先按组 ID 找组，再在组内按用户 ID 找人",
+      "conditions": [
+        "收到的 SIP 请求要求控制 MCPTT 功能执行隐式归属。"
+      ],
+      "conclusion": "控制功能须从请求的 `application/vnd.3gpp.mcptt-info+xml` 正文取两个值：`<mcptt-request-uri>` 给出目标组 ID，`<mcptt-calling-user-id>` 给出所处理的 MCPTT 用户 ID。先从 §9.2.2.3.2 的组列表中选组 ID 相等的条目，再从该组的用户列表中选 MCPTT ID 相等的条目。若用户条目不存在，须在该组内插入以该用户 ID 为键的条目，并以新条目继续处理；这里新增的是用户条目，不是组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.3.7"
+          ],
+          "items": [
+            "引导段及步骤 1)–4)c)；组列表见 §9.2.2.3.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-and-apply-implicit-affiliation-at-group-owner-update",
+      "title": "客户端去重；到期时间仍按本地策略设置，再按组执行通知流程",
+      "conditions": [
+        "已确定该组内既有或刚插入的用户条目。"
+      ],
+      "conclusion": "控制功能须把从本次 SIP 请求取得的 MCPTT 客户端 ID 加入该用户条目的客户端 ID 列表，但已有该 ID 就不重复加。设置到期时间是另一项必做动作，取值由本地策略决定，不以新增 ID 为条件。随后须为这个组 ID 执行 §9.2.2.3.5 的归属状态变更通知流程；此处引用的是按组通知，不是由本条向全组广播。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.3.7"
+          ],
+          "items": [
+            "步骤 4)d)i)–ii)、5)；按组调用 §9.2.2.3.5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-start-implicit-affiliation-for-sending-mcptt-client",
+    "r20-groups-complete-or-cancel-implicit-mcptt-group-affiliation",
+    "r20-groups-group-owner-receives-mcptt-group-affiliation-change"
+  ],
+  "limitations": [
+    "资格通过不等于已写入；这两条没有规定每次检查通过都自动进入执行流程，也没有指定 SIP 方法或响应码。执行流程没有显式写入名为 affiliated 的状态值，没有给固定到期时长，也没有在这里规定取消条件。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
