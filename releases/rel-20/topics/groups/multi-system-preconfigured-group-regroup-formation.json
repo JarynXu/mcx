@@ -1,0 +1,162 @@
+{
+  "topic_id": "r20-groups-multi-system-preconfigured-group-regroup-formation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.15.3.3.1。主系统发起预配置重组，至少一个待编入的原组在伙伴系统中配置。组的归属系统与成员当前接受服务的系统是两件事。这里形成重组组，随后才可能向它建立组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-two-membership-lists",
+      "title": "两种名单的条件不同：伙伴归属组的成员，不等于在伙伴系统接受服务的重组成员",
+      "conditions": [
+        "主系统要把至少一个伙伴系统的组编入重组。"
+      ],
+      "conclusion": "对归属伙伴系统的原组，主系统不必知道该组的成员名单。另有一条带条件的规则：如果重组组所在主系统的组管理服务器（GMS）把预配置组的配置连同必要安全参数共享给伙伴 GMS，且伙伴 GMS 按 §10.2.7 把两者分发给自己服务的用户，主系统也不必知道重组组中哪些成员正在伙伴系统接受服务。这不表示主系统禁止获知这些名单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "图前首段：伙伴归属组名单；配置与安全参数的共享、分发条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-participants-and-subscriptions",
+      "title": "谁能发起，谁已具备参加条件，两种订阅各向谁发",
+      "conditions": [
+        "图中客户端 1 在主系统接受服务并获授权发起预配置重组；客户端 2 在伙伴系统接受服务，已附属到定义在伙伴系统的组 1。"
+      ],
+      "conclusion": "发起人不必是列出的任一原组的成员，也不必已附属到这些组。客户端 2 已预置所用的预配置组，并已收到在重组组内通信所需的安全信息。业务服务器向 GMS 订阅组配置，以了解组是否已被重组；反方向，GMS 按 §10.1.5.6 向同一 MC 系统内的业务服务器订阅组动态数据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "图前五项前置条件；步骤 3 后注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-primary-select-and-allocate",
+      "title": "主服务器核授权、查主域原组、找伙伴；两种情况下才补配重组组 ID",
+      "conditions": [
+        "客户端 1 向主系统业务服务器请求重组。发起人指定原组清单（含组 1）、提供配置的组 ID，以及重组组 ID（若有）。"
+      ],
+      "conclusion": "主服务器核对发起权限、解析原组 ID，查明主系统归属原组的已附属成员，并找出清单中哪些组归属哪个伙伴系统。它检查请求中的主系统归属原组是否已被任何机制重组；若尚不掌握重组配置，可以向 GMS 获取。仅当请求获准，且请求未给出重组组 ID 或给出的 ID 未获接受时，主服务器为重组组分配 ID。图步骤 1 的标签写作 reconfigured，本节标题、正文及请求消息均为 preconfigured，不是另一套流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "步骤 1–3 及 i、ii；图 10.15.3.3.1-1 的步骤 1、2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-primary-reject-or-return",
+      "title": "4a 是查重拒绝；4b 才是授权结果，不是最终响应",
+      "conditions": [
+        "主服务器处理发起请求，尚未向伙伴服务器发送重组请求。"
+      ],
+      "conclusion": "若主服务器判定请求涉及的任一组（含重组组本身）已被其他重组流程重组，它向客户端 1 返回预配置重组拒绝，给出已有组被重组的原因，并终止。对进入步骤 4b 的请求，主服务器必须向客户端 1 返回授权结果；获准时还带组 ID。未获准，客户端 1 不得继续，流程终止。只有继续时才进入步骤 5，由主服务器向伙伴服务器发请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "步骤 4a、4b i/ii、未获授权分支、步骤 5；图 10.15.3.3.1-1 的 4a/4b 和 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-partner-selects-served-affiliates",
+      "title": "伙伴查自己托管的组；通知对象却可能附属在主系统的组",
+      "conditions": [
+        "伙伴业务服务器收到了主服务器的重组请求。"
+      ],
+      "conclusion": "它检查自己托管的相关组的状态。选收件人时则看两个条件：成员已附属到指定原组，且此刻在伙伴系统接受 MC 服务。这个原组既可以由伙伴系统托管，也可以由主系统托管。因此，成员即便附属的是主域原组，只要在伙伴系统接受服务，也在伙伴服务器查找的范围内。图例中，伙伴服务器向符合条件的客户端 2 发请求，客户端 2 通知用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "步骤 5–8；步骤 7 后注 2；图 10.15.3.3.1-1 的 5–8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-optional-client-ack-and-server-responses",
+      "title": "客户端确认可选；伙伴办理附属，最终响应逐级返回",
+      "conditions": [
+        "伙伴服务器的重组请求到达客户端 2；发起客户端已收到的 4b 只说明是否获准。"
+      ],
+      "conclusion": "客户端 2 可以向伙伴服务器返回重组响应以确认该动作；若请求通过组播传送，就不发送这个确认。伙伴服务器把客户端 2 附属到重组组，然后向主服务器返回重组响应；最后由主服务器向客户端 1 返回重组响应。图的步骤 10 泛称重组客户端，正文在此具体指客户端 2。客户端的可选确认（9）、服务器间的响应（11）和给发起人的最终响应（12）不是同一个动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "步骤 4b、9–12；图 10.15.3.3.1-1 的 9–12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-formation-regroup-vs-client-lifetime",
+      "title": "整个重组要显式取消；单个客户端退出不等于解散",
+      "conditions": [
+        "按组重组已经完成。"
+      ],
+      "conclusion": "整个重组持续有效，直到按 §10.15.3.3.3 显式取消。客户端保持参与，直到它不再附属到任何一个被重组的原组；仅退出一个、仍附属于另一个，并不满足这个条件。终端 MC 业务停止（如关机或注销）时，该客户端对重组组的附属可能终止，不是必然终止。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.1"
+          ],
+          "items": [
+            "步骤 12 后三段：重组、客户端参与和终端业务各自的持续条件"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-preconfigured-regroup-scope-and-configuration-source",
+    "r20-groups-single-system-preconfigured-group-regroup-formation",
+    "r20-groups-preconfigured-regroup-reject-user-removal-and-request-return",
+    "r20-groups-multi-system-preconfigured-group-regroup-partner-rejection",
+    "r20-groups-multi-system-preconfigured-regroup-cancellation",
+    "r20-groups-preconfigured-user-regroup-formation-across-systems"
+  ],
+  "limitations": [
+    "本节按组重组，不是按用户名单重组。图省略两系统中可能存在的网关；箭头表示业务步骤，不规定网络直连或具体报文格式。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

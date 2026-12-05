@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-groups-multi-system-preconfigured-group-regroup-partner-rejection",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.15.3.3.4。按已有组发起跨系统预配置重组（§10.15.3.3.1）后，伙伴系统拒绝请求。本例的冲突出在伙伴系统托管的组，不是主系统在转发前拒绝。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "multi-system-preconfigured-group-regroup-partner-rejection-initiation",
+      "title": "发起人不必属于原组；请求要区分两种组 ID",
+      "conditions": [
+        "客户端 1 在主系统接收 MC 业务，其用户获准发起预配置重组。为了解组是否已被重组，同一系统内的 MC 业务服务器已向组管理服务器（GMS）订阅组配置。"
+      ],
+      "conclusion": "用户指定待重组的原组清单（例中包括组 1）、实际重组组的 ID，以及提供配置的组的 ID。客户端 1 把预配置重组请求发给主系统的 MC 业务服务器。发起权限不要求用户是任何所列原组的成员，也不要求他已附属到其中任何一组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.4"
+          ],
+          "items": [
+            "图前两项前提；步骤 1、2；步骤 3 注 1；图 10.15.3.3.4-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-partner-rejection-primary-check",
+      "title": "主系统查归属本系统的组，再找出哪些请求要转给伙伴",
+      "conditions": [
+        "主系统服务器收到请求。"
+      ],
+      "conclusion": "它核验客户端 1 的发起权限，解析清单中的组 ID；对归属主系统的待重组组，查哪些成员已附属，并查这些组是否已被任何机制重组。它还识别哪些合作系统是清单中各组的归属系统。若不知道重组组配置，可以向 GMS 获取。在本例中，主系统随后把预配置重组请求发给伙伴系统服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.4"
+          ],
+          "items": [
+            "步骤 3、4；图 10.15.3.3.4-1 的主服务器检查与出站请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-partner-rejection-partner-check",
+      "title": "伙伴查自己托管的组；本例至少一个被请求的组已由另一流程重组",
+      "conditions": [
+        "请求已经到达伙伴系统服务器；这里只看伙伴托管的 MC 业务组的状态。"
+      ],
+      "conclusion": "伙伴发现，所请求的组中至少一个已经由另一项按组重组流程重组。引言把这种冲突列作可以导致拒绝的例子；步骤 5 是本例实际查到的结果。不能把它读成“只要伙伴托管的任意组已重组，就拒绝这个请求”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.4"
+          ],
+          "items": [
+            "图前适用说明；步骤 5；图 10.15.3.3.4-1 的伙伴服务器检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-group-regroup-partner-rejection-reject-with-reason",
+      "title": "拒绝走两跳，两跳都说明原因",
+      "conditions": [
+        "伙伴系统服务器查到了上述冲突。"
+      ],
+      "conclusion": "伙伴服务器先向主服务器发预配置重组拒绝，说明原因；主服务器再向发起客户端 1 发预配置重组拒绝，也说明原因。伙伴不直接通知客户端 1。图中虽列了伙伴侧客户端 2，这条拒绝流程没有向它发消息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.4"
+          ],
+          "items": [
+            "步骤 6、7；图 10.15.3.3.4-1 的两条拒绝箭头与客户端 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-preconfigured-regroup-reject-user-removal-and-request-return",
+    "r20-groups-preconfigured-regroup-scope-and-configuration-source",
+    "r20-groups-single-system-preconfigured-group-regroup-formation",
+    "r20-groups-multi-system-preconfigured-group-regroup-formation",
+    "r20-groups-multi-system-preconfigured-regroup-cancellation",
+    "r20-groups-preconfigured-user-regroup-formation-across-systems"
+  ],
+  "limitations": [
+    "本节给出伙伴侧拒绝的一个原因，不是所有拒绝原因的清单。流程止于向发起客户端告知拒绝；没有规定跨系统回滚、补偿或失败码。图中未画出两侧的网关，不表示网关不存在。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

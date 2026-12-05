@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-groups-multi-system-preconfigured-regroup-cancellation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.15.3.3.3。多个 MC 系统曾使用预配置组，按已有组或按用户形成重组组；现在要取消这次重组。图中客户端 1 是发起方，由重组组的主系统服务；客户端 2 已编入重组组，由伙伴系统服务。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "multi-system-preconfigured-regroup-cancellation-procedure-context",
+      "title": "按组和按用户建立的重组，都走这条取消流程",
+      "conditions": [
+        "多个系统参与了使用预配置 MC 业务组的重组。客户端 2 已在该重组组内；客户端 1 已获准取消这类重组。"
+      ],
+      "conclusion": "前置条件还包括：组管理服务器（GMS）已按 §10.1.5.6 向同一 MC 系统内的 MC 业务服务器订阅组动态数据。这是系统内已有的订阅，不是发起人要向伙伴系统发送的取消请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.3"
+          ],
+          "items": [
+            "图前适用说明与三项前提；图 10.15.3.3.3-1 的主、伙伴系统分界"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-regroup-cancellation-actual-group-id-and-check",
+      "title": "填实际重组组 ID，在主系统核验发起方权限",
+      "conditions": [
+        "客户端 1 的获授权用户发起取消。"
+      ],
+      "conclusion": "客户端 1 把预配置重组取消请求交给主 MC 业务服务器，指定要取消的实际重组组的 MC 业务组 ID，而不是提供配置的组 ID。主服务器检查客户端 1 是否有权取消这类重组。图把这项检查画在主服务器，不在伙伴服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.3"
+          ],
+          "items": [
+            "步骤 1–3；图 10.15.3.3.3-1 的步骤 2、3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-regroup-cancellation-notify-and-selective-confirmation",
+      "title": "请求经伙伴服务器送到客户端 2；组播时，仍通知用户，但不发成员确认",
+      "conditions": [
+        "主 MC 业务服务器向伙伴 MC 业务服务器发送取消请求，伙伴服务器再把预配置重组取消请求发给客户端 2。"
+      ],
+      "conclusion": "客户端 2 通知自己的用户。它可以向伙伴服务器发取消响应，确认这次操作；如果收到的是通过组播传送的取消请求，就不发这条确认。确认的收件人不是主服务器，也不是发起人。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.3"
+          ],
+          "items": [
+            "步骤 4–7；图 10.15.3.3.3-1 的步骤 4、5 实线、步骤 6 本地动作和步骤 7 虚线"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-system-preconfigured-regroup-cancellation-deaffiliate-and-reply",
+      "title": "伙伴服务器解除成员附属；两个服务器逐级答复",
+      "conditions": [
+        "处理到伙伴系统收尾时，区分客户端的确认与服务器的响应。"
+      ],
+      "conclusion": "伙伴服务器解除客户端 2 对重组组的附属，然后向主服务器发送预配置重组取消响应。主服务器再向发起方客户端 1 发送预配置重组取消响应。步骤 7 的组播例外只适用于客户端 2 的确认，不省略步骤 9、10 的服务器响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.3.3"
+          ],
+          "items": [
+            "步骤 7–10；图 10.15.3.3.3-1 的步骤 8 位于伙伴服务器、步骤 9 和 10 各有独立箭头"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-preconfigured-regroup-cancel-information-flows",
+    "r20-groups-single-system-preconfigured-regroup-cancellation",
+    "r20-groups-preconfigured-regroup-scope-and-configuration-source",
+    "r20-groups-multi-system-preconfigured-group-regroup-formation",
+    "r20-groups-multi-system-preconfigured-group-regroup-partner-rejection",
+    "r20-groups-preconfigured-user-regroup-formation-across-systems"
+  ],
+  "limitations": [
+    "这里取消的是重组，不是删除提供配置的组，也不是让用户退出原来的组。本节没有规定鉴权失败后的响应、等待成员确认的超时，或具体的传输协议。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
