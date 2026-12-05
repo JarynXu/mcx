@@ -1,0 +1,127 @@
+{
+  "topic_id": "r20-calls-on-network-emergency-alert-area-entry-and-exit",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.10.1.2.3、10.10.1.2.4。对象是客户端 1 的用户和同一 MC 系统内的组。进区触发告警发起流程；出区触发的是区域通知，不是自动取消。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "on-network-emergency-alert-area-entry-and-exit-group-and-profile",
+      "title": "两图都要求同系统、预定义组；离区还明确要求用户配置指定该组",
+      "conditions": [
+        "应用进入或离开紧急告警区域的组流程。"
+      ],
+      "conclusion": "组已在组管理服务器上定义，客户端 2、3 已隶属该组（affiliated），全体组成员属于同一 MC 系统。进区条款说明客户端 1、2、3 的用户同组，但未把客户端 1 已隶属该组列为前提。离区流程另写明：用户配置已预先指定用这个组通报紧急告警。两图为简化，把用户归属 MC 业务服务器和组托管 MC 业务服务器画为一台。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.3",
+            "10.10.1.2.4"
+          ],
+          "items": [
+            "进区图前说明、注、前置条件 1–2；离区注 1、前置条件 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-area-entry-and-exit-which-area",
+      "title": "进区查“应发告警”的区域，离区查“告警应保持有效”的区域",
+      "conditions": [
+        "MC 业务服务器选择本次判断进出的区域。"
+      ],
+      "conclusion": "进区流程在服务器预定义客户端应发紧急告警的区域；离区流程在服务器预定义客户端告警应保持有效的区域。两条流程的判定对象按各自定义取，不要直接把离区写成对进区条件取反。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.3",
+            "10.10.1.2.4"
+          ],
+          "items": [
+            "两节各自的前置条件 3 和步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-area-entry-and-exit-location-to-notification",
+      "title": "业务服务器取最新位置并判断，客户端 1 通知本地用户",
+      "conditions": [
+        "判断客户端 1 是否已进入或离开相应的预定义区域。"
+      ],
+      "conclusion": "两条流程都是 MC 业务服务器按 §10.9.3.6 从位置管理服务器取得客户端 1 用户的最新位置，再由业务服务器判断进出。命中相应条件后，业务服务器只在这一步向客户端 1 发送区域通知，说明已进入或移出潜在危险区域；客户端 1 再通知自己的用户。判断者不是组管理服务器，区域通知也不是直接广播给全组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.3",
+            "10.10.1.2.4"
+          ],
+          "items": [
+            "两节各自的步骤 1–4；图 10.10.1.2.3-1 与图 10.10.1.2.4-1 的步骤 3 箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-area-entry-and-exit-entry-initiation",
+      "title": "进区后是客户端 1 发起紧急告警，不是服务器代它向组发告警",
+      "conditions": [
+        "业务服务器判断已进区，客户端 1 收到区域通知并告知用户。"
+      ],
+      "conclusion": "客户端 1 接着发起 §10.10.1.2.1 的紧急告警流程。如果客户端 1 尚未处于 MC 业务紧急状态，进区流程会使其进入该状态。图中服务器触发流程，步骤 5 的告警发起方却是客户端 1，两者不是同一动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.3"
+          ],
+          "items": [
+            "图前说明、步骤 3–5；图 10.10.1.2.3-1 步骤 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-network-emergency-alert-area-entry-and-exit-exit-user-decision",
+      "title": "出区只触发通知；本地清状态由用户决定，对组通报取消是可选的",
+      "conditions": [
+        "业务服务器判断已离区，客户端 1 收到区域通知并告知用户。"
+      ],
+      "conclusion": "是否清除客户端 1 的本地紧急状态，由其用户决定。服务器不能因离区而替它清除本地状态。用户可以发起 §10.10.1.2.2 的紧急告警取消流程，通知组成员自己的紧急情况已结束；图中步骤 5 用虚线框表示，收到区外通知本身并不表示已经取消。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.1.2.4"
+          ],
+          "items": [
+            "图前说明、步骤 3–5、注 2；图 10.10.1.2.4-1 步骤 5 虚线框"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-emergency-alert-area-notification-fields",
+    "r20-location-event-notification-and-on-demand-location-usage",
+    "r20-calls-on-network-group-emergency-alert-initiation",
+    "r20-calls-on-network-emergency-alert-cancel-fields",
+    "r20-calls-on-network-group-emergency-alert-cancellation",
+    "r20-calls-on-network-individual-emergency-alert-cancel"
+  ],
+  "limitations": [
+    "只描述这两条在网组流程。不规定区域形状、位置采样频率、边界判定算法或底层信令。不要把发给客户端 1 的区域通知当作已向组成员送达的告警或取消。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
