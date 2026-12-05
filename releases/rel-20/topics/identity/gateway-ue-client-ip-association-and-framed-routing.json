@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-identity-gateway-ue-client-ip-association-and-framed-routing",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）资料性附录 E，§§E.1、E.2、E.3。先区分两个问题：网络怎么把包送到网关后的一段 IP 地址，以及客户端依赖网关供址时，对网注册、认证和授权用哪个地址。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "gateway-ue-client-ip-association-and-framed-routing-client-placement",
+      "title": "先看客户端运行在哪里：这决定网关后面是否需要 IP 网络",
+      "conditions": [
+        "MC 客户端运行在非 3GPP 设备上，通过 MC 网关 UE 连接 MC 服务器。"
+      ],
+      "conclusion": "此时网关后面需要有 IP 网络，一段 IP 地址能经同一台网关到达。这样网关才能在设备上的客户端与 MC 服务器之间转发信令和媒体。如果客户端改为运行在网关上，附录说网关后面可以支持基于 IP 和非 IP 的连接，并非两者必须同时具备。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "E.1"
+          ],
+          "items": [
+            "正文第 1、2 段：设备承载与网关承载客户端"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-ip-association-and-framed-routing-unique-during-association",
+      "title": "客户端 IP 的唯一性按关联期算，不是永久分配",
+      "conditions": [
+        "客户端经 MC 网关 UE 与 IMS/SIP 核心网和 MC 服务器保持关联。"
+      ],
+      "conclusion": "在这段关联期内，须确保客户端使用唯一 IP。每台网关为其关联的客户端需要一个唯一的 IP 地址范围，MC 业务环境知道这个范围；客户端 IP 与网关 IP 之间存在对应关系。图 E.2.-1 把设备内和网关内客户端的 Client IP 分别画出，另标网关自己的 MC gateway UE IP。正文没有要求关联结束后仍为该客户端永久保留同一 IP。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "E.2"
+          ],
+          "items": [
+            "第 1 段；图 E.2.-1：Client IP 与 MC gateway UE IP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-ip-association-and-framed-routing-framed-routing",
+      "title": "一条 3GPP 传输会话怎样到达一段地址？靠路由，不是要给每个地址建会话",
+      "conditions": [
+        "要支持网关后面的 IP 网络，让一段地址经一条 3GPP 传输会话可达。"
+      ],
+      "conclusion": "在这个用途下，附录写明须使用 framed routing（按一段地址设置路由），引用 RFC 2865、RFC 3162 和 TS 23.501。这样，即便目的 IP 不属于网关自身的 PDN/PDU 会话，包仍可经这条会话路由到该地址。至于怎么分配地址，注释举的是可选例子：网关可作 DHCP 中继，也可在 IPv6 前缀委派时作请求前缀的路由器；这些例子不是 framed routing 另加的必选步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "E.2"
+          ],
+          "items": [
+            "图 E.2.-1 后正文：framed routing；随后 NOTE：地址分配示例"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-ip-association-and-framed-routing-correlation-and-network-procedures",
+      "title": "网关供址时：设备侧用本地 IP，三项对网手续用网关 IP",
+      "conditions": [
+        "MC 客户端依赖 MC 网关 UE 提供的 IP 地址。"
+      ],
+      "conclusion": "网关须保存非 3GPP 设备与该客户端所用地址的对应关系，包括网关 IP 和本地 IP。客户端发起 SIP 注册、用户认证、业务授权时，用的是网关 IP；同一网关后的多个客户端在这三项过程中可以呈现同一网关 IP。图 E.3-1 把 Local IP 标在设备与网关之间，把 MC gateway UE IP 标在网关与服务器之间，IP address mapping 标在网关内。这不等于客户端共用同一个本地 IP 或业务身份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "E.3"
+          ],
+          "items": [
+            "第 1 段；图 E.3-1：Local IP、MC gateway UE IP、IP address mapping"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-ue-client-ip-association-and-framed-routing-pool-and-implementation",
+      "title": "网关从自己的地址池分配本地 IP；怎么复用和转发由实现决定",
+      "conditions": [
+        "仍是客户端依赖网关提供 IP 的情形。"
+      ],
+      "conclusion": "网关维护地址池，从中给各客户端分配本地 IP。如何管理本地地址、如何复用本地地址，以及客户端与网络之间的流量具体怎么路由，§E.3 都留给实现。单凭图上的 IP address mapping，不能断定用了 NAT 或某种地址复用策略。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "E.3"
+          ],
+          "items": [
+            "第 2 段；图 E.3-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-mc-gateway-ue-access-and-client-placement",
+    "r20-identity-mc-gateway-client-identities-and-ims-subscriptions",
+    "r20-identity-gateway-ue-relayed-reference-points-and-gw-local",
+    "r20-identity-gateway-selection-operating-conditions"
+  ],
+  "limitations": [
+    "附录 E 标为 informative。下文保留附录内 shall、may 和注释各自的力度，不把特定情形推广到所有网关部署。IP 地址关联不是 MC 业务身份或 IMS 签约；图中的映射也不指定 NAT、端口改写或本地转发算法。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
