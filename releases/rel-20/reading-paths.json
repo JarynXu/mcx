@@ -8455,6 +8455,36 @@
       "question": "要看哪个组、找哪个服务、只查一次还是继续收通知，分别写在 SIP SUBSCRIBE 的哪里？客户端怎样读 NOTIFY？",
       "start": "topics/groups/subscribe-to-mcptt-group-dynamic-data.md",
       "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.1.6。这里订阅的是某个 MCPTT 组的动态数据，不是申请加入或退出该组。 本条规定客户端怎样构造请求和读取通知，不给出服务器实际授予的订阅时长。过滤条件和动态数据的结构分别引用 §9.3.2、§9.3.1，本页不展开。"
+    },
+    {
+      "id": "mcptt-client-rules-for-group-affiliation",
+      "question": "MCPTT 客户端怎样按用户档的位置和功能别名条件启动归属变更？组文档中两种地理范围有什么区别？",
+      "start": "topics/groups/mcptt-client-rules-for-group-affiliation.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§§9.2.1.7.1–9.2.1.7.3。判断主体是 MCPTT 客户端。先看规则来自用户配置档，还是 MCS 组文档。 这三条没有规定条件类别缺失时如何求值，也没有把地理规则的反向情形定义为相反动作。启动变更流程不表示服务器已确认归属。"
+    },
+    {
+      "id": "serving-mcptt-server-affiliation-roles-and-stored-state",
+      "question": "怎样区分为用户提供服务的服务器与拥有组的服务器？同一用户有多个客户端时，从哪一层找到某个组的归属状态、到期时间和下次发布时间？",
+      "start": "topics/groups/serving-mcptt-server-affiliation-roles-and-stored-state.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§§9.2.2.1、9.2.2.2.1–.2。先按服务器在本流程中的角色定位，再沿“所服务的用户 → 该用户的客户端 → 该客户端的组”查找记录。 以下三个层级是规范要求维护的信息，不是数据库设计。流程清单不是执行顺序；字段清单不规定状态迁移、定时算法，也不能据此断定两种服务器角色必须分机部署。"
+    },
+    {
+      "id": "serving-mcptt-server-processes-client-affiliation-publish",
+      "question": "服务端怎样检查变更请求、合并这台客户端的组兴趣，并用同一用户的其他客户端计算归属上限 N2？",
+      "start": "topics/groups/serving-mcptt-server-processes-client-affiliation-publish.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.3。为 MCPTT 用户服务的服务器处理客户端的组归属 PUBLISH。先核来信和身份，再决定发布有效期；成功响应并不等于所有组已归属。 本条接收流程的入口明确列有逐用户 PIDF 体；客户端 §9.2.1.2 注 2 则说，目标用户在该客户端已无任何感兴趣的组时，Expires 置零即可，不要求 PIDF。本页不据此补写无 PIDF 请求的服务端处理，也不把组所属服务器的后续结果算作本条的结果。"
+    },
+    {
+      "id": "serving-mcptt-server-receives-user-affiliation-subscription",
+      "question": "收到查询用户组归属的 SUBSCRIBE 后，服务器从哪里读出发起人与目标用户？查别人时，规范检查的是哪种权限？",
+      "start": "topics/groups/serving-mcptt-server-receives-user-affiliation-subscription.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.4。接收方是为目标 MCPTT 用户提供服务的服务器；下面的身份、授权和响应步骤适用于满足本条四项入口条件的 SIP SUBSCRIBE。 对象是某个用户的归属状态，不是一个组的动态数据。条文没有指定入口条件不齐时应回哪个状态码，也没有在这里定义授权数据的存储或取得方式。"
+    },
+    {
+      "id": "serving-server-notifies-per-user-mcptt-group-affiliation",
+      "question": "为用户提供服务的 MCPTT 服务器怎样为某项订阅生成逐用户的组归属通知？哪些条目不能写入正文，何时要带回这次变更的 p-id？",
+      "start": "topics/groups/serving-server-notifies-per-user-mcptt-group-affiliation.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.5：为用户提供服务的 MCPTT 服务器向订阅者通报所服务用户的组归属信息变化。对象是一个用户在各客户端上的组归属，不是某个组的成员名单。 本条规定如何组装并发送通知，不规定通知到达的时限。一个组没有出现在某条 NOTIFY 里，不能据此认定该用户已在所有客户端退组。"
     }
   ]
 }
