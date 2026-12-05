@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-identity-cross-system-private-call-functional-alias-resolution-information-flows",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.16.3.2.1、10.16.3.2.2。这里的“解析”是用被叫的功能别名查对应的 MC 业务 ID。信息表中的 M 表示必填，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "cross-system-private-call-functional-alias-resolution-information-flows-request-hops",
+      "title": "解析请求在服务器之间传递",
+      "conditions": [
+        "这一信息流用于查询被叫的功能别名。"
+      ],
+      "conclusion": "先由 MC 业务服务器向功能别名控制服务器发解析请求，再由该控制服务器向另一功能别名控制服务器发解析请求。这张请求表没有列“客户端向业务服务器”这一跳；不要把客户端发起私呼当作同一种解析请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.3.2.1"
+          ],
+          "items": [
+            "表 10.16.3.2.1-1 前的信息流方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-private-call-functional-alias-resolution-information-flows-request-fields",
+      "title": "请求：主叫 ID 必填，主叫别名可省，被叫别名必填",
+      "conditions": [
+        "填写功能别名解析请求时，表里有两个同名的 Functional alias 项。"
+      ],
+      "conclusion": "MC service ID（M）是主叫的 MC 业务 ID。两个 Functional alias 中，主叫的别名为 O，被叫的别名为 M。即使不带主叫别名，仍要给出主叫 ID 和要解析的被叫别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.3.2.1"
+          ],
+          "items": [
+            "表 10.16.3.2.1-1：MC service ID；主叫和被叫两行 Functional alias"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-private-call-functional-alias-resolution-information-flows-response-hops",
+      "title": "解析响应还要从业务服务器交给客户端",
+      "conditions": [
+        "目标一侧的功能别名控制服务器返回解析结果。"
+      ],
+      "conclusion": "响应先在两个功能别名控制服务器之间传递，再由接收结果的功能别名控制服务器发给 MC 业务服务器，最后由 MC 业务服务器发给 MC 业务客户端。最后一跳传的是解析结果，不是被叫接听确认。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.3.2.2"
+          ],
+          "items": [
+            "表 10.16.3.2.2-1 前的信息流方向"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-system-private-call-functional-alias-resolution-information-flows-response-fields-and-none",
+      "title": "响应：两项都叫 MC service ID，没人激活时第二项返回 NONE",
+      "conditions": [
+        "填写功能别名解析响应时，不能只按字段名称区分主叫与被叫。"
+      ],
+      "conclusion": "第一项 MC service ID（M）是主叫的 MC 业务 ID。第二项 MC service ID（M）是被叫功能别名对应的 MC 业务 ID。若没有人激活目标别名，按第二项说明返回字面值 NONE，不是省略第二项，也不是把主叫 ID 改成 NONE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.16.3.2.2"
+          ],
+          "items": [
+            "表 10.16.3.2.2-1：主叫 ID 与被叫功能别名对应 ID，两行均为 M；第二行的 NONE 条件"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-explicit-functional-alias-activation",
+    "r20-identity-functional-alias-private-calls-to-multiple-active-users",
+    "r20-calls-partner-functional-alias-resolution-before-private-call"
+  ],
+  "limitations": [
+    "这两张表描述解析信息，不是私呼已被接受的响应。它们不规定线上报文的字段名、编码，也不规定多人同时激活时怎样选择被叫。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
