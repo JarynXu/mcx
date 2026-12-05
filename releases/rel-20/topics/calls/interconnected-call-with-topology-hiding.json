@@ -1,0 +1,162 @@
+{
+  "topic_id": "r20-calls-interconnected-call-with-topology-hiding",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.14.1、10.14.2.1–.2：两个互联 MC 系统都隐藏拓扑，客户端 1 向伙伴系统的目标组或用户发起呼叫。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "interconnected-call-with-topology-hiding-scope-and-role",
+      "title": "两侧网关负责跨系统呼叫路由，不替代各业务的呼叫流程",
+      "conditions": [
+        "不同 MC 系统之间存在不同信任程度，互联使它们能够通信。"
+      ],
+      "conclusion": "§10.14 的通用流程是 TS 23.379 和 TS 23.281 中具体流程的变体，应结合对应业务的规范来读。需要隐藏拓扑的跨系统组呼和私呼使用 MC 网关服务器路由发往或来自伙伴系统的呼叫，以此隐藏本系统拓扑。§10.14.2.2 的例子中，两侧都使用拓扑隐藏。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.1",
+            "10.14.2.1",
+            "10.14.2.2"
+          ],
+          "items": [
+            "§10.14.1 概述；§10.14.2.1 适用呼叫与网关职责；§10.14.2.2 图前首段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnected-call-with-topology-hiding-preconditions",
+      "title": "组呼看主叫是否已归属目标组；私呼看被叫当前由哪个系统服务",
+      "conditions": [
+        "客户端 1 当前接收业务的系统，与目标组或目标用户的主系统不是同一个系统；两者已互联。"
+      ],
+      "conclusion": "主叫可以正在自己的主系统接收业务，也可以已经迁入伙伴系统。若是组呼，主叫已归属目标组；若是私呼，被叫客户端 2 正由它自己的主系统提供业务。注 1 只说本图不展示被叫已迁移、还需进一步转发请求的情况，不是禁止迁移后的呼叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.2.2"
+          ],
+          "items": [
+            "图前注 1、前置条件 1–3 和注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnected-call-with-topology-hiding-outbound-system",
+      "title": "主叫的服务服务器先选本侧网关，本侧网关再选目标主系统",
+      "conditions": [
+        "客户端 1 发起面向目标 MC 业务用户或组的呼叫。"
+      ],
+      "conclusion": "主叫的服务服务器判断目标在另一 MC 系统，下一跳是网关，于是把请求交给当前服务系统的 MC 网关。图中步骤 2 的标签概括为确定目标业务服务器，但本步的下一跳在正文和步骤 3 的箭头里都是本侧网关。本侧网关识别哪个伙伴系统是目标的主系统，其配置支持经信令面路由到伙伴网关。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.2.2"
+          ],
+          "items": [
+            "步骤 1–4、注 3；图 10.14.2.2-1 主叫侧步骤 2–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnected-call-with-topology-hiding-outbound-target",
+      "title": "伙伴网关用目标用户 ID 或组 ID 找到目标的主业务服务器",
+      "conditions": [
+        "请求越过两侧 MC 网关，抵达目标主系统的网关。"
+      ],
+      "conclusion": "伙伴网关根据配置，以目标 MC 业务 ID 或 MC 业务组 ID 识别目标用户或组的主业务服务器，再把请求转给这台服务器。两个选择不同：主叫侧选伙伴系统，伙伴侧选本系统中的目标业务服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.2.2"
+          ],
+          "items": [
+            "步骤 4–7、注 3–4；图 10.14.2.2-1 两侧网关及步骤 7 请求箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnected-call-with-topology-hiding-serving-and-primary",
+      "title": "读主叫侧的网关名称时，要区分图中的“服务系统”和正文中的“主系统”",
+      "conditions": [
+        "追踪跨网关的去程和回程，尤其是主叫已迁移时。"
+      ],
+      "conclusion": "步骤 3 和注 3 写主叫当前服务系统的网关。步骤 5 却写客户端 1 的主系统网关转给伙伴网关；回程步骤 12、13 也写主系统网关。图中主叫侧始终只有一条服务系统网关泳道，注 2 又允许主叫已迁移。条款没有解释这两种称谓在迁移时怎样对应，不应自行认定两个系统相同，也不应补一跳转发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.2.2"
+          ],
+          "items": [
+            "前置条件 1 和注 2；步骤 3、5、12–13 及注 3；图 10.14.2.2-1 左侧系统括线、网关泳道"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnected-call-with-topology-hiding-origin-authorization",
+      "title": "目标的主业务服务器既查主叫的服务系统，也查主叫用户",
+      "conditions": [
+        "目标用户或组的主业务服务器收到从伙伴网关转来的呼叫请求。"
+      ],
+      "conclusion": "步骤 8 的授权检查针对这次呼叫的来源：向该目标发起呼叫的服务系统是否被允许，发起呼叫的这名 MC 业务用户是否被允许；不是只认网关就放行。若检查成功，步骤 9 把呼叫请求送给客户端 2；客户端 2 在步骤 10 返回呼叫响应。若步骤 8 失败，步骤 9 和 10 都不发生。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.2.2"
+          ],
+          "items": [
+            "步骤 7–10、注 5；图 10.14.2.2-1 目标侧授权框、发往客户端 2 的箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnected-call-with-topology-hiding-response-and-order",
+      "title": "被叫的请求和响应有先后，但不必照图排在步骤 11 之前",
+      "conditions": [
+        "读图示去程、回程及建立路径的条件。"
+      ],
+      "conclusion": "步骤 11–14 的呼叫响应从目标主业务服务器，经伙伴网关、主叫侧网关、主叫的服务服务器返回客户端 1。注 5 允许步骤 9、10 在步骤 8 之后、步骤 15 之前的任意时点发生，但必须先 9 后 10。步骤 15 以呼叫响应成功为条件，正文写建立话权控制和媒体路径；图中写话权／传输控制和媒体路径。通过来源授权本身不等于路径已经建立。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.2.2"
+          ],
+          "items": [
+            "步骤 9–15 及注 5；图 10.14.2.2-1 回程箭头、步骤 15 的路径标签"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-partner-group-affiliation-with-topology-hiding",
+    "r20-identity-partner-migration-authorization-checks-records-and-service-notice",
+    "r20-calls-group-call-media-replication-in-partner-system",
+    "r20-calls-interconnected-group-call-local-configuration-enforcement"
+  ],
+  "limitations": [
+    "本例没有画目标客户端迁移后需要继续转发请求的情形。这里给的是通用呼叫信令流程，不规定具体协议、地址改写或媒体必须经过的网关。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

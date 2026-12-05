@@ -1,0 +1,104 @@
+{
+  "topic_id": "r20-calls-group-call-media-replication-in-partner-system",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.14.4.1–.2：组呼跨越互联的 MC 系统，伙伴系统负责为其服务的组成员复制媒体。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "group-call-media-replication-in-partner-system-systems-and-affiliation",
+      "title": "主系统和伙伴系统是相对于组说的，不是按接收者是否发生过迁移来分",
+      "conditions": [
+        "组呼由在该组主系统接受 MC 业务的客户端 1 发起，两个系统已互联。"
+      ],
+      "conclusion": "客户端 2、3 和 n 在该组的伙伴系统接受业务；客户端 1、2、3 和 n 均已归属该组。对接收端自己而言，它们可能就在各自的主系统接受业务，也可能有一个或多个已成功迁移到伙伴系统。这里看的是谁正在为接收者提供业务，不要求所有接收者都先迁移。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.4.1",
+            "10.14.4.2"
+          ],
+          "items": [
+            "适用范围、流程首段、前置条件 1–3 和注 2；图 10.14.4.2-1 的系统分区"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-call-media-replication-in-partner-system-permission",
+      "title": "组呼和媒体路径已建立，客户端 1 还要取得本次发送许可",
+      "conditions": [
+        "步骤 1 中，组呼已经建立，话权控制或传输控制路径及媒体路径也已建立。"
+      ],
+      "conclusion": "客户端 1 请求向组发送媒体；组宿主 MC 业务服务器向客户端 1 授予所请求的话权或传输许可（步骤 2）。图把这条返回箭头简写成 Floor grant，正文并不只限于话权。建立媒体路径不等于已经获准发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.4.2"
+          ],
+          "items": [
+            "步骤 1–2 的请求方和授权方；图 10.14.4.2-1 步骤 1 的跨栏说明和步骤 2 的返回箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-call-media-replication-in-partner-system-one-stream",
+      "title": "客户端 1 向组宿主发媒体；组宿主只向伙伴侧服务服务器发送一路",
+      "conditions": [
+        "客户端 1 获准向组发送媒体。"
+      ],
+      "conclusion": "步骤 3a：客户端 1 把媒体流发给组宿主 MC 业务服务器。步骤 3b：组宿主向伙伴系统中为客户端 2、3 和 n 提供业务的那台 MC 业务服务器发送单一媒体流。这里的“一路”说的是这两台服务器之间，不是说组宿主要跨系统给每个接收端分别发一路。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.4.2"
+          ],
+          "items": [
+            "步骤 3a–3b，尤其是步骤 3b 的 single media stream；图 10.14.4.2-1 两段媒体流"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-call-media-replication-in-partner-system-partner-replication",
+      "title": "伙伴侧服务服务器复制分发；给成员的承载可以是单播，也可以是组播",
+      "conditions": [
+        "伙伴侧服务服务器收到组宿主送来的那一路媒体。"
+      ],
+      "conclusion": "步骤 3c 由为客户端 2、3 和 n 提供业务的服务器复制并向这些客户端分发媒体。图把这一步画成覆盖该服务器和接收客户端的一个媒体分发框。注 3 允许向这些客户端使用单播或组播承载；这不是在为步骤 3b 的服务器间链路指定承载。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.14.4.2"
+          ],
+          "items": [
+            "步骤 3c、注 3；图 10.14.4.2-1 步骤 3c 在伙伴系统内的范围"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-mbms-coordination-within-one-group-call",
+    "r20-calls-mbms-dynamic-downlink-and-return-to-unicast",
+    "r20-calls-interconnected-call-with-topology-hiding",
+    "r20-calls-interconnected-group-call-local-configuration-enforcement"
+  ],
+  "limitations": [
+    "本节给出服务器之间和接收侧的媒体路径，不规定编码、承载选择算法或必用组播。图未画出任一系统可能采用的拓扑隐藏，不等于要求关闭拓扑隐藏。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
