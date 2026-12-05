@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-location-mc-gateway-ue-on-demand-access-network-location-report",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§11.5.2.3.2。用户希望通过非 3GPP 设备访问 MC 业务，MC 客户端已经通过 MC 网关 UE 完成业务授权。要立即上报的内容中包括与 3GPP 接入网有关的位置，客户端可以向网关取这部分信息。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "mc-gateway-ue-on-demand-access-network-location-report-lms-or-event",
+      "title": "立即上报有两种起因，不一定由 LMS 发起",
+      "conditions": [
+        "客户端需要立即向 LMS 发位置报告，所需信息包括与 3GPP 接入网有关的位置。"
+      ],
+      "conclusion": "一种起因是收到 LMS 的即时位置请求；另一种是发生了要求立即上报的事件。初次登录、组呼是文中给的事件例子，不表示每次登录或组呼都必须上报。两种情形都可以走这里的网关取数流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.2"
+          ],
+          "items": [
+            "引言、两项前提、步骤 1；图 11.5.2.3.2-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-on-demand-access-network-location-report-permission-distinct",
+      "title": "业务已获授权，共享位置仍要问用户",
+      "conditions": [
+        "已满足“客户端经网关完成业务授权”的前提，进入即时上报流程。"
+      ],
+      "conclusion": "先告知 MC 业务用户，并询问是否允许共享位置；用户可以接受，也可以拒绝。先前的业务授权不等于这次的共享许可。步骤 2 后列出的是取数、上报流程，正文和图均未另列拒绝后的消息或动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.2"
+          ],
+          "items": [
+            "第二项前提；步骤 2；图 11.5.2.3.2-1 客户端一侧的许可提示"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-on-demand-access-network-location-report-request-reply",
+      "title": "先向网关取数：请求往网关走，报告回客户端",
+      "conditions": [
+        "客户端需要的是与 MC 网关 UE 自身的 3GPP 接入网有关的位置信息。"
+      ],
+      "conclusion": "MC 客户端向 MC 网关 UE 发送网关位置请求（MC GW Location information request）；网关 UE 将客户端所要的位置信息放入网关位置报告，发回客户端。这份报告的接收方不是 LMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.2"
+          ],
+          "items": [
+            "步骤 3、4；图 11.5.2.3.2-1 中客户端与网关之间的两条反向箭头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mc-gateway-ue-on-demand-access-network-location-report-client-to-lms",
+      "title": "再向 LMS 上报：客户端更新本地信息，网关只转送这份报告",
+      "conditions": [
+        "客户端已收到网关返回的接入网位置信息。"
+      ],
+      "conclusion": "客户端先用网关返回的信息更新本地可用的位置信息，再向 LMS 发位置报告。报告包含 LMS 指定且客户端可提供的位置信息。图中步骤 6 写明报告经 MC 网关 UE 送达；报告的发送者仍是客户端，接收者是 LMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.2"
+          ],
+          "items": [
+            "步骤 5、6；图 11.5.2.3.2-1 步骤 6 的 via MC Gateway UE 说明"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-on-demand-location-reporting-procedure",
+    "r20-identity-gateway-ue-relayed-reference-points-and-gw-local",
+    "r20-location-gateway-location-configuration-report-and-request-fields"
+  ],
+  "limitations": [
+    "本节没有给出用户拒绝后的处理步骤，也没有指定请求和报告的报文编码。图中的网关既是接入网位置信息的来源，又是客户端向位置管理服务器（LMS）上报时经过的节点；这两种作用对应不同的报告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

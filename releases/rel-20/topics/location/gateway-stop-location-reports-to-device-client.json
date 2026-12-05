@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-location-gateway-stop-location-reports-to-device-client",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§11.5.2.3.3。非 3GPP 设备上的 MC 客户端不再需要网关提供位置信息。取消的是网关到该客户端的位置上报，不是向位置管理服务器（LMS）退订。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "gateway-stop-location-reports-to-device-client-reuse-configuration",
+      "title": "取消复用上报配置，不是向网关要最后一次位置",
+      "conditions": [
+        "用户希望通过非 3GPP 设备接入 MC 业务；MC 客户端已经通过 MC 网关 UE 完成业务授权，且不再需要该网关的位置报告。"
+      ],
+      "conclusion": "客户端复用 §11.5.2.3.1 的位置上报配置流程。图 11.5.2.3.3-1 的图题虽写“On-demand location reporting procedure”，但本节标题、步骤及图内的停止动作均指向取消，不是再做一次即时位置查询。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.3"
+          ],
+          "items": [
+            "节首、三项前提、图 11.5.2.3.3-1 的图题与图内步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-stop-location-reports-to-device-client-send-and-interpret",
+      "title": "用配置表示取消，但不能据此断定线上连请求人 ID 都没有",
+      "conditions": [
+        "步骤 1 的发送方是位置管理客户端，接收方是 MC 网关 UE。图内发送方简写为 MC Client，箭头标的是 MC GW Location reporting configuration。"
+      ],
+      "conclusion": "正文说发送“不带任何信息元素”的配置。对照配置表 11.5.2.2.1-1：请求人的 MC service ID 标为 M；所请求的位置、触发条件、连续报告的最小间隔三项标为 O，并引用注 1。注 1 说明这些元素都不出现时，表示取消已配置的位置上报。流程文字和字段表应分别保留，不能从流程写法推出线上必须省略 ID 或发送空报文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.3"
+          ],
+          "items": [
+            "步骤 1、图 11.5.2.3.3-1 的请求箭头；字段对照：表 11.5.2.2.1-1 的 M/O 单元格及注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gateway-stop-location-reports-to-device-client-stop-one-leg",
+      "title": "网关停止发给此客户端，没有向 LMS 发取消的步骤",
+      "conditions": [
+        "MC 网关 UE 收到上述配置。"
+      ],
+      "conclusion": "步骤 2 是网关停止向 MC 客户端发送位置信息报告。图中停止动作落在网关一侧，两步均无 LMS 参与。本节没有说明该客户端对 LMS 的其他上报、服务器端位置订阅或其他网关服务也随之结束。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "11.5.2.3.3"
+          ],
+          "items": [
+            "步骤 2 及图 11.5.2.3.3-1 的两条泳道与网关停止框"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-gateway-ue-relayed-reference-points-and-gw-local",
+    "r20-location-single-system-cancel-location-subscription",
+    "r20-location-gateway-location-configuration-report-and-request-fields",
+    "r20-location-gateway-access-network-event-location-reporting"
+  ],
+  "limitations": [
+    "本节没有定义取消消息的线上编码，也没有要求删除已有位置记录或停止其他客户端的上报。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
