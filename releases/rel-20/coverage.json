@@ -10230,6 +10230,86 @@
               ]
             }
           ]
+        },
+        {
+          "domain": "groups",
+          "title": "逐用户和逐组归属的 PIDF 都有 tuple，它们的 id 分别是谁？",
+          "can_answer": "同一用户用两个客户端关注某个组：逐用户归属和逐组归属怎样用 entity、tuple 和 affiliation 表达？哪些状态、期限和别名可选？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.3.1.2 前两段语法。读归属正文时先看视角：逐用户是「用户 → 客户端 → 组」，逐组是「组 → 一名用户 → 客户端」。它们使用相同的 MIME 类型 `application/pidf+xml`，但同名的 `id` 不代表同一类对象。",
+          "not_established": "这里讲两种归属正文的构造，不是第三种逐组动态数据正文，也不是通知流程。语法说某字段“可含”，不排除具体流程要求必带；不能从元素缺失推断归属状态或默认到期时间。",
+          "read": [
+            {
+              "title": "逐用户和逐组归属的 PIDF 都有 tuple，它们的 id 分别是谁？",
+              "path": "topics/groups/read-per-user-and-per-group-mcptt-affiliation-pidf.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "逐组动态数据 PIDF：怎样从组找到成员、客户端和功能别名？",
+          "can_answer": "逐组动态数据正文里，组 ID、成员 ID 和客户端 ID 各在哪一层？哪些组字段可省，什么时候 expires 不能省？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.3.1.2「逐组动态数据」这段语法。按三层读：`presence@entity` 指组，`tuple@id` 指已归属成员，`affiliation@client` 指该成员对这个组有兴趣的客户端。下文 `元素@属性` 表示该元素上的 XML 属性。",
+          "not_established": "这不是逐组归属信息，也不是订阅过滤器；本页描述正文结构，不规定订阅权限、变化触发条件或发送时机。规范正文与 XSD 对一个属性的拼写不同，不能据此断言两种拼写可互换。",
+          "read": [
+            {
+              "title": "逐组动态数据 PIDF：怎样从组找到成员、客户端和功能别名？",
+              "path": "topics/groups/read-mcptt-per-group-dynamic-data-pidf.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "读 MCPTT 的 PIDF：归属状态、组状态和组呼标志分别看哪个字段？",
+          "can_answer": "怎样区分 affiliation 的 status 和 groupStatus？哪些属性在 XSD 中可选，组动态数据还要看哪张取值表？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.3.1.2。表 9.3.1.2-1 定义 PIDF 扩展的 XML 元素、类型和属性；表 -2 指定命名空间；表 -3 给出组状态的 ABNF 取值。",
+          "not_established": "这些表说明字段怎样编码，不单独决定一条消息何时发送、出现几个用户或客户端，或者缺字段时业务上取什么值。XSD 标为可选，不等于每条 SIP 流程都可省略。此处没有验证任何终端或服务器的实现。",
+          "read": [
+            {
+              "title": "读 MCPTT 的 PIDF：归属状态、组状态和组呼标志分别看哪个字段？",
+              "path": "topics/groups/mcptt-pidf-extension-attributes-namespaces-and-state-values.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "同一个 presence 过滤表达式，怎样选一台客户端，怎样选一个用户？",
+          "can_answer": "在 application/simple-filter+xml 里，哪一个 id 标识过滤器，哪一个 id 选通知中的条目？按客户端和按用户过滤时分别填什么？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§§9.3.2.1–.2。逐客户端和逐用户两种过滤器的表达式形状相同，区别在于用什么标识匹配 PIDF 的 tuple。",
+          "not_established": "这是 presence 事件通知内容的过滤语法，不是授权规则，也不决定订阅是否成功。逐组动态数据是第三种用途，不套用这里的两种 tuple 选择方式。",
+          "read": [
+            {
+              "title": "同一个 presence 过滤表达式，怎样选一台客户端，怎样选一个用户？",
+              "path": "topics/groups/filter-mcptt-presence-notifications-by-client-or-user.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "订阅 MCPTT 组动态数据：过滤器怎样指定想看的字段？",
+          "can_answer": "怎样只订阅组状态、广播别名、重组别名、组呼进行中信息，或全部已归属用户的 Contact 地址？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.3.2.2 的逐组动态数据分支。`application/simple-filter+xml` 告诉对端“想从 presence 通知中取哪些数据”；它不是返回这些值的 `application/pidf+xml` 正文。",
+          "not_established": "下列五种写法保留原文。对照 §9.3.1.2：PIDF 扩展模式以 `urn:3gpp:ns:mcpttPresInfo:1.0` 为目标命名空间，局部属性默认不限定命名空间；过滤器却把 `pidf:` 写在扩展元素和属性名上。不要把绑定声明误当作可以互换两个前缀的依据。这是原文对照，不是经运行验证的 XPath 或勘误。",
+          "read": [
+            {
+              "title": "订阅 MCPTT 组动态数据：过滤器怎样指定想看的字段？",
+              "path": "topics/groups/select-mcptt-group-dynamic-data-with-presence-filter.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
         }
       ]
     }

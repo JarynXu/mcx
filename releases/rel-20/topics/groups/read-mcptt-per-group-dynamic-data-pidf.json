@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-groups-read-mcptt-per-group-dynamic-data-pidf",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.3.1.2「逐组动态数据」这段语法。按三层读：`presence@entity` 指组，`tuple@id` 指已归属成员，`affiliation@client` 指该成员对这个组有兴趣的客户端。下文 `元素@属性` 表示该元素上的 XML 属性。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "read-mcptt-per-group-dynamic-data-pidf-root",
+      "title": "组层：entity 标识组；组状态和修改人可以不带",
+      "conditions": [
+        "正在读取表示逐组动态数据的 `application/pidf+xml` 正文。"
+      ],
+      "conclusion": "本段按 RFC 3856 引入正文构造，根元素 `<presence>` 则按 RFC 3863，`entity` 属性取本组 MCPTT group ID。根下可以有 `<groupStatus>`，其值按表 9.3.1.2-3 选；该元素可以带 `ModifiedBy` 属性。有组标识不代表正文必有组状态或修改人。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.3.1.2"
+          ],
+          "items": [
+            "逐组动态数据段引导句及第 1)–4) 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-per-group-dynamic-data-pidf-additional",
+      "title": "组的附加数据：区分属性和子元素；进行中标志有两种原文拼写",
+      "conditions": [
+        "需要读取组广播别名、重组别名或组呼进行中信息。"
+      ],
+      "conclusion": "`<additionalData>` 是 `<presence>` 的可选子元素。其上的组广播别名 `groupBroadcastAlias` 和重组别名 `groupRegroupAlias` 都是可选属性，不是子元素。组呼进行中也列作可选属性，但第 8) 项写作 `groupCallOnoing`，同条表 9.3.1.2-1 的 XSD 声明为 `groupCallOngoing`；本版两处不一致。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.3.1.2"
+          ],
+          "items": [
+            "逐组动态数据段第 5)–8) 项；拼写对照表 9.3.1.2-1 的 additionalDataType 属性声明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-per-group-dynamic-data-pidf-member-client",
+      "title": "一个已归属用户一个 tuple，不是一个客户端一个 tuple",
+      "conditions": [
+        "需要从这份组数据中找成员及其客户端。"
+      ],
+      "conclusion": "对本组的每个已归属 MCPTT ID，`<presence>` 下有一个 `<tuple>`；其 `id` 填组成员的 MCPTT ID。每个 `<tuple>` 有一个 `<status>`。如果该用户在某个 MCPTT 客户端上对本组有兴趣，该客户端就对应 `<status>` 下的一个 `<affiliation>`，其 `client` 属性填该客户端的 ID。成员按已归属来选；客户端按用户是否在该客户端上对组有兴趣来选。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.3.1.2"
+          ],
+          "items": [
+            "逐组动态数据段第 9)–13) 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-per-group-dynamic-data-pidf-expiry",
+      "title": "通用语法可省 expires，指定的组动态数据 NOTIFY 不可省",
+      "conditions": [
+        "判断 `<affiliation>` 上是否应有 `expires` 属性。"
+      ],
+      "conclusion": "本段语法允许它带 `expires`，表示该用户在该客户端对该组的归属何时到期。但组所属服务器按 §9.2.2.3.10 生成动态数据变化通知时，该流程要求在 `<affiliation>` 中包含这个属性。前者规定正文能表达什么，后者限定这类通知必须表达什么；两者都不是 SIP 的 Expires 头。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.3.1.2"
+          ],
+          "items": [
+            "逐组动态数据段第 14) 项；对照 §9.2.2.3.10 步骤 2)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-per-group-dynamic-data-pidf-alias",
+      "title": "功能别名归到用户的 status，不挂在某个客户端下面",
+      "conditions": [
+        "要表示 `tuple@id` 标识的组成员已经激活的功能别名。"
+      ],
+      "conclusion": "对该成员已激活的每个功能别名，`<status>` 下可以有一个 `<functionalAlias>` 子元素，`functionalAliasID` 属性取对应的功能别名 ID。这与组层 `<additionalData>` 上的广播、重组别名不是同一字段，也不要求每个成员都有功能别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.3.1.2"
+          ],
+          "items": [
+            "逐组动态数据段第 15) 项；组层属性对照第 6)–7) 项"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-distinguish-mcptt-affiliation-and-group-dynamic-pidf",
+    "r20-groups-group-owner-notifies-per-group-dynamic-data",
+    "r20-groups-subscribe-to-mcptt-group-dynamic-data",
+    "r20-groups-read-per-user-and-per-group-mcptt-affiliation-pidf",
+    "r20-groups-mcptt-pidf-extension-attributes-namespaces-and-state-values",
+    "r20-groups-select-mcptt-group-dynamic-data-with-presence-filter"
+  ],
+  "limitations": [
+    "这不是逐组归属信息，也不是订阅过滤器；本页描述正文结构，不规定订阅权限、变化触发条件或发送时机。规范正文与 XSD 对一个属性的拼写不同，不能据此断言两种拼写可互换。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
