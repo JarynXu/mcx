@@ -1,0 +1,165 @@
+{
+  "topic_id": "r20-calls-ad-hoc-group-emergency-alert-request-cancel-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。这里读临时组（ad hoc group）紧急告警的七张信息流表。先辨认方向和动作，再读字段：同名的 MC service ID 可以指告警人、目标方、取消操作人或被取消告警的用户。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-client-request-and-selection",
+      "title": "客户端向服务器请求告警：必带告警人 ID 和选人条件",
+      "conditions": [
+        "总则把临时组告警的发起、取消以及加入、离开进行中的告警列为 MCPTT、MCVideo、MCData 使用的流程。此处看发起请求的客户端到服务器方向。"
+      ],
+      "conclusion": "必须提供告警人的 MC 业务 ID，以及供服务器确定参与者的条件。条件可以写明细、给出能识别条件的标签，或两者并用；指定某个区域只是一个例子。告警人的功能别名、所属任务关键组织名称、告警客户端的位置、与告警有关的补充信息均可选。临时组 ID 在这个方向也可选，但省略后服务器有明确义务。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.1",
+            "10.10.3.2.1"
+          ],
+          "items": [
+            "总则的流程及业务列表；表 10.10.3.2.1-1 表前方向、全部七个信息元素"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-group-id-fallback",
+      "title": "未提供临时组 ID：服务器既要分配，也要返回",
+      "conditions": [
+        "客户端向服务器发起临时组告警；可选的临时组 ID 字段用于携带 MC 业务用户生成的组 ID。"
+      ],
+      "conclusion": "若该字段缺失，服务器必须为这次告警分配一个组 ID，并把它返回告警人。这不等于把组 ID 放进名为“请求返回”的授权结果表：那张表没有组 ID 行；仅凭这两表不能指定用哪一条底层消息交付组 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.1",
+            "10.10.3.2.2a"
+          ],
+          "items": [
+            "表 10.10.3.2.1-1 的 Ad hoc group ID 行和表注；表 10.10.3.2.2a-1 的全部三行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-server-request-fields",
+      "title": "服务器向客户端发告警：组 ID 必带，实际采用的选人条件可选",
+      "conditions": [
+        "读告警请求的服务器到客户端方向；不是照抄客户端发给服务器的请求。"
+      ],
+      "conclusion": "告警人的 MC 业务 ID 和关联告警的目标临时组 ID 必带。告警人的功能别名、组织名、告警客户端的位置及补充信息仍可选。服务器还可携带它确定参与者时实际使用的条件，用条件明细、标签或两者表示。区分上行必带的“用什么条件选人”和下行可选的“实际用了什么条件”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.1",
+            "10.10.3.2.2"
+          ],
+          "items": [
+            "表 10.10.3.2.2-1 表前方向、全部七行；对照 表 10.10.3.2.1-1 的参与者条件行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-auth-return-versus-response",
+      "title": "告警“请求返回”报授权结果，“响应”里的用户 ID 指目标方",
+      "conditions": [
+        "判断当前读的是告警请求返回（request return），还是告警响应（response）。"
+      ],
+      "conclusion": "请求返回只定义服务器到客户端：必带告警人的 MC 业务 ID 和授权成功或失败的结果，告警人的功能别名可选。告警响应则定义客户端到服务器和服务器到客户端两个方向：目标方的 MC 业务 ID、关联告警的目标临时组 ID 必带；目标方功能别名及服务器实际采用的参与者条件可选。条件仍可写明细、标签或两者。授权成功并不是说目标方已响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.2a",
+            "10.10.3.2.3"
+          ],
+          "items": [
+            "表 10.10.3.2.2a-1 和 表 10.10.3.2.3-1 的方向和全部信息元素"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-cancel-request-identities",
+      "title": "取消请求有两个用户 ID：谁在取消，取消的是谁的告警？",
+      "conditions": [
+        "取消请求可从客户端发给服务器，也可从服务器发给客户端。"
+      ],
+      "conclusion": "第一行 MC 业务 ID 必带，标识执行取消的用户。第二行 ID 可选，只能在请求取消另一用户告警时出现，标识告警被请求取消的用户；若无第二行，就是取消操作人自己的告警。与这次告警关联的临时组 ID 必带。两行用户 ID 不是网络发送端和接收端的地址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.4"
+          ],
+          "items": [
+            "表 10.10.3.2.4-1 的表前方向、两个 MC service ID 行、Ad hoc group ID 行和表注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-cancel-alert-not-group-state",
+      "title": "哪几项可以随取消请求附带？",
+      "conditions": [
+        "客户端或服务器传送临时组告警取消请求。"
+      ],
+      "conclusion": "取消操作人的功能别名、关于这次取消的补充信息，以及请求取消全组“紧急进行中”状态的指示均可选。最后一项是对组状态的另一项请求，不是取消用户告警就已经清除了全组状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.4"
+          ],
+          "items": [
+            "表 10.10.3.2.4-1 的 Functional alias、组状态取消请求、Additional information 三个可选项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-request-cancel-fields-cancel-return-versus-response",
+      "title": "取消请求返回与取消响应：用户 ID 都指被取消告警的用户",
+      "conditions": [
+        "区分取消请求返回（cancel request return）和取消响应（cancel response）。"
+      ],
+      "conclusion": "取消请求返回由服务器给客户端：被取消告警用户的 MC 业务 ID、授权成功或失败的结果必带，该用户的功能别名可选。取消响应可在客户端到服务器及服务器到客户端两个方向传递：该用户的 MC 业务 ID 和告警关联的临时组 ID 必带，该用户的功能别名可选。两表写的都不是“取消操作人”；自己取消时二者才自然重合。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.4a",
+            "10.10.3.2.5"
+          ],
+          "items": [
+            "表 10.10.3.2.4a-1 与 表 10.10.3.2.5-1 的方向和全部信息元素"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-on-network-emergency-alert-request-and-response-fields",
+    "r20-calls-on-network-emergency-alert-cancel-fields",
+    "r20-calls-ad-hoc-emergency-alert-participant-list-information-flows",
+    "r20-calls-ad-hoc-group-emergency-alert-modify-fields"
+  ],
+  "limitations": [
+    "M 表示必选，O 表示可选。这里的双向表示规范给两个方向定义了同一种信息流，不代表每次都要往返一次。信息表不规定底层编码、发送次序或接收方是否已经处理告警。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

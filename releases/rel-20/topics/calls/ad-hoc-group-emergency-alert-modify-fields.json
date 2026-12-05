@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-calls-ad-hoc-group-emergency-alert-modify-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。这三张信息元素表描述修改 ad hoc 组紧急告警的参与者筛选条件。M 表示必选，O 表示可选。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "ad-hoc-group-emergency-alert-modify-fields-request-identity-and-direction",
+      "title": "修改请求带谁的身份、哪个组？能从服务器发往服务器吗？",
+      "conditions": [
+        "读取客户端发给业务服务器，或业务服务器发给另一业务服务器的修改请求。"
+      ],
+      "conclusion": "请求必带发起修改且有权修改该组筛选条件的 MC 业务用户 ID，以及该告警使用的 ad hoc 组 ID。可选项有请求用户的功能别名、请求客户端的位置和请求方提供的告警补充说明（例如告警原因）。用户 ID 不是服务器的 ID，位置也不是目标参与者的位置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.12"
+          ],
+          "items": [
+            "表 10.10.3.2.12-1 前的两个发送方向；MC service ID、Functional alias、Ad hoc group ID、Location information、Additional information 行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-modify-fields-request-criteria",
+      "title": "请求必须给筛选条件，不是必须给一份用户名单",
+      "conditions": [
+        "为修改请求填写用于确定参与者名单的条件。"
+      ],
+      "conclusion": "该条件为 M。可以给条件详情、能标识该条件的标签，或两者一起给。业务服务器用它来确定参与者；按地理区域选人只是例子。即使不带请求客户端自身的位置，也不能因此省略筛选条件。这两项在表中是不同字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.12"
+          ],
+          "items": [
+            "表 10.10.3.2.12-1 的参与者筛选条件（M）和请求客户端位置（O）行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-modify-fields-authorization-return",
+      "title": "请求返回只报告授权成败，不等于修改成功",
+      "conditions": [
+        "业务服务器向业务客户端发送修改请求返回（modify request return）。"
+      ],
+      "conclusion": "三项字段是：请求用户的 MC 业务 ID（M）、该用户的功能别名（O）、授权结果（M，成功或失败）。这张表没有组 ID 或修改结果，也没列服务器到服务器的发送方向。拿到授权成功，不能据此断言参与者条件已改好。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.12a"
+          ],
+          "items": [
+            "表 10.10.3.2.12a-1 的方向说明和全部三行"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-modify-fields-response-result-and-server-group",
+      "title": "修改响应报告操作成败；必带的是服务器侧的组 ID",
+      "conditions": [
+        "业务服务器向客户端或另一业务服务器发送修改响应（modify response）。"
+      ],
+      "conclusion": "响应必带请求修改且获授权的用户的 MC 业务 ID、业务服务器侧的 ad hoc 组 ID 和操作结果（Result，成功或失败）。这个组 ID 标识本次修改参与者条件所针对的临时组；它不是业务服务器自身的身份。请求用户的功能别名可选。这里的 Result 和请求返回里的 Authorization result 含义不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.12a",
+            "10.10.3.2.13"
+          ],
+          "items": [
+            "表 10.10.3.2.13-1 方向说明及用户身份、功能别名、服务器侧 ad hoc 组 ID、Result 行；对照表 10.10.3.2.12a-1 的授权结果"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-hoc-group-emergency-alert-modify-fields-response-used-criteria",
+      "title": "响应可不带服务器实际采用的条件",
+      "conditions": [
+        "对照请求里的参与者筛选条件和修改响应里的结果条件。"
+      ],
+      "conclusion": "请求里的筛选条件是 M；响应中说明服务器实际用来确定参与者的条件是 O。若带，仍可给详情、标识条件的标签，或二者并列。这个可选项不是最终成员名单；缺少它不妨碍从必选的 Result 字段读出修改成败。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.10.3.2.12",
+            "10.10.3.2.13"
+          ],
+          "items": [
+            "表 10.10.3.2.12-1 的筛选条件（M）；表 10.10.3.2.13-1 的结果条件（O）与 Result（M）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ad-hoc-group-emergency-alert-participant-list",
+    "r20-calls-ad-hoc-group-emergency-alert-administration",
+    "r20-calls-ad-hoc-emergency-alert-participant-list-information-flows",
+    "r20-calls-ad-hoc-group-emergency-alert-request-cancel-fields"
+  ],
+  "limitations": [
+    "表中给的是各信息流的方向及字段，不是三条消息在所有场景下的固定时序；也未规定线上的编码、授权判定算法或修改失败后的处置。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
