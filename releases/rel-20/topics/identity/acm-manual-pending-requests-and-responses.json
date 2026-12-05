@@ -1,0 +1,104 @@
+{
+  "topic_id": "r20-identity-acm-manual-pending-requests-and-responses",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.17.3.0、§§10.17.3.1.1–10.17.3.1.2。ACM 指管理类配置管理。本页区分两件事：对配置变更作出业务判断，以及把等待处理的数据交给获授权的人。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "acm-manual-pending-requests-and-responses-choose-manual-or-automatic",
+      "title": "哪些命令要交给人？",
+      "conditions": [
+        "MC 系统处理收到的 ACM 命令时，可依本地策略为不同事务制定规则。"
+      ],
+      "conclusion": "人工方式由获授权的 MC 业务用户或管理员通过 ACM 客户端管理、答复请求。自动方式可由 ACM 服务器或自动化 ACM 客户端处理（§10.17.3.2）。不是所有事务都必须等人审批。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.3.0",
+            "10.17.3.1.1"
+          ],
+          "items": [
+            "§10.17.3.0 两种处理方式及其后的本地策略说明；§10.17.3.1.1 人工方式的用途和执行方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-manual-pending-requests-and-responses-forward-request",
+      "title": "收到新的请求：建议转交本系统的授权用户",
+      "conditions": [
+        "ACM 服务器收到一项 ACM 请求，并按人工方式处理。"
+      ],
+      "conclusion": "规范用 should：服务器宜把请求转给本 MC 系统的授权用户。目标用户尚未登录时，转交可能要等很久。图的前提还列有一项应由授权用户核验的请求；这不表示收到的每份响应也要审批。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.3.1.2"
+          ],
+          "items": [
+            "§10.17.3.1.2 首段与图前第 2、3 项前提：转交对象、请求核验及用户未登录"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-manual-pending-requests-and-responses-store-response",
+      "title": "收到先前请求的响应：离线时先存，等用户重新登录再通知",
+      "conditions": [
+        "ACM 服务器收到先前已发出的 ACM 请求的响应，而相应的授权用户尚未登录。"
+      ],
+      "conclusion": "服务器宜保存这份响应，并在用户重新登录时通知该用户（should）。图前另列明：服务器已收到并保存一项请求或一份响应，因此待办数据不限于新请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.3.1.2"
+          ],
+          "items": [
+            "§10.17.3.1.2 第二段及图前第 1 项前提：先前请求的响应、保存与重新登录通知"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-manual-pending-requests-and-responses-notify-then-retrieve",
+      "title": "登录只触发待办通知；数据由客户端另行索取",
+      "conditions": [
+        "在图示人工待办流程中，目标授权用户原先未登录，服务器已有保存的数据。"
+      ],
+      "conclusion": "① 授权 MC 业务用户登录 ACM 客户端。② 服务器通知客户端有待办数据。③ 客户端向服务器索取数据。④ 服务器才把保存的数据发回客户端。第④步是对取数的响应，不是对原配置请求作出批准。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.3.1.2"
+          ],
+          "items": [
+            "图 10.17.3.1.2-1、步骤 1–4 及末注：ACMS／ACMC、通知与取数方向、各事务另述"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-acm-pending-request-notification-and-retrieval",
+    "r20-identity-acm-interconnection-reference-points",
+    "r20-identity-acm-automatic-request-processing-server-or-client",
+    "r20-groups-acm-partner-home-group-membership-update-procedure"
+  ],
+  "limitations": [
+    "这里未规定用户多久必须登录、待办何时过期，也没有把取到数据等同于批准或应用变更。具体 ACM 事务的请求和响应见引用本流程的相应条款。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

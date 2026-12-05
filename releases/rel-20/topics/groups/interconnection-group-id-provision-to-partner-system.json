@@ -1,0 +1,143 @@
+{
+  "topic_id": "r20-groups-interconnection-group-id-provision-to-partner-system",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.17.4.2.1、10.17.4.2.2。这里交付的是一份互联组 ID 清单，不是给用户加组或退组。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "interconnection-group-id-provision-to-partner-system-home-and-recipient",
+      "title": "归属系统提供组 ID；请求同时点明要交给伙伴的谁",
+      "conditions": [
+        "主系统和伙伴系统已经互联，双方都实现了 ACM 功能。"
+      ],
+      "conclusion": "在哪个系统定义互联组，哪个系统就须向伙伴提供其标识。总则允许主侧授权用户向伙伴 ACM 服务器或授权客户端提供一个或多个新的互联组 ID。具体流程以主系统是至少一个互联组的归属系统、发起人有提供名单的权限为前提：主客户端发给自己的服务器两项信息，一份互联组 ID 清单，以及选定的伙伴侧授权用户的 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.2.1",
+            "10.17.4.2.2"
+          ],
+          "items": [
+            "总则首段；流程引言、前提第 1–4 项、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnection-group-id-provision-to-partner-system-authorization-and-indication",
+      "title": "主侧授权失败就停止；伙伴回“正在处理”不等于交付",
+      "conditions": [
+        "主系统 ACM 服务器收到本方客户端的请求。"
+      ],
+      "conclusion": "主服务器核验发起用户对此请求的权限。未通过就终止流程，不把请求转给伙伴；通过才转给伙伴服务器。伙伴服务器存储、核验并评估请求，并向主系统发过程指示。图中这条指示从伙伴服务器经主服务器到主客户端。此时不能认定清单已经交付。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.2.2"
+          ],
+          "items": [
+            "步骤 2–4；图 10.17.4.2.2-1 的两段步骤 4 过程指示，对照步骤 8–10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnection-group-id-provision-to-partner-system-partner-policy",
+      "title": "伙伴可自动处理，也可让客户端核验",
+      "conditions": [
+        "伙伴按本地策略决定如何处理已收到的请求。"
+      ],
+      "conclusion": "伙伴服务器可以按 §10.17.3.2 自动处理，直接进入步骤 8 返回响应，不必经过图中虚线的步骤 5–7。若要求客户端核验、选定的伙伴授权用户却未登录，转入 §10.17.3.1 的待办流程；未登录不等于拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.2.2"
+          ],
+          "items": [
+            "步骤 4 的两条本地策略分支；图 10.17.4.2.2-1 步骤 5–8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnection-group-id-provision-to-partner-system-alias-resolution",
+      "title": "按功能别名投递：一个客户端直发，多个选一，未激活则保存",
+      "conditions": [
+        "请求以功能别名为目标时，两侧 ACM 服务器都须事先订阅各自系统内的功能别名控制服务器。下述投递规则用于伙伴要求客户端核验的分支。"
+      ],
+      "conclusion": "伙伴服务器解析该别名。仅一个 ACM 客户端激活时发给它；多个客户端激活时按伙伴本地策略只选其中一个，不群发；当前未激活时由伙伴服务器保存请求。本段未给出过期时间或自动丢弃条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.2.2"
+          ],
+          "items": [
+            "最后一项前提；步骤 4 客户端核验分支下三种别名状态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnection-group-id-provision-to-partner-system-client-handling",
+      "title": "交给伙伴用户处理，并不要求其必须保存名单",
+      "conditions": [
+        "本地策略选择客户端核验，伙伴服务器向伙伴客户端转交已存请求。"
+      ],
+      "conclusion": "选定的伙伴授权用户处理这些组 ID。“留存供日后使用”只是示例；伙伴系统内部具体做什么不在 3GPP 规范范围内。伙伴客户端随后把组标识提供响应发给伙伴服务器。步骤 4 未激活时由服务器保存的是请求，与这里用户是否保存 ID 是两件事。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.2.2"
+          ],
+          "items": [
+            "步骤 4 未激活分支；步骤 5–7；图 10.17.4.2.2-1 伙伴客户端泳道"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interconnection-group-id-provision-to-partner-system-return-and-pending",
+      "title": "最终响应从伙伴服务器返回，主侧先保存，再通知发起人",
+      "conditions": [
+        "伙伴服务器自动处理完毕，或已收到本方客户端的提供响应。"
+      ],
+      "conclusion": "伙伴服务器向主服务器返回组标识提供响应。主服务器保存响应。步骤 9 正文称 identity provision response，图中写 information provision response；两者都把存储动作放在主服务器。若主客户端未登录，按 §10.17.3.1 处理待办。主服务器把响应转给主客户端，通知主侧授权用户：清单已提供给选定的伙伴授权用户。它报告的是本次标识交付，不证明伙伴已变更组成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.2.2"
+          ],
+          "items": [
+            "步骤 4 自动处理跳至 8；步骤 7–10；图 10.17.4.2.2-1 的返回路径"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-acm-group-membership-update-and-interconnection-group-id-provision",
+    "r20-identity-acm-pending-request-notification-and-retrieval",
+    "r20-groups-primary-to-partner-group-configuration-provision",
+    "r20-identity-acm-automatic-request-processing-server-or-client",
+    "r20-groups-acm-partner-home-group-membership-update-procedure"
+  ],
+  "limitations": [
+    "过程指示不是最终响应。规范未规定伙伴如何在本系统内使用收到的 ID；不能据此认定对方已建组、改了成员名单，或某个人已读。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

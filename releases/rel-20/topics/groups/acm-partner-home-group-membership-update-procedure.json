@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-groups-acm-partner-home-group-membership-update-procedure",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.17.4.1.1、10.17.4.1.2.1。两个 MC 系统已经互联，双方都已实现 ACM 服务器（ACMS）。这里的组归属伙伴系统，待变更的用户属于主系统。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "acm-partner-home-group-membership-update-procedure-request-owner",
+      "title": "主系统的授权用户发起；伙伴系统是组的归属系统",
+      "conditions": [
+        "先区分总则里的两件事：管理伙伴组中的主系统用户，和把主系统已有的互联组告知伙伴。"
+      ],
+      "conclusion": "本流程处理前者。主系统 ACM 客户端向本地服务器请求变更这些用户的成员资格；本地服务器核查发起用户是否有权提出该请求，再将请求发给伙伴服务器。§10.17.4.1.2.1 的小标题写“来自伙伴系统”，但导语、前提、图题和步骤 1 都指向主系统用户发起；伙伴用户可在后续步骤审批。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.1.1",
+            "10.17.4.1.2.1"
+          ],
+          "items": [
+            "总则的两项用途；流程小标题与导语、前提 1–4、图 10.17.4.1.2.1-1 的图题、步骤 1–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-partner-home-group-membership-update-procedure-alias-subscriptions",
+      "title": "把功能别名作为请求目标时，双方服务器须分别订阅各自的别名控制服务器",
+      "conditions": [
+        "主系统 ACM 客户端用功能别名标识这次请求的收件人。"
+      ],
+      "conclusion": "主系统 ACM 服务器须已订阅主系统内的 MC 业务功能别名控制服务器，伙伴 ACM 服务器也须已订阅伙伴系统内的对应服务器。它们各订阅本系统，不是相互订阅。这是使用别名作目标的前提，不是每次成员变更都要新建订阅。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.1.2.1"
+          ],
+          "items": [
+            "功能别名目标前提（前提 5）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-partner-home-group-membership-update-procedure-receipt-versus-response",
+      "title": "先有“正在处理”，不是“已同意”",
+      "conditions": [
+        "伙伴系统收到主系统转来的成员变更请求时。"
+      ],
+      "conclusion": "步骤 4 写伙伴 ACMS 向主系统发处理指示，并保存、核验和评估收到的请求。正文在这里只点明通知主系统；图上有两个都标为 4 的箭头：伙伴 ACM 服务器 → 主系统 ACM 服务器 → 主系统 ACM 客户端。这不是步骤 8 和 10 返回的成员更新响应，不能据此判断已批准或已经生效。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.1.2.1"
+          ],
+          "items": [
+            "步骤 4、8、10；图 10.17.4.1.2.1-1 的两段 Process indication 与两段成员更新响应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-partner-home-group-membership-update-procedure-two-review-paths",
+      "title": "伙伴按本地策略自动处理，或交给客户端核验",
+      "conditions": [
+        "伙伴已收到请求，需要选择处理方式。"
+      ],
+      "conclusion": "伙伴可以按 §10.17.3.2 自动处理，直接转步骤 8 返回响应；也可走人工分支。如果伙伴侧授权用户没有登录，则按 §10.17.3.1 处理待办请求。人工分支中，伙伴服务器向伙伴客户端发送已保存的请求，授权用户审阅内容，决定批准与否，并采取所需的落实操作；伙伴客户端向本地服务器返回响应。图中的步骤 5–7 用虚线表示，不是每次都要经过人工。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.1.2.1"
+          ],
+          "items": [
+            "步骤 4 的两条本地策略路径、步骤 5–8；图 10.17.4.1.2.1-1 的虚线人工路径"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-partner-home-group-membership-update-procedure-alias-selection",
+      "title": "按别名找审批客户端：一个就直送，多个选一个，没有则保存",
+      "conditions": [
+        "伙伴侧选择由客户端核验，且请求目标是功能别名。"
+      ],
+      "conclusion": "伙伴 ACM 服务器按别名当前的激活状态解析：只有一个 ACM 客户端激活，就发给该客户端；有多个，按伙伴本地策略选其中一个，不群发；当前没有客户端激活，伙伴服务器保存请求，不据此判为拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.1.2.1"
+          ],
+          "items": [
+            "步骤 4 人工分支：按功能别名当前状态分为一个、多个、未激活"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-partner-home-group-membership-update-procedure-result-storage",
+      "title": "响应回到主系统后，由主系统保存，再交给发起客户端",
+      "conditions": [
+        "伙伴自动处理走到步骤 8，或人工处理走完步骤 7。"
+      ],
+      "conclusion": "伙伴 ACM 服务器把成员更新响应发给主系统 ACM 服务器。主系统服务器保存的是响应；若主系统客户端未登录本系统 ACMS，则走 §10.17.3.1 的待办流程。最终由主系统服务器把响应交给主系统客户端。这里保存响应与步骤 4 伙伴保存请求不同；这些消息不说明伙伴内部写了哪个数据存储。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.4.1.2.1"
+          ],
+          "items": [
+            "步骤 4、6（内部落实动作不在规范范围）、7–10；图 10.17.4.1.2.1-1 的响应与步骤 9 保存框"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-acm-group-membership-update-and-interconnection-group-id-provision",
+    "r20-identity-acm-pending-request-notification-and-retrieval",
+    "r20-identity-acm-manual-pending-requests-and-responses",
+    "r20-groups-interconnection-group-id-provision-to-partner-system"
+  ],
+  "limitations": [
+    "这是跨系统管理流程，不是成员自行加入组。审批决定、响应送达和伙伴内部落实变更是三件事；本流程没有规定伙伴内部如何更新成员记录。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
