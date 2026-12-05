@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-identity-distinguish-mcrec-user-id-from-mc-system-id",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§8.1.2a、8.1.4 定义两种应用面标识。先按标识代表的对象区分，再看操作权限在哪里配置。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "distinguish-mcrec-user-id-from-mc-system-id-recording-user",
+      "title": "MCRec ID 表示用户，也指明这个标识定义在哪个系统",
+      "conditions": [
+        "要标识 MC 系统内的录制管理员、回放业务用户，或同时承担这两种角色的用户。"
+      ],
+      "conclusion": "MCRec ID 是全局唯一的用户标识，必须采用 URI。它指明定义该 ID 的 MC 系统；它本身标识的是用户，不是录制服务器，也不是某一份录制内容。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.2a"
+          ],
+          "items": [
+            "前两段：录制管理员和／或回放业务用户、全局唯一、URI 以及定义该 ID 的系统"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distinguish-mcrec-user-id-from-mc-system-id-mc-system",
+      "title": "MC system ID 表示 MC 系统，不表示用户",
+      "conditions": [
+        "要标识的对象是 MC 系统本身。"
+      ],
+      "conclusion": "MC system ID 是代表该系统的全局唯一标识，必须采用 URI。两个标识都采用 URI，不表示系统标识可以代替用户标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.4"
+          ],
+          "items": [
+            "本节正文：全局唯一、标识 MC 系统、必须是 URI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distinguish-mcrec-user-id-from-mc-system-id-profile-permissions",
+      "title": "改配置与回放：查在网用户档中的相应授权",
+      "conditions": [
+        "要判断录制管理员能否修改其他用户或组的配置表，或回放用户能否回放录制内容。"
+      ],
+      "conclusion": "相应权限设在录制管理和／或回放用户的在网配置档中，原文指向附录 A.11。MCRec ID 回答“这是谁”；仅凭它不能断定该用户有修改配置表或回放录制内容的权限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.2a"
+          ],
+          "items": [
+            "第三段：录制管理员可修改的配置表、回放用户的授权，以及在网配置档 A.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distinguish-mcrec-user-id-from-mc-system-id-service-access",
+      "title": "访问相关服务器时沿用 MC 业务的授权框架",
+      "conditions": [
+        "录制管理业务或回放业务要访问相应的配置管理服务器（CMS）、组管理服务器（GMS）或录制服务器。"
+      ],
+      "conclusion": "这些访问使用与 MC 业务相同的业务授权框架；该框架由 TS 33.180 定义。这里说明采用哪套框架，并未规定每次操作都依次访问三台服务器，也不表示任何访问已获准。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.2a"
+          ],
+          "items": [
+            "末段：相关服务器 CMS、GMS、Recording server；沿用 MC 业务授权框架并引用 TS 33.180"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-mcrec-recording-replay-profile-authorizations",
+    "r20-identity-mcrec-identity-and-profile-lifecycle",
+    "r20-calls-mcrec-recording-replay-fetch",
+    "r20-identity-distinguish-mc-id-for-authentication-from-mc-service-id"
+  ],
+  "limitations": [
+    "这两节要求使用 URI，但没有给出用哪种 URI 方案、怎样解析出服务器地址或怎样构造访问令牌的规则。标识是什么，与一次操作是否获准，是两个问题。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

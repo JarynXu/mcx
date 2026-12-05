@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-identity-functional-alias-role-address-and-service-identity",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§8.1.5。功能别名是应用面的角色标识。这一节区分三种关联：别名由哪些人共用，某次通信关联用户的哪个别名，以及别名与 MC 业务 ID 的关系。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "functional-alias-role-address-and-service-identity-role-uri",
+      "title": "URI 的 host 标识归属系统的别名控制服务器",
+      "conditions": [
+        "MC 业务用户要在通信中按角色标识用户，例如用职能、序号或车辆标识表示角色。"
+      ],
+      "conclusion": "功能别名补充已有的用户标识方式，可用于各种 MC 业务通信。它采用 URI 形式；URI 的 host 部分必须标识归属 MC 系统中的 MC 业务功能别名控制服务器。不能因为别名包含车辆标识，就把 host 理解为车载终端的地址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.5"
+          ],
+          "items": [
+            "首段：角色标识用途、示例、URI 形式和 host 的 shall 要求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-role-address-and-service-identity-one-for-this-communication",
+      "title": "一名用户可同时激活多个别名，但一次通信只关联其中一个",
+      "conditions": [
+        "同一名 MC 业务用户已有多个同时激活的功能别名。"
+      ],
+      "conclusion": "同时激活不等于同时使用在同一次通信中。对于给定通信，这名用户的这些别名中只能关联一个。此处限制的是“用户的别名到某次通信”的关联，不是说一个别名只能分配给一个人。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.5"
+          ],
+          "items": [
+            "首段末句：同时激活多个与给定通信只关联一个"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-role-address-and-service-identity-shared-within-organization",
+      "title": "组织内唯一，不等于独占",
+      "conditions": [
+        "判断一个组织内的别名本身应否唯一，以及同一别名能否分配给多人。"
+      ],
+      "conclusion": "每个功能别名在组织内遵循唯一性原则。依分配情况，多名 MC 业务用户可以同时共用这个别名；此时，共用它的全部获分配用户可以被纳入一次通信。这里说的是可以纳入，不是每次都必须全员参加。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.5"
+          ],
+          "items": [
+            "第二段：组织内唯一、取决于分配的同时共享以及可纳入通信的用户"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-role-address-and-service-identity-migration-changes-alias-set",
+      "title": "迁入另一业务组织后，用不同的一组别名",
+      "conditions": [
+        "MC 业务用户向另一业务组织迁移。"
+      ],
+      "conclusion": "用户使用不同的一组功能别名，以便该组织内能按功能别名找到他。这条说明的是用户在目标组织的可达方式，并未规定旧组织的别名何时停用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.5"
+          ],
+          "items": [
+            "第三段：迁移至另一业务组织时选用不同别名集合的目的"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functional-alias-role-address-and-service-identity-address-and-security-context",
+      "title": "别名不替代应用寻址；安全上下文仍需 MC 业务 ID",
+      "conditions": [
+        "在 MC 业务通信中使用功能别名。"
+      ],
+      "conclusion": "应用寻址保持原有形式，并作为关联相应功能别名的基础。使用别名始终要求它与 MC 业务 ID 关联；为这次通信提供安全上下文，仍须用 MC 业务 ID。别名表明以什么角色通信，不替代这一安全用途。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "8.1.5"
+          ],
+          "items": [
+            "首段：应用寻址形式不变及其关联作用；末段：始终关联 MC service ID 以及通信安全上下文"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-service-client-server-user-database-and-interconnection-gateway",
+    "r20-identity-explicit-functional-alias-activation",
+    "r20-identity-active-functional-alias-usage-query-procedure",
+    "r20-calls-partner-functional-alias-resolution-before-private-call",
+    "r20-identity-distinguish-mc-id-for-authentication-from-mc-service-id"
+  ],
+  "limitations": [
+    "本节给出标识和关联规则，不规定激活的报文、共享人数上限，也没有说向共享别名发起私呼时一定会呼叫全部使用者。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
