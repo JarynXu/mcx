@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-groups-participating-server-determines-client-affiliation-from-stored-state",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.11。其他流程需要判定组归属时引用本条；判定对象是请求发起用户、指定客户端和目标组的组合。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "participating-server-determines-client-affiliation-from-stored-state-user-entry",
+      "title": "先按请求发起用户查记录；注意步骤 1)a) 的原文字面",
+      "conditions": [
+        "参与 MCPTT 功能需要确定某用户对某组的归属状态。"
+      ],
+      "conclusion": "在 §9.2.2.2.2 的用户条目列表中找 MCPTT ID 等于收到的 SIP 请求发起者 MCPTT ID 的条目。步骤 1) 查的是用户条目，其 1)a) 却写成“找不到适用的组条目”时判定该用户在该客户端未归属并跳过后续步骤；实际按目标组查表列在步骤 3)。不要把 1)a) 改读为条文明定了“找不到用户条目”的处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.2.11"
+          ],
+          "items": [
+            "开头两段、步骤 1)、1)a)；对照步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participating-server-determines-client-affiliation-from-stored-state-client-entry",
+      "title": "用请求正文中的客户端 ID 选设备",
+      "conditions": [
+        "已找到请求发起用户的条目，并继续步骤 2)。"
+      ],
+      "conclusion": "从该用户的客户端条目列表中，找客户端 ID 与收到的 SIP 请求的 `application/vnd.3gpp.mcptt-info+xml` 正文中 `<mcptt-client-id>` 值相符的条目。找不到适用的客户端条目，就判定该用户在该客户端未归属到该组，跳过后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.2.11"
+          ],
+          "items": [
+            "步骤 2)、2)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participating-server-determines-client-affiliation-from-stored-state-positive",
+      "title": "正在加入也按已归属判定",
+      "conditions": [
+        "已选中客户端；在其组条目列表中按目标组标识查到相符条目。"
+      ],
+      "conclusion": "状态为 `affiliating` 或 `affiliated`，都须判定该用户在该客户端归属于目标组，并跳过后续步骤。这是给调用流程的判定结果，不代表正在加入的条目已经完成状态迁移。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.2.11"
+          ],
+          "items": [
+            "步骤 3)、3)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participating-server-determines-client-affiliation-from-stored-state-negative",
+      "title": "正在退出、已退出或没有目标组条目，均按未归属判定",
+      "conditions": [
+        "已选中客户端，按步骤 3) 在它的组条目列表中查目标组标识。"
+      ],
+      "conclusion": "找到条目但状态为 `deaffiliating` 或 `deaffiliated`，判定该用户在该客户端未归属到目标组，跳过后续步骤。若步骤 3) 根本没找到该组条目，判定同样为未归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.2.11"
+          ],
+          "items": [
+            "步骤 3)、3)b)–c)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-serving-mcptt-server-affiliation-roles-and-stored-state",
+    "r20-groups-serving-server-checks-user-affiliation-with-group-owner",
+    "r20-groups-start-implicit-affiliation-for-sending-mcptt-client"
+  ],
+  "limitations": [
+    "这里读取已有状态得出判定，不是把状态改写为 affiliated，也不是向组所属服务器查询。条文没有为本判定另列有效期条件，不能把一台客户端的结果扩大到整个用户。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
