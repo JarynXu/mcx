@@ -1,0 +1,162 @@
+{
+  "topic_id": "r20-identity-when-an-mc-http-client-uses-a-proxy",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。先区分超文本事务的客户端、代理和服务器，再按业务接口判断是否经过代理。HTTP-1、HTTP-3 在这里是 MC 架构的参考点名称，不是 HTTP 协议版本。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-transaction-ends",
+      "title": "客户端与服务器是事务角色，不等于两者必须直连",
+      "conditions": [
+        "识别本模型中超文本事务两端分别做什么。"
+      ],
+      "conclusion": "HTTP 客户端功能承担所有超文本事务的客户端角色，HTTP 服务器功能承担所有超文本事务的 HTTP 服务器角色。这两个定义没有规定事务中间是否经过代理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.3.1",
+            "7.4.3.3.3"
+          ],
+          "items": [
+            "两节各自的唯一定义：client、HTTP server 与 all hypertext transactions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-one-tls-to-proxy",
+      "title": "HTTP-1：终端与代理之间的一条 TLS 会话可以服务多个后端",
+      "conditions": [
+        "MC 业务 UE 上的 HTTP 客户端通过 HTTP 代理，与该代理可达的一个或多个 HTTP 服务器交换超文本事务。"
+      ],
+      "conclusion": "代理在 HTTP-1 上终结来自终端客户端的 TLS 会话。因此，即使事务面向多个服务器，终端也能只和代理建立一条 TLS 会话。这里的一条是客户端到代理的一条，不是客户端与多个服务器共用一条端到端 TLS 会话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.3.2"
+          ],
+          "items": [
+            "首段：代理超文本事务、HTTP-1 的 TLS 终结点及后端可达条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-proxy-to-proxy",
+      "title": "HTTP-3：代理间的参考点；隐藏拓扑是可选功能",
+      "conditions": [
+        "区分 HTTP 代理须终结的参考点与可选的拓扑隐藏职责。"
+      ],
+      "conclusion": "HTTP-3 参考点位于不同 HTTP 代理之间，由 HTTP 代理终结。拓扑隐藏是另一项可选功能：HTTP 代理可以向 MC 系统信任域外的 HTTP 实体隐藏拓扑。条文没有把使用 HTTP-3 写成提供拓扑隐藏的前提。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.3.2"
+          ],
+          "items": [
+            "第二段：HTTP-3 两端为不同代理；拓扑隐藏的 may 和外部实体范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-identity-versus-key",
+      "title": "CSC-1 不用代理；CSC-8 可以用代理，也可以直连",
+      "conditions": [
+        "确定终端上的身份管理客户端或密钥管理客户端如何访问相应服务器。"
+      ],
+      "conclusion": "CSC-1 是 UE 内身份管理客户端与身份管理服务器之间的直连 HTTP 接口，不使用 HTTP 代理。CSC-8 则可以在 UE 内密钥管理客户端与密钥管理服务器之间使用 HTTP 代理或直连 HTTP 接口。两处均指向 TS 33.180；不能把 CSC-1 的直连要求套到 CSC-8 上。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.3.2"
+          ],
+          "items": [
+            "第三、四段：CSC-1 的 direct 和 not used；CSC-8 的 either/or"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-trust-domain-and-count",
+      "title": "同信任域是要求；每个域部署几个代理由部署决定",
+      "conditions": [
+        "判断 HTTP 代理同位于 MC 业务提供方网络内的 HTTP 客户端和服务器之间的信任域关系。"
+      ],
+      "conclusion": "HTTP 代理必须与这些客户端和服务器同属一个信任域。代理可以有多个实例，例如每个信任域一个；注释明确实例数量由部署决定。“每域一个”不是强制数量。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.3.2"
+          ],
+          "items": [
+            "末段与 NOTE：同域的 shall、网络内的客户端和服务器，以及实例数的例子"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-exposed-protocol-compatibility",
+      "title": "何时必须兼容 TS 23.002 中对应参考点的协议？",
+      "conditions": [
+        "某一参考点被暴露出来，用于 MC 业务与其他系统中的其他 SIP 核心或其他 IMS 实体互操作。"
+      ],
+      "conclusion": "该参考点上的协议必须与 TS 23.002 为对应参考点规定的协议兼容。条件是这里描述的跨系统互操作；条文没有把它写成所有内部参考点或者任意 HTTP 接口的统一要求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.5.1"
+          ],
+          "items": [
+            "唯一正文句：exposed 的互操作对象、shall be compatible 与对应参考点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-an-mc-http-client-uses-a-proxy-which-clause",
+      "title": "查参考点：应用面与信令控制面的入口不同",
+      "conditions": [
+        "需要按参考点的用途继续查规范，而不是按客户端和服务器的物理位置选条款。"
+      ],
+      "conclusion": "查某个 MC 业务的应用面参考点，从 §7.5.2 的后续小节进入；查 SIP 或 HTTP 信令参考点，从 §7.5.3 的后续小节进入。这两个总述是阅读入口，本身不规定报文时序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.5.2.1",
+            "7.5.3.1"
+          ],
+          "items": [
+            "两个 General 段各自指出 application plane 或 SIP and HTTP signalling 的后续条款"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-http-signalling-control-plane-reference-points",
+    "r20-identity-identity-authentication-csc-1",
+    "r20-identity-kms-security-information-csc-reference-points",
+    "r20-identity-primary-mc-user-authentication-registration-and-interconnection-authorization"
+  ],
+  "limitations": [
+    "这里说明 MC 架构中功能实体的职责、信任域要求和参考点原则；不规定通用 Web 代理怎样部署，也没有给出 TLS 版本、认证报文或代理到每台后端的会话数量。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

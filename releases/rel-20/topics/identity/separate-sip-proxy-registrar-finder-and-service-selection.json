@@ -1,0 +1,182 @@
+{
+  "topic_id": "r20-identity-separate-sip-proxy-registrar-finder-and-service-selection",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§7.4.3.1.1–.2、7.4.3.1.3.1–.4。关键是分开三个动作：本地代理转发，查找功能定位服务注册器，注册器登记用户并可选择应用服务。这是职责划分，不是每条消息都要依次经过的节点清单。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-ua-and-as",
+      "title": "用户代理处理事务；SIP AS 代表 MC 业务作用于会话和事件",
+      "conditions": [
+        "在信令控制面区分信令用户代理与 SIP 应用服务器（SIP AS）。"
+      ],
+      "conclusion": "信令用户代理对所有 SIP 事务承担 SIP 用户代理的客户端和服务器角色；不是说同一端在同一个事务中兼任两端。SIP AS 代表 MC 业务影响 SIP 会话，并支持事件订阅和事件通知。SIP AS 不等于负责选择应用服务的注册器；在 IM CN 子系统中，前者由 TS 23.002 定义的应用服务器提供。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.1",
+            "7.4.3.1.2"
+          ],
+          "items": [
+            "信令用户代理条款唯一正文；SIP AS 条款两项功能及其 IM CN 注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-core-alternatives",
+      "title": "SIP 核心网必须符合哪种架构？有两个选择",
+      "conditions": [
+        "SIP 核心网的子实体负责信令控制面的注册、业务选择和路由。"
+      ],
+      "conclusion": "核心网必须采用两种形式之一：遵循 TS 23.228 的 3GPP IMS；或采用内部架构不必遵循 TS 23.228 的 SIP 核心网。后一种若对外暴露本规范 §7.5.3 定义的参考点，这些参考点必须符合 TS 23.002 定义的相应参考点。内部架构可不同，不等于对外接口也可任意改变。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.1"
+          ],
+          "items": [
+            "首段的三类职责；shall be either 后的两个选项；第二项的 if exposed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-core-data-sources",
+      "title": "应用服务选择、服务注册器或认证所需的数据，谁可以提供？",
+      "conditions": [
+        "判断 SIP 核心功能所用数据的提供方与数据源。"
+      ],
+      "conclusion": "承载面的 PLMN 运营商可以提供这些数据，这时作为数据源的 SIP 数据库可以是 HSS 的一部分。另一种选择是由 MC 业务提供方提供，数据源可以是该提供方的 SIP 数据库。条文列的是可选来源，不要求这两方各保存一份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.1"
+          ],
+          "items": [
+            "末段：应用服务选择数据、服务注册器标识、认证相关信息及两种提供方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-edge-proxy",
+      "title": "本地代理兼顾入向和出向，寻址能力受运营商策略约束",
+      "conditions": [
+        "判断本地入向／出向代理的职责与可提供的功能。"
+      ],
+      "conclusion": "本地代理对所有 SIP 事务兼具入向和出向代理角色。它可提供 NAT 穿越、资源控制、向用户代理路由或转发请求与响应，以及 SIP 信令安全；也可提供发现和地址解析（包括 E.164 号码），后一项取决于 PLMN 运营商策略。在 IM CN 子系统中，此角色由 P-CSCF 提供。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.2"
+          ],
+          "items": [
+            "首段的 acts as 与 can provide；五项功能、最后一项的策略限定及 IM CN 注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-finder-database",
+      "title": "查找服务注册器：先看注册器在哪个域，再看查哪方的数据",
+      "conditions": [
+        "部署使用注册器查找功能（registrar finder），需要识别服务注册器／应用服务选择实体。"
+      ],
+      "conclusion": "条文给出三种部署：①查找功能和注册器都在 MC 业务提供方域，使用 MC 业务提供方的 SIP 数据库；②都在 PLMN 运营商域，使用 PLMN 运营商的 SIP 数据库；③查找功能在 PLMN 运营商域、注册器在 MC 业务提供方域，仍使用 MC 业务提供方的 SIP 数据库。识别时还可使用 PLMN 运营商的内部信息，例如网络拓扑、注册器可用性。第三种尤其不能按查找功能所在域去选库。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.3"
+          ],
+          "items": [
+            "a) 的识别依据与可选内部信息；子项 1)、2)、3) 所列域和数据库"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-finder-presence",
+      "title": "只有一个注册器时，不必另设查找功能",
+      "conditions": [
+        "先判断部署是否需要查找，再判断该功能除了查找还负责什么。"
+      ],
+      "conclusion": "需要查找功能与否取决于部署。注 1 举例：只有一个注册器的部署不需要查找功能，也不需要为此查找准备相关的 SIP 数据库信息；这不等于注册和认证都不需要数据库。若有查找功能，其职责还包括发现和地址解析（含 E.164）。在 IM CN 子系统中，此功能由 I-CSCF 提供。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.3"
+          ],
+          "items": [
+            "注 1 的单注册器例及 related 信息；b) 的发现和地址解析；注 2 的 IM CN 对应"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-registrar-binding",
+      "title": "注册器登记用户、维护身份与位置的关联，并通知注册状态",
+      "conditions": [
+        "用户由注册器／应用服务选择实体提供服务。"
+      ],
+      "conclusion": "注册器内含位置服务器；它注册用户，在位置服务中维护用户位置与身份的关联，并通知注册状态。对需要应用服务选择的 SIP 事务，该实体还担当可访问内置位置服务器的入向代理和出向代理。这里的位置服务用于 SIP 注册，不是获取用户地理坐标的 LMS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.4"
+          ],
+          "items": [
+            "第一项：内置位置服务器、需要应用服务选择的事务、注册和状态通知"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separate-sip-proxy-registrar-finder-and-service-selection-registrar-auth-and-selection",
+      "title": "认证与服务选择是不同功能；不是有 SIP AS 就不需要选择",
+      "conditions": [
+        "区分注册器／应用服务选择实体的认证职责、可提供的应用服务选择和信令安全。"
+      ],
+      "conclusion": "它支持认证 SIP 信令中的身份。注册器（包括内置位置服务器）与认证功能都通过访问 SIP 数据库获得支持，数据库来自公用网自身或 MC 业务提供方。它能为所有 SIP 事务提供应用服务选择；选择可依据上述任一数据库保存的业务选择信息，但条文未要求每次都按数据库规则选择。它还执行 SIP 信令安全功能。在 IM CN 子系统中，这个实体由 S-CSCF 提供。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.3.4"
+          ],
+          "items": [
+            "第二至第四项：认证、选择、信令安全；选择依据的 possibly；末注的 IM CN 对应"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-sip-signalling-control-plane-reference-points",
+    "r20-identity-user-and-sip-databases-and-hss-deployment",
+    "r20-identity-service-continuity-and-trust-domain-assumptions",
+    "r20-identity-separate-application-signalling-and-common-services",
+    "r20-identity-diameter-proxy-and-sip-database-trust-and-registrar-selection",
+    "r20-calls-service-client-server-user-database-and-interconnection-gateway"
+  ],
+  "limitations": [
+    "P-CSCF、I-CSCF、S-CSCF 是规范在 IM CN 子系统中给出的角色对应，不是要求所有 MC 系统部署三台同名服务器。本节不规定负载均衡、分布式注册表的一致性算法，也不规定每条 REGISTER 或 INVITE 的报文路径。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "topic_id": "r20-identity-diameter-proxy-and-sip-database-trust-and-registrar-selection",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）。§7.4.3.1.4 说的是转送 Diameter 消息的代理；§§7.4.3.2.1–.2 说的是持有 SIP 签约数据、支持注册和会话的数据库。分配注册器时看每个用户需要哪些能力；被叫有来话时看哪个注册器正在服务这个用户。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-diameter-proxy",
+      "title": "Diameter 代理传消息；是否位于 SIP 核心、部署几个，不由代理这个名字决定",
+      "conditions": [
+        "识别 Diameter proxy 的职责，或判断 AAA-2 上的代理可以位于哪里。"
+      ],
+      "conclusion": "该实体按 IETF RFC 6733 代理 Diameter 消息。在 AAA-2 上使用时，它也可以位于 SIP 核心／IMS 中（may）。实例数量由部署决定。这一条没有把 SIP 签约数据交给代理保管。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.1.4"
+          ],
+          "items": [
+            "代理功能和 RFC 引用；AAA-2 的位置条件；末尾关于实例数的注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-provider",
+      "title": "谁提供数据库，取决于谁提供 SIP 核心",
+      "conditions": [
+        "比较 PLMN 运营商和 MC 业务提供方分别提供 SIP 核心的部署场景。"
+      ],
+      "conclusion": "若 PLMN 运营商提供 SIP 核心，则由 HSS 提供该数据库。若 MC 业务提供方提供 SIP 核心，该提供方可以提供 SIP 数据库。后一种是许可，不是要求两种部署都必须自建一套 HSS。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.1"
+          ],
+          "items": [
+            "开头两种部署：PLMN 运营商场景的 is provided；MC 业务提供方场景的 may be provided"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-data-trust",
+      "title": "查谁的数据、在哪个信任域，比是否在同一个网络更重要",
+      "conditions": [
+        "SIP 核心实体要访问某个签约者或用户在 SIP 数据库里的数据。"
+      ],
+      "conclusion": "访问限于专门为该用户服务的 SIP 核心实体。对注册器及注册器查找功能，只有它与数据库同属所提供数据的信任域，才可访问。数据库和注册器查找功能可以位于不同网络：用于选择注册器的条件与信令面用户身份可以属于不同的信任域。不同网络不等于放宽同域访问条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.1"
+          ],
+          "items": [
+            "数据访问限制：specifically serving 与 for the data being provided；紧随的注区分网络与两种数据的信任域"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-stored-user-data",
+      "title": "数据库存哪些数据，又怎样把用户的信令面标识关联起来？",
+      "conditions": [
+        "要区分身份、SIP 接入安全、系统间位置以及签约配置四类数据。"
+      ],
+      "conclusion": "数据库存储信令面用户标识（编号、寻址信息）、供 SIP 核心认证和授权的接入控制信息、MC 业务 UE 的系统间位置信息，以及含初始过滤条件的信令面签约配置。它支持用户注册，并维护能唯一确定信令面身份的各标识之间的对应关系，IMS 公有身份是例子。逻辑功能还包括支持 UE 通过 SIP 核心的移动性。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.1",
+            "7.4.3.2.2"
+          ],
+          "items": [
+            "§7.4.3.2.1 的四类用户信息；§7.4.3.2.2 a) 移动性及 f) 标识关系"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-authentication",
+      "title": "安全数据不只是保存：数据库生成数据，提供给适当的注册器",
+      "conditions": [
+        "SIP 核心要对 MC 业务 UE 作认证，并在信令面提供相应的安全支持。"
+      ],
+      "conclusion": "SIP 数据库生成用于双向认证、通信完整性检查和加密的信令面安全信息。它存储生成的认证、完整性和加密数据，向适当的注册器提供这些数据，以支持接入 MC 业务的认证过程。条文说它向 SIP 核心的呼叫控制和会话管理实体提供支持，不是让数据库代替注册器处理所有信令。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.1",
+            "7.4.3.2.2"
+          ],
+          "items": [
+            "§7.4.3.2.1 存储清单后的安全信息生成、呼叫和会话支持、UE 认证功能；§7.4.3.2.2 d)、e)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-registrar-requirement-versus-current",
+      "title": "选注册器要查所需能力；被叫来话要查谁正在服务该用户",
+      "conditions": [
+        "区分注册器分配与呼叫或会话建立这两项数据库功能。"
+      ],
+      "conclusion": "分配时，数据库按 MC 业务提供方对每个用户的要求，向注册器查找功能提供所需能力。例如，可以有针对运营商网内特定注册器（如 MC 业务专用或位于安全场所的注册器）或业务提供方网内注册器的分配要求。处理被叫方向的流量时，数据库提供的是当前服务该用户的注册器信息。数据库对注册器及查找功能的控制面支持不依赖用户通过哪种接入网访问 SIP 核心。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.1",
+            "7.4.3.2.2"
+          ],
+          "items": [
+            "§7.4.3.2.1 末段的接入网无关性；§7.4.3.2.2 b) 按用户给出能力条件、c) 呼叫／会话建立与被叫流量"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-access-authorisation",
+      "title": "移动接入授权：由注册器提出请求",
+      "conditions": [
+        "注册器请求对该用户的移动接入进行授权。"
+      ],
+      "conclusion": "数据库提供移动接入授权，例如检查该用户是否获准漫游到当前受访网络。漫游检查是例子，不是所有授权一律只检查漫游。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.2"
+          ],
+          "items": [
+            "g) access authorisation 的请求方、范围及受访网示例"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diameter-proxy-and-sip-database-trust-and-registrar-selection-service-authorisation",
+      "title": "基本业务授权：被叫建立和业务调用；过滤条件可更新给注册器",
+      "conditions": [
+        "区分业务授权支持与上一条移动接入授权。"
+      ],
+      "conclusion": "SIP 数据库为被叫方向的呼叫／会话建立和业务调用提供基本授权。它可以向注册器更新过滤条件，用来触发一个或多个 MC 业务服务器。这里既没有要求每次调用都更新过滤条件，也没有把基本授权等同于取得所有 MC 业务权限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "7.4.3.2.2"
+          ],
+          "items": [
+            "h) service authorisation support：基本授权对象；may update 与触发的 MC 业务服务器"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-aaa-signalling-control-plane-reference-points",
+    "r20-identity-user-and-sip-databases-and-hss-deployment",
+    "r20-identity-service-continuity-and-trust-domain-assumptions",
+    "r20-identity-primary-mc-user-authentication-registration-and-interconnection-authorization",
+    "r20-identity-separate-sip-proxy-registrar-finder-and-service-selection"
+  ],
+  "limitations": [
+    "本页描述逻辑功能和数据访问条件，不规定数据库表、Diameter 命令或消息经过几台代理。SIP 数据库记录的系统间位置信息也不是 LMS 的地理位置报告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
