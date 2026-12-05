@@ -5945,3 +5945,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本条规定报告的发送步骤，不规定什么位置事件触发上报。出站地址取自哪条消息，与报告编号取自哪条消息，是两个问题。
 
 [MCPTT 终端发位置报告：何时随其他 SIP 请求发送，何时单独发 MESSAGE？](topics/location/send-mcptt-location-report-on-another-request-or-standalone.md)
+
+## MCPTT 位置 XML 怎么读：根元素、三种正文和标识符的确切拼写
+
+能回答：读 Rel‑20 的位置 XML 时，根元素属于哪个命名空间？Configuration、Request、Report 各把哪些值声明为属性，哪些子元素可以省略？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.1、§F.3.2。本页读 XSD 的根元素和三种核心类型；“必填、可选、可重复”均指这里的模式声明。
+
+尚未建立：XSD 描述结构，不单独决定一次业务过程允许发送哪些内容。根节点选择组的可重复性不是混发配置、请求、报告的业务授权。此处未验证整份模式或任何实现。
+
+[MCPTT 位置 XML 怎么读：根元素、三种正文和标识符的确切拼写](topics/location/read-mcptt-location-xml-root-and-core-types.md)
+
+## MCPTT 位置配置：Full 替换，Update 增补，删旧元素用哪个？
+
+能回答：终端已有位置配置时，ConfigScope 的 Full 和 Update 分别是什么意思？新消息不写某个旧元素，就能取消它吗？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3 开头两段。先按位置正文的用途区分配置、请求、报告；只有配置这一支要区分全量替换和增量补充。
+
+尚未建立：这两段讲业务语义，没有给省略 ConfigScope 的情形指定默认值。SIP MESSAGE 的接收条件与终端保存流程另见相关主题。
+
+[MCPTT 位置配置：Full 替换，Update 增补，删旧元素用哪个？](topics/location/replace-extend-or-remove-mcptt-location-configuration.md)
+
+## 位置报告怎么对上原请求？哪些字段说明是谁上报、为何上报？
+
+能回答：同一次位置查询收到多份报告时，怎样区分原请求、上报客户端、已触发的规则和终端是否处于紧急状态？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3，限 `<Request>`、`<Report>` 的字段语义及报告的三个直接子元素。下文的 RequestId、ReportId 是本条语义段落的拼写。
+
+尚未建立：这是字段含义，不是完整 XSD 声明。尤其不能把语义段落中的大小写直接当作序列化规则，也不能从这里推定报告会在多少秒内返回。
+
+[位置报告怎么对上原请求？哪些字段说明是谁上报、为何上报？](topics/location/correlate-location-request-and-report-and-identify-reporting-client.md)
+
+## 读 MCPTT 的 CurrentLocation：小区、坐标、测量时间和制式变化分别看哪里？
+
+能回答：收到位置报告时，如何区分服务小区与邻区、测量时间与报告时间，以及坐标精度与速度不确定度？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.3 的语义说明：本页读位置报告中 CurrentLocation 的 a) 至 f) 项。正文有两处同名的 anyExt，先看它属于 CurrentCoordinate 还是 CurrentLocation。
+
+尚未建立：这些字段表示报告携带了什么，不规定何时测量、如何选择接入制式或如何加密。
+
+[读 MCPTT 的 CurrentLocation：小区、坐标、测量时间和制式变化分别看哪里？](topics/location/read-current-location-fields-in-mcptt-location-report.md)
+
+## MCPTT 位置正文：媒体类型怎么拼，charset 必须带吗？
+
+能回答：怎样读位置正文的 MIME 类型、参数和未知 XML 字段？模板中的规范版本号能说明什么？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0 §F.3.4 是 MCPTT 位置正文的媒体类型注册模板。这一页解释模板各栏；SIP 消息的实际字段收在相关信令主题。
+
+尚未建立：模板不是 IANA 注册库的实时记录；它不能证明当前登记状态，也不是一条 SIP 消息示例。
+
+[MCPTT 位置正文：媒体类型怎么拼，charset 必须带吗？](topics/location/read-location-info-media-type-template.md)

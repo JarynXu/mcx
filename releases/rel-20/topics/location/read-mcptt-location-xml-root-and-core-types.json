@@ -1,0 +1,126 @@
+{
+  "topic_id": "r20-location-read-mcptt-location-xml-root-and-core-types",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§F.3.1、§F.3.2。本页读 XSD 的根元素和三种核心类型；“必填、可选、可重复”均指这里的模式声明。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "read-mcptt-location-xml-root-and-core-types-namespace",
+      "title": "先认根元素和命名空间",
+      "conditions": [
+        "要识别 MCPTT 位置信息 XML，而不是读取 SIP 报头。"
+      ],
+      "conclusion": "§F.3.1 说明本附录定义位置信息的 XML 模式和 MIME 类型。§F.3.2 把根元素命名为 `location-info`；目标命名空间为 `urn:3gpp:ns:mcpttLocationInfo:1.0`。局部元素默认带命名空间（`qualified`），局部属性默认不带（`unqualified`）。读元素要认命名空间和本地名，不要把示例前缀当成元素名的一部分。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "F.3.1",
+            "F.3.2"
+          ],
+          "items": [
+            "F.3.1 定义范围",
+            "F.3.2：xs:schema 的 targetNamespace、elementFormDefault 和 attributeFormDefault；全局元素 location-info"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-location-xml-root-and-core-types-choice",
+      "title": "根节点写的是可重复的选择组，不是整份 XML 只能出现一次的 choice",
+      "conditions": [
+        "只按 F.3.2 判断根节点的内容模型。"
+      ],
+      "conclusion": "`location-info` 的 `xs:choice` 标为 `minOccurs=\"0\"`、`maxOccurs=\"unbounded\"`。选项有 `Configuration`、`Request`、`Report`，另有外部命名空间通配项和 `anyExt`。一次选择取一个选项，整组却可重复；不能从单词 choice 推出一份文档只能出现一个业务子元素。业务上的互斥要求须另读语义条款。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "F.3.2"
+          ],
+          "items": [
+            "location-info / xs:complexType / xs:choice 及其五个选项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-location-xml-root-and-core-types-config",
+      "title": "配置的 ConfigScope 是属性，TriggeringCriteria 是子元素",
+      "conditions": [
+        "正在读 `Configuration` 的 `tConfigurationType`。"
+      ],
+      "conclusion": "按序列，`NonEmergencyLocationInformation` 和 `EmergencyLocationInformation` 都可省略；`TriggeringCriteria` 自身须出现一次。属性 `ConfigScope` 枚举 `Full`、`Update`，未标为必填，也没有声明默认值。未写属性不等于 XSD 自动填入 Full。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "F.3.2"
+          ],
+          "items": [
+            "tConfigurationType 的 sequence、TriggeringCriteria 和 ConfigScope 属性枚举"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-location-xml-root-and-core-types-request",
+      "title": "请求的关联号是 RequestId；refresh 可选",
+      "conditions": [
+        "正在读 `Request` 的 `tRequestType`，或核对区域过滤类型。"
+      ],
+      "conclusion": "请求属性 `RequestId` 是必填字符串，`refresh` 是可选布尔值。请求类型的子序列列出外部命名空间通配项和可选的 `anyExt`；`LocationFilter` 是另行声明的全局元素，不是该序列中按名列出的直接子元素。它使用的 `tLocationFilterType` 先列字符串 `AreaIdentifier`、再列布尔值 `AreaIn`，这两项在该类型中均须出现。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "F.3.2"
+          ],
+          "items": [
+            "tRequestType / RequestId、refresh 及扩展项；全局 LocationFilter 与 tLocationFilterType"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-mcptt-location-xml-root-and-core-types-report",
+      "title": "报告用 ReportID，不是把 RequestId 的前半段换成 Report",
+      "conditions": [
+        "正在读 `Report` 的 `tReportType`，需要区分属性与子元素。"
+      ],
+      "conclusion": "XSD 中，`ReportID` 是可选的字符串属性（结尾是大写 ID），`ReportType` 是必填属性，值为 `Emergency` 或 `NonEmergency`。子序列里，`TriggerId` 可出现零次或多次，`mcptt-reporting-uri` 可省略，`CurrentLocation` 须出现一次。要求有这个容器，不等于每份报告都要有某一特定坐标。涉及流程条文或语义段的不同拼写时，应分别标出出处。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "F.3.2"
+          ],
+          "items": [
+            "tReportType / xs:sequence 和 ReportID、ReportType 属性声明、枚举"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-mcptt-client-receive-or-request-reporting-configuration",
+    "r20-location-mcptt-client-request-position-by-user-list-or-activated-alias",
+    "r20-location-send-mcptt-location-report-on-another-request-or-standalone",
+    "r20-location-replace-extend-or-remove-mcptt-location-configuration",
+    "r20-location-correlate-location-request-and-report-and-identify-reporting-client",
+    "r20-location-read-location-info-media-type-template"
+  ],
+  "limitations": [
+    "XSD 描述结构，不单独决定一次业务过程允许发送哪些内容。根节点选择组的可重复性不是混发配置、请求、报告的业务授权。此处未验证整份模式或任何实现。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
