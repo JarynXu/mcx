@@ -1,0 +1,86 @@
+{
+  "topic_id": "r20-groups-missed-preconfigured-regroup-request-on-original-group",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.15.3.4.3。客户端是原组 A 的已附属成员。预配置重组正在进行：A、B、C 是被重组的原组，D 是实际重组组。客户端漏收了先前的预配置重组请求，例如因信令条件差或时序竞争。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "missed-preconfigured-regroup-request-on-original-group-reject-original-communication",
+      "title": "拒绝的是向 A 发起的这次通信，不是重组请求",
+      "conditions": [
+        "客户端尝试在原组 A 上发起通信；MC 业务服务器识别出 A 仍在这次预配置重组中。"
+      ],
+      "conclusion": "服务器拒绝这次通信。图的步骤 1 用一个框概括收到通信请求，没有画出单独的拒绝箭头；拒绝动作写在正文。MCPTT、MCVideo、MCData 各自的客户端与服务器信令交互分别见 TS 23.379、TS 23.281、TS 23.282。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.3"
+          ],
+          "items": [
+            "步骤 1；图 10.15.3.4.3-1 的步骤 1；图前三项前提"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missed-preconfigured-regroup-request-on-original-group-two-ids-to-client",
+      "title": "随后向该客户端发重组请求，给出两个不同用途的组 ID",
+      "conditions": [
+        "服务器已拒绝客户端在 A 上发起的通信。"
+      ],
+      "conclusion": "服务器向该客户端发预配置重组请求，内含预配置组的 MC 业务组 ID（从哪个组取配置），以及实际重组组 D 的 MC 业务组 ID（要加入哪个组）。注 1 建议用单播发这条请求（should）；它不是对整个重组流程的强制传输要求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.3"
+          ],
+          "items": [
+            "步骤 2 及注 1；图 10.15.3.4.3-1 的步骤 2，服务器指向客户端"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missed-preconfigured-regroup-request-on-original-group-acknowledge-then-affiliate",
+      "title": "客户端通知用户并回复，服务器为它办理附属",
+      "conditions": [
+        "客户端已收到服务器在步骤 2 发来的预配置重组请求。"
+      ],
+      "conclusion": "客户端先通知用户此次重组，再向服务器发预配置重组响应，以确认重组动作。这一分支写的是发送响应，不是可选确认。随后由服务器把客户端附属到实际重组组 D。附属到 D 不是先前在 A 上发起的通信已接通。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.3"
+          ],
+          "items": [
+            "步骤 3–5；图 10.15.3.4.3-1 的客户端本地通知、步骤 4 实线响应及服务器侧附属"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-preconfigured-regroup-scope-and-configuration-source",
+    "r20-groups-preconfigured-regroup-request-and-response-information-flows",
+    "r20-groups-single-system-preconfigured-group-regroup-formation",
+    "r20-groups-missed-regroup-cancellation-communication-to-former-regroup-group",
+    "r20-groups-new-affiliation-during-preconfigured-group-regroup",
+    "r20-groups-preconfigured-user-regroup-criteria-membership-update"
+  ],
+  "limitations": [
+    "本节解决的是客户端漏收重组请求，不是漏收重组取消请求。它说明到客户端附属到 D 为止，没有规定把原通信自动改投 D、自动重试或返回某个协议错误码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

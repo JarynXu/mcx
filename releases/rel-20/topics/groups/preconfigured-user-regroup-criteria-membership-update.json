@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-groups-preconfigured-user-regroup-criteria-membership-update",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§10.15.3.4.2。预配置重组组已经建立，MC 业务服务器掌握筛选用户的条件。本例中，服务器此前已按这些条件选入用户 2。以下讲的是维护现有组，不是发起另一次重组。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "preconfigured-user-regroup-criteria-membership-update-criteria-not-explicit-lists",
+      "title": "如果只按条件选人，请求不附组名单或用户名单",
+      "conditions": [
+        "服务器根据自己掌握的 MC 业务用户条件，判断已加入的用户能否留下，以及哪些用户应加入。"
+      ],
+      "conclusion": "如果选人只依据条件，请求中的选人依据就只有条件，不带组名单和用户名单。原图为简洁省略了其他参与者。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.2"
+          ],
+          "items": [
+            "图前说明、注 1、两项前置条件及注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-user-regroup-criteria-membership-update-remove-no-longer-eligible-user",
+      "title": "移出：向不再符合条件的客户端发送移出请求",
+      "conditions": [
+        "服务器发现，已在重组组中的客户端 2 不再满足条件。"
+      ],
+      "conclusion": "服务器向客户端 2 发预配置用户重组移出请求；客户端 2 把移出事项通知本机用户。客户端 2 可以向服务器发移出响应以确认这次操作。步骤 4 是可选确认，不是让用户批准移出。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.2"
+          ],
+          "items": [
+            "步骤 1–4；图 10.15.3.4.2-1 的 2、3 和虚线 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-user-regroup-criteria-membership-update-add-eligible-user",
+      "title": "加入：向符合条件的另一客户端发送重组请求",
+      "conditions": [
+        "本例中，服务器发现客户端 3 满足条件。"
+      ],
+      "conclusion": "服务器向客户端 3 发预配置重组请求。客户端 3 通知本机用户，并可向服务器发预配置重组响应。这里用的是重组请求，不是向客户端 2 发的移出请求。新增的触发条件是客户端 3 满足筛选条件；条文没有把先移出别人列为加入的前置条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.2"
+          ],
+          "items": [
+            "步骤 6–9；图 10.15.3.4.2-1 的 7、8 和虚线 9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preconfigured-user-regroup-criteria-membership-update-server-updates-existing-group",
+      "title": "名单在服务器更新；客户端响应不是更新的前置条件",
+      "conditions": [
+        "对照客户端 2 被移出与客户端 3 被选入后的两次服务器更新。"
+      ],
+      "conclusion": "服务器在步骤 5 和 10 分别更新重组组，包括 MC 业务用户 ID 清单。图明确给出结果：第一次更新后不含客户端 2，第二次更新后包含客户端 3。两处正文还写到更新可能涉及的组通信（potential group communication），并未说一定有通话正在进行，也未规定要终止或重建通话。服务器的更新没有以收到步骤 4 或 9 的可选响应为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.15.3.4.2"
+          ],
+          "items": [
+            "步骤 4、5、9、10；图 10.15.3.4.2-1 的两条可选响应与两次名单更新"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-groups-preconfigured-user-regroup-formation-in-one-system",
+    "r20-groups-preconfigured-regroup-reject-user-removal-and-request-return",
+    "r20-groups-preconfigured-regroup-request-and-response-information-flows",
+    "r20-groups-missed-preconfigured-regroup-request-on-original-group",
+    "r20-groups-missed-regroup-cancellation-communication-to-former-regroup-group",
+    "r20-groups-new-affiliation-during-preconfigured-group-regroup"
+  ],
+  "limitations": [
+    "本节没有规定由什么事件或按多长周期重新检查条件，也没有规定具体传输协议。不把其他重组流程的组播确认规则套到这里。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
