@@ -9910,6 +9910,86 @@
               ]
             }
           ]
+        },
+        {
+          "domain": "groups",
+          "title": "用户服务端向组所属端发 PUBLISH：带哪些客户端，失败后删哪些记录？",
+          "can_answer": "服务器替一名用户请求归属、续期或退组时，怎样寻址组所属端、填写 PUBLISH、关联各客户端记录？超时或收到 3xx 至 6xx 后清理谁的记录？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.6。发送方是为 MCPTT 用户提供服务的服务器，处理对象是该用户与本次目标组。发出请求不是组所属端已确认归属。",
+          "not_established": "本页说明组归属 PUBLISH 从用户服务端发往组所属端，不是客户端向用户服务端发布兴趣，也不是向另一用户转发 PUBLISH。本条未规定如何发现对端服务地址，也未在此给出 2xx 后的归属判定。",
+          "read": [
+            {
+              "title": "用户服务端向组所属端发 PUBLISH：带哪些客户端，失败后删哪些记录？",
+              "path": "topics/groups/serving-server-publishes-affiliation-to-group-owner.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "用户服务端如何向组所属服务器确认归属？为什么 NOTIFY 少了一台客户端，不一定表示退组？",
+          "can_answer": "查某用户是否已归属某个组，服务器应订阅谁？收到组侧通知后，哪些本地条目变为 affiliated，哪些变为 deaffiliated？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.7。为用户服务的 MCPTT 服务器向组所属服务器查询一个被服务用户对一个组的归属。返回的是逐组归属信息；接收方按用户、客户端与组核对本地记录。",
+          "not_established": "这不是客户端订阅逐用户组归属的流程。未列出某台客户端时，不能跳过本地旧状态、到期时间和适用的 p-id 条件，直接推断用户所有设备都已退组；本条也不规定如何发现网关。",
+          "read": [
+            {
+              "title": "用户服务端如何向组所属服务器确认归属？为什么 NOTIFY 少了一台客户端，不一定表示退组？",
+              "path": "topics/groups/serving-server-checks-user-affiliation-with-group-owner.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "协商变更他人的组归属：目标侧服务器查谁的权限，通过后将 MESSAGE 发往哪里？",
+          "can_answer": "同一条协商归属 MESSAGE 中，终接功能的 PSI、目标用户的 MCPTT ID 和转发时的公共用户标识分别在哪里用？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.8。为目标用户服务的 MCPTT 服务器收到协商变更请求，判断发起人是否有权向该用户提出请求，再决定拒绝还是转发。",
+          "not_established": "这里授权的是发送协商请求，不是替目标用户同意入组或退组。条文没有把转发当作送达或归属变更成功，也没有规定入口不匹配时一定返回 403。",
+          "read": [
+            {
+              "title": "协商变更他人的组归属：目标侧服务器查谁的权限，通过后将 MESSAGE 发往哪里？",
+              "path": "topics/groups/authorize-negotiated-affiliation-message-for-served-user.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "目标用户不归本服务器服务：组归属 PUBLISH 怎么转发，两跳的身份为什么不同？",
+          "can_answer": "始发参与功能收到替另一用户变更组归属的 PUBLISH 时，怎样找到下一跳、保留发起人与目标身份，又怎样处理下游响应？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.9。这里的接收方是始发侧，目标 MCPTT 用户不由本服务器服务。它为一次组归属变更生成下一跳的 SIP PUBLISH，不是代替目标用户的服务端决定哪些组已归属。",
+          "not_established": "本条只规定转发。不能从是否跨系统推断一定要经过网关，也不能把转回的 SIP 响应等同于每个组的最终归属。本版条文的入站和出站 MCPTT 信息体媒体类型写法不同；下文保留原样，不据此推断实现如何解析。",
+          "read": [
+            {
+              "title": "目标用户不归本服务器服务：组归属 PUBLISH 怎么转发，两跳的身份为什么不同？",
+              "path": "topics/groups/forward-affiliation-publish-for-a-user-served-elsewhere.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
+        },
+        {
+          "domain": "groups",
+          "title": "查询另一名用户的组归属：目标不由本服务器服务时，SUBSCRIBE 如何转发？",
+          "can_answer": "始发参与功能收到组归属订阅，怎样找到目标用户的服务功能、传递请求人身份？后续的 NOTIFY 和响应由谁转发？",
+          "conditional_or_interface_only": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9.2.2.2.10。处理方是始发侧的 MCPTT 服务器；订阅针对它不服务的一个 MCPTT 用户，不是向组所属服务器查询某个组。",
+          "not_established": "本条规定如何生成和转发信令，不给出 PSI 的发现算法，不在转发步骤判定目标用户归属了哪些组。入口文字与出站步骤的 MIME 类型按原文分别列出，不据此推定实现应接受哪种替代写法。",
+          "read": [
+            {
+              "title": "查询另一名用户的组归属：目标不由本服务器服务时，SUBSCRIBE 如何转发？",
+              "path": "topics/groups/forward-affiliation-subscription-to-another-mcptt-user.md",
+              "source_ids": [
+                "3gpp-ts-24.379-v20.1.0"
+              ]
+            }
+          ]
         }
       ]
     }
