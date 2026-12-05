@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-location-location-user-profile-storage-and-authorizations",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2），规范性附录 A §A.8。在位置用户配置档里，授权回答“谁可以做什么”，默认上报配置回答“按什么规则报”。两者都是配置数据，不是一次位置请求或报告。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "location-user-profile-storage-and-authorizations-storage-and-access",
+      "title": "存储看位置用户数据库，LMS 取数看 CSC-24",
+      "conditions": [
+        "要找位置用户配置档的存储位置，或让位置管理服务器（LMS）取得这份数据。"
+      ],
+      "conclusion": "配置档存于位置用户数据库。LMS 经配置管理服务器取得配置档，参考点是 CSC-24。表 A.8-1 的数据也可以经 CSC-11 离线配置。正文说明这张表给出支持在网位置服务所需的配置；表题同时写了在网和离网。这里没有把 CSC-11 或 CSC-24 定义成 LMS 给终端推送上报规则的接口。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.8"
+          ],
+          "items": [
+            "开头两段：位置用户数据库、CSC-24、CSC-11；表 A.8-1 表题"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-user-profile-storage-and-authorizations-separate-permissions",
+      "title": "分别查设触发、撤触发、订阅和覆盖：不是一张通用定位白名单",
+      "conditions": [
+        "要判断对某个用户或组可以执行哪种位置操作。"
+      ],
+      "conclusion": "在位置管理客户端（LMC）设置触发和取消触发分别有名单；订阅与取消订阅共用一组授权名单。这几类都区分 MC 业务用户 ID 和组 ID，分 MCPTT、MCVideo、MCData。覆盖触发和取消覆盖则另列按业务用户 ID 的名单。标着注 1 的 ID 项可有零个或多个；表并没有说允许设置触发就同时允许覆盖它。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.8"
+          ],
+          "items": [
+            "表 A.8-1 的设置触发、取消触发、订阅、覆盖及取消覆盖条目；注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-user-profile-storage-and-authorizations-request-share-and-restrict",
+      "title": "能查别人、能给别人共享、能限制分发，是不同权限",
+      "conditions": [
+        "要决定谁可请求或获取位置，尤其是共享名单为空，或请求涉及伙伴系统时。"
+      ],
+      "conclusion": "主 MC 系统内请求另一用户位置的授权，与向 MC 业务用户共享位置的授权分开。仅就共享而言，若获准共享的业务用户 ID 名单为空，该用户向任何提出请求的 MC 业务用户共享位置（注 4）；不要把这条解释套到其他空名单。共享条目下另列按业务组 ID 获准获取位置的名单。能否限制位置分发、可向哪些伙伴 MC 系统请求另一用户的位置，也各有条目；伙伴项标的是系统身份，不是目标用户 ID。对未被单列为准许或不准许的用户，适用默认授权（注 2），注释未指定一律准许还是拒绝。按组织、业务 ID、功能别名等特征细分请求或共享授权，交给实现（注 3）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.8"
+          ],
+          "items": [
+            "表 A.8-1 主系统请求、共享、限制分发、伙伴系统身份各行；注 2–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-user-profile-storage-and-authorizations-modification-actor-matrix",
+      "title": "改配置档的参数：位置 UE 要配，位置服务器这一列是 N",
+      "conditions": [
+        "要读表 A.8-1 的四个实体列。Y 表示该行参数需要配置给该实体，N 表示不需要。"
+      ],
+      "conclusion": "关于允许永久或临时修改、临时修改的时长，以及允许修改位置上报配置的业务用户 ID 名单，其子项按“位置 UE／位置服务器／配置管理服务器／位置用户数据库”依次为 Y／N／Y／Y。与此相对，设置触发的业务 ID 子项和默认上报配置的明细项四列都是 Y。这里的 N 是该参数不用配给位置服务器，不是否定 LMS 可经 CSC-24 取得配置档，也不能据此决定某次修改的授权结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.8"
+          ],
+          "items": [
+            "表 A.8-1 四列；修改位置用户配置档、设置触发及默认上报配置子项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location-user-profile-storage-and-authorizations-default-report-configuration",
+      "title": "默认规则：正常和紧急分别配，还要区分当前不报位置的情形",
+      "conditions": [
+        "要确认用户配置档里能预置哪些上报规则，而不是查询某次定位结果。"
+      ],
+      "conclusion": "正常和紧急各列三项：请求哪类位置信息、什么条件触发、连续报告的最短间隔。另外两项是不报位置时的处理条件和触发条件。八个明细项的四个实体列都是 Y。注 5 把参数解释指向表 10.9.2.1-1；本表没有给出固定间隔，也没有把规则在配置档中出现等同于 LMS 已另外发过配置消息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.8"
+          ],
+          "items": [
+            "表 A.8-1 末组的八个明细项及注 5（指向表 10.9.2.1-1）"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-location-single-system-event-location-reporting-and-cancellation",
+    "r20-location-cross-system-temporary-location-configuration-procedure",
+    "r20-location-location-reporting-roles-and-configuration",
+    "r20-identity-read-configuration-tables-and-route-profile-ue-and-service-data"
+  ],
+  "limitations": [
+    "§A.8 的正文讲在网位置服务，表题写在网和离网。这张表列参数和需要配置的实体，不规定位置管理服务器何时向客户端发消息；离线写入配置也不是离网位置上报流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

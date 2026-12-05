@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-identity-ue-bootstrap-connectivity-and-acm-request-permissions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）规范性附录 A。表 A.6-1 面向在网接入：终端靠哪些数据找到网络和服务器。表 A.9-1 面向在网管理配置（ACM）：请求方获准对哪个伙伴系统做什么。两张表回答的不是同一个问题。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "ue-bootstrap-connectivity-and-acm-request-permissions-bootstrap-delivery",
+      "title": "在网使用的初始数据，可以离线预置",
+      "conditions": [
+        "MC 业务终端要接入系统，先看自举（bootstrap）时给终端内各客户端的数据。"
+      ],
+      "conclusion": "这些初始数据是终端成功连接 MC 系统所必需的；各终端的配置可以相同，也可以不同。自举时接收数据的是终端里的客户端，例如业务、组管理、配置管理、身份管理、密钥管理或回放客户端。表题的“在网”不是说这些值只能联网下发：可以经 CSC-11 离线配置，也可以用其他方式，例如通过设备管理在终端上预置 MCPTT 客户端时配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.6"
+          ],
+          "items": [
+            "表 A.6-1 前两段：成功接入所需数据、客户端举例、§10.1.1 自举和离线配置途径；表题 on-network"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-bootstrap-connectivity-and-acm-request-permissions-pdn-selection",
+      "title": "找网络：先看这份数据属于哪个 PLMN，再取对应 PDN 的 APN 和凭据",
+      "conditions": [
+        "需要核对终端的分组数据网（PDN）接入信息时。"
+      ],
+      "conclusion": "表先标明归属移动网络 HPLMN 的标识，受访网络 VPLMN 标识可选。再按用途区分 MC 业务、MC 公共核心业务和 MC 身份管理业务这三项 PDN 配置；每项下面都是自己的接入点名（APN）和 PDN 接入凭据。这是接入网络的信息，不是业务服务器的 URI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.6"
+          ],
+          "items": [
+            "表 A.6-1：PDN connectivity information、PLMN 标识及三个 PDN 下的 APN 和接入凭据"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-bootstrap-connectivity-and-acm-request-permissions-server-discovery",
+      "title": "找应用：看各服务器的 URI，业务用 IPv4 还是 IPv6 则按业务分别配置",
+      "conditions": [
+        "网络接入信息已有，需要定位应用层对端。"
+      ],
+      "conclusion": "表列出身份管理、配置管理、密钥管理、MCPTT、MCData、MCVideo 和位置管理服务器各自的 URI。密钥管理服务器的 URI 在它管理的安全域中也称 KMSUri。对在网 MCPTT、MCData、MCVideo，表还分别列出终端应使用 IPv4 还是 IPv6 的指示，不是给三种业务合用一个开关。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.6"
+          ],
+          "items": [
+            "表 A.6-1：Application plane server identity information，服务器 URI 与三项业务的 IP 版本指示"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-bootstrap-connectivity-and-acm-request-permissions-recording-and-label",
+      "title": "录制服务器看终端是否含回放客户端；终端标签是可选项",
+      "conditions": [
+        "读表 A.6-1 的录制服务器项和运行信息（Operational information）时。"
+      ],
+      "conclusion": "只有这台 MC 业务终端含有回放客户端，初始配置中才可出现录制服务器项（其下是服务器 URI）。另一项 MC 业务终端标签是可选的。不能把录制服务器或终端标签当作每台终端都缺一不可的接入数据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.6"
+          ],
+          "items": [
+            "表 A.6-1：Recording server 与注 1；Operational information 下 MC service UE label 与注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-bootstrap-connectivity-and-acm-request-permissions-who-and-where",
+      "title": "验权看请求方的 ACM 用户配置档，不看终端是否能接通",
+      "conditions": [
+        "ACM 客户端发起管理配置请求，需要核验请求方的授权。"
+      ],
+      "conclusion": "该配置档存于 MC 系统的 ACM 服务器和配置管理服务器；核验依据是表 A.9-1 的有效条目。表中既有执行 ACM 事务的总授权，又按获准的伙伴系统列出系统标识、该伙伴 ACM 服务器的接入信息及获准动作。总授权、伙伴标识、接入信息和各具体动作行在 ACM 客户端（ACMC）、ACM 服务器（ACMS）、配置管理服务器三列均为 Y，表示这些项都要配置到三方，不是说每个人都获准操作每个伙伴。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.9"
+          ],
+          "items": [
+            "表 A.9-1 前的存储与核验段；表 A.9-1：总授权、获准伙伴清单、伙伴标识、ACMS 接入信息和授权动作的三个实体列"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ue-bootstrap-connectivity-and-acm-request-permissions-per-partner-actions",
+      "title": "按伙伴选动作：查组 ID、改迁移资格、改配置档是不同的请求",
+      "conditions": [
+        "判断某个伙伴下的授权动作是否涵盖本次请求。"
+      ],
+      "conclusion": "表里的八种请求可分三类：组方面，可请求向伙伴提供互联组 ID、更新互联组成员，或向伙伴查询互联组 ID；迁移资格方面，可请求把本主系统的用户加入或移出可迁往伙伴的名单；配置方面，分别有更新主系统 UE 初始配置（供伙伴系统获准迁移的用户使用）、更新伙伴为主系统获准迁移用户分配的用户配置档，以及更新伙伴分配的用户配置档中已迁移用户的录制目标设置。表列的是逐项请求权限，不是一次事务依次完成八步。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "A.9"
+          ],
+          "items": [
+            "表 A.9-1：获准伙伴系统下 List of authorized actions 的八个请求子项"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-acm-update-ue-initial-configuration-for-migration",
+    "r20-identity-acm-add-remove-user-migration-access-at-partner",
+    "r20-identity-partner-migrated-user-recording-target-setting-procedure",
+    "r20-identity-mcrec-replay-ue-bootstrap-data",
+    "r20-identity-read-configuration-tables-and-route-profile-ue-and-service-data"
+  ],
+  "limitations": [
+    "附录列出要配的数据和授权的依据，不给特定网络的 APN、URI 或凭据值。能连接服务器不等于获准修改伙伴的数据，有权发起某项请求也不保证对方已经执行。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
