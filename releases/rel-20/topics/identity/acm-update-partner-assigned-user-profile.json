@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-identity-acm-update-partner-assigned-user-profile",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 2,
+  "common_conditions": [
+    "Rel‑20 TS 23.280 V20.5.1（Stage 2）§§10.17.7.1、10.17.7.2。主系统提出要改的内容，伙伴系统决定如何处理。这是更新伙伴分配的用户配置档，不是发起用户迁移。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-23.280-v20.5.1",
+  "claims": [
+    {
+      "id": "acm-update-partner-assigned-user-profile-partner-assigned-profile",
+      "title": "改的是哪一份配置档？",
+      "conditions": [
+        "主系统可按 §10.17.5 请求把一批本系统用户列为可迁移到互联伙伴系统的用户。"
+      ],
+      "conclusion": "如果伙伴同意接纳这些用户迁移，伙伴会在响应中返回分配的 MC 业务用户标识和配置档；这些标识和配置档在相应用户迁入伙伴系统期间适用、有效。主系统若要调整收到的配置档，可以向伙伴请求更新，而不是用本系统的配置档直接覆盖伙伴的配置。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.7.1"
+          ],
+          "items": [
+            "总则两段：接纳迁移时的响应、分配方、有效期间与后续更新请求"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-update-partner-assigned-user-profile-gate-and-forward",
+      "title": "主侧先查发起人权限，伙伴的第一条回信只是过程指示",
+      "conditions": [
+        "两个 MC 系统已互联且均实现 ACM。主系统的获授权 MC 业务用户通过本方 ACM 客户端为已迁移的用户请求更新配置档。"
+      ],
+      "conclusion": "客户端把所需更改交给本方 ACM 服务器。服务器核验发起用户是否有权执行这项操作；不通过就停止，通过才把请求转给伙伴服务器。伙伴服务器保存、核验并评估请求，同时向主系统发送过程指示；图中这条指示从伙伴服务器经主服务器传到主客户端。它不是最终响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.7.2"
+          ],
+          "items": [
+            "图 10.17.7.2-1、图前前提与步骤 1–4；对照步骤 8–10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-update-partner-assigned-user-profile-policy-and-approval",
+      "title": "谁决定是否批准？自动处理不必先找伙伴用户",
+      "conditions": [
+        "伙伴服务器依本地策略处理收到的请求。"
+      ],
+      "conclusion": "伙伴可按 §10.17.3.2 自动处理，再从步骤 8 返回响应；也可要求客户端核验。后一分支中，若伙伴获授权用户未登录，按 §10.17.3.1 处理待办。伙伴服务器把保存的请求交给伙伴客户端后，伙伴获授权用户检查更改内容、决定是否批准；需要落实更新时，由伙伴侧该用户采取所需动作。伙伴内部的实施动作不在本规范范围。伙伴客户端再把响应交给伙伴服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.7.2"
+          ],
+          "items": [
+            "步骤 4 的两条本地策略分支、步骤 5–7；图 10.17.7.2-1 中的虚线段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-update-partner-assigned-user-profile-alias-delivery",
+      "title": "目标用功能别名时，只选一个已激活的客户端",
+      "conditions": [
+        "若主系统 ACM 客户端用功能别名作为请求目标，两侧 ACM 服务器都须已订阅各自系统的 MC 业务功能别名控制服务器。以下分流属于伙伴要求客户端核验的分支。"
+      ],
+      "conclusion": "伙伴服务器按别名当前状态解析：一个 ACM 客户端激活时发给它；多个激活时按本地策略选一个；当前未激活时由伙伴服务器保存请求。这里的别名用于找到处理请求的客户端，不代替待更改配置档的用户标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.7.2"
+          ],
+          "items": [
+            "功能别名前提；步骤 4 下一个、多个及未激活三种投递分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acm-update-partner-assigned-user-profile-store-and-deliver-result",
+      "title": "最终响应先到主服务器，发起客户端离线也要保存",
+      "conditions": [
+        "伙伴已自动处理，或已收到伙伴客户端给出的用户配置档更新响应。"
+      ],
+      "conclusion": "伙伴服务器把更新响应发给主服务器。主服务器保存响应；如果主客户端未登录，主服务器按 §10.17.3.1 处理待办。最后由主服务器把响应转给主客户端。伙伴在步骤 4 保存的是请求，主系统在步骤 9 保存的是响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-23.280-v20.5.1",
+          "clauses": [
+            "10.17.7.2"
+          ],
+          "items": [
+            "步骤 4、7–10；图 10.17.7.2-1 的响应路径和步骤 9 保存框"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-partner-user-profile-and-recording-target-acm-updates",
+    "r20-identity-acm-manual-pending-requests-and-responses",
+    "r20-identity-acm-automatic-request-processing-server-or-client",
+    "r20-identity-acm-add-remove-user-migration-access-at-partner",
+    "r20-identity-partner-migrated-user-recording-target-setting-procedure"
+  ],
+  "limitations": [
+    "主系统的请求以及伙伴的过程指示都不表示新版配置档已生效。本节未规定伙伴内部如何写入配置，也不是更新终端初始连接配置或增删录制目标的专门流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
