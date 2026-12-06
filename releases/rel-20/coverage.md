@@ -6995,3 +6995,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这里规定 T-PF 选择哪个接通流程，不代表被叫已接听或媒体已通。步骤 7)、8) 都要求来件没有 Answer-Mode；它们没有给已有该头或配置值不匹配的情况指定默认分支。
 
 [被叫侧参与功能收到没有 Answer-Mode 的 INVITE：如何选自动或手动接通流程？](topics/calls/choose-auto-or-manual-commencement-at-terminating-participating-function.md)
+
+## 客户端结束预安排组呼：主叫侧参与功能收到的是 BYE 还是 REFER？
+
+能回答：主叫侧参与功能收到客户端的结束组呼请求，按需和预建立会话各走哪条流程？什么时候还要取消发起人的隐式附属？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§§10.1.1.3.3.1、10.1.1.3.3.2。这里的接收方是主叫侧参与 MCPTT 功能，来件来自 MCPTT 客户端。
+
+尚未建立：这里说明主叫侧如何处理来件。不能据此判定所有成员均已离开或整场组呼已经释放。
+
+[客户端结束预安排组呼：主叫侧参与功能收到的是 BYE 还是 REFER？](topics/calls/handle-client-group-call-end-at-originating-participating-function.md)
+
+## 控制功能发来组呼 BYE：被叫侧参与功能执行哪条流程，何时撤销发起者的隐式组归属？
+
+能回答：被叫侧参与功能收到控制功能发来的预安排组呼 BYE，按需会话和预建立会话分别怎么处理？什么情况下还要撤销发起者的隐式组归属？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§§10.1.1.3.4.1–.2。这里是控制 MCPTT 功能（CF）发来 SIP BYE 请求，被叫侧参与 MCPTT 功能（PF）接收。先区分按需和预建立会话；两种会话另有相同的隐式归属撤销条件。
+
+尚未建立：本条给出被叫侧 PF 的处理入口。它没有规定会话 ID 不匹配时回什么 SIP 状态码，也没有规定每次收到 BYE 都要拆掉整条预建立会话。
+
+[控制功能发来组呼 BYE：被叫侧参与功能执行哪条流程，何时撤销发起者的隐式组归属？](topics/calls/handle-group-bye-at-terminating-participating-function.md)
+
+## 重入预安排组呼：参与功能从 INVITE 还是 REFER 的哪个字段取得会话标识？
+
+能回答：始发参与 MCPTT 功能处理重入时，按需和预建立两种来件如何识别？出站 INVITE 的 Request-URI 分别映射哪个字段？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§§10.1.1.3.5.1、10.1.1.3.5.2。这里看预安排组呼的重入，从始发参与 MCPTT 功能（PF）收件，到它为出站 SIP INVITE 选择会话标识。
+
+尚未建立：两条路径的出站目标都是 MCPTT 会话标识的 URI。规范要求它与来件中的会话标识有映射关系，不要求逐字复制来值。这两款不规定映射的存储方式、网络下一跳或 ACK 的路由。
+
+[重入预安排组呼：参与功能从 INVITE 还是 REFER 的哪个字段取得会话标识？](topics/calls/map-rejoin-invite-target-from-incoming-invite-or-refer-at-participating-function.md)
+
+## 被叫侧参与功能怎样处理紧急或紧迫危险组呼的 re-INVITE？
+
+能回答：被叫侧 PF 从哪里识别优先级业务指示？Resource-Priority 是否必需？转给客户端的 SDP offer 依据什么？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.6 的请求段。参与 MCPTT 功能（PF）收到发往 MCPTT 组中被叫客户端的 SIP re-INVITE，请求含紧急（emergency）或紧迫危险（imminent peril）指示。
+
+尚未建立：这里只说明被叫侧 PF 的请求处理。条文未指定新的优先级值、鉴权流程或下一跳地址；发出请求不代表客户端已接受。
+
+[被叫侧参与功能怎样处理紧急或紧迫危险组呼的 re-INVITE？](topics/calls/forward-emergency-or-imminent-peril-reinvite-at-terminating-participating-function.md)
+
+## 组呼优先状态重邀：被叫客户端回 200 后，被叫侧参与功能直接转发吗？
+
+能回答：被叫客户端对带紧急或紧迫险情指示的组呼 re-INVITE 回了 200：谁生成出站 200，SDP answer 取自哪里，何时与媒体面交互？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.6。被叫侧参与 MCPTT 功能（PF）收到面向组内被叫客户端、带紧急或紧迫险情指示的 re-INVITE，已向该客户端发送出站 re-INVITE。这里从客户端对这次重邀回 200 讲起。
+
+尚未建立：本段的触发条件明确写 200 (OK)，不是任意 2xx；它没有规定其他响应怎么处理，也没有指名转发这份 200 的下一跳。不要把始发侧参与功能或控制功能的流程套过来。
+
+[组呼优先状态重邀：被叫客户端回 200 后，被叫侧参与功能直接转发吗？](topics/calls/return-client-priority-reinvite-ok-at-terminating-participating-function.md)
