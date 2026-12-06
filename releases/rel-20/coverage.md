@@ -6745,3 +6745,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本页只讲被叫客户端处理初始 INVITE。显示提示、设置状态、按某种方式接听和订阅会议事件是不同动作；不据此断定用户已看到提示、会话已建立或媒体已接通。
 
 [被叫收到预安排组呼 INVITE：何时可拒接，紧急状态和接听方式怎样确定？](topics/calls/receive-on-demand-prearranged-mcptt-group-call-at-client.md)
+
+## 预安排组呼中途升级：紧急与紧迫险情的 re-INVITE 怎么发？
+
+能回答：已有预安排组呼时，客户端如何区分紧急与紧迫险情升级、构造 re-INVITE，并处理响应和后续 INFO？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.1.3。MCPTT 用户要求把正在进行的预安排组呼升级为紧急（emergency）或紧迫险情（imminent peril）时，客户端按 TS 24.229 [4] 和本节生成 SIP re-INVITE。按需会话与预建会话都适用，不是新建组呼。
+
+尚未建立：本节规定请求升级一端的信令。不能从发出 re-INVITE 推断升级成功，也不能从响应类别推断已授予话权。本节没有给 3xx 指定升级处理分支。
+
+[预安排组呼中途升级：紧急与紧迫险情的 re-INVITE 怎么发？](topics/calls/upgrade-ongoing-prearranged-mcptt-group-call-to-emergency-or-imminent-peril.md)
+
+## 取消预安排组的紧急状态：客户端发 re-INVITE 还是 MESSAGE？
+
+能回答：用户要取消预安排 MCPTT 组的紧急状态时，客户端怎样选 SIP 方法、检查授权、区分告警发起人，并构造 re-INVITE？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.1.4。这里说的是客户端收到用户请求后，如何请求取消预安排组的进行中紧急状态；按需会话和预建立会话都适用。
+
+尚未建立：取消组的紧急状态不等于释放组呼，也不等于一并取消所有紧急告警。本页只到发出请求，不据此判定取消成功。没有正在进行的预安排组呼时，MESSAGE 的具体构造见 §12.1.1.5，不照搬 re-INVITE。
+
+[取消预安排组的紧急状态：客户端发 re-INVITE 还是 MESSAGE？](topics/calls/request-cancel-in-progress-emergency-on-prearranged-mcptt-group.md)
+
+## 预安排组呼撤销紧急状态：re-INVITE 成功或被拒后，组、组呼和告警各是什么状态？
+
+能回答：MCPTT 客户端撤销进行中组呼的紧急状态后，2xx 是否也清除告警？4xx、5xx、6xx 时查哪条消息，怎样恢复告警状态？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.1.4。按需会话和预建立会话均适用。这里看 MCPTT 客户端在进行中的预安排组呼内发出撤销紧急状态的 re-INVITE 后如何处理应答，以及收到会话内 INFO 的条件。
+
+尚未建立：MEG 是组的紧急状态，MEGC 是组呼的紧急状态，MEA 是紧急告警状态。组呼中撤销紧急状态不是释放会话。以下应答规则针对 re-INVITE，不是无进行中组呼时另发的 MESSAGE。
+
+[预安排组呼撤销紧急状态：re-INVITE 成功或被拒后，组、组呼和告警各是什么状态？](topics/calls/handle-prearranged-group-emergency-cancel-response-at-client.md)
+
+## 取消预安排组的紧迫险情：何时发 re-INVITE，收到响应后改哪种状态？
+
+能回答：MCPTT 用户要取消预安排组正在生效的紧迫险情，客户端如何选择 re-INVITE 或 MESSAGE、构造 re-INVITE，并区分成功与拒绝的状态变化？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.1.5，限于 MCPTT 客户端处理用户对预安排组的紧迫险情取消请求。按需会话和预建立会话都适用。
+
+尚未建立：取消的是紧迫险情状态，不等于释放组呼。下述响应规则只针对 re-INVITE；此节没有给出 MESSAGE 的响应处理，也没有指定 4xx/5xx/6xx 中险情指示显式为 false 时该设什么状态。
+
+[取消预安排组的紧迫险情：何时发 re-INVITE，收到响应后改哪种状态？](topics/calls/cancel-in-progress-imminent-peril-at-prearranged-group-client.md)
+
+## 预安排组呼中收到 re-INVITE：客户端怎样更新紧急、紧迫险情和告警状态？
+
+能回答：组呼中收到 re-INVITE，紧急与紧迫险情标志的 true、false 各改哪些状态？什么时候清除本机告警？按需和预建立会话的 200 OK 有什么区别？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.1.6。MCPTT 客户端在已有预安排组呼中收到 SIP re-INVITE；本节明说同时适用于按需会话和预建立会话。以下四个状态分支分别检查 `application/vnd.3gpp.mcptt-info+xml` 正文中 `<mcpttinfo>` → `<mcptt-Params>` 下的指定元素和值。宜显示（should）是界面提示建议；须（shall）是规范要求。
+
+尚未建立：这是收到 re-INVITE 的处理，不是收到初始 INVITE 的接听流程。四个编号条件写的是明确的 true 或 false，不能把缺少元素当作 false；本节没有给彼此冲突的标志规定优先级。撤销紧急或紧迫险情状态不等于结束组呼。
+
+[预安排组呼中收到 re-INVITE：客户端怎样更新紧急、紧迫险情和告警状态？](topics/calls/receive-prearranged-group-call-priority-reinvite-at-mcptt-client.md)
