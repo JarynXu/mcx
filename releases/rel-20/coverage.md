@@ -7045,3 +7045,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本段的触发条件明确写 200 (OK)，不是任意 2xx；它没有规定其他响应怎么处理，也没有指名转发这份 200 的下一跳。不要把始发侧参与功能或控制功能的流程套过来。
 
 [组呼优先状态重邀：被叫客户端回 200 后，被叫侧参与功能直接转发吗？](topics/calls/return-client-priority-reinvite-ok-at-terminating-participating-function.md)
+
+## 控制功能邀请一个用户加入预安排组呼：INVITE 发给谁，正文写谁？
+
+能回答：控制 MCPTT 功能邀请被叫用户时，Request-URI、P-Asserted-Identity 和 MCPTT 正文分别标识谁？跨信任域时，入口网关和出口网关有何区别？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.1.1：控制 MCPTT 功能（CF）邀请一个 MCPTT 用户加入会话。本页覆盖触发条件及出站 SIP INVITE 的基本字段和 SDP；不是邀请伙伴组的流程。
+
+尚未建立：本段给出寻址和正文的填写规则，不规定如何查到相关服务标识，也不保证邀请成功。紧急状态、发送和响应处理见同条后续步骤。
+
+[控制功能邀请一个用户加入预安排组呼：INVITE 发给谁，正文写谁？](topics/calls/address-prearranged-group-invite-to-user-at-controlling-function.md)
+
+## 控制功能邀请组成员：紧急、紧迫险情和告警在 INVITE 里怎样区分？
+
+能回答：预安排组呼邀请单个用户时，Resource-Priority 取哪类值？两个组状态都为真时，为什么出站紧迫险情指示反而为假？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.1.1 步骤 6 至 9。控制 MCPTT 功能向单个用户发起预安排组呼邀请。组当前所处的状态决定资源优先级；来件中的指示及告警授权决定相应正文内容。
+
+尚未建立：以下 true、false 区分组的进行中状态与 INVITE 中的指示值。修改出站消息的指示不是修改组状态；具体资源优先级值由 §6.3.3.1.19 规定。
+
+[控制功能邀请组成员：紧急、紧迫险情和告警在 INVITE 里怎样区分？](topics/calls/set-priority-and-alert-in-user-invite-at-controlling-mcptt-function.md)
+
+## 预安排组呼：受邀用户回 183 或 200 后，控制功能何时发 PRACK、通知谁？
+
+能回答：控制功能邀请单个 MCPTT 用户：哪种 183 要回 PRACK？收到 200 后通知谁、计什么数？收到 NOTIFY 能否断定组呼已建成？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.1.1。控制 MCPTT 功能（CF）已向受邀用户发出 SIP INVITE。本页区分受邀侧回给 CF 的响应、CF 发给订阅者的通知，以及 CF 给邀请方的响应。
+
+尚未建立：本页只讲向 MCPTT 用户发出 INVITE 后的处理，不是邀请伙伴组非控制功能的流程。CF 给邀请方回响应之前执行哪些流程，注 8 指向 §10.1.1.4.2。
+
+[预安排组呼：受邀用户回 183 或 200 后，控制功能何时发 PRACK、通知谁？](topics/calls/handle-invited-user-183-and-200-at-controlling-mcptt-function.md)
+
+## 邀请伙伴系统的一整个组：INVITE 发给谁，两个组 ID 分别填谁？
+
+能回答：控制 MCPTT 功能邀请伙伴系统托管的组时，Request-URI、P-Asserted-Identity 和正文里的两个组 ID 各标识谁？跨信任域怎么走？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.1.2，预安排组呼。控制 MCPTT 功能邀请的是伙伴 MCPTT 系统拥有的组；本页从生成 SIP INVITE 写到向伙伴系统发送。
+
+尚未建立：本页说明发出的邀请；伙伴系统收到后的响应和后续媒体处理不属于这八步。
+
+[邀请伙伴系统的一整个组：INVITE 发给谁，两个组 ID 分别填谁？](topics/calls/invite-partner-hosted-mcptt-group-at-controlling-function.md)
+
+## 伙伴组回了 403 或 200：控制功能何时改邀用户，何时等待话权请求？
+
+能回答：控制功能邀请伙伴组后，哪种 403 才要求按名单邀请用户？伙伴回 200 后何时订阅会议事件、等待话权请求，后来收到的 INFO 要匹配什么？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.1.2。控制 MCPTT 功能（CF）已向伙伴系统中服务目标组的非控制 MCPTT 功能发出 INVITE。以下区分 INVITE 的两类响应，以及此后独立到达的话权请求 INFO。
+
+尚未建立：本条未规定从名单中选人的排序算法。对 INVITE 收到 200 和对 INFO 发出 200 是两件事；后者确认处理该 SIP 请求，不等于已授予话权。
+
+[伙伴组回了 403 或 200：控制功能何时改邀用户，何时等待话权请求？](topics/calls/handle-partner-group-invite-response-and-floor-info-at-controlling-function.md)
