@@ -6945,3 +6945,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本节规定 PF 如何与媒体面交互、处理隐式归属，以及向客户端发信令；不能据此认定终端已收到通知或媒体已通。临时响应和 302 另有分支。
 
 [预建立会话发起组呼：收到 INVITE 的 200 或控制侧 INFO，参与功能何时发 re-INVITE？](topics/calls/handle-pre-established-group-invite-response-and-priority-info-at-participating-function.md)
+
+## 组呼中的 re-INVITE 到达参与功能：什么时候可以回 500，什么时候必须回 488？
+
+能回答：为主叫服务的参与 MCPTT 功能收到组呼 re-INVITE 后，资源不足、紧急指示、媒体参数和话音编解码器分别怎样影响处理？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.3。参与 MCPTT 功能（PF）收到其服务的客户端发来的 SIP re-INVITE，所指会话是按需建立的预安排 MCPTT 组会话或预建立会话。两类会话均适用以下入口检查。
+
+尚未建立：本节的对象是已有会话中的 re-INVITE，不是发起组呼的初始 INVITE 或 REFER。通过入口检查只表示继续处理，不能据此判断组呼成功或媒体已通。
+
+[组呼中的 re-INVITE 到达参与功能：什么时候可以回 500，什么时候必须回 488？](topics/calls/admit-served-client-group-reinvite-at-participating-mcptt-function.md)
+
+## 参与功能转发客户端的 re-INVITE：SDP 依据来件还是已有协商？
+
+能回答：始发参与功能收到组呼 re-INVITE 后，出站请求怎样填写主叫标识、SDP offer 和 Resource-Priority？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.3。为客户端服务的参与 MCPTT 功能（PF）收到针对按需预安排组会话或预建立会话的 SIP re-INVITE，处理已到构造出站请求的步骤。
+
+尚未建立：本条说明 PF 如何生成并转发请求。这里写的是 SDP offer 的依据，不是媒体协商结果；转发 Resource-Priority 不等于认可其有效性。
+
+[参与功能转发客户端的 re-INVITE：SDP 依据来件还是已有协商？](topics/calls/forward-client-reinvite-with-session-specific-sdp-at-participating-function.md)
+
+## 组呼 re-INVITE：参与功能收到 2xx 或 403，怎样回给客户端？
+
+能回答：已发出组呼 re-INVITE 的参与功能遇到 2xx 或 403 时向谁回包？哪些 Warning、SDP 或 MCPTT 信息正文要带回？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.3。始发侧参与 MCPTT 功能（PF）此前已处理来自其服务客户端的组呼 re-INVITE；本节适用于按需会话和预建立会话。这里区分 PF 收到的响应和它给客户端生成的响应。
+
+尚未建立：两个响应分支的引导句都回指“步骤 7)”，但请求侧步骤 7) 写 Resource-Priority，转发 re-INVITE 的是步骤 8)。成功分支称上述请求为 SIP re-INVITE，403 分支原文写 SIP INVITE；保留这些字面差别，不能据此推导第二次发起请求。这里没有给出其他错误响应或 ACK 的路由规则。
+
+[组呼 re-INVITE：参与功能收到 2xx 或 403，怎样回给客户端？](topics/calls/return-success-or-forbidden-for-served-client-group-reinvite-at-pf.md)
+
+## 被叫侧参与功能收到预安排组呼 INVITE：为什么会回 500、403、480 或 404？
+
+能回答：按需组呼和预建立会话的组呼到了被叫侧参与功能，它从哪里查 isfocus、接听设置和用户绑定？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.2。被叫侧参与 MCPTT 功能（T-PF）收到供其处理的 SIP INVITE。本节同时适用于按需会话和预建立会话；判断者是服务被叫的参与功能，不是被叫客户端。
+
+尚未建立：这里只处理被叫侧的入口检查。查到用户绑定意味着继续本节，不证明用户已接听，也不表示媒体已接通。
+
+[被叫侧参与功能收到预安排组呼 INVITE：为什么会回 500、403、480 或 404？](topics/calls/check-incoming-prearranged-group-invite-at-terminating-participating-function.md)
+
+## 被叫侧参与功能收到没有 Answer-Mode 的 INVITE：如何选自动或手动接通流程？
+
+能回答：预安排组呼的 INVITE 未带 Answer-Mode，被叫侧参与功能依据谁的设置选择接通流程？收到 MKFC-GKTPs 时，哪一端使用单播？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.2。对象是被叫侧参与 MCPTT 功能（T-PF）。它收到供其处理的组呼 SIP INVITE，前序检查未终止流程。按需会话和预建立会话均适用。
+
+尚未建立：这里规定 T-PF 选择哪个接通流程，不代表被叫已接听或媒体已通。步骤 7)、8) 都要求来件没有 Answer-Mode；它们没有给已有该头或配置值不匹配的情况指定默认分支。
+
+[被叫侧参与功能收到没有 Answer-Mode 的 INVITE：如何选自动或手动接通流程？](topics/calls/choose-auto-or-manual-commencement-at-terminating-participating-function.md)
