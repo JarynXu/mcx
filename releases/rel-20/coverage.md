@@ -6495,3 +6495,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这里是服务器间 PUBLISH 的正文与发送方清理，不是客户端 PUBLISH。列出的用户 ID 是别名状态信息，不代表一份请求可以合报多人的状态变更。这个片段没有给出成功响应后的处理、重试策略或别名所属侧的最终状态。
 
 [向别名所属服务器发 PUBLISH：正文列谁，失败时删哪条记录？](topics/identity/publish-mcptt-functional-alias-status-to-owner-body-and-failure-cleanup.md)
+
+## 用户真的激活了这个功能别名吗？服务用户的 MCPTT 服务器怎样向别名所属方查询
+
+能回答：服务器要确认一名用户是否已激活某个功能别名，SUBSCRIBE 发给谁、怎样指定用户和别名？为什么 Expires=0 有时是查询，有时是退订？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§9A.2.2.2.7：服务用户的 MCPTT 服务器向功能别名所属方查询。覆盖初始 SIP SUBSCRIBE 及续订、退订用的对话内 SIP SUBSCRIBE。
+
+尚未建立：本页到对话内请求步骤 4) 为止。发起查询不代表激活成功；收到 NOTIFY 后如何判读别名状态，不在本页。也不是客户端查询某个别名的全部激活者。
+
+[用户真的激活了这个功能别名吗？服务用户的 MCPTT 服务器怎样向别名所属方查询](topics/identity/subscribe-to-verify-mcptt-user-activation-at-alias-owner.md)
+
+## 别名所属服务器发来 NOTIFY：何时确认激活，哪些用户的记录要停用？
+
+能回答：同一功能别名的通知里，有的用户列出、有的没列出。为用户服务的 MCPTT 服务器怎样判断激活或停用？缺 expires 和缺用户条目相同吗？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§9A.2.2.2.7 接收 SIP NOTIFY 的段落。为用户服务的 MCPTT 服务器收到符合所引 SIP 规范的 NOTIFY，且请求带有按 §9A.3.1 构造的 application/pidf+xml 正文，表示一个功能别名的信息。以下三条状态规则针对同一个别名，逐个受服务用户匹配本地记录。
+
+尚未建立：这里改的是受服务用户已有、未到期且别名 ID 相符的记录，不是替别名所属服务器改状态。此段没有因 NOTIFY 中出现陌生用户或别名而新建记录的步骤，也没有把缺少 expires 本身当成停用通知。
+
+[别名所属服务器发来 NOTIFY：何时确认激活，哪些用户的记录要停用？](topics/identity/update-serving-mcptt-functional-alias-records-after-owner-notify.md)
+
+## 哪个 MCPTT 用户激活了这个功能别名？服务侧怎样向别名所属方发起查询？
+
+能回答：已知一个功能别名，服务用户的 MCPTT 服务器要查谁成功激活了它：初始 SUBSCRIBE 发给谁，别名写在哪里，何时可请求后续通知？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§9A.2.2.2.8。为用户服务的 MCPTT 服务器发起查询；查询对象是在别名所属服务器上成功激活指定别名的 MCPTT 用户。
+
+尚未建立：本节规定初始请求的构造，不规定归属方如何查找用户、以哪些字段返回用户清单，也不能据此断言已收到通知或解析成功。
+
+[哪个 MCPTT 用户激活了这个功能别名？服务侧怎样向别名所属方发起查询？](topics/identity/resolve-functional-alias-activators-from-owning-mcptt-server.md)
+
+## 按用户查功能别名：目标用户不归本服务器服务，SUBSCRIBE 怎么转？
+
+能回答：始发参与功能收到查询远端用户别名的 SUBSCRIBE 后，怎样区分用户和服务标识、选择终接参与功能，并转发响应和通知？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§9A.2.2.2.9。这里是按目标用户的 MCPTT ID 转到为该用户服务的终接参与功能，不是按功能别名 ID 去找别名所属方。
+
+尚未建立：本条没有规定转发前检查某项修改权限，也没有规定本转发方生成 200 或 403。目标服务方如何处理订阅是另一个流程；已转发不等于订阅已获准。
+
+[按用户查功能别名：目标用户不归本服务器服务，SUBSCRIBE 怎么转？](topics/identity/forward-functional-alias-subscription-to-target-users-serving-server.md)
+
+## 按别名查激活者：服务用户的 MCPTT 服务器怎样把 SUBSCRIBE 转给别名所属方？
+
+能回答：客户端按功能别名查激活者时，谁检查权限？转发时 Request-URI、P-Asserted-Identity 和正文分别标识谁？谁收到响应和 NOTIFY？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§9A.2.2.2.10。为发起用户服务的 MCPTT 服务器收到按功能别名查激活者的 SIP SUBSCRIBE：先检查用户能否查询，再按别名选择控制 MCPTT 功能。
+
+尚未建立：这是为用户服务的服务器转发订阅，不是服务器自行发起别名解析，也不是别名所属方处理订阅的流程。本文档不规定这里的 PSI 发现或出口网关选路方法。
+
+[按别名查激活者：服务用户的 MCPTT 服务器怎样把 SUBSCRIBE 转给别名所属方？](topics/identity/forward-functional-alias-status-subscription-to-owner.md)
