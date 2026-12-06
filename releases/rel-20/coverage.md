@@ -6795,3 +6795,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：这是收到 re-INVITE 的处理，不是收到初始 INVITE 的接听流程。四个编号条件写的是明确的 true 或 false，不能把缺少元素当作 false；本节没有给彼此冲突的标志规定优先级。撤销紧急或紧迫险情状态不等于结束组呼。
 
 [预安排组呼中收到 re-INVITE：客户端怎样更新紧急、紧迫险情和告警状态？](topics/calls/receive-prearranged-group-call-priority-reinvite-at-mcptt-client.md)
+
+## 用预建会话发起预安排组呼：REFER 在对话外发，组 ID 放在哪？
+
+能回答：主叫已有预建会话时，什么配置会阻止发起预安排组呼？允许继续时，REFER 指向哪个会话、哪个字段标识组？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.2.1。MCPTT 用户给出预安排组的组标识，请求在预建会话上建立组会话。以下是始发客户端的处理，不是重新加入正在进行的组呼。
+
+尚未建立：本节借用 §10.1.2.2.2.1 的过程，并改写其中步骤 3) 的组呼细节。它没有把发出 REFER 等同于建立成功，也没有在归属失败的注中指定 SIP 响应码或自动重试。
+
+[用预建会话发起预安排组呼：REFER 在对话外发，组 ID 放在哪？](topics/calls/originate-prearranged-group-call-over-pre-established-session-at-client.md)
+
+## 预建立会话尚未关联呼叫：被叫收到预安排组呼 re-INVITE，按哪节处理？
+
+能回答：已有预建立会话但还没有关联 MCPTT 呼叫，收到 SIP re-INVITE 和生成响应分别按哪套被叫流程？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.2.2。这里的 terminating 指组呼的被叫客户端，不是结束呼叫。会话已经预建立，收到请求时尚未关联 MCPTT 呼叫。
+
+尚未建立：本节规定被叫如何处理请求和生成响应，不表示客户端一定接听，也不能据此认定媒体已经激活。已有组呼中的优先状态变更是另一种场景，不能只看请求名都是 re-INVITE。
+
+[预建立会话尚未关联呼叫：被叫收到预安排组呼 re-INVITE，按哪节处理？](topics/calls/receive-prearranged-group-call-on-unassociated-pre-established-session.md)
+
+## 退出预安排组呼：主动离开和收到 BYE，客户端各走哪条流程？
+
+能回答：客户端主动退出预安排组呼时，按需会话和预建立会话有什么区别？收到释放组呼的 BYE 时做什么？紧急组呼要多做哪一步？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§§10.1.1.2.3.1–10.1.1.2.3.3。先看客户端是主动退出，还是收到释放请求；主动退出再按会话类型分流。三条路径都要判断是否为紧急组呼或紧迫险情组呼。
+
+尚未建立：这里区分客户端退出的对象及应执行的流程。单个客户端离开，不等于规范要求其他成员也结束组呼；退出预建立会话中的呼叫，也不能单凭本节判定预建立会话本身或其 SDP 的后续寿命。
+
+[退出预安排组呼：主动离开和收到 BYE，客户端各走哪条流程？](topics/calls/leave-prearranged-mcptt-group-call-or-receive-bye-at-client.md)
+
+## 按需重入预安排组呼：初始 INVITE 的 Request-URI 填什么？
+
+能回答：MCPTT 用户主动重入，或客户端从无覆盖区返回时，按需重入用哪种 SIP 请求？请求行中的会话标识与正文中的组标识有何区别？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.4.1。对象是按需重入进行中预安排组会话的 MCPTT 客户端。
+
+尚未建立：本条说明怎样构造重入请求，不规定后续 ACK 的目标或网络下一跳，也不证明重入成功。若在预建立会话内重入，适用 §10.1.1.2.4.2。
+
+[按需重入预安排组呼：初始 INVITE 的 Request-URI 填什么？](topics/calls/rejoin-on-demand-prearranged-mcptt-group-session-with-initial-invite.md)
+
+## 预建立会话内重入预安排组呼：REFER 的 Refer-To 要写什么？
+
+能回答：用户要重回正在进行的组呼，或终端回到覆盖区：什么时候发 REFER，要重入的会话标识写在哪，prearranged 又放在哪？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.4.2，MCPTT 客户端在预建立会话内重入正在进行的预安排组呼。重入目标写在 SIP REFER 的 Refer-To；会话类型写在该 URI 的 headers 部分所携带的正文里。
+
+尚未建立：本款讲客户端构造重入请求，没有规定客户端怎样感知覆盖恢复，也没有规定物理下一跳、ACK 或重入一定成功。不要把按需重入 INVITE 的 Request-URI 规则套在这里。
+
+[预建立会话内重入预安排组呼：REFER 的 Refer-To 要写什么？](topics/calls/rejoin-prearranged-group-call-with-refer-in-pre-established-session.md)
