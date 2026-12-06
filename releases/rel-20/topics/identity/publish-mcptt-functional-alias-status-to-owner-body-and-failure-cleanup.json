@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-identity-publish-mcptt-functional-alias-status-to-owner-body-and-failure-cleanup",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§9A.2.2.2.6 步骤 8–10 及其后续处理。发送方是为 MCPTT 用户服务的服务器，对端是拥有功能别名的服务器。先认准本次用户和别名，再分别判断改哪条记录、正文写谁、失败后删什么。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "publish-mcptt-functional-alias-status-to-owner-body-and-failure-cleanup-correlate",
+      "title": "只给四项条件同时成立的待激活记录写入本次 p-id-fa",
+      "conditions": [
+        "已为本次发布生成全局唯一的 current p-id-fa，需要把本地待激活记录与本次发布关联。"
+      ],
+      "conclusion": "先在 §9A.2.2.2.2 的用户条目列表中，以本次受服务的 MCPTT ID 找到用户条目。只看该条目下的别名记录：状态为 activating、别名 ID 等于本次处理的 ID、尚未到期、activating p-id-fa 尚未设置。对每条满足条件的记录，把 activating p-id-fa 设为 current p-id-fa；已有值不覆盖。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9A.2.2.2.6"
+          ],
+          "items": [
+            "步骤 8)a)–b)、9)a)–b) 及赋值；current p-id-fa 见步骤 7)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "publish-mcptt-functional-alias-status-to-owner-body-and-failure-cleanup-pidf-users",
+      "title": "PIDF 按别名列用户；选用户的条件和写关联值的条件不同",
+      "conditions": [
+        "发送方构造 application/pidf+xml 正文，表达本次处理的功能别名的状态。"
+      ],
+      "conclusion": "须按 §9A.3.1.2 构造按别名的状态信息，并列出所有满足条件的受服务 MCPTT 用户 ID：别名记录匹配本次别名、未到期，状态为 activating（带或不带 take-over 元素均可）或 activated。该别名记录必须在相应用户条目的别名列表中，而且这个用户条目须是受服务用户条目（步骤 10)c)）。这里不要求 activating p-id-fa 为空。列出符合条件的 ID，不等于把同一服务器所服务多人的状态变更合成一个 PUBLISH；注 1 明说本版不支持后者。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9A.2.2.2.6"
+          ],
+          "items": [
+            "步骤 10) 首句及 a)–c)；注 1；正文构造指向 §9A.3.1.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "publish-mcptt-functional-alias-status-to-owner-body-and-failure-cleanup-pidf-fields",
+      "title": "p-id-fa 写在 presence 下；functionalAlias 不带 expires",
+      "conditions": [
+        "已选好要写入这份按别名组织的 PIDF 正文的用户 ID。"
+      ],
+      "conclusion": "须把 presence 根元素的 p-id-fa 子元素设为 current p-id-fa；不得在 functionalAlias 元素上加 expires 属性。这是 XML 属性的限制，不是取消 SIP Expires 头。注 8 说明，functionalAlias 的 status 属性表示本请求是否要求接管，不表示接管已经成功。随后，服务器须按 TS 24.229 发送 SIP PUBLISH。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9A.2.2.2.6"
+          ],
+          "items": [
+            "步骤 10)c) 后的两项元素约束、注 8、发送段；SIP Expires 头见步骤 4)、5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "publish-mcptt-functional-alias-status-to-owner-body-and-failure-cleanup-failure-cleanup",
+      "title": "超时或收到指定响应，只删本次用户条目下匹配该别名的记录",
+      "conditions": [
+        "满足任一条件：① 为本次受服务用户激活或停用该别名而发送的 SIP PUBLISH，其 Timer F 到期。② 收到对本流程所发 SIP PUBLISH 的 3xx、4xx、5xx 或 6xx 响应。第二项不受第一项的激活或停用条件限制。"
+      ],
+      "conclusion": "发送方须删除该受服务用户条目的别名列表中，别名 ID 等于本次处理 ID 的每一条记录。删除条件没有再要求状态为 activating、尚未到期或 activating p-id-fa 匹配。不能据此清理其他用户名下的同名别名、删除整条用户记录，或推断别名所属端也执行了删除。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9A.2.2.2.6"
+          ],
+          "items": [
+            "发送段之后的 Timer F 分支及独立的 SIP 响应分支；删除步骤 1)a)–b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-identity-mcptt-functional-alias-serving-server-roles-and-records",
+    "r20-identity-publish-mcptt-functional-alias-status-change",
+    "r20-identity-query-mcptt-functional-alias-status-from-client",
+    "r20-identity-route-functional-alias-publish-from-serving-mcptt-server"
+  ],
+  "limitations": [
+    "这里是服务器间 PUBLISH 的正文与发送方清理，不是客户端 PUBLISH。列出的用户 ID 是别名状态信息，不代表一份请求可以合报多人的状态变更。这个片段没有给出成功响应后的处理、重试策略或别名所属侧的最终状态。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
