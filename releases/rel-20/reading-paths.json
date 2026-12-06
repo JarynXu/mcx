@@ -8905,6 +8905,36 @@
       "question": "用户要重回正在进行的组呼，或终端回到覆盖区：什么时候发 REFER，要重入的会话标识写在哪，prearranged 又放在哪？",
       "start": "topics/calls/rejoin-prearranged-group-call-with-refer-in-pre-established-session.md",
       "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.2.4.2，MCPTT 客户端在预建立会话内重入正在进行的预安排组呼。重入目标写在 SIP REFER 的 Refer-To；会话类型写在该 URI 的 headers 部分所携带的正文里。 本款讲客户端构造重入请求，没有规定客户端怎样感知覆盖恢复，也没有规定物理下一跳、ACK 或重入一定成功。不要把按需重入 INVITE 的 Request-URI 规则套在这里。"
+    },
+    {
+      "id": "admit-on-demand-prearranged-group-invite-at-originating-participating-function",
+      "question": "组标识和主叫身份分别从哪里取？资源、身份、权限、编解码器和同时组呼数出错时，各回什么 SIP 状态码？优先呼叫能例外吗？",
+      "start": "topics/calls/admit-on-demand-prearranged-group-invite-at-originating-participating-function.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.1。主叫侧参与 MCPTT 功能收到供其处理的 SIP INVITE，且 application/vnd.3gpp.mcptt-info+xml 正文的 `<session-type>` 为 `prearranged`。这里是按需预安排组呼入口，不是被叫端的接听流程。 通过这些入口检查不等于组呼已建立。资源检查和同时组呼数超限各有一条优先呼叫注释；不能把它们解释为紧急呼叫可跳过身份、授权或编解码器检查。"
+    },
+    {
+      "id": "trigger-implicit-affiliation-for-originating-on-demand-prearranged-group-call",
+      "question": "用户没归属目标组，是否就要隐式归属？远端发起指示如何改变判断？什么时候返回 486 和 Warning 102？",
+      "start": "topics/calls/trigger-implicit-affiliation-for-originating-on-demand-prearranged-group-call.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.1 步骤 6)、7)。为主叫服务的参与 MCPTT 功能收到始发 INVITE，其 MCPTT 信息正文的 `<session-type>` 为 `prearranged`；此前检查未终止流程。 这里判定是否启动隐式归属，以及特定失败如何拒绝组呼。启动不等于归属完成；N2 限制同时归属的组数，不是限制同时进行的组呼数。"
+    },
+    {
+      "id": "route-on-demand-prearranged-group-invite-at-originating-participating-function",
+      "question": "参与 MCPTT 功能收到预安排组呼 INVITE，怎样识别重组、选择下一条 INVITE 的目标并填写请求？跨信任域时，入口和出口网关分别是什么角色？",
+      "start": "topics/calls/route-on-demand-prearranged-group-invite-at-originating-participating-function.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.1。对象是收到始发侧按需预安排组呼 INVITE 的参与 MCPTT 功能（PF）；收到的 mcptt-info 正文中 `<session-type>` 为 `prearranged`，且处理已到组标识分流处。 本条规定发出哪类请求，不给出查找控制功能或网关地址的算法。Request-URI 是信令目标，不是下一物理跳；SDP offer 基于来向 offer，也不等于逐字转发或媒体已建立。"
+    },
+    {
+      "id": "forward-alias-resource-priority-and-location-in-originating-group-invite",
+      "question": "始发侧参与 MCPTT 功能转发预安排组呼时，哪些字段照抄？有隐式话权请求时，是转发终端的位置还是使用服务端已有的位置？",
+      "start": "topics/calls/forward-alias-resource-priority-and-location-in-originating-group-invite.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.1。以下是始发侧参与 MCPTT 功能（PF）处理按需预安排组呼的分支：入站 SIP INVITE 的业务正文中 `<session-type>` 为 `prearranged`，且未携带 `<associated-group-id>`。操作对象是发往下游的 INVITE。 步骤 7 与步骤 9 的位置条件不同，不能用其中一项取代另一项，也不能据此要求重复附加两份正文。转发 INVITE 不等于优先级已获认可、话权已授予或组呼已建立。"
+    },
+    {
+      "id": "handle-originating-on-demand-group-invite-response-at-participating-function",
+      "question": "始发侧参与 MCPTT 功能收到组呼 INVITE 的最终响应后，哪些字段转给主叫，哪个标识要映射，何时完成或取消隐式归属？",
+      "start": "topics/calls/handle-originating-on-demand-group-invite-response-at-participating-function.md",
+      "boundary": "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.1。处理方是服务主叫的参与 MCPTT 功能（PF）；它处理对本流程前述 SIP INVITE 的响应，再向主叫客户端回包。客户端收到回包后的动作另查。 本节分别列出 2xx 和 4xx／5xx／6xx；没有在这两段中给出 3xx、无响应或 ACK 的路由规则。响应中的会话标识映射不能单独确定后续请求的网络下一跳。"
     }
   ]
 }
