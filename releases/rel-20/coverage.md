@@ -6895,3 +6895,53 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本节分别列出 2xx 和 4xx／5xx／6xx；没有在这两段中给出 3xx、无响应或 ACK 的路由规则。响应中的会话标识映射不能单独确定后续请求的网络下一跳。
 
 [按需预安排组呼：参与功能怎样回 200、映射会话标识，或转交错误？](topics/calls/handle-originating-on-demand-group-invite-response-at-participating-function.md)
+
+## 预建立会话发起组呼：参与功能怎样识别 REFER，什么时候拒绝？
+
+能回答：预建立组呼 REFER 的组标识和会话类型藏在什么位置？参与功能什么情况下回 500、404、403 或 486？优先呼叫能否例外？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.2。为主叫服务的参与 MCPTT 功能（PF）收到用于预建立会话的 SIP REFER。先看三个入口条件，再区分资源、身份、权限和组呼数量检查。
+
+尚未建立：这里解释的是 PF 对入站 REFER 的前五项检查，不是后来发出的 INVITE 的结果。不能把按需 INVITE 的编解码器检查当作此处的 REFER 入口步骤；也不能从优先呼叫的两条例外推断身份或权限检查可省略。
+
+[预建立会话发起组呼：参与功能怎样识别 REFER，什么时候拒绝？](topics/calls/admit-pre-established-group-call-refer-at-originating-participating-function.md)
+
+## 预建立组呼 REFER：何时不建订阅、拒绝优先请求或查找控制功能？
+
+能回答：参与功能怎样区分优先指示校验与 403 拒绝？Refer-To 是 cid 时，怎样找到组和控制功能？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.2 步骤 6)–10)。为主叫服务的参与 MCPTT 功能（PF）正在处理预建立会话中的预安排组呼 REFER，已通过本节此前的入口检查。
+
+尚未建立：这里的隐式订阅由 SIP REFER 引起，不是用户对 MCPTT 组的隐式归属。定位控制功能得到的是公共服务标识，不是下一物理跳或已建立组呼的证明。
+
+[预建立组呼 REFER：何时不建订阅、拒绝优先请求或查找控制功能？](topics/calls/validate-priority-and-find-group-control-for-pre-established-refer.md)
+
+## 预建立组呼：参与功能何时回 REFER 的 200，怎样生成给控制侧的 INVITE？
+
+能回答：REFER 什么时候触发隐式组归属？收到 200 是否表示组呼已建立？下一条 INVITE 的请求行、组标识与优先级分别从哪里取？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.2 步骤 11)–18)。主叫侧参与 MCPTT 功能（PF）处理预建立会话中的预安排组呼请求；来件是本节入口所述的 SIP REFER，此前检查未终止流程。
+
+尚未建立：REFER 的最终响应与后续 INVITE 的响应属于不同请求。这里的 200 不证明控制侧已接受 INVITE、隐式归属已完成或组呼媒体已经建立。
+
+[预建立组呼：参与功能何时回 REFER 的 200，怎样生成给控制侧的 INVITE？](topics/calls/accept-pre-established-group-refer-and-build-controlling-side-invite.md)
+
+## 预建立组呼：参与功能何时转发位置，收到临时响应或 302 又做什么？
+
+能回答：始发侧把预建立会话的 REFER 转成 INVITE 后，是复制终端的位置报告还是用已有位置？临时响应会回给客户端吗？302 后下一份 INVITE 的 SDP 从哪里来？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.2。为主叫服务的参与 MCPTT 功能（PF）处理预建立会话中的预安排组呼。入站请求是客户端的 REFER；PF 另行生成并发出 INVITE。下述临时响应和 302 都是针对这条 INVITE，不是针对 REFER。
+
+尚未建立：本款区分位置报告的来源和 INVITE 的两个应答分支。隐式申请话权不等于已获话权；302 的专门处理也不能套到所有 3xx。这里的 SDP 是 offer，不是对端已接受的媒体结果。
+
+[预建立组呼：参与功能何时转发位置，收到临时响应或 302 又做什么？](topics/calls/forward-location-and-handle-provisional-or-302-for-pre-established-group-call.md)
+
+## 预建立会话发起组呼：收到 INVITE 的 200 或控制侧 INFO，参与功能何时发 re-INVITE？
+
+能回答：参与功能已对客户端的 REFER 回过 200；后续组呼 INVITE 成功或失败怎么处理？优先呼叫什么时候直接通知客户端，什么时候在收到 INFO 后通知？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.3.1.2。始发侧参与 MCPTT 功能（PF）处理预建立会话上的预安排组呼。这里区分三种消息：对先前 REFER 的 200、对出站组呼 INVITE 的响应、控制 MCPTT 功能（CF）发来的 INFO。
+
+尚未建立：本节规定 PF 如何与媒体面交互、处理隐式归属，以及向客户端发信令；不能据此认定终端已收到通知或媒体已通。临时响应和 302 另有分支。
+
+[预建立会话发起组呼：收到 INVITE 的 200 或控制侧 INFO，参与功能何时发 re-INVITE？](topics/calls/handle-pre-established-group-invite-response-and-priority-info-at-participating-function.md)
