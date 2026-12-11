@@ -5,7 +5,7 @@
 ## 阅读入口
 
 - [Release 19](releases/rel-19/README.md)：MCPTT 呼叫信令、预建立媒体控制与话权、身份和安全、组文档与 LMR 互通，以及位置、网络策略、部分 MCVideo/MCData 业务要求与指定客户端、服务器协议路径。各主题覆盖范围和证据强度不同，详见版本入口。
-- [Release 20](releases/rel-20/README.md)：MCPTT 在网、离网通话及部分互通需求（TS 22.179 V20.0.0）；在网临时组通信与组紧急告警，以及周期位置消息适用范围（TS 22.280 V20.2.0）；MCPTT、MCVideo、MCData 的配置管理与用户档（TS 24.484 V20.1.0）；按用户查询关联终端 ID（TS 23.280 V20.5.1）。四份规范均为局部收录。
+- [Release 20](releases/rel-20/README.md)：查 MCPTT 通话及 MCX 共同业务需求（TS 22.179、22.280），组归属、位置与组呼媒体分发等系统流程（TS 23.280），以及用户配置（TS 24.484）和 MCPTT 客户端、服务器的呼叫信令（TS 24.379）。各规范只收录部分条款，所用版本见[来源目录](releases/rel-20/sources.json)。
 - [Release 16](releases/rel-16/README.md)：按问题查 MCPTT、MCData、MCVideo 的业务角色、信令与媒体控制。
 - [Agent 使用说明](AGENTS.md)与[版本目录](catalog.json)：按版本和问题逐层定位。
 - [编写与维护约定](CONTRIBUTING.md)：内容、来源和核验状态的含义。
