@@ -1,0 +1,137 @@
+{
+  "topic_id": "r20-calls-chat-control-reinvite-admission-and-emergency-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.2。控制 MCPTT 功能收到 SIP re-INVITE，其 MCPTT 会话标识指向一个聊天组呼会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-reinvite-admission-and-emergency-priority-indicators",
+      "title": "紧急和紧迫险情指示来自不同元素",
+      "conditions": [],
+      "conclusion": "入站 re-INVITE 的紧急指示指 application/vnd.3gpp.mcptt-info+xml 正文里的 emergency-ind，紧迫险情指示指同一类型正文里的 imminentperil-ind。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "本条标题、接收引句和两项指示定义"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-admission-and-emergency-priority-congestion",
+      "title": "资源不足或有拥塞风险时，500 和 Retry-After 都不是必选项",
+      "conditions": [
+        "因资源不足无法处理该请求，或存在拥塞风险。"
+      ],
+      "conclusion": "控制功能可以用 SIP 500 拒绝 re-INVITE，跳过余下步骤；该 500 可按 RFC 3261 带 Retry-After。若来件有值为 true 的紧急或紧迫险情指示，且是按 §6.3.3.1.13.2 获准发起的紧急组呼或按 §6.3.3.1.13.5 获准发起的紧迫险情组呼，本地策略可选择接受。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 1、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-admission-and-emergency-priority-validation",
+      "title": "只要出现紧急或紧迫险情元素就要验证",
+      "conditions": [
+        "re-INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文含 emergency-ind 或 imminentperil-ind。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.17 验证请求；本步骤不以元素值为 true 为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-admission-and-emergency-priority-unauthorized",
+      "title": "发起紧急呼叫未获准时，发 403 并停止",
+      "conditions": [
+        "根据 §6.3.3.1.13.2 判定，来件包含未经授权的紧急呼叫发起请求。"
+      ],
+      "conclusion": "控制功能须依 §6.3.3.1.14 以 SIP 403 拒绝 re-INVITE，按 TS 24.229 发送该 403，跳过其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 3a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-admission-and-emergency-priority-priority",
+      "title": "已获准发起紧急组呼，仍需检查 Resource-Priority",
+      "conditions": [
+        "所收 MCPTT 信息正文的 emergency-ind 为 true，且请求已按 §6.3.3.1.13.2 获准发起紧急组呼。"
+      ],
+      "conclusion": "控制功能须核对 re-INVITE 含 Resource-Priority，取值符合 §6.3.3.1.19 的紧急组呼要求。无论是组刚要进入紧急状态还是组已处于紧急状态，均要检查。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 4 引句、4a 及注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-admission-and-emergency-priority-update-response",
+      "title": "需纠正优先级时，等的是 UPDATE 的 200",
+      "conditions": [
+        "所收 MCPTT 信息正文的 emergency-ind 为 true，且请求已按 §6.3.3.1.13.2 获准发起紧急组呼。",
+        "re-INVITE 缺少所需的 Resource-Priority，或其紧急组呼取值不符合 §6.3.3.1.19。"
+      ],
+      "conclusion": "控制功能须执行 §6.3.3.1.8，收到对该过程所发送 SIP UPDATE 的 200 (OK) 后继续余下步骤。这里的 200 属于 UPDATE，不是对入站 re-INVITE 的响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 4a i–ii"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-reinvite-emergency-members-and-alerts"
+  ],
+  "limitations": [
+    "注 1 的本地策略例外不等于任一紧急指示都必须接纳。步骤 1–4a 没有给出原 re-INVITE 的最终成功应答，也不能把未授权发起紧急呼叫的 403 推广到其他请求。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

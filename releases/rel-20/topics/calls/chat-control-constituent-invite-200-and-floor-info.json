@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-calls-chat-control-constituent-invite-200-and-floor-info",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1A。按需聊天组呼的控制 MCPTT 功能处理对组成组非控制 MCPTT 功能的邀请及相关话权信令。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-constituent-invite-200-and-floor-info-invite-ok-media",
+      "title": "收到 INVITE 的 200 后与媒体面交互",
+      "conditions": [
+        "控制功能收到针对发给组成组非控制功能的 SIP INVITE 的 200 (OK) 响应。"
+      ],
+      "conclusion": "控制功能须按 TS 24.380 §6.3 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "INVITE 的 200 响应段引句、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-constituent-invite-200-and-floor-info-conference",
+      "title": "已有客户端订阅时向非控制功能订阅会议事件",
+      "conditions": [
+        "控制功能收到针对发给组成组非控制功能的 SIP INVITE 的 200 (OK) 响应。",
+        "至少一个 MCPTT 客户端已订阅会议包。"
+      ],
+      "conclusion": "控制功能须按 §10.1.3.4.3 向非控制功能订阅会议事件包。本步骤不要求已有订阅的客户端必须属于本次受邀的组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "INVITE 的 200 响应段引句、步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-constituent-invite-200-and-floor-info-await-info",
+      "title": "话权状态为 floor-taken 时等待 INFO",
+      "conditions": [
+        "控制功能收到针对发给组成组非控制功能的 SIP INVITE 的 200 (OK) 响应。",
+        "该 200 含 floor-state 元素，且值为 floor-taken。"
+      ],
+      "conclusion": "控制功能须等待非控制功能发来携带话权请求的 SIP INFO。本步骤不以客户端已订阅会议包为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "INVITE 的 200 响应段引句、步骤 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-constituent-invite-200-and-floor-info-info-ok-media",
+      "title": "INFO 同时匹配会话和受邀组后应答并与媒体面交互",
+      "conditions": [
+        "控制功能已收到携带话权请求的 SIP INFO。",
+        "该 INFO 的 Request-URI 含标识一条正在进行的临时组会话的 MCPTT 会话 ID。",
+        "该 INFO 的 application/vnd.3gpp.mcptt-info+xml 正文中的 mcptt-calling-group-id 元素包含受邀加入同一临时组会话的 MCPTT 组 ID。"
+      ],
+      "conclusion": "控制功能须按 TS 24.229 向非控制功能发送对该 INFO 的 SIP 200 (OK)，并按 TS 24.380 §6.3 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "携带话权请求的 INFO 段，引句、条件 1–2、动作 1–2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-invite-to-constituent-ncf",
+    "r20-calls-handle-partner-group-invite-response-and-floor-info-at-controlling-function"
+  ],
+  "limitations": [
+    "本节未把回应 INFO 的 200 定义为授予话权，也未给出 INFO 的会话或组标识不匹配时的响应。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

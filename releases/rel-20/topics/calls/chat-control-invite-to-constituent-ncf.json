@@ -1,0 +1,146 @@
+{
+  "topic_id": "r20-calls-chat-control-invite-to-constituent-ncf",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1A。按需聊天组呼的控制 MCPTT 功能构造发往组成组非控制 MCPTT 功能的 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-invite-to-constituent-ncf-target",
+      "title": "请求行标识为组成组服务的非控制功能",
+      "conditions": [],
+      "conclusion": "控制 MCPTT 功能须按 §6.3.3.1.2 生成 SIP INVITE，把 Request-URI 设为服务于目标组成组标识的非控制 MCPTT 功能的公共服务标识（PSI）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段步骤 1)、2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-to-constituent-ncf-gateway",
+      "title": "伙伴系统的入口与主系统的出口",
+      "conditions": [
+        "非控制 MCPTT 功能位于不同信任域的伙伴 MCPTT 系统。"
+      ],
+      "conclusion": "目的 PSI 可以标识主系统进入伙伴系统时使用的伙伴入口 MCPTT 网关；主系统可以选择经自己的出口 MCPTT 网关将 SIP 请求路由至伙伴系统。这两项均不是每次必经的要求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段注 1、2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-to-constituent-ncf-routing-scope",
+      "title": "规范未规定如何发现 PSI 或经出口网关选路",
+      "conditions": [],
+      "conclusion": "控制功能如何确定为组成组服务的非控制功能或伙伴 MCPTT 网关的 PSI，以及主系统如何经出口 MCPTT 网关路由 SIP 请求，不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段注 3、4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-to-constituent-ncf-asserted-identity",
+      "title": "断言身份取自发送请求的控制功能",
+      "conditions": [],
+      "conclusion": "控制功能须将 P-Asserted-Identity 设为它自己的公共服务标识，而非目的非控制功能的 PSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-to-constituent-ncf-group-ids",
+      "title": "正文分别标识组成组和控制功能服务的组",
+      "conditions": [],
+      "conclusion": "在出站 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文里，mcptt-request-uri 须填非控制功能服务的组成组的组标识，mcptt-calling-group-id 须填控制功能服务的组的组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段步骤 4)a)、b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-to-constituent-ncf-floor-info",
+      "title": "Recv-Info 的固定值",
+      "conditions": [],
+      "conclusion": "控制功能须在 INVITE 中带上 Recv-Info 头字段，值为 g.3gpp.mcptt-floor-request。这个字段不证明已经发出话权请求或获准话权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-to-constituent-ncf-sdp-and-send",
+      "title": "出站 offer 的依据与 INVITE 的发送方向",
+      "conditions": [],
+      "conclusion": "控制功能须在出站 INVITE 中纳入 SDP offer；按 §6.3.3.1.1，它以来自始发网络的入站 INVITE 中的 SDP offer 为依据。控制功能须按 TS 24.229 将出站 INVITE 发往非控制 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1A"
+          ],
+          "items": [
+            "请求段步骤 6)、7)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-controlling-invite-session-capacity-and-implicit-affiliation",
+    "r20-calls-chat-control-constituent-invite-200-and-floor-info"
+  ],
+  "limitations": [
+    "本规范未规定 PSI 的发现算法或主系统经出口网关的选路方法。「以入站 offer 为依据」不等于必须逐字复制 SDP；发送 INVITE 不证明已接通组呼或已取得话权。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

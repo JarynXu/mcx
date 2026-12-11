@@ -1,0 +1,145 @@
+{
+  "topic_id": "r20-calls-chat-control-reinvite-emergency-cancel-auth-and-cache",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.2。控制 MCPTT 功能处理聊天组会话的 SIP re-INVITE；请求的 application/vnd.3gpp.mcptt-info+xml 正文中 emergency-ind 明确为 false。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-reinvite-emergency-cancel-auth-and-cache-denied-call",
+      "title": "拒绝未授权的撤销请求",
+      "conditions": [
+        "按 §6.3.3.1.13.4 判断，该请求未获准撤销紧急组呼。"
+      ],
+      "conclusion": "控制功能须用 SIP 403 (Forbidden) 拒绝来件。须按附录 F.1 在该响应中带上 application/vnd.3gpp.mcptt-info+xml 正文，将 emergency-ind 设为 true；按 TS 24.229 发出 403，跳过其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 5 引句、5a)–b)、5d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-auth-and-cache-denied-alert",
+      "title": "被拒绝的请求还带有告警撤销指示",
+      "conditions": [
+        "按 §6.3.3.1.13.4 判断，该请求未获准撤销紧急组呼。",
+        "来件的 alert-ind 也明确为 false，且用户仍有未撤销的紧急告警。"
+      ],
+      "conclusion": "控制功能须在同一 403 的 MCPTT 信息正文中加入 alert-ind 并设为 true。不是每个撤销失败的 403 都由此要求包含该告警指示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 5 引句、5c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-auth-and-cache-normal-priority",
+      "title": "获准撤销时核对普通组呼优先级",
+      "conditions": [
+        "按 §6.3.3.1.13.4 获准撤销紧急组呼，且进入步骤 6 时组的进行中紧急状态为 true。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.19 检查 re-INVITE 是否带 Resource-Priority 且符合普通优先级组呼的取值。若不符合，须执行 §6.3.3.1.8，收到该过程所发 UPDATE 的 SIP 200 (OK) 后再继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6 引句、6a)i)–ii)、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-auth-and-cache-call-cache",
+      "title": "更新组状态并清除紧急组呼记录",
+      "conditions": [
+        "按 §6.3.3.1.13.4 获准撤销紧急组呼，且进入步骤 6 时组的进行中紧急状态为 true。",
+        "已通过步骤 6a 的检查，或已按该步骤处理优先级不符并收到所需的 UPDATE 应答。"
+      ],
+      "conclusion": "须将组的进行中紧急状态置为 false；从缓存中清除 originated-by 所指 MCPTT 用户有未结束紧急组呼的 MCPTT ID 记录。步骤 6c 未指定来件缺少该元素时改用发送者。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6 引句、6a)–c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-auth-and-cache-alert-originator",
+      "title": "有 originated-by 时清除所指用户的告警记录",
+      "conditions": [
+        "按 §6.3.3.1.13.4 获准撤销紧急组呼，且进入步骤 6 时组的进行中紧急状态为 true。",
+        "来件信息体的 alert-ind 为 false，按 §6.3.3.1.13.3 获准撤销紧急告警，且该 MCPTT 用户有未撤销的紧急告警。",
+        "来件的 MCPTT 信息正文含 originated-by。"
+      ],
+      "conclusion": "须清除 originated-by 所指用户有未撤销紧急告警的 MCPTT ID 缓存记录。此处处理的是告警而非紧急组呼本身。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6 引句、6d)i)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-auth-and-cache-alert-sender",
+      "title": "无 originated-by 时按发送者清除告警记录",
+      "conditions": [
+        "按 §6.3.3.1.13.4 获准撤销紧急组呼，且进入步骤 6 时组的进行中紧急状态为 true。",
+        "来件信息体的 alert-ind 为 false，按 §6.3.3.1.13.3 获准撤销紧急告警，且该 MCPTT 用户有未撤销的紧急告警。",
+        "来件的 MCPTT 信息正文不含 originated-by。"
+      ],
+      "conclusion": "须清除这条 re-INVITE 的发送者有未撤销紧急告警的 MCPTT ID 缓存记录。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6 引句、6d)ii)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-reinvite-emergency-cancel-member-notifications",
+    "r20-calls-chat-emergency-cancel-permission-and-alert-body"
+  ],
+  "limitations": [
+    "步骤 5 的拒绝不以组当前处于紧急状态为前提。步骤 6 没有把告警缓存的发送者回退规则用于紧急组呼缓存，也没有要求清空整组的缓存记录。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

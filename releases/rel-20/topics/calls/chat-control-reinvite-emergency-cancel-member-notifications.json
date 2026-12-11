@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-chat-control-reinvite-emergency-cancel-member-notifications",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.2。控制 MCPTT 功能处理聊天组会话的 SIP re-INVITE；请求的 application/vnd.3gpp.mcptt-info+xml 正文中 emergency-ind 明确为 false。",
+    "按 §6.3.3.1.13.4 获准撤销紧急组呼，且进入步骤 6 时组的进行中紧急状态为 true。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-reinvite-emergency-cancel-member-notifications-joined-request",
+      "title": "为已加入的组成员生成并发送 re-INVITE",
+      "conditions": [
+        "步骤 6e 的生成对象是组内其他已归属且已加入的成员。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.6 生成 re-INVITE，依 TS 24.229 逐个向相应成员的 MCPTT 客户端发送。该流程通知组的进行中紧急状态已撤销；如适用，也通知紧急告警已撤销。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6e) 引句、6e)i)、注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-member-notifications-joined-ok",
+      "title": "成员应答 re-INVITE 后与媒体面交互",
+      "conditions": [
+        "收到该成员对步骤 6e 出站 re-INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "控制功能须按 TS 24.380 与媒体面交互。这里应答的是给成员的 re-INVITE，而非步骤 6a 中用于恢复普通优先级的 UPDATE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6a)ii)、6e)ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-member-notifications-not-joined-message",
+      "title": "向已归属但未加入的成员发送 MESSAGE",
+      "conditions": [
+        "成员已归属此组，但未加入这次组呼。"
+      ],
+      "conclusion": "控制功能须逐个按 §6.3.3.1.11 生成 SIP MESSAGE，通知该用户的紧急呼叫已撤销。在其 application/vnd.3gpp.mcptt-info+xml 中将 emergency-ind 设为 false，按 TS 24.229 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6f) 引句、6f)i)–ii)、6f)iv)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-emergency-cancel-member-notifications-not-joined-alert",
+      "title": "MESSAGE 何时同时通知告警撤销",
+      "conditions": [
+        "成员已归属但未加入。",
+        "来件信息体的 alert-ind 为 false，按 §6.3.3.1.13.3 获准撤销紧急告警，且该 MCPTT 用户有未撤销的紧急告警。"
+      ],
+      "conclusion": "控制功能须在发给该成员的 MESSAGE 的 MCPTT 信息正文中将 alert-ind 也设为 false。此要求取决于步骤 6d 的告警撤销条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 6d)、6f)iii)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-reinvite-emergency-cancel-auth-and-cache",
+    "r20-calls-chat-reinvite-emergency-and-alert-cancellation"
+  ],
+  "limitations": [
+    "步骤 6e 的媒体面动作只以给成员的 re-INVITE 收到 200 为条件，步骤 6f 没有把该动作移用到 MESSAGE 的应答。未归属成员不在这两个分支的收件人范围内。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "topic_id": "r20-calls-chat-control-reinvite-200-warning-149-and-ack",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.2。控制 MCPTT 功能处理一条 SIP re-INVITE，其 MCPTT 会话标识指向聊天组呼会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-sdp-answer",
+      "title": "200 的 SDP answer 及限定的例外",
+      "conditions": [
+        "控制功能处理到步骤 9 的 SIP 200 (OK) 响应。"
+      ],
+      "conclusion": "须按 TS 24.229 并采用 §6.3.3.2.1 的补充规定，在 200 中携带 SDP answer。步骤 9 只把步骤 6)a)i) 已执行 §6.3.3.1.8 的情形列为例外；该例外解除本步的携带要求，并非禁止带 answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-supported-tdialog",
+      "title": "在 Supported 中标注 tdialog",
+      "conditions": [
+        "控制功能处理到步骤 10 的 SIP 200 (OK) 响应。"
+      ],
+      "conclusion": "须按 RFC 4538 在 Supported 头内包含 tdialog 选项标签。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 10)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-alert-creation-149",
+      "title": "未获准的紧急告警发起",
+      "conditions": [
+        "步骤 11：收到的 re-INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 alert-ind 为 true。",
+        "按 §6.3.3.1.13.1，发起 MCPTT 紧急告警的请求未经授权。"
+      ],
+      "conclusion": "控制功能须按 §4.4 在 200 (OK) 的 Warning 头中填入 149 SIP INFO request pending。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 11)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-alert-cancellation-149",
+      "title": "未获准的紧急告警撤销",
+      "conditions": [
+        "步骤 12：收到的 re-INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 alert-ind 为 false。",
+        "按 §6.3.3.1.13.3，撤销 MCPTT 紧急告警的请求未经授权。"
+      ],
+      "conclusion": "控制功能须按 §4.4 在 200 (OK) 的 Warning 头中填入 149 SIP INFO request pending。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 12)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-peril-during-emergency-149",
+      "title": "已处于紧急状态的组收到已授权的险情请求",
+      "conditions": [
+        "步骤 13 的字面条件：来件 re-INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 imminentperil-ind 为 true。",
+        "这是已获授权的 MCPTT 紧迫险情组呼请求；组的进行中紧急状态为 true。"
+      ],
+      "conclusion": "步骤 13 要求按 §4.4 在 200 的 Warning 头中填入 149 SIP INFO request pending。注 5 说，因组内已有优先级更高的紧急呼叫，紧迫险情这一请求不予准许，但呼叫按紧急优先级获准。同节步骤 8 又要求指示存在便转入 §10.1.2.4.1.3 并跳过其余步骤；不能据此推定转出后还要执行步骤 13。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 13) 及注 5；与步骤 8) 对照"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-media-then-response",
+      "title": "媒体面处理与 200 的接收方",
+      "conditions": [
+        "控制功能走到本节步骤 14–15 的应答流程。"
+      ],
+      "conclusion": "须按 TS 24.380 与媒体面交互，再按 TS 24.229 将 200 (OK) 发给 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 14)–15)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-200-warning-149-and-ack-ack-after-149",
+      "title": "收到带 149 的 200 对应的 ACK",
+      "conditions": [
+        "控制功能已向发起重邀的 MCPTT 客户端发送 200 (OK)。",
+        "该 200 中的 Warning 头按 §4.4 含完整文本 149 SIP INFO request pending。",
+        "已收到对该 200 的 SIP ACK。"
+      ],
+      "conclusion": "控制功能须执行 §6.3.3.1.18 的流程。观察到 200 的 Warning 不能代替收到 ACK，也不能证明 INFO 已经发出或到达。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.2"
+          ],
+          "items": [
+            "步骤 15) 后的 ACK 段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-reinvite-priority-check-and-peril-diversion",
+    "r20-calls-chat-control-invite-warning-149-ack-and-notify"
+  ],
+  "limitations": [
+    "步骤 8 与步骤 13 的并列文字没有给出一条可据以断定的转出后回跳路径。另一个条款中初始 INVITE 的 Warning 和 ACK 条件不自动适用于 re-INVITE。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
