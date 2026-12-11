@@ -1,0 +1,190 @@
+{
+  "topic_id": "r20-calls-chat-preest-pf-refer-associated-group-invite",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。始发侧参与 MCPTT 功能处理客户端通过预建立会话发起或加入聊天组呼的 SIP REFER；请求已通过前序检查，其 application/vnd.3gpp.mcptt-info+xml 消息体含 associated-group-id 元素。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-classify",
+      "title": "清单内目标组标识的含义",
+      "conditions": [],
+      "conclusion": "参与功能把 application/resource-lists 消息体中的组标识判为临时组标识（TGI）或基于预配置组的重组标识；被分类的是清单值，不是关联组标识本身。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，分支引句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-refer-ok",
+      "title": "先向客户端确认 REFER，再生成 INVITE",
+      "conditions": [],
+      "conclusion": "参与功能须先按 3GPP TS 24.229 向 MCPTT 客户端发送对 REFER 的 200 OK，然后按 §6.3.2.1.10 生成 SIP INVITE。此时的 200 不是下游对 INVITE 的应答。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 1)、2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-non-controlling-psi",
+      "title": "关联组决定出站 SIP 地址",
+      "conditions": [],
+      "conclusion": "参与功能须把 INVITE 的 Request-URI 设为与来件关联组标识对应的非控制 MCPTT 功能的 PSI。分支引句作 <associated-group-id>，步骤 3 原文作 <associated-gourp-id>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，分支引句及步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-list-target",
+      "title": "资源清单的组标识进入业务正文",
+      "conditions": [],
+      "conclusion": "参与功能须按 REFER 的 Refer-To 头中的 cid URL 找到 application/resource-lists 消息体，将 <entry> 的 uri 属性所含组标识复制到 INVITE 的 application/vnd.3gpp.mcptt-info+xml 消息体的 <mcptt-request-uri>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-priority",
+      "title": "沿用 REFER 的 SIP 资源优先级",
+      "conditions": [
+        "来件 REFER 带 Resource-Priority 头字段。"
+      ],
+      "conclusion": "参与功能须按 3GPP TS 24.229 在 INVITE 中加入 Resource-Priority，值取自客户端发来的 REFER 的该头字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-sdp-basis",
+      "title": "生成出站 SDP offer 的依据",
+      "conditions": [],
+      "conclusion": "INVITE 须含 SDP offer。依据包括建立预建立会话时协商的 SDP offer、此后对该会话的修改，以及 Refer-To 的 cid 所指资源清单中 <entry> 里的 SIP URI 在 headers 部分的 body 参数所带的 SDP offer（如有）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-location-copy",
+      "title": "复制 REFER 中已有的位置报告",
+      "conditions": [
+        "按 §6.4，REFER 被视为隐式请求将话权授予始发 MCPTT 客户端。",
+        "按主叫用户的 MCPTT ID 标识的 MCPTT 用户配置档（见 TS 24.484），其 <ruleset> 中的 <allow-location-info-when-talking> 为 true。",
+        "来件有 application/vnd.3gpp.mcptt-location-info+xml 消息体，且其 <location-info> 根元素中含 <Report>。"
+      ],
+      "conclusion": "参与功能须把收到的这份位置消息体复制进发出的 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 7) 首个 if 的 a)、b) 及 then"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-location-available",
+      "title": "用参与功能已有的位置填写报告",
+      "conditions": [
+        "按 §6.4，REFER 被视为隐式请求将话权授予始发 MCPTT 客户端。",
+        "步骤 7) 第一组条件未同时满足。",
+        "参与功能已有始发 MCPTT 客户端的位置。",
+        "按主叫用户的 MCPTT ID 标识的 MCPTT 用户配置档（见 TS 24.484），其 <ruleset> 中的 <allow-location-info-when-talking> 为 true。"
+      ],
+      "conclusion": "参与功能须在 INVITE 中加入 application/vnd.3gpp.mcptt-location-info+xml 消息体，在其 <location-info> 根元素内包含 <Report>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 7) 的 otherwise：a)、b) 及 then"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-associated-group-invite-send",
+      "title": "按 SIP 程序发送 INVITE",
+      "conditions": [],
+      "conclusion": "参与功能须按 3GPP TS 24.229 发送 SIP INVITE；该步骤不以位置报告条件满足为前提。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "有关联组标识的 REFER 分支，步骤 8)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-pf-controlling-psi-and-refer-200",
+    "r20-calls-chat-preest-refer-identity-regroup-and-extensions",
+    "r20-calls-chat-pf-associated-group-invite-and-sdp"
+  ],
+  "limitations": [
+    "REFER 的 200 OK 不证明下游组呼已接通；分支引句与步骤 3 的拼写差异不构成第二个关联组字段的要求。步骤 7 未要求参与功能主动获取位置。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

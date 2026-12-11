@@ -8275,3 +8275,73 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：请求步骤 1) 没有要求照抄 Resource-Priority。响应段仅指上述 re-INVITE 的 200 (OK)，没有把步骤推广到所有 2xx，也未列出初始 INVITE 响应流程中的媒体面交互。
 
 [聊天组呼中，终止侧参与功能怎样向客户端发出 re-INVITE、处理返回的 200 OK？](topics/calls/chat-terminating-pf-reinvite-and-ok.md)
+
+## 预建立会话里用 REFER 发起聊天组呼，参与功能从哪里认组、认人？
+
+能回答：预建立会话里用 REFER 发起聊天组呼，参与功能从哪里认组、认人？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。参与 MCPTT 功能收到用于预建立会话的 SIP REFER。
+
+尚未建立：不从本条推断入口字段缺失时的错误码，也不把按需 INVITE 使用的组标识位置或其 108 警告文本套到 REFER。
+
+[预建立会话里用 REFER 发起聊天组呼，参与功能从哪里认组、认人？](topics/calls/chat-preest-pf-refer-entry-and-identity.md)
+
+## 预建立聊天组呼的 REFER 何时回 486、何时回 403？最后生成的 200 确认了什么？
+
+能回答：预建立聊天组呼的 REFER 何时回 486、何时回 403？最后生成的 200 确认了什么？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。参与 MCPTT 功能收到用于预建立会话的 SIP REFER。REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。 已经通过前面的身份及本地呼叫权限检查。
+
+尚未建立：步骤 8 的 403 不等于步骤 4 的 403/108。步骤 11 未规定下游组呼建立成功；步骤 12 不给出缺少任一请求头时的反向结论。
+
+[预建立聊天组呼的 REFER 何时回 486、何时回 403？最后生成的 200 确认了什么？](topics/calls/chat-preest-pf-refer-limits-and-acceptance.md)
+
+## 预建立聊天组呼：REFER 不带关联组标识时，参与功能怎样找控制方，何时给客户端回 200？
+
+能回答：预建立聊天组呼：REFER 不带关联组标识时，参与功能怎样找控制方，何时给客户端回 200？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。始发侧参与 MCPTT 功能处理预建立聊天组呼的 SIP REFER；来件的 MCPTT 信息正文不含 associated-group-id，前置检查未拒绝。
+
+尚未建立：本规范未规定如何查出控制功能或伙伴入口网关的 PSI、主系统如何经出口网关选路。客户端收到 REFER 的 200 不能证明下游已接受 INVITE。
+
+[预建立聊天组呼：REFER 不带关联组标识时，参与功能怎样找控制方，何时给客户端回 200？](topics/calls/chat-preest-pf-controlling-psi-and-refer-200.md)
+
+## 预建立聊天组呼：参与功能把不带关联组标识的 REFER 转成 INVITE 时，地址、优先级和位置怎样填？
+
+能回答：预建立聊天组呼：参与功能把不带关联组标识的 REFER 转成 INVITE 时，地址、优先级和位置怎样填？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。始发侧参与 MCPTT 功能处理预建立聊天组呼的 SIP REFER；来件的 MCPTT 信息正文不含 associated-group-id，前置检查未拒绝。 已确定控制方，且参与功能已向客户端发送 REFER 的 200 (OK)。
+
+尚未建立：第 4 项回指的编号不能用来补写一次新的 PSI 查询。第 7 项没有要求主动定位，也没有说明消息实际到达控制方或话权已授予。
+
+[预建立聊天组呼：参与功能把不带关联组标识的 REFER 转成 INVITE 时，地址、优先级和位置怎样填？](topics/calls/chat-preest-pf-invite-fields-and-location.md)
+
+## 预建立聊天组呼：REFER 带关联组标识时，参与功能把 INVITE 发给谁，报文里填哪个组？
+
+能回答：预建立聊天组呼：REFER 带关联组标识时，参与功能把 INVITE 发给谁，报文里填哪个组？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。始发侧参与 MCPTT 功能处理客户端通过预建立会话发起或加入聊天组呼的 SIP REFER；请求已通过前序检查，其 application/vnd.3gpp.mcptt-info+xml 消息体含 associated-group-id 元素。
+
+尚未建立：REFER 的 200 OK 不证明下游组呼已接通；分支引句与步骤 3 的拼写差异不构成第二个关联组字段的要求。步骤 7 未要求参与功能主动获取位置。
+
+[预建立聊天组呼：REFER 带关联组标识时，参与功能把 INVITE 发给谁，报文里填哪个组？](topics/calls/chat-preest-pf-refer-associated-group-invite.md)
+
+## 预建立聊天组呼中，参与功能收到 INVITE 响应或控制功能的 INFO 后，何时重邀客户端？
+
+能回答：预建立聊天组呼中，参与功能收到 INVITE 响应或控制功能的 INFO 后，何时重邀客户端？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。参与 MCPTT 功能处理客户端预建立会话的聊天组呼 REFER，已另发 INVITE。下列响应和控制功能的 INFO 均按各自的消息与方向区分。
+
+尚未建立：2xx 段引用「步骤 19)」，前面两个路由分支的 INVITE 发送动作各列为步骤 8)；不能仅按这个交叉引用判定分支。 2xx 带 149 不证明 INFO 已到；未带 149 不等于完全没有 Warning。失败段只点名发往控制功能的 INVITE，不规定将失败码转发为客户端 REFER 的响应。
+
+[预建立聊天组呼中，参与功能收到 INVITE 响应或控制功能的 INFO 后，何时重邀客户端？](topics/calls/chat-preest-originating-pf-invite-results-and-info.md)
+
+## 聊天组呼使用被叫的预建立会话时，收到 INVITE 或 re-INVITE 后怎样通知客户端？
+
+能回答：聊天组呼使用被叫的预建立会话时，收到 INVITE 或 re-INVITE 后怎样通知客户端？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.2。聊天 MCPTT 组的被叫客户端使用预建立会话。参与 MCPTT 功能处理发往该客户端的 SIP INVITE 或 re-INVITE，以及客户端对该功能所发请求的响应。
+
+尚未建立：注 1 的单播说明不宜外推到入站 re-INVITE 或整个组。注 2 未要求整份 SDP 相同。响应段没有规定 200 (OK) 以外的响应。
+
+[聊天组呼使用被叫的预建立会话时，收到 INVITE 或 re-INVITE 后怎样通知客户端？](topics/calls/chat-preest-terminating-invite-dialog-and-ok.md)

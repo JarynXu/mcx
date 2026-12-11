@@ -1,0 +1,134 @@
+{
+  "topic_id": "r20-calls-chat-preest-pf-controlling-psi-and-refer-200",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。始发侧参与 MCPTT 功能处理预建立聊天组呼的 SIP REFER；来件的 MCPTT 信息正文不含 associated-group-id，前置检查未拒绝。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-pf-controlling-psi-and-refer-200-group",
+      "title": "从 REFER 指向的资源列表读组标识",
+      "conditions": [],
+      "conclusion": "本分支将资源列表中的组标识判定为非 TGI、也非基于预配置组重组所得的组标识。参与功能须沿 Refer-To 的 cid URL 找到 application/resource-lists+xml 正文，取 resource-lists/list/entry 的 uri 属性，确定该组所关联的控制 MCPTT 功能的公共服务标识（PSI）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，引句、步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-controlling-psi-and-refer-200-unresolved",
+      "title": "找不到控制功能时拒绝 REFER",
+      "conditions": [
+        "参与功能无法识别与该组标识关联的控制 MCPTT 功能。"
+      ],
+      "conclusion": "须对 REFER 回 SIP 404 (Not Found)，按 §4.4 在 Warning 头中带 142 unable to determine the controlling function，并停止剩余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-controlling-psi-and-refer-200-psi",
+      "title": "PSI 可标识哪一侧的控制功能",
+      "conditions": [],
+      "conclusion": "注 6 说明，该 PSI 可标识主 MCPTT 系统或伙伴 MCPTT 系统中的控制功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，注 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-controlling-psi-and-refer-200-gateway",
+      "title": "跨信任域时区分伙伴入口与主系统出口",
+      "conditions": [
+        "控制功能位于不同信任域的伙伴 MCPTT 系统。"
+      ],
+      "conclusion": "注 7、8 说明，该 PSI 可以标识伙伴系统接收主系统来件的入口 MCPTT 网关服务器；主系统也可以使 SIP 请求经自己通往伙伴系统的出口 MCPTT 网关服务器转发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，注 7、8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-controlling-psi-and-refer-200-scope",
+      "title": "PSI 发现和出口选路的边界",
+      "conditions": [],
+      "conclusion": "参与功能怎样确定控制功能或伙伴系统网关服务器的 PSI、主系统怎样让请求经过出口 MCPTT 网关服务器，本规范未规定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，注 9、10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-controlling-psi-and-refer-200-refer-ok",
+      "title": "先发送 REFER 的成功响应",
+      "conditions": [
+        "已确定控制方，继续本分支。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 向 MCPTT 客户端发送 REFER 的 200 (OK)，随后才生成 INVITE。注 11 说明，响应依 RFC 4488 加入 Refer-Sub: false，表明没有为该 REFER 创建隐式订阅。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 2)、3)，注 11"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-pf-invite-fields-and-location",
+    "r20-calls-chat-preest-pf-refer-associated-group-invite",
+    "r20-calls-chat-preest-refer-result-reinvite-and-release"
+  ],
+  "limitations": [
+    "本规范未规定如何查出控制功能或伙伴入口网关的 PSI、主系统如何经出口网关选路。客户端收到 REFER 的 200 不能证明下游已接受 INVITE。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "topic_id": "r20-calls-chat-preest-originating-pf-invite-results-and-info",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。参与 MCPTT 功能处理客户端预建立会话的聊天组呼 REFER，已另发 INVITE。下列响应和控制功能的 INFO 均按各自的消息与方向区分。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-success-contact",
+      "title": "成功响应里的联系地址",
+      "conditions": [
+        "参与功能收到了本流程中所发 SIP INVITE 的 2xx 响应。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 处理，并缓存该响应 Contact 头字段中收到的联系地址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "2xx 段引句及步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-success-affiliation",
+      "title": "成功时完成已启动的隐式归属",
+      "conditions": [
+        "参与功能收到了本流程中所发 SIP INVITE 的 2xx 响应。",
+        "本条此前已执行 §9.2.2.2.12 的隐式归属流程。"
+      ],
+      "conclusion": "参与功能须按 §9.2.2.2.13 完成该隐式归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "2xx 段步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-success-priority-reinvite",
+      "title": "指定优先级的请求收到不带 149 的 2xx 时重邀",
+      "conditions": [
+        "参与功能收到了本流程中所发 SIP INVITE 的 2xx 响应。",
+        "原组呼 INVITE 的 Resource-Priority 按 §6.3.2.1.8.4 填为紧急组呼或紧迫险情组呼优先级。",
+        "2xx 未包含 §4.4 所述、警告文本中 mcptt-warn-code 为 149 的 Warning。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.1.8.5 生成 re-INVITE，按 TS 24.229 在预建立会话内发给 MCPTT 客户端。注 12 举例时，发往控制功能的 INVITE 信息体可不含 emergency-ind、imminentperil-ind，也可含其中之一；两例的 2xx 都未预告后续 INFO。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "2xx 段步骤 3)a)–b) 及注 12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-success-media",
+      "title": "收到 2xx 后的媒体面交互",
+      "conditions": [
+        "参与功能收到了本流程中所发 SIP INVITE 的 2xx 响应。"
+      ],
+      "conclusion": "参与功能须按 TS 24.380 与媒体面交互；这一步没有以触发重邀为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "2xx 段步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-info-ok",
+      "title": "在呼叫对话内应答控制功能的 INFO",
+      "conditions": [
+        "控制 MCPTT 功能发来的 INFO 位于紧急呼叫或紧迫险情呼叫的 SIP INVITE 对话内。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 向控制功能发送 200 (OK)，应答该 INFO。注 13 所述场景中，此前的客户端 REFER 既带按 §6.3.2.1.8.4 设置的 Resource-Priority，又确实请求紧急或紧迫险情组呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "INFO 段引句、步骤 1) 及注 13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-info-reinvite",
+      "title": "收到 INFO 后在客户端一侧重邀",
+      "conditions": [
+        "控制 MCPTT 功能发来的 INFO 位于紧急呼叫或紧迫险情呼叫的 SIP INVITE 对话内。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.1.8.5 生成 re-INVITE，按 TS 24.229 在预建立会话内发给 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "INFO 段步骤 2)–3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-failure-affiliation",
+      "title": "失败时处理已启动的隐式归属",
+      "conditions": [
+        "参与功能发往控制 MCPTT 功能的 SIP INVITE 收到 4xx、5xx 或 6xx 响应。",
+        "本条此前调用了 §9.2.2.2.12 的隐式归属流程。"
+      ],
+      "conclusion": "参与功能须执行 §9.2.2.2.14。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "4xx/5xx/6xx 段引句、步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-originating-pf-invite-results-and-info-failure-media",
+      "title": "控制侧 INVITE 失败后的媒体面交互",
+      "conditions": [
+        "参与功能发往控制 MCPTT 功能的 SIP INVITE 收到 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "参与功能须按 TS 24.380 与媒体面交互；这一步不以此前启动隐式归属为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "4xx/5xx/6xx 段步骤 2)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-refer-result-reinvite-and-release"
+  ],
+  "limitations": [
+    "2xx 段引用「步骤 19)」，前面两个路由分支的 INVITE 发送动作各列为步骤 8)；不能仅按这个交叉引用判定分支。",
+    "2xx 带 149 不证明 INFO 已到；未带 149 不等于完全没有 Warning。失败段只点名发往控制功能的 INVITE，不规定将失败码转发为客户端 REFER 的响应。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

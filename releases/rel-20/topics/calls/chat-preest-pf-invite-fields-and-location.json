@@ -1,0 +1,137 @@
+{
+  "topic_id": "r20-calls-chat-preest-pf-invite-fields-and-location",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。始发侧参与 MCPTT 功能处理预建立聊天组呼的 SIP REFER；来件的 MCPTT 信息正文不含 associated-group-id，前置检查未拒绝。",
+    "已确定控制方，且参与功能已向客户端发送 REFER 的 200 (OK)。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-pf-invite-fields-and-location-generate-target",
+      "title": "请求行填控制功能的 PSI",
+      "conditions": [],
+      "conclusion": "参与功能须按 §6.3.2.1.4 生成 SIP INVITE，将 Request-URI 设为控制 MCPTT 功能的 PSI。本分支确定 PSI 的动作列为第 1 项，第 4 项原文回指 step 13)。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 1)、3)、4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-invite-fields-and-location-group-field",
+      "title": "信息正文填组标识",
+      "conditions": [],
+      "conclusion": "须从入站 REFER 的 Refer-To 中 cid URL 所指的 application/resource-lists+xml 正文读取 resource-lists/list/entry 的 uri 属性，把该组标识复制到出站 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中的 <mcptt-request-uri>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-invite-fields-and-location-priority",
+      "title": "保留来件指示的资源优先级",
+      "conditions": [
+        "客户端 REFER 带 Resource-Priority 头。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 在 INVITE 中加入 Resource-Priority，采用 REFER 头中指示的值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-invite-fields-and-location-copy-location",
+      "title": "从 REFER 复制位置报告",
+      "conditions": [
+        "按 §6.4，来件被视为隐式请求向始发 MCPTT 客户端授予话权。",
+        "主叫用户 MCPTT ID 所标识的用户配置档中，ruleset 的 allow-location-info-when-talking 为 true。",
+        "入站 REFER 含 application/vnd.3gpp.mcptt-location-info+xml 正文，且 location-info 根元素中含 Report。"
+      ],
+      "conclusion": "参与功能须将来件的这份位置正文复制到出站 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 7) 第一组 a)、b) 及 then"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-invite-fields-and-location-available-location",
+      "title": "用始发客户端的已有位置生成报告",
+      "conditions": [
+        "按 §6.4，来件被视为隐式请求向始发 MCPTT 客户端授予话权。",
+        "未走第 7 项的来件复制分支。参与功能已有始发客户端的位置。",
+        "按主叫的 MCPTT ID 所标识的用户配置档，ruleset 的 allow-location-info-when-talking 为 true。"
+      ],
+      "conclusion": "参与功能须在 INVITE 中加入 application/vnd.3gpp.mcptt-location-info+xml 正文，location-info 根元素中含 Report。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 7) otherwise 中的 a)、b) 及 then"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-invite-fields-and-location-forward",
+      "title": "把生成的 INVITE 转发出去",
+      "conditions": [],
+      "conclusion": "参与功能须按 TS 24.229 转发 SIP INVITE。该项没有把已加入位置正文列为前提。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支，步骤 8)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-pf-controlling-psi-and-refer-200"
+  ],
+  "limitations": [
+    "第 4 项回指的编号不能用来补写一次新的 PSI 查询。第 7 项没有要求主动定位，也没有说明消息实际到达控制方或话权已授予。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

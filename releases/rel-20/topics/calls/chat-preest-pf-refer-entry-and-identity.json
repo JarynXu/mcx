@@ -1,0 +1,145 @@
+{
+  "topic_id": "r20-calls-chat-preest-pf-refer-entry-and-identity",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。参与 MCPTT 功能收到用于预建立会话的 SIP REFER。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-pf-refer-entry-and-identity-match",
+      "title": "用资源清单内的 SIP URI 和业务正文识别聊天组 REFER",
+      "conditions": [],
+      "conclusion": "本条入口同时要求：Refer-To 中的 cid URL（RFC 2392）指向 application/resource-lists+xml 正文（RFC 5366），其 resource-lists/list/entry 的 uri 属性是标识聊天组的 SIP URI；该 URI 的 headers 部分有名为 body 的参数，其中 application/vnd.3gpp.mcptt-info 正文的 session-type 为 chat；Content-ID 头取该 cid URL。入口第 2 项的媒体类型原文不带 +xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "接收条件 1)–3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-entry-and-identity-congestion",
+      "title": "资源或拥塞风险允许拒绝，不强制回 500",
+      "conditions": [
+        "REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。",
+        "参与功能因资源不足无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "参与功能可回 SIP 500 拒绝 REFER；拒绝后不继续后面的步骤。该 500 可按 RFC 3261 带 Retry-After。若来件上述业务正文的 emergency-ind 或 imminentperil-ind 为 true，且按 §6.3.2.1.8.1 判为获准发起的优先呼叫，注 1 允许按本地策略选择接受。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 1)、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-entry-and-identity-caller",
+      "title": "从公共用户身份查主叫的 MCPTT ID",
+      "conditions": [
+        "REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。",
+        "前述检查未拒绝该 REFER。"
+      ],
+      "conclusion": "参与功能须取 REFER 的 P-Asserted-Identity 中的公共用户身份，据此确定主叫的 MCPTT ID。注 2 说明二者在服务授权时绑定（§7.3）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 2)、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-entry-and-identity-unknown",
+      "title": "没有有效绑定时拒绝",
+      "conditions": [
+        "REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。",
+        "前述检查未拒绝该 REFER。",
+        "查不到公共用户身份与 MCPTT ID 的绑定，或已有绑定已过有效期。"
+      ],
+      "conclusion": "参与功能须回 SIP 404，按 §4.4 在 Warning 中填入文本 141 user unknown to the participating function；不再继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-entry-and-identity-policy",
+      "title": "用户已识别，但本地策略不允许聊天组呼",
+      "conditions": [
+        "REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。",
+        "前述检查未拒绝该 REFER。",
+        "本地策略未授权该 MCPTT ID 所标识的用户发起聊天组呼。"
+      ],
+      "conclusion": "参与功能须回 SIP 403；按 §4.4.2 填写 Warning，文本为“108 user not authorised to make group calls”。检查对象是聊天组呼，但本条的警告文本不含 chat。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-entry-and-identity-group",
+      "title": "从 cid 指向的条目取组标识",
+      "conditions": [
+        "REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。",
+        "前述检查未拒绝该 REFER。"
+      ],
+      "conclusion": "参与功能须从 Refer-To 的 cid URL 定位 application/resource-lists+xml 正文，读取 resource-lists/list/entry 的 uri 属性中的组标识。它不是 P-Asserted-Identity 中用于认人的公共用户身份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 2)、5)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-pf-refer-limits-and-acceptance",
+    "r20-calls-chat-preest-refer-eligibility-and-addressing",
+    "r20-calls-chat-pf-orig-invite-admission-and-identity"
+  ],
+  "limitations": [
+    "不从本条推断入口字段缺失时的错误码，也不把按需 INVITE 使用的组标识位置或其 108 警告文本套到 REFER。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

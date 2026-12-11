@@ -1,0 +1,200 @@
+{
+  "topic_id": "r20-calls-chat-preest-pf-refer-limits-and-acceptance",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.2.1。参与 MCPTT 功能收到用于预建立会话的 SIP REFER。REFER 满足本条三项接收条件：Refer-To 的 cid URL 指向含聊天组 SIP URI 的资源清单；该 URI 的 headers 部分有 body 参数，其业务正文中 session-type 为 chat；Content-ID 头取该 cid URL。 已经通过前面的身份及本地呼叫权限检查。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-call-limit",
+      "title": "同时组呼数超出 N6 才触发 486/103",
+      "conditions": [],
+      "conclusion": "参与功能须按 MCPTT 用户配置档（TS 24.484）中 MCPTT-group-call 下的 MaxSimultaneousCallsN6 检查同时组呼数。如果已超过上限，须回 SIP 486，按 §4.4 在 Warning 中填入文本 103 maximum simultaneous MCPTT group calls reached，并停止后续处理。触发条件是 exceeded；警告文本的 reached 不能用来改写阈值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-call-exception",
+      "title": "获准优先呼叫可例外处理同时会话数",
+      "conditions": [
+        "REFER 的紧急指示或紧迫险情指示为 true，且按 §6.3.2.1.8.1 属获准发起的优先呼叫。"
+      ],
+      "conclusion": "注 3 允许参与功能按本地策略对该用户可同时支持的 MCPTT 会话数上限作例外处理，不要求一律放行。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 6) 后的注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-validate",
+      "title": "优先指示的存在触发校验，并非一定要为 true",
+      "conditions": [
+        "前述检查未拒绝该 REFER。",
+        "收到的 REFER 在 application/vnd.3gpp.mcptt-info+xml 正文中包含 emergency-ind 或 imminentperil-ind。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.1.8.3 验证请求。步骤 7 的条件是元素存在；它没有把 alert-ind 单独列作这个校验的触发项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 7)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-priority-auth",
+      "title": "三类优先请求分别核对授权",
+      "conditions": [
+        "前述检查未拒绝该 REFER。",
+        "application/vnd.3gpp.mcptt-info+xml 中相应指示为 true，而相应请求未经授权。"
+      ],
+      "conclusion": "若 emergency-ind 对应未经 §6.3.2.1.8.1 授权的紧急组呼、alert-ind 对应未经 §6.3.2.1.8.2 授权的紧急告警，或 imminentperil-ind 对应未经 §6.3.2.1.8.1 授权的紧迫险情组呼，参与功能须回 SIP 403 并停止。步骤 8 没有为这次拒绝指定 108 警告文本。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 8)a)–c) 及其结句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-implicit-affiliation",
+      "title": "未归属目标组时执行隐式归属",
+      "conditions": [
+        "前述检查未拒绝该 REFER。",
+        "按 §9.2.2.2.11 判定用户尚未归属 REFER 中标识的组，或业务正文 associated-group-id 标识的组。"
+      ],
+      "conclusion": "参与功能须按 §9.2.2.2.12 执行隐式归属。步骤 9 检查的业务正文类型是 application/vnd.3gpp.mcptt-info+xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-affiliation-limit",
+      "title": "因已有 N2 个同时归属而未能再归属，回 486/102",
+      "conditions": [
+        "前述检查未拒绝该 REFER。",
+        "已按步骤 9 执行隐式归属，但因用户已有 N2 个同时归属而失败。"
+      ],
+      "conclusion": "参与功能须回 SIP 486，按 §4.4 在 Warning 中填写文本 102 too many simultaneous affiliations，随后不再继续。N2 是该用户可同时归属的 MCPTT 组总数，取自相应用户配置档 Common 下的 MaxAffiliationsN2。该判断不是对所有隐式归属失败的通用处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 10)、注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-affiliation-exception",
+      "title": "获准优先呼叫如何处理归属上限",
+      "conditions": [
+        "REFER 的紧急指示或紧迫险情指示为 true，且按 §6.3.2.1.8.1 属获准发起的优先呼叫。",
+        "涉及所服务 MCPTT 用户的 N2 归属上限。"
+      ],
+      "conclusion": "注 5 给出两种选择：按本地策略允许突破 N2，或者取消该用户一项较低优先级的归属以接纳新归属。它没有要求一定取消旧归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 10) 后的注 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-generate-ok",
+      "title": "生成给 REFER 的最终 200",
+      "conditions": [
+        "前述检查未拒绝该 REFER。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 为这个预建立会话 REFER 生成最终 SIP 200 OK。步骤 11 的动作是生成响应；不能据此认定该响应已经发出、下游 INVITE 已成功或组呼媒体已经接通。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 11)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-pf-refer-limits-and-acceptance-norefersub",
+      "title": "两个头同时满足时不建立隐式订阅",
+      "conditions": [
+        "前述检查未拒绝该 REFER。",
+        "来件 Refer-Sub 头的值为 false，且 Supported 头含 norefersub。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229、RFC 3515（经 RFC 6665 更新）及 RFC 4488 处理 REFER，不建立隐式订阅。步骤 12 没有说明缺少一个条件就必然建立订阅。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.2.1"
+          ],
+          "items": [
+            "步骤 12)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-pf-refer-entry-and-identity",
+    "r20-calls-chat-pf-orig-invite-call-and-affiliation-limits"
+  ],
+  "limitations": [
+    "步骤 8 的 403 不等于步骤 4 的 403/108。步骤 11 未规定下游组呼建立成功；步骤 12 不给出缺少任一请求头时的反向结论。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
