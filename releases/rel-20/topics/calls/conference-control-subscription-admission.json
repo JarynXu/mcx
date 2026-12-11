@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-calls-conference-control-subscription-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）：控制 MCPTT 功能收到针对会议事件状态订阅的 SIP SUBSCRIBE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "conference-control-subscription-admission-request-fields",
+      "title": "非广播分支要求哪些标识和请求头",
+      "conditions": [
+        "判断请求是否符合本条非广播分支的入口条件。"
+      ],
+      "conclusion": "组呼须未以广播组呼发起。application/vnd.3gpp.mcptt-info+xml 正文的 <mcptt-request-uri> 为本次组会话的组标识；<mcptt-calling-user-id> 须为该会话某参与者的 MCPTT ID，或临时组会话中某非控制 MCPTT 功能的组成组 ID。P-Asserted-Service 须含按 TS 24.229 编码的 ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt（RFC 6050）；Accept 须含 application/conference-info+xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.1"
+          ],
+          "items": [
+            "非广播分支入口项 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscription-admission-permission-403",
+      "title": "用申请订阅的用户或组成组标识检查组权限",
+      "conditions": [
+        "组呼并非以广播组呼发起；请求正文、标识和请求头符合本条非广播入口：MCPTT 信息正文给出会话组标识与参与者 MCPTT ID 或临时组的组成组 ID，P-Asserted-Service 含 MCPTT ICSI，Accept 含会议状态 MIME 类型。"
+      ],
+      "conclusion": "控制功能须按 TS 24.481 组文档中的 <on-network-allow-conference-state> 核对是否允许 <mcptt-calling-user-id> 所标识的用户或组成组订阅。不允许时，须以 SIP 403 (Forbidden) 拒绝，按 §4.4 写入警告文本 “138 subscription of conference events not allowed”，并停止处理后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.1"
+          ],
+          "items": [
+            "非广播入口项 1–4、处理步骤 1a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscription-admission-cache-and-notify",
+      "title": "允许时缓存订阅信息并发送通知",
+      "conditions": [
+        "组呼并非以广播组呼发起；请求正文、标识和请求头符合本条非广播入口：MCPTT 信息正文给出会话组标识与参与者 MCPTT ID 或临时组的组成组 ID，P-Asserted-Service 含 MCPTT ICSI，Accept 含会议状态 MIME 类型。",
+        "组文档允许来件中的用户或组成组订阅。"
+      ],
+      "conclusion": "控制功能须按 RFC 6665 和 RFC 4575 处理该请求，缓存订阅信息，并按 §10.1.3.4.2 发送会议状态通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.1"
+          ],
+          "items": [
+            "非广播分支处理步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscription-admission-first-participant-temporary",
+      "title": "首次收到临时组会话参与者的订阅时还要向哪些功能订阅",
+      "conditions": [
+        "组呼并非以广播组呼发起；请求正文、标识和请求头符合本条非广播入口：MCPTT 信息正文给出会话组标识与参与者 MCPTT ID 或临时组的组成组 ID，P-Asserted-Service 含 MCPTT ICSI，Accept 含会议状态 MIME 类型。",
+        "通过组文档授权，且来件为该临时组会话中第一条来自参与者的 SUBSCRIBE。"
+      ],
+      "conclusion": "控制功能须按 §10.1.3.4.3 向本次组会话中的所有非控制 MCPTT 功能订阅会议事件包。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.1"
+          ],
+          "items": [
+            "非广播分支处理步骤 1、5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscription-admission-broadcast-480",
+      "title": "以广播组呼发起的呼叫返回 480",
+      "conditions": [
+        "收到会议事件状态 SUBSCRIBE 的呼叫以广播组呼发起。"
+      ],
+      "conclusion": "控制功能须按 TS 24.229 生成并发送 SIP 480 (Temporarily Unavailable)，在 Warning 头字段中按 §4.4 写入 “105 subscription not allowed in a broadcast group call”。此处不沿用非广播分支授权失败的 403。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.1"
+          ],
+          "items": [
+            "广播分支引句、步骤 1–3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-conference-pf-subscribe-session-mapping",
+    "r20-calls-conference-control-notification-triggers",
+    "r20-calls-conference-control-subscribe-to-partner-groups",
+    "r20-calls-conference-ncf-subscribe-constituent-group"
+  ],
+  "limitations": [
+    "按组呼发起类型区分广播分支和非广播分支；非广播分支字段不齐时，不能援引本条的授权失败直接判 403。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

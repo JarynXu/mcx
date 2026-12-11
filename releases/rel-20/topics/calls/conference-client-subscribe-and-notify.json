@@ -1,0 +1,204 @@
+{
+  "topic_id": "r20-calls-conference-client-subscribe-and-notify",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3；客户端参与的 MCPTT 组呼正在进行，且该呼叫不是以广播组呼方式发起。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "conference-client-subscribe-and-notify-scope",
+      "title": "客户端可以订阅哪些组呼",
+      "conditions": [],
+      "conclusion": "客户端可以发 SIP SUBSCRIBE 获取这场组会话的状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.1"
+          ],
+          "items": [
+            "第 2 段：参与会话的客户端"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "首段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-dialog",
+      "title": "为该请求建立新 SIP 对话",
+      "conditions": [
+        "客户端选择订阅。"
+      ],
+      "conclusion": "客户端须按 RFC 6665、RFC 4575 和 TS 24.229 在新 SIP 对话中生成 SUBSCRIBE，并按 TS 24.229 使用新对话发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "SUBSCRIBE 步骤 1)、9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-targets",
+      "title": "会话标识与组 ID 分别放哪",
+      "conditions": [
+        "构造该 SUBSCRIBE。"
+      ],
+      "conclusion": "SIP Request-URI 须设为该组会话的 MCPTT 会话标识。须携带 application/vnd.3gpp.mcptt-info+xml 正文，并将其中 <mcptt-request-uri> 设为该组会话的 MCPTT 组 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "SUBSCRIBE 步骤 2)、8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-service",
+      "title": "用两个头字段标明请求的服务",
+      "conditions": [
+        "构造该 SUBSCRIBE。"
+      ],
+      "conclusion": "P-Preferred-Service 须按 RFC 6050 携带 ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt，按 TS 24.229 编码；Accept-Contact 须按 RFC 3841 带 g.3gpp.icsi-ref，并用同一 ICSI 值和 require、explicit 两个头字段参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "SUBSCRIBE 步骤 3)–4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-expires",
+      "title": "一次查询与持续收通知怎么选择",
+      "conditions": [
+        "设置该 SUBSCRIBE 的 Expires。"
+      ],
+      "conclusion": "只取当前状态须填 0；要当前状态和后续通知则须填 4294967295，两者均按 RFC 6665 设置。注 1 说明后者是 RFC 3261 定义的字段最大值（2³²−1）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "SUBSCRIBE 步骤 5)–6)、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-accept",
+      "title": "Accept 声明什么类型",
+      "conditions": [
+        "构造该 SUBSCRIBE。"
+      ],
+      "conclusion": "须带 Accept 头字段，其中包含 application/conference-info+xml。这不是该 SUBSCRIBE 请求自身的正文类型。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "SUBSCRIBE 步骤 7)–8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-responses",
+      "title": "分别处理响应和后续通知",
+      "conditions": [
+        "已经发起该订阅。"
+      ],
+      "conclusion": "对 SUBSCRIBE 的响应须按 RFC 6665、RFC 4575 和 TS 24.229 处理。若收到对应这次 SUBSCRIBE 的 NOTIFY，则须按 RFC 6665 和 RFC 4575 处理该请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "SUBSCRIBE 响应段及 NOTIFY 步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-display",
+      "title": "状态处理与名单显示都是可选的",
+      "conditions": [
+        "收到与此前订阅对应的 SIP NOTIFY。"
+      ],
+      "conclusion": "客户端可以按 NOTIFY 正文处理当前状态，也可以向本机用户显示参与者的 MCPTT ID 及参与者绑定到该组的功能别名（若有）。注 2 将收到的 NOTIFY 正文内容指向 §6.3.3.4。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "NOTIFY 步骤 2)、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-client-subscribe-and-notify-end",
+      "title": "何时指明订阅已终止",
+      "conditions": [
+        "需要终止订阅。"
+      ],
+      "conclusion": "客户端须按 RFC 6665 终止订阅，并指明它已经终止。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.2"
+          ],
+          "items": [
+            "终止订阅段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-conference-event-subscription-roles",
+    "r20-calls-conference-pf-subscribe-session-mapping",
+    "r20-calls-conference-pf-notify-to-served-user"
+  ],
+  "limitations": [
+    "Expires 是客户端按目的请求的值，不是实际获准的时长；该条没有要求显示所有参与者，也不证明某次消息已送达。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

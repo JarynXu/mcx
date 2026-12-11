@@ -1,0 +1,197 @@
+{
+  "topic_id": "r20-calls-conference-control-subscribe-to-partner-groups",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3，§10.1.3.4.3。控制 MCPTT 功能（CF）作为订阅方，非控制 MCPTT 功能（NCF）是订阅目标。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "conference-control-subscribe-to-partner-groups-triggers",
+      "title": "CF 何时开始检查该向哪些 NCF 订阅？",
+      "conditions": [],
+      "conclusion": "任一事件触发：一是收到某个 NCF 对组呼 INVITE 的 SIP 200 (OK)，且至少一个参与者已按 §10.1.3.4.1 在 CF 订阅会议事件包；二是收到 §10.1.3.4.1 所指的首个 SIP SUBSCRIBE，且组会话中至少一个参与者是 NCF。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "触发条件 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-targets",
+      "title": "一次触发后，CF 应向哪些 NCF 发请求？",
+      "conditions": [
+        "已满足本条任一触发条件。"
+      ],
+      "conclusion": "对每个 NCF 分别判断：CF 已收到该 NCF 对组呼 INVITE 的 SIP 200 (OK)，且尚未向它发出 SIP SUBSCRIBE，才为该目标生成并发送订阅。判断的是请求是否已发，不要求已经收到订阅响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "触发条件后逐目标引句、步骤 1)、9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-dialog",
+      "title": "订阅是否复用现有 SIP 对话？",
+      "conditions": [
+        "§10.1.3.4.3 的任一触发条件已满足；已收到目标 NCF 对组呼 INVITE 的 200，且 CF 尚未向该 NCF 发送 SUBSCRIBE。"
+      ],
+      "conclusion": "CF 须按 RFC 6665、RFC 4575 和 TS 24.229 生成 SUBSCRIBE，并按 TS 24.229 使用新 SIP 对话发送该请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "步骤 1)、9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-identities",
+      "title": "Request-URI 和 P-Asserted-Identity 分别用谁的标识？",
+      "conditions": [
+        "§10.1.3.4.3 的任一触发条件已满足；已收到目标 NCF 对组呼 INVITE 的 200，且 CF 尚未向该 NCF 发送 SUBSCRIBE。"
+      ],
+      "conclusion": "Request-URI 须设为服务伙伴 MCPTT 系统所属组的 NCF 的公共业务标识；P-Asserted-Identity 须设为 CF 的公共业务标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "步骤 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-service",
+      "title": "怎样填写服务标识和 Accept-Contact？",
+      "conditions": [
+        "§10.1.3.4.3 的任一触发条件已满足；已收到目标 NCF 对组呼 INVITE 的 200，且 CF 尚未向该 NCF 发送 SUBSCRIBE。"
+      ],
+      "conclusion": "P-Preferred-Service 须按 RFC 6050 包含 ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt，按 TS 24.229 编码。Accept-Contact 须按 RFC 3841 包含 g.3gpp.mcptt 及 require 和 explicit 参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "步骤 4–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-expiry-accept",
+      "title": "订阅时长和接受的通知类型填什么？",
+      "conditions": [
+        "§10.1.3.4.3 的任一触发条件已满足；已收到目标 NCF 对组呼 INVITE 的 200，且 CF 尚未向该 NCF 发送 SUBSCRIBE。"
+      ],
+      "conclusion": "CF 须按 RFC 6665 将 Expires 设为 4294967295（注中说明为 RFC 3261 定义的最高值）；Accept 须包含 application/conference-info+xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "步骤 6–7 及注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-body",
+      "title": "组成组与临时组的 ID 在 XML 中各填哪里？",
+      "conditions": [
+        "§10.1.3.4.3 的任一触发条件已满足；已收到目标 NCF 对组呼 INVITE 的 200，且 CF 尚未向该 NCF 发送 SUBSCRIBE。"
+      ],
+      "conclusion": "出站 SUBSCRIBE 须带 application/vnd.3gpp.mcptt-info+xml 正文：<mcptt-request-uri> 填组成组的 MCPTT 组 ID，<mcptt-calling-group-id> 填临时组的 MCPTT 组 ID。正文元素与 Request-URI 的 NCF 服务标识不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "步骤 2)、8a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-response",
+      "title": "SUBSCRIBE 的响应按什么规范处理？",
+      "conditions": [
+        "CF 已发出本条的 SUBSCRIBE。"
+      ],
+      "conclusion": "CF 须按 RFC 6665、RFC 4575 和 TS 24.229 处理该 SUBSCRIBE 的响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "请求步骤 9 后的响应段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-control-subscribe-to-partner-groups-notify",
+      "title": "收到对端就该订阅发来的 NOTIFY 后，谁还会收到它？",
+      "conditions": [
+        "CF 收到与此前所发 SUBSCRIBE 对应的 SIP NOTIFY。"
+      ],
+      "conclusion": "CF 须按 RFC 6665 和 RFC 4575 处理 NOTIFY，按 §6.3.3.4 修改请求，再按 TS 24.229 将修改后的 NOTIFY 转给所有其他已订阅会议事件包的参与者。临时组会话中，组的 NCF 也被视为参与者；仍须满足其他已订阅参与者这一条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.4.3"
+          ],
+          "items": [
+            "NOTIFY 段步骤 1–3 及注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-conference-control-subscription-admission",
+    "r20-calls-handle-partner-group-invite-response-and-floor-info-at-controlling-function",
+    "r20-calls-chat-control-constituent-invite-200-and-floor-info",
+    "r20-calls-conference-ncf-subscribe-constituent-group",
+    "r20-calls-conference-control-end-last-subscription"
+  ],
+  "limitations": [
+    "向每个 NCF 订阅要分别满足对该目标的 200 和尚未发送 SUBSCRIBE 两项条件；转发 NOTIFY 范围仅为其他已订阅的参与者。本条的出站 XML 不建立对端改写规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
