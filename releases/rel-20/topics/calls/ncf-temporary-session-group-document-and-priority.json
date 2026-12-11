@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-calls-ncf-temporary-session-group-document-and-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5：预安排组会话尚未进行，组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能发给它的 SIP INVITE。 本页从请求通过接收检查、进入步骤 4) 说起。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-temporary-session-group-document-and-priority-group-id",
+      "title": "按关联组 ID 取组文档",
+      "conditions": [
+        "INVITE 已通过前序接收检查，进入组信息处理。"
+      ],
+      "conclusion": "NCF 须从该 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文读取 <associated-group-id> 中的 MCPTT 组 ID，据此向组管理服务器取回组文档，并按 §6.3.5.2 执行初始处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-group-document-and-priority-checks",
+      "title": "失败响应已由初始处理流程发出",
+      "conditions": [
+        "已进入 §6.3.5.2 初始检查。"
+      ],
+      "conclusion": "只有检查通过，才继续 §10.1.1.5.5 的后续步骤。注 2 说明，检查未通过时，§6.3.5.2 已向参与功能发来的这条 INVITE 发出 SIP 响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 4) 和注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-group-document-and-priority-cache",
+      "title": "缓存来向请求的内容",
+      "conditions": [
+        "§6.3.5.2 的初始检查已通过。"
+      ],
+      "conclusion": "NCF 须缓存收到的 SIP INVITE 请求的内容。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-group-document-and-priority-resource-priority",
+      "title": "检查 Resource-Priority 与采用优先处理",
+      "conditions": [
+        "§6.3.5.2 的初始检查已通过。"
+      ],
+      "conclusion": "NCF 须检查来向 INVITE 是否包含 Resource-Priority 头字段；可以按 TS 24.229 对该请求作优先处理，步骤 6) 不要求一定优先。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 6)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-temporary-group-call-authorization-and-routing",
+    "r20-calls-ncf-temporary-session-invite-screening",
+    "r20-calls-ncf-prepare-group-document-and-invitations"
+  ],
+  "limitations": [
+    "步骤 4) 和注 2 没有列出检查失败的具体响应码；步骤 5)–6) 没有规定缓存时长或必须采用哪种优先处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

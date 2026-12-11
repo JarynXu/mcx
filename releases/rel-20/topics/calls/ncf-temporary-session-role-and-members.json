@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-ncf-temporary-session-role-and-members",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。本过程开始时没有正在进行的预安排组会话，参与 MCPTT 功能向组的非控制 MCPTT 功能（NCF）发来 INVITE。在本节前置检查通过后，NCF 已向控制 MCPTT 功能（CF）发出另一条 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-temporary-session-role-and-members-non-controlling",
+      "title": "收到控制功能的 2xx 后以非控制角色邀请成员",
+      "conditions": [
+        "NCF 收到 CF 对该 INVITE 的 SIP 2xx。"
+      ],
+      "conclusion": "NCF 须开始以非控制功能身份工作，按 TS 24.380 §6.5 与媒体面交互；再按 §6.3.5.5 确定预安排组呼的受邀成员，按 §10.1.1.5.1 逐一发起邀请。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的 2xx 段，步骤 3)–5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-role-and-members-floor",
+      "title": "组处于重组状态期间的话权控制消息",
+      "conditions": [
+        "该 MCPTT 组仍处于重组状态。"
+      ],
+      "conclusion": "注 3 说明，媒体面的话权控制消息带有 TS 24.380 所述的组重组指示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的 2xx 段，注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-role-and-members-take-control",
+      "title": "其他最终响应触发改以控制角色发邀请",
+      "conditions": [
+        "NCF 收到 CF 对该 INVITE 的非 2xx 最终响应。"
+      ],
+      "conclusion": "NCF 须先按 TS 24.229 向 CF 发送 ACK；本版在此写作 SIP ACK response。随后须按 §10.1.1.4 开始担任控制功能，并按 §6.3.4.1.2 邀请成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的其他最终响应段，步骤 1)–2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-role-and-members-homed",
+      "title": "两条路径都只邀请归属该 NCF 的组的成员",
+      "conditions": [
+        "CF 已接受或拒绝 NCF 发出的 INVITE。"
+      ],
+      "conclusion": "按注 4，预安排组会话仍会继续发起；邀请范围限于归属该 NCF 的组的成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的其他最终响应段之后，注 4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-temporary-session-200-and-warning-148",
+    "r20-calls-ncf-temporary-session-invitee-responses"
+  ],
+  "limitations": [
+    "不能由 CF 的拒绝推断整个组会话停止发起，也不能由邀请范围推断哪些成员已成功加入。注 4 的原文是 `members of the group homed on the non-controlling MCPTT function of the group`；本注没有另列成员自身的归属网判据。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

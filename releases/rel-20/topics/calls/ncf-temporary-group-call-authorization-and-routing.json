@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-ncf-temporary-group-call-authorization-and-routing",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。预安排组会话尚未进行；组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能发给它的 SIP INVITE，按该节处理临时组会话的发起。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-temporary-group-call-authorization-and-routing-check-initiator",
+      "title": "发起权限按来件中的主叫身份检查",
+      "conditions": [
+        "处理到步骤 7)。"
+      ],
+      "conclusion": "NCF 须按 §6.3.5.4 检查 MCPTT 用户的授权。用户身份取自来件 application/vnd.3gpp.mcptt-info+xml 正文中的 <mcptt-calling-user-id>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 7) 首句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-group-call-authorization-and-routing-reject-119",
+      "title": "无权发起预安排组会话时回 403/119",
+      "conditions": [
+        "步骤 7) 判定主叫用户无权发起预安排组会话。"
+      ],
+      "conclusion": "NCF 须发送 SIP 403（Forbidden），按 §4.4 将 Warning 头中的警告文本设为 119 user is not authorised to initiate the group call。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 7) 后句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-group-call-authorization-and-routing-reject-120",
+      "title": "归属拒绝分支回 403/120，跳过后续步骤",
+      "conditions": [
+        "步骤 8) 的 if 按此顺序列出：a) 依 §6.3.6，来件 <mcptt-calling-user-id> 所指用户未归属来件 <associated-group-id> 所指的组；b) 来件不含紧急或紧迫险情指示；或 c) 来件是获准的紧急组呼请求（§6.3.3.1.13.2）或获准的紧迫险情组呼请求（§6.3.3.1.13.5），且该主叫用户依 §9.2.2.3.6 不具备隐式归属资格。a) 的末尾是分号，没有写出它与后项的逻辑连接词；b) 末尾写有 or。"
+      ],
+      "conclusion": "命中步骤 8) 的拒绝分支时，NCF 须返回 SIP 403（Forbidden），按 §4.4 将 Warning 头中的警告文本设为 120 user is not affiliated to this group，并跳过后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 8)a)–c) 及其后的 then 分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-group-call-authorization-and-routing-send-to-cf",
+      "title": "NCF 生成 INVITE 并发给控制功能",
+      "conditions": [
+        "临时组会话发起流程继续至步骤 9)、10)。"
+      ],
+      "conclusion": "NCF 须按 §6.3.4.1.4 生成一条面向控制 MCPTT 功能的 SIP INVITE，再按 TS 24.229 将它发给该控制功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 9) 及 10)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-temporary-session-group-document-and-priority",
+    "r20-calls-cf-new-call-admission-affiliation-and-authorization"
+  ],
+  "limitations": [
+    "步骤 8) 没有给出 a)、b)、c) 的唯一布尔组合；步骤 9)、10) 也没有给出出站 INVITE 的实际网络下一跳。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

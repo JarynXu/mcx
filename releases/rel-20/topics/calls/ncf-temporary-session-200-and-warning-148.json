@@ -1,0 +1,100 @@
+{
+  "topic_id": "r20-calls-ncf-temporary-session-200-and-warning-148",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。本过程开始时没有正在进行的预安排组会话，参与 MCPTT 功能向组的非控制 MCPTT 功能（NCF）发来 INVITE。在本节前置检查通过后，NCF 已向控制 MCPTT 功能（CF）发出另一条 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-temporary-session-200-and-warning-148-ack",
+      "title": "先确认控制功能的成功响应",
+      "conditions": [
+        "NCF 收到 CF 对该 INVITE 的 SIP 2xx。"
+      ],
+      "conclusion": "NCF 须按 TS 24.229 向 CF 发送 SIP ACK 请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的 2xx 段，步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-200-and-warning-148-answer",
+      "title": "生成的 200 带另一个 SDP answer",
+      "conditions": [
+        "NCF 收到 CF 对该 INVITE 的 SIP 2xx。"
+      ],
+      "conclusion": "NCF 须按 TS 24.229 生成 SIP 200 (OK)；步骤 2) 把它对应的 INVITE 称为发给组的控制 MCPTT 功能的 INVITE。按 §6.3.4.2.1 生成的 SDP answer 以收到的 SIP 200 (OK) 中的 SDP answer 为依据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的 2xx 段，步骤 2)、2)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-200-and-warning-148-fields",
+      "title": "PAI 填非控制功能的标识，Warning 填 148",
+      "conditions": [
+        "NCF 收到 CF 对该 INVITE 的 SIP 2xx。"
+      ],
+      "conclusion": "在生成的 200 中，NCF 须将自己的公共服务标识填入 P-Asserted-Identity，并按 §4.4 将 Warning 文本设为 148 group is regrouped。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的 2xx 段，步骤 2)b)–c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-200-and-warning-148-send",
+      "title": "发送所生成的 200",
+      "conditions": [
+        "NCF 收到 CF 对该 INVITE 的 SIP 2xx。"
+      ],
+      "conclusion": "NCF 须按 TS 24.229 发送上述 200；本版步骤 2)d) 将其写成 SIP 200 (OK) request。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "来自控制功能的 2xx 段，步骤 2)d)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-temporary-session-role-and-members"
+  ],
+  "limitations": [
+    "本段没有给出该 200 的具体下一跳，也没有要求逐字复制收到的 SDP answer。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

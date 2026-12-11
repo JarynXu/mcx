@@ -7735,3 +7735,83 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本节没有要求向每个原参与者都发 NOTIFY，也不能从发送动作断定每个订阅者都已收到通知。
 
 [拆分进行中的预安排组呼时，什么条件决定切回控制模式、回 200 和发 NOTIFY？](topics/calls/ncf-split-ongoing-group-call.md)
+
+## 组呼重入时，非控制功能回给客户端的 200 Contact 用谁生成的会话标识？
+
+能回答：组呼重入时，非控制功能回给客户端的 200 Contact 用谁生成的会话标识？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.3.1。非控制 MCPTT 功能（NCF）收到一条重入用的 SIP INVITE；来件 Request-URI 含有正在进行的 MCPTT 会话的标识。
+
+尚未建立：本条没有要求把来件 Request-URI 逐字抄进 200 的 Contact，也没有说明 NCF 必须在收到这次重入请求之后才生成会话标识。
+
+[组呼重入时，非控制功能回给客户端的 200 Contact 用谁生成的会话标识？](topics/calls/ncf-rejoin-contact-and-conference-notify.md)
+
+## 组呼正在进行，非控制功能在什么情况下要主动邀请客户端迟入？
+
+能回答：组呼正在进行，非控制功能在什么情况下要主动邀请客户端迟入？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.3.2。MCPTT 组呼正在进行；本主题讨论组的非控制 MCPTT 功能（NCF）发起的迟入邀请。
+
+尚未建立：不能从客户端恢复覆盖一事断定 NCF 已接到通知，也不能从有邀请要求断定邀请已送达或客户端已成功入会。
+
+[组呼正在进行，非控制功能在什么情况下要主动邀请客户端迟入？](topics/calls/ncf-invite-client-on-late-entry-notification.md)
+
+## 临时组会话由哪一侧送来 INVITE，非控制功能何时回 500、488 或 403？
+
+能回答：临时组会话由哪一侧送来 INVITE，非控制功能何时回 500、488 或 403？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5：预安排组会话尚未进行，组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能发给它的 SIP INVITE。
+
+尚未建立：注 1 没有给出凭 isfocus 单独判断所有 INVITE 来源的通则，也没有为这个标签单列拒绝码。
+
+[临时组会话由哪一侧送来 INVITE，非控制功能何时回 500、488 或 403？](topics/calls/ncf-temporary-session-invite-screening.md)
+
+## 临时组会话用哪个组 ID 取组文档，非控制功能随后要缓存和检查什么？
+
+能回答：临时组会话用哪个组 ID 取组文档，非控制功能随后要缓存和检查什么？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5：预安排组会话尚未进行，组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能发给它的 SIP INVITE。 本页从请求通过接收检查、进入步骤 4) 说起。
+
+尚未建立：步骤 4) 和注 2 没有列出检查失败的具体响应码；步骤 5)–6) 没有规定缓存时长或必须采用哪种优先处理。
+
+[临时组会话用哪个组 ID 取组文档，非控制功能随后要缓存和检查什么？](topics/calls/ncf-temporary-session-group-document-and-priority.md)
+
+## 发起临时组会话时，NCF 怎么区分 403 的 Warning 119 和 120，又把 INVITE 发给谁？
+
+能回答：发起临时组会话时，NCF 怎么区分 403 的 Warning 119 和 120，又把 INVITE 发给谁？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。预安排组会话尚未进行；组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能发给它的 SIP INVITE，按该节处理临时组会话的发起。
+
+尚未建立：步骤 8) 没有给出 a)、b)、c) 的唯一布尔组合；步骤 9)、10) 也没有给出出站 INVITE 的实际网络下一跳。
+
+[发起临时组会话时，NCF 怎么区分 403 的 Warning 119 和 120，又把 INVITE 发给谁？](topics/calls/ncf-temporary-group-call-authorization-and-routing.md)
+
+## 临时组会话中，控制功能回 2xx 后，NCF 发的 ACK 和带 Warning 148 的 200 各是什么？
+
+能回答：临时组会话中，控制功能回 2xx 后，NCF 发的 ACK 和带 Warning 148 的 200 各是什么？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。本过程开始时没有正在进行的预安排组会话，参与 MCPTT 功能向组的非控制 MCPTT 功能（NCF）发来 INVITE。在本节前置检查通过后，NCF 已向控制 MCPTT 功能（CF）发出另一条 INVITE。
+
+尚未建立：本段没有给出该 200 的具体下一跳，也没有要求逐字复制收到的 SDP answer。
+
+[临时组会话中，控制功能回 2xx 后，NCF 发的 ACK 和带 Warning 148 的 200 各是什么？](topics/calls/ncf-temporary-session-200-and-warning-148.md)
+
+## 控制功能接受或拒绝重组邀请后，谁负责邀请，受邀成员来自哪个组？
+
+能回答：控制功能接受或拒绝重组邀请后，谁负责邀请，受邀成员来自哪个组？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。本过程开始时没有正在进行的预安排组会话，参与 MCPTT 功能向组的非控制 MCPTT 功能（NCF）发来 INVITE。在本节前置检查通过后，NCF 已向控制 MCPTT 功能（CF）发出另一条 INVITE。
+
+尚未建立：不能由 CF 的拒绝推断整个组会话停止发起，也不能由邀请范围推断哪些成员已成功加入。注 4 没有另列成员自身的归属网判据。
+
+[控制功能接受或拒绝重组邀请后，谁负责邀请，受邀成员来自哪个组？](topics/calls/ncf-temporary-session-role-and-members.md)
+
+## 临时组会话中，受邀成员回复 INVITE 后，NCF 何时发 ACK 并与媒体面交互？
+
+能回答：临时组会话中，受邀成员回复 INVITE 后，NCF 何时发 ACK 并与媒体面交互？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5。本过程开始时没有正在进行的预安排组会话，参与 MCPTT 功能向组的非控制 MCPTT 功能（NCF）发来 INVITE。NCF 已向受邀成员发出 INVITE；本页只看这些 INVITE 的响应。
+
+尚未建立：本段没有列出对每种非 2xx 响应的缓存、重试或拒绝策略，也没有规定成员回复后要切换控制角色。
+
+[临时组会话中，受邀成员回复 INVITE 后，NCF 何时发 ACK 并与媒体面交互？](topics/calls/ncf-temporary-session-invitee-responses.md)

@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-ncf-temporary-session-invite-screening",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.5.5：预安排组会话尚未进行，组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能发给它的 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-temporary-session-invite-screening-origin",
+      "title": "参与功能来件与控制功能来件",
+      "conditions": [
+        "区分发给组的 NCF 的两类 INVITE。"
+      ],
+      "conclusion": "本节处理来自参与 MCPTT 功能的请求。注 1 用另一类来自控制 MCPTT 功能的 INVITE 作对照：后者的 Contact 头中带有 isfocus 媒体特性标签。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "引导段及注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-invite-screening-congestion",
+      "title": "资源与拥塞分支的 500",
+      "conditions": [
+        "资源不足而无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "NCF 可以用 500 (Server Internal Error) 拒绝 INVITE；采用 500 时，可按 RFC 3261 附带 Retry-After。未在此处拒绝就继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-invite-screening-media",
+      "title": "媒体条件不满足时的 488",
+      "conditions": [
+        "NCF 检查来向请求的媒体条件。"
+      ],
+      "conclusion": "NCF 须检查媒体参数是否可接受，以及 SDP offer 是否提供 MCPTT 语音编解码器。任一条件不满足，须回 488 (Not Acceptable Here)；均满足则继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-temporary-session-invite-screening-feature-tags",
+      "title": "缺少所需 Accept-Contact 标签时的 403",
+      "conditions": [
+        "Accept-Contact 缺少 g.3gpp.mcptt，或没有取值为 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref 特性标签。"
+      ],
+      "conclusion": "NCF 须以 403 (Forbidden) 拒绝请求，不再执行剩余步骤。此处检查的是 Accept-Contact，不是注 1 提到的 Contact。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.5"
+          ],
+          "items": [
+            "步骤 3)a)–b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-temporary-session-group-document-and-priority",
+    "r20-calls-ncf-new-call-invite-screening"
+  ],
+  "limitations": [
+    "注 1 没有给出凭 isfocus 单独判断所有 INVITE 来源的通则，也没有为这个标签单列拒绝码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
