@@ -1,0 +1,120 @@
+{
+  "topic_id": "r20-calls-chat-preest-refer-eligibility-and-addressing",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.2.1。MCPTT 用户用聊天组标识请求在预建立会话中发起或加入该组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-refer-eligibility-and-addressing-group",
+      "title": "先检查组文档",
+      "conditions": [],
+      "conclusion": "客户端须检查组文档的 list-service 下是否有 preconfigured-group-use-only；若存在且为 true，宜提示该组不允许呼叫，须跳过本流程余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "条首及首段的 1)、2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-eligibility-and-addressing-request",
+      "title": "REFER 在对话外生成并指向会话",
+      "conditions": [
+        "组文档检查未触发停止，客户端正在构造对话外的 SIP REFER。"
+      ],
+      "conclusion": "客户端须按 RFC 3515（经 RFC 6665 与 RFC 7647 更新）及 TS 24.229 的 UE 过程生成对话外 REFER，Request-URI 取预建立会话的会话标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "条首配置检查后及 REFER 步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-eligibility-and-addressing-list-ref",
+      "title": "Refer-To 指向 MIME 正文",
+      "conditions": [
+        "组文档检查未触发停止，客户端正在构造对话外的 SIP REFER。"
+      ],
+      "conclusion": "Refer-To 须包含指向 application/resource-lists+xml 正文的 cid URL；步骤 2 要求将 Content-ID 头设为该 cid URL。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-eligibility-and-addressing-target",
+      "title": "资源清单指定一个聊天组条目",
+      "conditions": [
+        "组文档检查未触发停止，客户端正在构造对话外的 SIP REFER。"
+      ],
+      "conclusion": "须在 resource-lists → list 下放一个 entry，uri 属性取聊天组标识；其 SIP URI 的 headers 部分承载步骤 3 的参数。注 1 说明，这些参数中的非 ASCII 字符作转义。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "步骤 3) 起首和注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-eligibility-and-addressing-features",
+      "title": "服务能力标签写在条目的 URI 内",
+      "conditions": [
+        "组文档检查未触发停止，客户端正在构造对话外的 SIP REFER。"
+      ],
+      "conclusion": "条目 URI 的 headers 部分须含两个 Accept-Contact：分别带 g.3gpp.mcptt 和值为 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref，两项各带 require 与 explicit；同一 URI 带名为 body 的参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "步骤 3)a)、b)、c)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-refer-identity-regroup-and-extensions",
+    "r20-calls-chat-preest-refer-sdp-floor-and-location",
+    "r20-calls-originate-prearranged-group-call-over-pre-established-session-at-client",
+    "r20-calls-chat-on-demand-group-use-and-invite-entry"
+  ],
+  "limitations": [
+    "该组文档检查没有替代后续紧急／紧迫险情呼叫的权限判断；发出 REFER 不证明已成功加入。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

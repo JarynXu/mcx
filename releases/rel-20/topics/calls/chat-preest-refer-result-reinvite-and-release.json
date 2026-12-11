@@ -1,0 +1,183 @@
+{
+  "topic_id": "r20-calls-chat-preest-refer-result-reinvite-and-release",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.2.1。MCPTT 客户端已发 REFER，请求在预建立会话上发起或加入聊天组呼；分别按收到的响应、后续请求或媒体面释放事件判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-final-success",
+      "title": "最终成功响应",
+      "conditions": [
+        "收到该 REFER 的最终 SIP 2xx。"
+      ],
+      "conclusion": "客户端须按 TS 24.380 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "REFER 最终 2xx 响应段，步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-failure-state",
+      "title": "错误响应依组呼状态选择动作",
+      "conditions": [
+        "针对该 REFER 收到 SIP 4xx、5xx 或 6xx 响应。",
+        "紧急组呼状态为 MEGC 2（emergency-call-requested）或 MEGC 3（emergency-call-granted）；或者紧迫险情组呼状态为 MIGC 2（imminent-peril-call-requested）或 MIGC 3（imminent-peril-call-granted）。"
+      ],
+      "conclusion": "客户端须执行 §6.2.8.1.5，并跳过余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "REFER 4xx、5xx 或 6xx 响应段，步骤 1)、2) 与随后的动作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-reinvite-state",
+      "title": "会话内重邀的处理入口",
+      "conditions": [
+        "已发 REFER 请求的是紧急组呼或紧迫险情组呼。",
+        "客户端在该 REFER 所指的预建立会话内收到 SIP re-INVITE。"
+      ],
+      "conclusion": "客户端须执行 §6.2.8.1.16 的动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "接收 re-INVITE 段，步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-reinvite-priority",
+      "title": "必须检查优先级头，可选后续动作",
+      "conditions": [
+        "已发 REFER 请求的是紧急组呼或紧迫险情组呼。",
+        "客户端在该 REFER 所指的预建立会话内收到 SIP re-INVITE。"
+      ],
+      "conclusion": "客户端须检查来件是否含 Resource-Priority；若有，可按 TS 24.229 据此采取进一步动作。这些动作不在 TS 24.379 的规定范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "接收 re-INVITE 段，步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-reinvite-answer",
+      "title": "接受重邀并回答 SDP offer",
+      "conditions": [
+        "已发 REFER 请求的是紧急组呼或紧迫险情组呼。",
+        "客户端在该 REFER 所指的预建立会话内收到 SIP re-INVITE。"
+      ],
+      "conclusion": "客户端须按 TS 24.229 接受重邀并生成 200 (OK)，在其中依预建立会话已协商的参数填写对来件 SDP offer 的 answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "接收 re-INVITE 段，步骤 3)、4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-reinvite-respond",
+      "title": "向参与 MCPTT 功能发送 200",
+      "conditions": [
+        "已发 REFER 请求的是紧急组呼或紧迫险情组呼。",
+        "客户端在该 REFER 所指的预建立会话内收到 SIP re-INVITE。"
+      ],
+      "conclusion": "客户端须按 TS 24.229 将对 re-INVITE 的 SIP 200 (OK) 发往参与 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "接收 re-INVITE 段，步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-release",
+      "title": "媒体面交互释放呼叫",
+      "conditions": [
+        "原 REFER 请求紧急组呼或紧迫险情组呼。",
+        "呼叫经 TS 24.380 §9.2.2 的媒体面交互释放。"
+      ],
+      "conclusion": "客户端须执行 §6.2.8.1.17 的过程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "经媒体面交互释放呼叫段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-preest-refer-result-reinvite-and-release-info",
+      "title": "会话内 INFO 指定当前组会话",
+      "conditions": [
+        "收到 SIP INFO 请求。",
+        "Request-URI 含有标识正在进行的组会话的 MCPTT 会话 ID。"
+      ],
+      "conclusion": "客户端须依 §6.2.8.1.13 处理该请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.2.1"
+          ],
+          "items": [
+            "本条末段：接收 SIP INFO 请求"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-preest-refer-headers-and-send"
+  ],
+  "limitations": [
+    "本段不为 3xx 或未命中列举组呼状态的 4xx、5xx、6xx 指定同一后续动作，也不把 REFER 的最终 2xx 等同于媒体已接通。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

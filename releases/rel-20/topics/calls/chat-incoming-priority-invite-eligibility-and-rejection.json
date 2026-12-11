@@ -1,0 +1,136 @@
+{
+  "topic_id": "r20-calls-chat-incoming-priority-invite-eligibility-and-rejection",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.6。MCPTT 客户端已归属但未加入该受限聊天组，收到按需紧急或紧迫险情组呼的初始 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-incoming-priority-invite-eligibility-and-rejection-indications",
+      "title": "初始 INVITE 中两种指示的出处",
+      "conditions": [],
+      "conclusion": "紧急指示是来件 application/vnd.3gpp.mcptt-info+xml 正文中的 emergency-ind 元素，紧迫险情指示是该类型正文中的 imminentperil-ind 元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "条首和接收处理前的指示定义 1)、2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-incoming-priority-invite-eligibility-and-rejection-reason",
+      "title": "资源不足或本规范范围外的其他理由",
+      "conditions": [
+        "客户端资源不足以处理这次组呼，或存在本规范范围之外的其他理由。"
+      ],
+      "conclusion": "单凭其中一项，客户端可以拒绝初始 INVITE；并非满足条件就必须拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "接收初始 INVITE 后步骤 1) 引句及 a)、c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-incoming-priority-invite-eligibility-and-rejection-alias-limit",
+      "title": "主叫功能别名的并发紧急组呼上限",
+      "conditions": [
+        "对特定主叫功能别名所支持的并发 MCPTT 紧急组呼数已达上限。"
+      ],
+      "conclusion": "客户端可以拒绝初始 INVITE。上限见 MCPTT 用户配置档的 FunctionalAliasList 中的 MaxSimultaneousEmergencyGroupCalls，配置档引用 TS 24.484。此项与步骤 1)a)、c) 并列。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "接收初始 INVITE 后步骤 1)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-incoming-priority-invite-eligibility-and-rejection-reply",
+      "title": "拒绝后回复的方向和普通回复",
+      "conditions": [
+        "客户端在步骤 1) 决定拒绝来件。"
+      ],
+      "conclusion": "客户端须向参与 MCPTT 功能回送响应并跳过本条余下步骤。一种回复使用 TS 24.229 规定的适当拒绝码并携带 §4.4.2 规定的警告文本。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "接收初始 INVITE 后步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-incoming-priority-invite-eligibility-and-rejection-limited-reason",
+      "title": "限制披露失败原因时使用 480",
+      "conditions": [
+        "客户端在步骤 1) 决定拒绝，且用户获准限制披露失败原因。"
+      ],
+      "conclusion": "回复参与 MCPTT 功能时，客户端也可选择 SIP 480 且不带警告文本；步骤 2) 没有将 480 指定为一律使用的拒绝码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "接收初始 INVITE 后步骤 2) 的 480 分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-incoming-priority-invite-eligibility-and-rejection-accept-option",
+      "title": "带紧急或紧迫险情指示时可选择接受",
+      "conditions": [
+        "来件含紧急指示或紧迫险情指示。"
+      ],
+      "conclusion": "注 1 说明客户端可以选择接受，具体采用的方式不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "接收初始 INVITE 后步骤 2) 后的注 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-initial-invite-priority-display-and-states"
+  ],
+  "limitations": [
+    "步骤 1) 未给出并发紧急组呼上限的统一数值；步骤 2) 未针对每一种拒绝理由指定唯一拒绝码；注 1 未规定客户端选择接受的具体方式。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "topic_id": "r20-calls-chat-initial-invite-priority-display-and-states",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.6。MCPTT 客户端已归属受限聊天组但尚未加入，收到紧急或紧迫险情组呼的初始 SIP INVITE，未在步骤 1、2 拒绝请求。所查指示位于请求的 application/vnd.3gpp.mcptt-info+xml 正文。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-initial-invite-priority-display-and-states-emergency-display",
+      "title": "紧急组呼邀请的类型、发起人和组",
+      "conditions": [
+        "mcpttinfo/mcptt-Params 内的 emergency-ind 为 true。"
+      ],
+      "conclusion": "客户端宜提示收到紧急组呼的 SIP INVITE；宜显示 mcptt-calling-user-id 所含的发起人 MCPTT ID，以及 mcptt-calling-group-id 所含的紧急组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 3)a)、3)a)i)–ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-priority-display-and-states-alert-display",
+      "title": "紧急组呼邀请附带的告警",
+      "conditions": [
+        "mcpttinfo/mcptt-Params 内的 emergency-ind 为 true。",
+        "alert-ind 也为 true。"
+      ],
+      "conclusion": "客户端还宜显示紧急告警提示及相关信息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 3)a)iii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-priority-display-and-states-meg",
+      "title": "紧急组状态",
+      "conditions": [
+        "mcpttinfo/mcptt-Params 内的 emergency-ind 为 true。"
+      ],
+      "conclusion": "客户端须将紧急组状态设为 MEG 2: in-progress，不以 alert-ind 为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 3)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-priority-display-and-states-mig-migc",
+      "title": "紧急分支中的紧迫险情组与组呼状态",
+      "conditions": [
+        "mcpttinfo/mcptt-Params 内的 emergency-ind 为 true。"
+      ],
+      "conclusion": "客户端须将紧迫险情组状态设为 MIG 1: no-imminent-peril，并将紧迫险情组呼状态设为 MIGC 1: imminent-peril-gc-capable；两项都不以 alert-ind 为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 3)c)–d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-priority-display-and-states-otherwise-peril-display",
+      "title": "紧迫险情组呼邀请的类型、发起人和组",
+      "conditions": [
+        "步骤 3 的紧急分支不成立；mcpttinfo/mcptt-Params 内的 imminentperil-ind 为 true。"
+      ],
+      "conclusion": "客户端宜提示收到紧迫险情组呼的 SIP INVITE；宜显示 mcptt-calling-user-id 所含的发起人 MCPTT ID，以及 mcptt-calling-group-id 所含的紧迫险情组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 3)d) 末尾的 otherwise、4)a)、4)a)i)–ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-priority-display-and-states-otherwise-peril-mig",
+      "title": "紧迫险情组进入进行中状态",
+      "conditions": [
+        "步骤 3 的紧急分支不成立；mcpttinfo/mcptt-Params 内的 imminentperil-ind 为 true。"
+      ],
+      "conclusion": "客户端须将紧迫险情组状态设为 MIG 2: in-progress。此分支没有要求为紧迫险情组呼状态 MIGC 赋值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 3)d) 末尾的 otherwise、4)b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-incoming-priority-invite-eligibility-and-rejection",
+    "r20-calls-chat-initial-invite-client-acceptance-and-200",
+    "r20-calls-chat-reinvite-emergency-and-imminent-peril-true"
+  ],
+  "limitations": [
+    "该条步骤 4 没有为 MIGC 指定新值。步骤 3、4 中的分支顺序不构成已有会话 re-INVITE 的通用优先规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

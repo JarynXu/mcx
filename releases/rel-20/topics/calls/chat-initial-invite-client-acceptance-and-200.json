@@ -1,0 +1,164 @@
+{
+  "topic_id": "r20-calls-chat-initial-invite-client-acceptance-and-200",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.6。MCPTT 客户端已归属但尚未加入该聊天组，收到紧急或紧迫险情组呼的初始 SIP INVITE，未在步骤 1、2 拒绝请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-priority",
+      "title": "客户端须检查来件是否带资源优先级，后续动作可选",
+      "conditions": [],
+      "conclusion": "客户端须检查初始 INVITE 有无 Resource-Priority 头。若有，可按 TS 24.229 对该字段作进一步处理，具体动作不在 TS 24.379 范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-accept-send",
+      "title": "接受 INVITE，生成响应并发往 MCPTT 服务器",
+      "conditions": [],
+      "conclusion": "客户端须按 TS 24.229 接受初始 INVITE、生成 SIP 200 (OK)，并将填好的响应按 TS 24.229 发往 MCPTT 服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 6)、12)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-contact",
+      "title": "响应的 Contact 同时包含两个媒体特性标签",
+      "conditions": [],
+      "conclusion": "200 (OK) 的 Contact 须同时包含 g.3gpp.mcptt 和 g.3gpp.icsi-ref；后一个标签须含值 urn:urn-7:3gpp-service.ims.icsi.mcptt。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 8)、9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-timer",
+      "title": "响应声明 timer 并启动 SIP 会话定时器",
+      "conditions": [],
+      "conclusion": "200 (OK) 的 Require 须包含 timer 选项标签，响应中须带 Session-Expires 头；客户端须按 RFC 4028 启动 SIP 会话定时器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 7)、10)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-refresher",
+      "title": "按来件有无 refresher 参数填写响应",
+      "conditions": [],
+      "conclusion": "初始 INVITE 未携带 refresher 参数时，客户端须把 200 (OK) 中 Session-Expires 的 refresher 设为 uas；来件已携带时，须使用来件 Session-Expires 中的参数值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 10)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-sdp",
+      "title": "响应须回答收到的 SDP offer",
+      "conditions": [],
+      "conclusion": "客户端须在 200 (OK) 中针对来件的 SDP offer 携带 SDP answer，遵循 TS 24.229 和本规范 §6.2.2 的补充规定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 11)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-media",
+      "title": "发送响应后还要与媒体面交互",
+      "conditions": [],
+      "conclusion": "客户端向 MCPTT 服务器发送 200 (OK) 后，须按 TS 24.380 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 12)、13)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-initial-invite-client-acceptance-and-200-alias",
+      "title": "满足来件的元素条件时可显示邀请方的功能别名",
+      "conditions": [
+        "收到的初始 INVITE 含 application/vnd.3gpp.mcptt-info+xml 正文，mcpttinfo → mcptt-Params → anyExt 下含 functional-alias-URI 元素。"
+      ],
+      "conclusion": "客户端可向本机 MCPTT 用户显示邀请方 MCPTT 用户的功能别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.6"
+          ],
+          "items": [
+            "步骤 14)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-incoming-priority-invite-eligibility-and-rejection",
+    "r20-calls-chat-initial-invite-priority-display-and-states",
+    "r20-calls-chat-reinvite-client-ok-contact-and-sdp"
+  ],
+  "limitations": [
+    "本条未指定会话定时器的固定时长，也未要求客户端收到 Resource-Priority 后必须采取某项具体动作。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
