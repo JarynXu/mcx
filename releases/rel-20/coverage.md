@@ -7815,3 +7815,93 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本段没有列出对每种非 2xx 响应的缓存、重试或拒绝策略，也没有规定成员回复后要切换控制角色。
 
 [临时组会话中，受邀成员回复 INVITE 后，NCF 何时发 ACK 并与媒体面交互？](topics/calls/ncf-temporary-session-invitee-responses.md)
+
+## 发起或加入按需聊天组呼时，客户端何时须停在发送 INVITE 之前？
+
+能回答：发起或加入按需聊天组呼时，客户端何时须停在发送 INVITE 之前？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户请求发起或加入组呼；请求中的 MCPTT 组标识指向一个聊天组。这里是 MCPTT 客户端的按需流程。
+
+尚未建立：没有命中这一条停止条件，不能据此认定用户已获授权或组呼已建立。
+
+[发起或加入按需聊天组呼时，客户端何时须停在发送 INVITE 之前？](topics/calls/chat-on-demand-group-use-and-invite-entry.md)
+
+## 按需聊天组呼的初始 INVITE 何时走紧急流程，何时走紧迫险情流程？
+
+能回答：按需聊天组呼的初始 INVITE 何时走紧急流程，何时走紧迫险情流程？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 客户端已通过本条的组文档检查，正准备按需聊天组呼的初始 SIP INVITE。
+
+尚未建立：这两项给出调用条件和所引条款，不规定紧急状态何时设置，也不据此确定 INVITE 的具体字段。
+
+[按需聊天组呼的初始 INVITE 何时走紧急流程，何时走紧迫险情流程？](topics/calls/chat-on-demand-emergency-and-imminent-peril-entry.md)
+
+## 发起或加入按需聊天组呼时，初始 INVITE 的业务标签和会话定时器该怎么写？
+
+能回答：发起或加入按需聊天组呼时，初始 INVITE 的业务标签和会话定时器该怎么写？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户请求发起或加入按需聊天组呼，客户端已通过组文档检查，正在构造初始 SIP INVITE。
+
+尚未建立：本条规定初始请求怎样写，不据此判断会话定时器最终是否启用，也不能用一次请求中的 refresher 值判断最终由谁刷新。
+
+[发起或加入按需聊天组呼时，初始 INVITE 的业务标签和会话定时器该怎么写？](topics/calls/chat-on-demand-invite-service-and-timer-headers.md)
+
+## 按需聊天组呼的初始 INVITE 发给谁？何时须带 Resource-Priority？
+
+能回答：按需聊天组呼的初始 INVITE 发给谁？何时须带 Resource-Priority？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户请求发起或加入按需聊天组呼，客户端已通过组文档检查，正在构造初始 SIP INVITE。
+
+尚未建立：第 12 项没有禁止其他状态携带 Resource-Priority；第 11 项所引流程的具体动作须另查。
+
+[按需聊天组呼的初始 INVITE 发给谁？何时须带 Resource-Priority？](topics/calls/chat-on-demand-invite-routing-and-priority.md)
+
+## 按需聊天组呼的初始 INVITE 正文写哪些 ID，始发用户的 ID 由谁补入？
+
+能回答：按需聊天组呼的初始 INVITE 正文写哪些 ID，始发用户的 ID 由谁补入？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1：用户请求发起或加入按需聊天组呼，MCPTT 客户端进入构造初始 SIP INVITE 的步骤 13)。
+
+尚未建立：注 4 没有指定参与功能转发 INVITE 的下一跳。
+
+[按需聊天组呼的初始 INVITE 正文写哪些 ID，始发用户的 ID 由谁补入？](topics/calls/chat-ondemand-invite-body-identities.md)
+
+## 对临时组或基于预配置组的重组发起或加入聊天组呼时，关联组 ID 取哪个组？
+
+能回答：对临时组或基于预配置组的重组发起或加入聊天组呼时，关联组 ID 取哪个组？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1：用户请求发起或加入按需聊天组呼，MCPTT 客户端进入构造初始 SIP INVITE 的步骤 13)。
+
+尚未建立：注 2 说明客户端如何获知重组，并未把附属状态加为步骤 13)d) 所有候选组成组的选取条件。注 3 未给出多个候选组的排序规则。
+
+[对临时组或基于预配置组的重组发起或加入聊天组呼时，关联组 ID 取哪个组？](topics/calls/chat-ondemand-invite-regroup-constituent.md)
+
+## 按需聊天组呼的初始 INVITE 什么时候带功能别名和用户请求的优先级？
+
+能回答：按需聊天组呼的初始 INVITE 什么时候带功能别名和用户请求的优先级？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1：用户请求发起或加入按需聊天组呼，MCPTT 客户端进入构造初始 SIP INVITE 的步骤 13)。
+
+尚未建立：步骤 13)e)–f) 没有给出应用优先级的默认值，也没有规定将它换算为 SIP Resource-Priority 头。
+
+[按需聊天组呼的初始 INVITE 什么时候带功能别名和用户请求的优先级？](topics/calls/chat-ondemand-invite-alias-and-priority.md)
+
+## 发起或加入按需聊天组呼时，初始 INVITE 何时带 SDP、隐式话权请求和位置报告？
+
+能回答：发起或加入按需聊天组呼时，初始 INVITE 何时带 SDP、隐式话权请求和位置报告？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户要发起或加入按需聊天组呼，客户端已通过本条入口检查，进入构造初始 SIP INVITE 的流程。
+
+尚未建立：步骤 15a 规定的是本次隐式话权请求何时必须附位置报告，未规定其他流程是否允许另行传输位置。
+
+[发起或加入按需聊天组呼时，初始 INVITE 何时带 SDP、隐式话权请求和位置报告？](topics/calls/chat-invite-sdp-implicit-floor-and-location.md)
+
+## 按需聊天组呼中，客户端如何区分初始 INVITE 的应答和会话内的 INFO 请求？
+
+能回答：按需聊天组呼中，客户端如何区分初始 INVITE 的应答和会话内的 INFO 请求？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 客户端按本条发起或加入按需聊天组呼。应答段针对客户端发出的初始 SIP INVITE；本条末段另有接收 SIP INFO 请求的条件。
+
+尚未建立：本段仅把指定条件指向相应子条款，不能据此断定会话已经取得话权，也不能从 2xx 断定客户端已订阅会议事件。
+
+[按需聊天组呼中，客户端如何区分初始 INVITE 的应答和会话内的 INFO 请求？](topics/calls/chat-invite-responses-and-session-info.md)

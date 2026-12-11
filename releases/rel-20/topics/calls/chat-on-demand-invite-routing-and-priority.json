@@ -1,0 +1,98 @@
+{
+  "topic_id": "r20-calls-chat-on-demand-invite-routing-and-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户请求发起或加入按需聊天组呼，客户端已通过组文档检查，正在构造初始 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-on-demand-invite-routing-and-priority-request-uri",
+      "title": "请求目标和被叫组分别写在哪？",
+      "conditions": [],
+      "conclusion": "SIP Request-URI 须填标识服务该用户的参与 MCPTT 功能的公共服务标识（PSI）；客户端配置有这个 PSI。被叫组的标识须填入 mcptt-info XML 中的 <mcptt-request-uri>，两处回答的是不同问题。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 第 9 项、注 1",
+            "第 13 项及其 b 子项（对照组标识的位置）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-on-demand-invite-routing-and-priority-preferred-identity",
+      "title": "P-Preferred-Identity 是否必带？",
+      "conditions": [],
+      "conclusion": "客户端可以带 P-Preferred-Identity，其中填写按 TS 24.229 指定的公共用户标识。这个字段可选；其身份和作为请求目标的参与功能 PSI 用途不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 第 10 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-on-demand-invite-routing-and-priority-emergency-group-state",
+      "title": "本组处于哪种紧急状态时须转用紧急处理？",
+      "conditions": [
+        "客户端为本组记录的紧急组状态（MEG）是 MEG 2: in-progress 或 MEG 4: confirm-pending。"
+      ],
+      "conclusion": "客户端须执行 §6.2.8.1.2 的流程。第 11 项以交叉引用规定动作，未在该项直接列出要加的头字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 第 11 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-on-demand-invite-routing-and-priority-imminent-peril-group-state",
+      "title": "本组处于哪种紧迫险情状态时明文要求带 Resource-Priority？",
+      "conditions": [
+        "客户端为本组记录的紧迫险情组状态（MIG）是 MIG 2: in-progress 或 MIG 4: confirm-pending。"
+      ],
+      "conclusion": "客户端须加入 Resource-Priority 头字段，并须执行 §6.2.8.1.12 的流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 第 12 项"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-on-demand-invite-service-and-timer-headers",
+    "r20-calls-start-on-demand-prearranged-group-invite-at-originating-mcptt-client"
+  ],
+  "limitations": [
+    "这里检查的是客户端为该组保存的状态。不能把第 12 项反读成其他状态一律禁止携带 Resource-Priority；第 11 项所引流程的具体动作须另查。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

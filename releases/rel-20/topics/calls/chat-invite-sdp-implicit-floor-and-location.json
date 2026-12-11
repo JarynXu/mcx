@@ -1,0 +1,98 @@
+{
+  "topic_id": "r20-calls-chat-invite-sdp-implicit-floor-and-location",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户要发起或加入按需聊天组呼，客户端已通过本条入口检查，进入构造初始 SIP INVITE 的流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-invite-sdp-implicit-floor-and-location-offer",
+      "title": "初始 INVITE 必须带 SDP offer",
+      "conditions": [],
+      "conclusion": "客户端须在该 INVITE 中附上符合 TS 24.229 且满足 §6.2.1 补充规定的 SDP offer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "构造初始 INVITE，步骤 14)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-sdp-implicit-floor-and-location-implicit-floor",
+      "title": "需要隐式申请话权时的指示",
+      "conditions": [
+        "本次需要隐式话权请求。"
+      ],
+      "conclusion": "客户端须按 §6.4 指明这项隐式话权请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "构造初始 INVITE，步骤 15)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-sdp-implicit-floor-and-location-location",
+      "title": "两个条件同时满足时附上位置报告",
+      "conditions": [
+        "本次需要隐式话权请求。",
+        "以主叫 MCPTT 用户的 MCPTT ID 确定的 MCPTT 用户配置档中，<ruleset> 下的 <allow-location-info-when-talking> 值为 true。"
+      ],
+      "conclusion": "客户端须在 INVITE 中附上 application/vnd.3gpp.mcptt-location-info+xml 正文，并在 <location-info> 根元素中包含 <Report>。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "构造初始 INVITE，步骤 15) 及其子项 a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-sdp-implicit-floor-and-location-send",
+      "title": "发出已构造的 INVITE",
+      "conditions": [],
+      "conclusion": "客户端须按 TS 24.229 发送该 SIP INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "构造初始 INVITE，步骤 16)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-invite-responses-and-session-info",
+    "r20-calls-compose-on-demand-prearranged-group-invite-body-at-client"
+  ],
+  "limitations": [
+    "步骤 15a 规定的是本次隐式话权请求何时必须附位置报告，未规定其他流程是否允许另行传输位置。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

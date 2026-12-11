@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-calls-chat-invite-responses-and-session-info",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 客户端按本条发起或加入按需聊天组呼。应答段针对客户端发出的初始 SIP INVITE；本条末段另有接收 SIP INFO 请求的条件。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-invite-responses-and-session-info-uplane",
+      "title": "2xx：与用户面交互",
+      "conditions": [
+        "客户端收到对该初始 INVITE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "客户端须按 TS 24.380 与用户面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 的 2xx 响应段，步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-responses-and-session-info-success-state",
+      "title": "2xx：检查紧急或紧迫险情组呼状态",
+      "conditions": [
+        "客户端收到对该初始 INVITE 的 SIP 2xx 响应。",
+        "紧急组呼状态为 MEGC 2（emergency-call-requested）或 MEGC 3（emergency-call-granted），或紧迫险情组呼状态为 MIGC 2（imminent-peril-call-requested）或 MIGC 3（imminent-peril-call-granted）。"
+      ],
+      "conclusion": "客户端还须执行 §6.2.8.1.4 的动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 的 2xx 响应段，步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-responses-and-session-info-conference",
+      "title": "2xx：会议事件包订阅是可选动作",
+      "conditions": [
+        "客户端收到对该初始 INVITE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "客户端可按 §10.1.3.1 订阅会议事件包。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 的 2xx 响应段，步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-responses-and-session-info-failure-state",
+      "title": "4xx、5xx、6xx：按同一组组呼状态进入另一条流程",
+      "conditions": [
+        "客户端收到对该初始 INVITE 的 SIP 4xx、5xx 或 6xx 响应。",
+        "紧急组呼状态为 MEGC 2（emergency-call-requested）或 MEGC 3（emergency-call-granted），或紧迫险情组呼状态为 MIGC 2（imminent-peril-call-requested）或 MIGC 3（imminent-peril-call-granted）。"
+      ],
+      "conclusion": "客户端须执行 §6.2.8.1.5 的动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 的 4xx、5xx、6xx 响应段，步骤 1)、2) 及其后的动作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-invite-responses-and-session-info-info",
+      "title": "INFO：用 Request-URI 判断适用会话",
+      "conditions": [
+        "客户端收到 SIP INFO 请求。",
+        "该请求的 Request-URI 含有标识正在进行的组会话的 MCPTT 会话 ID。"
+      ],
+      "conclusion": "客户端须执行 §6.2.8.1.13 的动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "末段：收到指向正在进行的组会话的 INFO 请求"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-invite-sdp-implicit-floor-and-location",
+    "r20-calls-handle-on-demand-prearranged-group-invite-outcome-at-originator"
+  ],
+  "limitations": [
+    "本段仅把指定条件指向相应子条款，不能据此断定会话已经取得话权，也不能从 2xx 断定客户端已订阅会议事件。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "topic_id": "r20-calls-chat-on-demand-group-use-and-invite-entry",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.1。MCPTT 用户请求发起或加入组呼；请求中的 MCPTT 组标识指向一个聊天组。这里是 MCPTT 客户端的按需流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-on-demand-group-use-and-invite-entry-inspect-group-document",
+      "title": "检查聊天组的组文档",
+      "conditions": [],
+      "conclusion": "客户端须检查组文档中是否有包含 <preconfigured-group-use-only> 子元素的 <list-service> 元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "开头的组文档检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-on-demand-group-use-and-invite-entry-advise-user",
+      "title": "宜提示用户该组不允许呼叫",
+      "conditions": [
+        "组文档的 `<list-service>` 含有 `<preconfigured-group-use-only>`，且该子元素的值为 `true`。"
+      ],
+      "conclusion": "客户端宜向 MCPTT 用户指出，该组不允许呼叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "组文档检查第 1 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-on-demand-group-use-and-invite-entry-stop-procedure",
+      "title": "须跳过剩余步骤",
+      "conditions": [
+        "组文档的 `<list-service>` 含有 `<preconfigured-group-use-only>`，且该子元素的值为 `true`。"
+      ],
+      "conclusion": "客户端须跳过本流程的剩余步骤，因而不会继续执行本流程的初始 INVITE 总则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "组文档检查第 2 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-on-demand-group-use-and-invite-entry-initial-invite",
+      "title": "生成初始 SIP INVITE",
+      "conditions": [
+        "组文档未命中前述停止条件。"
+      ],
+      "conclusion": "客户端须按 TS 24.229 的 UE 发起会话流程生成初始 SIP INVITE，并执行本条对该请求的具体规定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.1"
+          ],
+          "items": [
+            "检查后的初始 SIP INVITE 总则"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-on-demand-emergency-and-imminent-peril-entry"
+  ],
+  "limitations": [
+    "没有命中这一条停止条件，不能据此认定用户已获授权或组呼已建立。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
