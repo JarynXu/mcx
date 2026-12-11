@@ -1,0 +1,139 @@
+{
+  "topic_id": "r20-calls-off-network-broadcast-group-call-states",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "终端（UE）处理离网 MCPTT 广播组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-broadcast-group-call-states-start-stop",
+      "title": "B1 描述本机未参与",
+      "conditions": [
+        "本机处于 B1（start-stop）。"
+      ],
+      "conclusion": "本机没有参加正在进行的广播组呼；不能据此判断其他组成员是否正在通话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.3.1"
+          ],
+          "items": [
+            "B1 的主体与参与状态"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-states-in-progress",
+      "title": "B2 表示本机正在参与",
+      "conditions": [
+        "本机处于 B2。"
+      ],
+      "conclusion": "本机已参加正在进行的广播组呼。已提示用户但仍在等答复时是 B3，不是 B2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.3.2"
+          ],
+          "items": [
+            "B2 的参与状态"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.3.3"
+          ],
+          "items": [
+            "B3 的等待条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-states-pending-user",
+      "title": "B3 等本机用户答复",
+      "conditions": [
+        "本机已收到 GROUP CALL BROADCAST 消息，把来呼提示给 MCPTT 用户，正在等用户答复。"
+      ],
+      "conclusion": "这对应 B3。等用户答复和由终端发送确认指示是两件事：在 B3 不预期终端发送确认指示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.3.3"
+          ],
+          "items": [
+            "已提示用户、等待答复及确认指示的预期"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-states-same-call",
+      "title": "B4 仍会收到同一呼叫的广播",
+      "conditions": [
+        "呼叫被拒绝或释放，之后仍收到同一呼叫标识的 GROUP CALL BROADCAST 消息。"
+      ],
+      "conclusion": "这是 B4 忽略的对象；图中的广播接收箭头回到 B4，未重新进入 B2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.3.4"
+          ],
+          "items": [
+            "B4 标题中的同一呼叫标识和正文中的持续接收"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.2"
+          ],
+          "items": [
+            "图 10.3.2.2-1：B4 收到广播的自环"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-states-user-release",
+      "title": "B2 中谁主动释放决定本机的去向",
+      "conditions": [
+        "本机在 B2，本机 MCPTT 用户主动释放呼叫。"
+      ],
+      "conclusion": "图中发起方用户释放使发起终端回 B1；接收方用户释放使接收终端进 B4。后一条箭头不能当作整个组呼已经结束的证据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.2"
+          ],
+          "items": [
+            "图 10.3.2.2-1：B2 的两条用户释放箭头"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-broadcast-group-call-incoming",
+    "r20-calls-off-network-basic-group-call-states"
+  ],
+  "limitations": [
+    "本页说明状态含义及选定的图示转换；不从状态名推导报文字段、计时器操作或具体发送步骤。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

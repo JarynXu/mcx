@@ -1,0 +1,64 @@
+{
+  "topic_id": "r20-calls-off-network-broadcast-max-duration-expiry",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网广播组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-broadcast-max-duration-expiry-terminating-b2-b4",
+      "title": "终止端在 B2 或 B4 遇到 TFB1 到期",
+      "conditions": [
+        "本机为终止端，状态为 B2（组呼进行中）或 B4（忽略相同呼叫标识），最长持续时间定时器 TFB1 到期。"
+      ],
+      "conclusion": "客户端须释放媒体会话、清除保存的呼叫标识，并在话权控制仍运行时停止话权控制，随后回到 B1。该分支未要求发送 GROUP CALL BROADCAST END。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.11"
+          ],
+          "items": [
+            "终止端步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-max-duration-expiry-originating-b2",
+      "title": "发起端在 B2 遇到 TFB1 到期",
+      "conditions": [
+        "本机为发起端，状态为 B2，最长持续时间定时器 TFB1 到期。"
+      ],
+      "conclusion": "客户端须释放媒体会话，按 §15.1.21 生成 GROUP CALL BROADCAST END，把保存的呼叫标识、发起用户 MCPTT ID、MCPTT 组 ID 分别填入对应字段，按 §10.2.1.1.1 发送。然后停止 TFB2、清除保存的呼叫标识、停止话权控制并回到 B1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.11"
+          ],
+          "items": [
+            "发起端步骤 1–7；步骤 2a–c"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-monp-transport",
+    "r20-calls-off-network-broadcast-repeat-and-pending-end"
+  ],
+  "limitations": [
+    "仅回答 TFB1 到期。终止端 B2/B4 的步骤不要求发送 END，不应改写为禁止发送；发起端的到期流程限于 B2。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "topic_id": "r20-calls-off-network-broadcast-repeat-and-pending-end",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网广播组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-broadcast-repeat-and-pending-end-b2-same-broadcast",
+      "title": "B2 收到同一呼叫的广播，重启 TFB1 后仍在 B2",
+      "conditions": [
+        "客户端在 B2（广播组呼进行中），收到 GROUP CALL BROADCAST，消息中的呼叫标识与保存的呼叫标识相同。"
+      ],
+      "conclusion": "客户端须重新启动最长持续时间定时器 TFB1，保持 B2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.12"
+          ],
+          "items": [
+            "步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-repeat-and-pending-end-b4-same-broadcast",
+      "title": "B4 收到同一呼叫的广播，重启 TFB1 后仍在 B4",
+      "conditions": [
+        "客户端在 B4（忽略相同呼叫标识），收到 GROUP CALL BROADCAST，消息中的呼叫标识与保存的呼叫标识相同。"
+      ],
+      "conclusion": "客户端须重新启动 TFB1，保持 B4；不会因这条消息从 B4 转入 B2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.10"
+          ],
+          "items": [
+            "步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-repeat-and-pending-end-b3-same-end",
+      "title": "B3 收到同一呼叫的结束消息，停止等用户并回到 B1",
+      "conditions": [
+        "客户端在 B3（等待用户操作），收到 GROUP CALL BROADCAST END，消息的 Call identifier 字段与保存的呼叫标识相同。"
+      ],
+      "conclusion": "客户端须清除保存的呼叫标识，停止等待用户的定时器 TFB3，进入 B1（起止状态）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.13"
+          ],
+          "items": [
+            "步骤 1–3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-broadcast-max-duration-expiry",
+    "r20-calls-off-network-broadcast-unexpected-events"
+  ],
+  "limitations": [
+    "只回答 B2、B4 收到同一呼叫的 GROUP CALL BROADCAST，以及 B3 收到同一呼叫的 GROUP CALL BROADCAST END；不能据此判断其他状态或标识不匹配时的处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

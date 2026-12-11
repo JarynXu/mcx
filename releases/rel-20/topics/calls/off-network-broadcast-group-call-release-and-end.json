@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-calls-off-network-broadcast-group-call-release-and-end",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网广播组呼的呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-broadcast-group-call-release-and-end-terminating-local",
+      "title": "终接用户释放只使本端转到 B4",
+      "conditions": [
+        "客户端在 B2，终接 MCPTT 用户要求释放正在进行的广播组呼。"
+      ],
+      "conclusion": "客户端须释放媒体会话、停止话权控制，进入 B4（忽略同一呼叫标识）。本分支没有发送 END 或清除呼叫标识的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.6"
+          ],
+          "items": [
+            "步骤 1–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-release-and-end-originating-end",
+      "title": "发起用户释放时，END 带三个已保存的标识",
+      "conditions": [
+        "客户端在 B2，发起 MCPTT 用户要求释放正在进行的广播组呼。"
+      ],
+      "conclusion": "客户端须先释放媒体会话，按 §15.1.21 生成 GROUP CALL BROADCAST END，并按 §10.2.1.1.1 发送。Call identifier、Originating MCPTT user ID、MCPTT group ID 三个 IE 分别取这通呼叫保存的标识、发起用户 MCPTT ID、MCPTT 组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.7"
+          ],
+          "items": [
+            "步骤 1–3，含 2a–2c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-release-and-end-originating-cleanup",
+      "title": "发起端发送 END 后停止两个定时器并回到 B1",
+      "conditions": [
+        "客户端在 B2，发起 MCPTT 用户要求释放，客户端执行本分支的 END 发送步骤。"
+      ],
+      "conclusion": "客户端须停止 TFB2（广播重传）和 TFB1（最长时长），清除保存的呼叫标识、停止话权控制，进入 B1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.7"
+          ],
+          "items": [
+            "步骤 4–8（承接步骤 1–3）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-release-and-end-receive-matching-end",
+      "title": "B2 与 B4 都要处理标识匹配的 END",
+      "conditions": [
+        "客户端在 B2 或 B4，收到 GROUP CALL BROADCAST END；其中 Call identifier IE 与本端保存的呼叫标识相同。"
+      ],
+      "conclusion": "客户端须释放媒体会话、停止 TFB1、清除保存的呼叫标识，话权控制若在运行则停止，进入 B1。本条写明的匹配条件是呼叫标识相同，并未把发起用户 ID 或组 ID 相同列作此分支的条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.8"
+          ],
+          "items": [
+            "触发条件及步骤 1–5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-broadcast-group-call-retransmission",
+    "r20-calls-off-network-group-call-release-by-state"
+  ],
+  "limitations": [
+    "发起端发送 END 不证明所有接收端都已收到。§10.3.2.4.8 未规定不同呼叫标识的 END 如何处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

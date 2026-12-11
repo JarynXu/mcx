@@ -1,0 +1,83 @@
+{
+  "topic_id": "r20-calls-off-network-broadcast-group-call-incoming",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 广播组呼；终止客户端处于 B1（start-stop），收到 GROUP CALL BROADCAST，消息中的 Call identifier IE 不匹配任何正在进行的广播组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-broadcast-group-call-incoming-context",
+      "title": "先核对呼叫标识，保存收到的五个值",
+      "conditions": [],
+      "conclusion": "客户端须保存来报的呼叫标识、SDP、发起者 MCPTT 用户 ID、MCPTT 组 ID；须把 Call type IE 存为收到的当前呼叫类型。入口判定用呼叫标识，不是组 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.2"
+          ],
+          "items": [
+            "入口、步骤 1–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-incoming-wait",
+      "title": "需用户应答：启动 TFB3、通知用户、进入 B3",
+      "conditions": [
+        "终止 UE 的来呼配置要求本地 MCPTT 用户应答。"
+      ],
+      "conclusion": "客户端须启动 TFB3（等待用户），通知 MCPTT 用户，进入 B3（等待用户动作）。此分支未要求在等待前就建立媒体。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.2"
+          ],
+          "items": [
+            "步骤 6i–iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-incoming-join",
+      "title": "无需用户应答：建立媒体和话权，启动 TFB1 进入 B2",
+      "conditions": [
+        "终止 UE 的来呼配置不要求本地 MCPTT 用户应答。"
+      ],
+      "conclusion": "客户端须按已存 SDP 建立媒体会话，按 TS 24.380 §7.2 以终止方话权参与者启动话权控制，启动 TFB1（最长持续时间），进入 B2。此步骤未列发起端的广播重传定时器 TFB2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.2"
+          ],
+          "items": [
+            "步骤 7i–iv"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-broadcast-group-call-start",
+    "r20-calls-off-network-broadcast-group-call-user-decisions",
+    "r20-calls-off-network-group-setup-incoming-announcement"
+  ],
+  "limitations": [
+    "判断对象是广播消息的呼叫标识。B1 下的这一条没有规定正在参与同一广播呼叫时如何处理重复消息。",
+    "这里的应答指终止 UE 要求本地用户作出决定；本条没有把它规定为须向发起方发送的接受消息。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

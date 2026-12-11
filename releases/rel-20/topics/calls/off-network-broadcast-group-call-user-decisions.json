@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-off-network-broadcast-group-call-user-decisions",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel-20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 广播组呼；终止客户端已经处于 B3（pending user action）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-broadcast-group-call-user-decisions-accept",
+      "title": "用户接听：停 TFB3、启 TFB1，进入 B2",
+      "conditions": [
+        "收到本地 MCPTT 用户接听本次广播来呼的指示。"
+      ],
+      "conclusion": "客户端须按已存 SDP 建立媒体会话，按 TS 24.380 §7.2 以终止方话权参与者启动话权控制，停止 TFB3（等待用户），启动 TFB1（最长持续时间），进入 B2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.3"
+          ],
+          "items": [
+            "入口、步骤 1–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-user-decisions-reject",
+      "title": "用户拒绝：停 TFB3、启 TFB1，进入 B4",
+      "conditions": [
+        "收到本地 MCPTT 用户拒绝本次广播来呼的指示。"
+      ],
+      "conclusion": "客户端须停止 TFB3，启动 TFB1，进入 B4（忽略同一呼叫标识）。本分支未规定结束发起端的广播。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.4"
+          ],
+          "items": [
+            "入口、步骤 1–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-broadcast-group-call-user-decisions-timeout",
+      "title": "TFB3 已到期：启 TFB1，进入 B4",
+      "conditions": [
+        "用户未作决定，TFB3（等待用户）到期。"
+      ],
+      "conclusion": "到期本身就是事件；客户端须启动 TFB1，进入 B4。本分支不像主动拒绝那样另列“停止 TFB3”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.3.2.4.5"
+          ],
+          "items": [
+            "入口、步骤 1–2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-broadcast-group-call-incoming",
+    "r20-calls-off-network-group-setup-user-decisions"
+  ],
+  "limitations": [
+    "B4 的“同一”指呼叫标识；一台终止端进入 B4，不足以判断发起端或其他终端已经结束广播。",
+    "三条均为广播组呼 B3 的客户端动作，不是基本组呼 S4/S5 的接听流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
