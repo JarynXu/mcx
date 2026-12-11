@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-cf-reinvite-imminent-peril-routing-and-warning-149",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）处理按需预安排 MCPTT 组会话的 SIP re-INVITE。下文的指示元素均属于收到的 re-INVITE 的 `application/vnd.3gpp.mcptt-info+xml` 消息体。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-reinvite-imminent-peril-routing-and-warning-149-dispatch",
+      "title": "组紧急状态为 false：收到紧迫险情指示，转入另一条款",
+      "conditions": [
+        "请求处理走到第 9) 步，收到的 re-INVITE 含紧迫险情指示（`<imminentperil-ind>`），且该组的 in-progress emergency group state 为 `false`。"
+      ],
+      "conclusion": "CF 须执行 §10.1.1.4.8，并跳过余下步骤。此处检查指示是否存在，第 9) 步没有要求该元素的值必须是 `true`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "请求处理步骤 9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-reinvite-imminent-peril-routing-and-warning-149-alert-start",
+      "title": "请求发起紧急告警，但未获授权",
+      "conditions": [
+        "在生成 200 的步骤中，收到的 re-INVITE 的 `<alert-ind>` 为 `true`，且按 §6.3.3.1.13.1 判定，发起 MCPTT 紧急告警的请求未获授权。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 SIP 200 (OK) 的 Warning 头中写入警告文本 `149 SIP INFO request pending`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "200 应答步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-reinvite-imminent-peril-routing-and-warning-149-alert-cancel",
+      "title": "请求撤销紧急告警，但未获授权",
+      "conditions": [
+        "在生成 200 的步骤中，收到的 re-INVITE 的 `<alert-ind>` 为 `false`，且按 §6.3.3.1.13.3 判定，撤销 MCPTT 紧急告警的请求未获授权。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 SIP 200 (OK) 的 Warning 头中写入 `149 SIP INFO request pending`。这里判断的是撤销告警的权限，不是撤销紧急组呼的权限。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "200 应答步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-reinvite-imminent-peril-routing-and-warning-149-higher-priority",
+      "title": "紧迫险情组呼已获授权，但组内有更高优先级的紧急呼叫",
+      "conditions": [
+        "在生成 200 的步骤中，收到的 re-INVITE 的 `<imminentperil-ind>` 为 `true`，发起 MCPTT 紧迫险情组呼的请求已获授权，且该组的 in-progress emergency state 为 `true`。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 SIP 200 (OK) 的 Warning 头中写入 `149 SIP INFO request pending`。注 5 解释：拒绝的是请求中的紧迫险情呼叫诉求；请求本身仍按紧急级别的优先级获准。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "200 应答步骤 7)、注 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-reinvite-ok-media-and-follow-up",
+    "r20-calls-cf-ongoing-call-response-content"
+  ],
+  "limitations": [
+    "请求处理第 9) 步规定何时转入 §10.1.1.4.8，不规定该条款如何处理。200 应答的第 5)–7) 步规定何时带警告；149 是警告文本的一部分，不是 SIP 响应状态码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -7445,3 +7445,113 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：不能从归属变化或恢复覆盖直接断定邀请已送达、客户端已加入。
 
 [客户端刚归属或回到覆盖区时，谁邀请它迟入正在进行的组呼？](topics/calls/cf-initiate-late-entry-after-affiliation-or-coverage-return.md)
+
+## 控制功能收到按需组会话的 re-INVITE：哪两个字段表示险情，何时可以返回 500？
+
+能回答：控制功能收到按需组会话的 re-INVITE：哪两个字段表示险情，何时可以返回 500？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到 SIP re-INVITE，来件的 MCPTT 会话标识指向按需建立的预安排 MCPTT 组会话。
+
+尚未建立：注 1 只说明过载处的选择，不能用它代替后续对请求及发起权限的检查。
+
+[控制功能收到按需组会话的 re-INVITE：哪两个字段表示险情，何时可以返回 500？](topics/calls/cf-reinvite-overload-and-indications.md)
+
+## 控制功能如何校验 re-INVITE 的紧急指示？哪种未授权响应须把紧迫险情指示写成 false？
+
+能回答：控制功能如何校验 re-INVITE 的紧急指示？哪种未授权响应须把紧迫险情指示写成 false？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到 SIP re-INVITE，来件的 MCPTT 会话标识指向按需建立的预安排 MCPTT 组会话。以下是请求到达步骤 2) 至 4) 时的处理。
+
+尚未建立：本段未展开步骤 3) 转引的拒绝响应构造，不能依据步骤 4) 推定它的响应正文。
+
+[控制功能如何校验 re-INVITE 的紧急指示？哪种未授权响应须把紧迫险情指示写成 false？](topics/calls/cf-reinvite-urgency-authorization.md)
+
+## re-INVITE 已带 Resource-Priority，控制功能要同时看哪些条件才回 403？
+
+能回答：re-INVITE 已带 Resource-Priority，控制功能要同时看哪些条件才回 403？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到 SIP re-INVITE，来件的 MCPTT 会话标识指向按需建立的预安排 MCPTT 组会话。请求处理到步骤 5)，且收到的 re-INVITE 含有 `Resource-Priority` 头。
+
+尚未建立：本段没有规定改写 Resource-Priority 头值；某项拒绝条件不成立也不保证请求获准。
+
+[re-INVITE 已带 Resource-Priority，控制功能要同时看哪些条件才回 403？](topics/calls/cf-reinvite-resource-priority-check.md)
+
+## 收到紧急组呼 re-INVITE，控制功能要缓存谁的 MCPTT ID？
+
+能回答：收到紧急组呼 re-INVITE，控制功能要缓存谁的 MCPTT ID？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到针对某个 MCPTT 会话标识的 SIP re-INVITE，该标识指向按需预安排组会话。请求已进入步骤 6)：`application/vnd.3gpp.mcptt-info+xml` 正文的 `<emergency-ind>` 为 `true`，且按 §6.3.3.1.13.2 判定有权发起紧急组呼。
+
+尚未建立：6)b) 的 SIP INVITE 用字不证明另有一笔初始 INVITE 事务；本段也未规定状态的存储结构。
+
+[收到紧急组呼 re-INVITE，控制功能要缓存谁的 MCPTT ID？](topics/calls/cf-reinvite-emergency-initiator-and-alert-cache.md)
+
+## 组已处于紧急状态，另一名用户又发出紧急指示，控制功能通知谁？
+
+能回答：组已处于紧急状态，另一名用户又发出紧急指示，控制功能通知谁？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到针对某个 MCPTT 会话标识的 SIP re-INVITE，该标识指向按需预安排组会话。请求已进入步骤 6)：`application/vnd.3gpp.mcptt-info+xml` 正文的 `<emergency-ind>` 为 `true`，且按 §6.3.3.1.13.2 判定有权发起紧急组呼。 步骤 6)c) 的两个条件同时成立：组的进行中紧急状态已经是 `true`，另一名 MCPTT 用户又发出新的紧急指示。
+
+尚未建立：本段未规定同一用户重复发出指示时的处理，也未要求重启 TNG2、向参与者再发 re-INVITE，或在告警条件不成立时显式填 false。
+
+[组已处于紧急状态，另一名用户又发出紧急指示，控制功能通知谁？](topics/calls/cf-reinvite-another-emergency-initiator.md)
+
+## 组从非紧急升级为紧急时，CF 向谁发 re-INVITE，向谁发 MESSAGE？
+
+能回答：组从非紧急升级为紧急时，CF 向谁发 re-INVITE，向谁发 MESSAGE？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到针对某个 MCPTT 会话标识的 SIP re-INVITE，该标识指向按需预安排组会话。请求已进入步骤 6)：`application/vnd.3gpp.mcptt-info+xml` 正文的 `<emergency-ind>` 为 `true`，且按 §6.3.3.1.13.2 判定有权发起紧急组呼。 进入步骤 6)d) 时，该组的进行中紧急状态为 `false`。
+
+尚未建立：本段没有要求等齐所有通话参与者的 200 OK，也没有展开所转引的媒体面操作。
+
+[组从非紧急升级为紧急时，CF 向谁发 re-INVITE，向谁发 MESSAGE？](topics/calls/cf-reinvite-upgrade-group-to-emergency.md)
+
+## 撤销紧急组呼时，为什么有权限也可能收到 403？
+
+能回答：撤销紧急组呼时，为什么有权限也可能收到 403？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到针对按需预安排 MCPTT 组会话的 SIP re-INVITE。请求的 `application/vnd.3gpp.mcptt-info+xml` 消息体含有值为 `false` 的 `<emergency-ind>`。以下是两个会终止此次处理的拒绝分支。
+
+尚未建立：不能把另有用户处于紧急状态单独当成 7a) 的拒绝依据，也不能单凭收到 403 判定请求方无权撤销。
+
+[撤销紧急组呼时，为什么有权限也可能收到 403？](topics/calls/cf-reinvite-emergency-cancel-denials.md)
+
+## 紧急组呼撤销获准后，CF 清哪些缓存、停哪个定时器？
+
+能回答：紧急组呼撤销获准后，CF 清哪些缓存、停哪个定时器？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到针对按需预安排 MCPTT 组会话的 SIP re-INVITE。请求的 `application/vnd.3gpp.mcptt-info+xml` 消息体含有值为 `false` 的 `<emergency-ind>`。此处的请求已获准撤销紧急呼叫（§6.3.3.1.13.4），未在此前步骤被拒，且该组进行中的紧急状态为 `true`，因而进入步骤 8)。
+
+尚未建立：步骤 8) 不说明组状态已为 false 时会收到哪种响应，也没有把复位紧急状态等同于结束组呼会话。
+
+[紧急组呼撤销获准后，CF 清哪些缓存、停哪个定时器？](topics/calls/cf-reinvite-emergency-cancel-state-and-cache.md)
+
+## 紧急组呼撤销后，CF 向谁发 re-INVITE，向谁发 MESSAGE？
+
+能回答：紧急组呼撤销后，CF 向谁发 re-INVITE，向谁发 MESSAGE？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到针对按需预安排 MCPTT 组会话的 SIP re-INVITE。请求的 `application/vnd.3gpp.mcptt-info+xml` 消息体含有值为 `false` 的 `<emergency-ind>`。此处的请求已获准撤销紧急呼叫（§6.3.3.1.13.4），未在此前步骤被拒，且该组进行中的紧急状态为 `true`，因而进入步骤 8)。
+
+尚未建立：发送 re-INVITE 或 MESSAGE 不证明收件人已收到或已完成状态转换。
+
+[紧急组呼撤销后，CF 向谁发 re-INVITE，向谁发 MESSAGE？](topics/calls/cf-reinvite-emergency-cancel-delivery.md)
+
+## 控制功能何时转入紧迫险情流程，何时在 re-INVITE 的 200 中写 Warning 149？
+
+能回答：控制功能何时转入紧迫险情流程，何时在 re-INVITE 的 200 中写 Warning 149？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）处理按需预安排 MCPTT 组会话的 SIP re-INVITE。下文的指示元素均属于收到的 re-INVITE 的 `application/vnd.3gpp.mcptt-info+xml` 消息体。
+
+尚未建立：本主题不展开 §10.1.1.4.8 的后续动作。不能把 Warning 中的 149 当成 SIP 响应状态码。
+
+[控制功能何时转入紧迫险情流程，何时在 re-INVITE 的 200 中写 Warning 149？](topics/calls/cf-reinvite-imminent-peril-routing-and-warning-149.md)
+
+## 按需预安排组呼中，控制功能怎样处理 re-INVITE 的 200、后续 ACK 和 MESSAGE 的应答？
+
+能回答：按需预安排组呼中，控制功能怎样处理 re-INVITE 的 200、后续 ACK 和 MESSAGE 的应答？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。以下是按需预安排 MCPTT 组会话中控制 MCPTT 功能（CF）的处理。先区分消息方向：对一条 re-INVITE 收到的 200，与 CF 生成并发往客户端的 200，在本节有不同的要求。
+
+尚未建立：原文没有把收到的 200 和发出的 200 指定为同一条消息，未要求同一消息触发两次媒体处理。
+
+[按需预安排组呼中，控制功能怎样处理 re-INVITE 的 200、后续 ACK 和 MESSAGE 的应答？](topics/calls/cf-reinvite-ok-media-and-follow-up.md)

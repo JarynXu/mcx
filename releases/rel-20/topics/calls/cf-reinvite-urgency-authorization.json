@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-calls-cf-reinvite-urgency-authorization",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.7。控制 MCPTT 功能（CF）收到 SIP re-INVITE，来件的 MCPTT 会话标识指向按需建立的预安排 MCPTT 组会话。以下是请求到达步骤 2) 至 4) 时的处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-reinvite-urgency-authorization-validate-presence",
+      "title": "任一 XML 指示出现就要校验，不要求其值为 true",
+      "conditions": [
+        "如果 re-INVITE 的 `application/vnd.3gpp.mcptt-info+xml` 正文含 `<emergency-ind>` 或 `<imminentperil-ind>`，"
+      ],
+      "conclusion": "CF 必须按 §6.3.3.1.17 校验请求。此处看元素是否出现；元素出现且值为 `false` 也满足这项条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-reinvite-urgency-authorization-emergency-denied",
+      "title": "发起紧急呼叫未获授权：按 §6.3.3.1.14 拒绝",
+      "conditions": [
+        "如果来件含发起 MCPTT 紧急呼叫的请求，且按 §6.3.3.1.13.2 判定未获授权，"
+      ],
+      "conclusion": "CF 必须按 §6.3.3.1.14 用 SIP 403 (Forbidden) 拒绝 re-INVITE，按 3GPP TS 24.229 发送响应，并跳过其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "步骤 3)、3)a)、b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-reinvite-urgency-authorization-imminent-denied",
+      "title": "紧迫险情组呼未获授权：403 正文把指示设为 false",
+      "conditions": [
+        "如果来件为 MCPTT 紧迫险情组呼携带值为 `true` 的紧迫险情指示，且按 §6.3.3.1.13.6 判定该组呼请求未获授权，"
+      ],
+      "conclusion": "CF 必须用 SIP 403 (Forbidden) 拒绝 re-INVITE。按附录 F.1，响应须带 `application/vnd.3gpp.mcptt-info+xml` 正文，在 `<mcpttinfo>` 下的 `<mcptt-Params>` 内把 `<imminentperil-ind>` 设为 `false`；随后按 3GPP TS 24.229 发送响应，跳过其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.7"
+          ],
+          "items": [
+            "步骤 4)、4)a)、b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-reinvite-overload-and-indications",
+    "r20-calls-cf-reinvite-resource-priority-check"
+  ],
+  "limitations": [
+    "校验请求和判断发起权限是两个步骤。步骤 3) 转引自己的紧急呼叫拒绝规则；不要把步骤 4) 的紧迫险情响应正文套到步骤 3)。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
