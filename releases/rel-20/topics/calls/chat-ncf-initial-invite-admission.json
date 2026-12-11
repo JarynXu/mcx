@@ -1,0 +1,137 @@
+{
+  "topic_id": "r20-calls-chat-ncf-initial-invite-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.2：组的非控制 MCPTT 功能收到发给该功能的 SIP INVITE，且聊天组呼尚未进行。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-initial-invite-admission-contact-isfocus",
+      "title": "入站 Contact 的 isfocus 是注 1 的描述",
+      "conditions": [],
+      "conclusion": "注 1 说明入站 INVITE 的 Contact 头中含 isfocus 媒体特性标签；步骤 3 的 403 检查针对 Accept-Contact 的两个标签，不是检查这个 Contact 标签。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "引言、注 1、步骤 3)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-admission-optional-500",
+      "title": "资源或拥塞分支可以拒绝",
+      "conditions": [
+        "资源不足导致无法处理该请求，或存在拥塞风险。"
+      ],
+      "conclusion": "非控制 MCPTT 功能可以用 SIP 500 (Server Internal Error) 拒绝 INVITE，不是必须拒绝；没有按该分支拒绝，处理继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-admission-retry-after-actor",
+      "title": "500 可带 Retry-After，原文点名控制功能",
+      "conditions": [
+        "步骤 1) 的 SIP 500 响应。"
+      ],
+      "conclusion": "本条写明可以按 RFC 3261 在 500 中加入 Retry-After 的主体是控制 MCPTT 功能。该句出现在非控制功能的处理流程中，不据此改写主体或增加一跳消息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "引言、步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-admission-media-488",
+      "title": "媒体条件有一项不满足就回 488",
+      "conditions": [
+        "处理到步骤 2)。"
+      ],
+      "conclusion": "须检查媒体参数可接受且 SDP offer 提供 MCPTT 语音编解码器。任一条件不满足须用 SIP 488 (Not Acceptable Here) 拒绝请求；两项都满足才继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-admission-accept-contact-403",
+      "title": "Accept-Contact 缺少规定标签时回 403 并停止",
+      "conditions": [
+        "处理到步骤 3)；Accept-Contact 中缺少 g.3gpp.mcptt，或缺少包含值 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref。"
+      ],
+      "conclusion": "非控制 MCPTT 功能须以 SIP 403 (Forbidden) 拒绝请求，不再处理余下步骤。此处要求的是两个不同的媒体特性标签，后者还须匹配指定值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 3)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-admission-mutual-aid-403",
+      "title": "没有互助关系的 403 须带指定 Warning",
+      "conditions": [
+        "处理到步骤 4)；伙伴 MCPTT 系统与入站 P-Asserted-Identity 内容所标识的主 MCPTT 系统没有互助关系。"
+      ],
+      "conclusion": "须以 SIP 403 (Forbidden) 拒绝 INVITE，按 §4.4 在 Warning 头中将警告文本设为 128 isfocus already assigned，并停止后续步骤。该文本不改变步骤 4) 的互助关系条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-initial-invite-priority-and-200",
+    "r20-calls-chat-control-invite-to-constituent-ncf"
+  ],
+  "limitations": [
+    "限于尚未进行聊天组呼时的发起程序。本条未把注 1 的 isfocus 描述写成独立拒绝检查；步骤 1) 不据上下文改写 Retry-After 的主体。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

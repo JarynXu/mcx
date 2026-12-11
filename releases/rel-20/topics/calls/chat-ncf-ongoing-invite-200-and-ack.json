@@ -1,0 +1,160 @@
+{
+  "topic_id": "r20-calls-chat-ncf-ongoing-invite-200-and-ack",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.3：受邀组已在进行聊天组呼，针对该组非控制 MCPTT 功能的 SIP INVITE 已通过本节前面的检查。主体为受邀组的非控制 MCPTT 功能。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-prepare-200-sdp",
+      "title": "先生成 200，在响应中回答原 INVITE 的 SDP offer",
+      "conditions": [
+        "处理 INVITE，尚未发送其最终响应。"
+      ],
+      "conclusion": "非控制功能须先按 §6.3.4.2.2.2 生成这条 INVITE 的 SIP 200 (OK)，再按 §6.3.4.2.1 在响应中加入对应来信 SDP offer 的 SDP answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "INVITE 段步骤 6、7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-initialise-media",
+      "title": "发送 200 前先完成媒体面的初始化处理",
+      "conditions": [
+        "已生成 INVITE 的 200 并放入 SDP answer。"
+      ],
+      "conclusion": "非控制功能须按 TS 24.380 §6.5.2.3 指示媒体面开始切换到非控制模式。注 3 说明，此次处理在执行下一步前完成；媒体面给出话权状态，状态为 floor-taken 时还给出当前发言者的信息。这不是 ACK 后的完成切换指令。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "INVITE 段步骤 8、注 3；ACK 段步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-cache-speakers",
+      "title": "发送 200 前缓存媒体面提供的发言者信息",
+      "conditions": [
+        "媒体面提供了当前发言者的信息。"
+      ],
+      "conclusion": "非控制功能须在发出 INVITE 的 200 前缓存这份信息。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "INVITE 段步骤 9、10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-send-200",
+      "title": "向控制功能发出 INVITE 的 200",
+      "conditions": [
+        "媒体面已完成步骤 8 引起的处理；若提供了当前发言者的信息，已按步骤 9 缓存。"
+      ],
+      "conclusion": "非控制功能须按 TS 24.229 将 SIP 200 (OK) 发给控制 MCPTT 功能。即使媒体面没有提供当前发言者信息，步骤 10 仍适用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "INVITE 段注 3、步骤 9、10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-ack-cached-info",
+      "title": "收到 ACK 且有发言者缓存时向控制功能发送 INFO",
+      "conditions": [
+        "非控制功能已收到该 INVITE 对应的 SIP ACK。",
+        "当前发言者的信息已缓存。"
+      ],
+      "conclusion": "非控制功能须按 §6.3.4.1.3 生成 SIP INFO，并按 TS 24.229 将该请求发给控制 MCPTT 功能。此项不以会议事件包订阅为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "ACK 段引句、步骤 1a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-ack-finalise-media",
+      "title": "收到 ACK 后指示媒体面完成模式切换",
+      "conditions": [
+        "非控制功能已收到该 INVITE 对应的 SIP ACK。"
+      ],
+      "conclusion": "非控制功能须按 TS 24.380 §6.3.5.3 指示媒体面完成切换到非控制模式。此动作不取决于是否缓存了发言者信息或是否有客户端订阅会议事件包。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "ACK 段引句、步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-invite-200-and-ack-ack-conference-subscription",
+      "title": "会话内至少一个客户端已有订阅时向控制功能订阅",
+      "conditions": [
+        "非控制功能已收到该 INVITE 对应的 SIP ACK。",
+        "本次聊天组会话中的 MCPTT 客户端至少有一个已订阅会议事件包。"
+      ],
+      "conclusion": "非控制功能须按 §10.1.3.5.3 向控制 MCPTT 功能订阅会议事件包。此项与是否缓存了发言者信息无关。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "ACK 段引句、步骤 3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-role-by-session-state",
+    "r20-calls-chat-control-constituent-invite-200-and-floor-info"
+  ],
+  "limitations": [
+    "本页只解释聊天组呼已在进行时受邀组的非控制功能；不把媒体面提供给非控制功能的发言者信息推定为 200 的字段。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

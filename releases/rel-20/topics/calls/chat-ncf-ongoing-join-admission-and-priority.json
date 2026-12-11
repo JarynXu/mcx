@@ -1,0 +1,140 @@
+{
+  "topic_id": "r20-calls-chat-ncf-ongoing-join-admission-and-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.3。MCPTT 组的非控制功能（NCF）收到发给本组非控制功能的 SIP INVITE，且聊天组呼已在进行。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-ongoing-join-admission-and-priority-media",
+      "title": "何时回 488，何时继续？",
+      "conditions": [],
+      "conclusion": "NCF 须确认媒体参数可接受且 SDP offer 提供了 MCPTT 语音编解码器。任一项不满足，须以 SIP 488 (Not Acceptable Here) 拒绝；否则继续处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "接收引句、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-join-admission-and-priority-tags",
+      "title": "哪些业务标签缺失会造成 403？",
+      "conditions": [
+        "已通过步骤 1。"
+      ],
+      "conclusion": "NCF 须在 Accept-Contact 中检查 g.3gpp.mcptt 和带指定值 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref。任一要求不满足，须回 SIP 403 (Forbidden)，停止后续处理。注 1 描述来件 Contact 带 isfocus；它不是这项检查的第三个标签。本步骤未指定 Warning 166 或 128。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "注 1、步骤 2a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-join-admission-and-priority-emergency",
+      "title": "哪两种紧急组呼状态须回带 Warning 166 的 403？",
+      "conditions": [
+        "已通过前述检查。",
+        "MCPTT 紧急组呼状态是 MEGC 2: emergency-call-requested 或 MEGC 3: emergency-call-granted。"
+      ],
+      "conclusion": "NCF 须拒绝该 INVITE，回 SIP 403 (Forbidden)，按 §4.4 将 Warning 头中的文本设为 166 constituent group is in an emergency call state，并停止后续处理。注 2 说明 TS 23.280 考虑了本地策略允许紧急状态下的组成组加入重组；本版 TS 24.379 不支持把该组的紧急状态转移给重组后的组。这不是步骤 2A 的例外。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "步骤 2A、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-join-admission-and-priority-mutual-aid",
+      "title": "Warning 文本提到 isfocus，实际拒绝条件是什么？",
+      "conditions": [
+        "已通过前述检查。",
+        "伙伴 MCPTT 系统与 P-Asserted-Identity 所标识的主 MCPTT 系统之间没有互助关系。"
+      ],
+      "conclusion": "NCF 须拒绝该 INVITE，回 SIP 403 (Forbidden)，按 §4.4 将 Warning 头中的文本设为 128 isfocus already assigned，并停止后续处理。拒绝是因为没有上述互助关系，并非另行判定 focus 冲突。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "步骤 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-join-admission-and-priority-cache",
+      "title": "通过准入后，何时必须缓存来件内容？",
+      "conditions": [
+        "已通过前述检查。",
+        "INVITE 的内容在 Contact 头中收到，且相应特征标签受支持。"
+      ],
+      "conclusion": "满足这两个条件时，NCF 须缓存对应的 INVITE 内容。这一步没有要求无条件缓存整条 INVITE，也没有列出特征标签清单。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "步骤 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-ongoing-join-admission-and-priority-priority",
+      "title": "必须检查 Resource-Priority，还是必须给请求优先待遇？",
+      "conditions": [
+        "请求未在上述拒绝步骤终止。"
+      ],
+      "conclusion": "NCF 须检查入站 SIP INVITE 是否带 Resource-Priority 头；它可以按 TS 24.229 对该请求给予优先处理。检查是必做项，实际优待是可选项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.3"
+          ],
+          "items": [
+            "步骤 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-ongoing-join-admission",
+    "r20-calls-chat-ncf-ongoing-invite-200-and-ack"
+  ],
+  "limitations": [
+    "范围是聊天组呼已经在进行时本条的接收条件和步骤 1–5（含 2A）；通过这些检查不等于本条整个加入流程已经完成。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

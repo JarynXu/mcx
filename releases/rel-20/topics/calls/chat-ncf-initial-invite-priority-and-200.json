@@ -1,0 +1,98 @@
+{
+  "topic_id": "r20-calls-chat-ncf-initial-invite-priority-and-200",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.2：组的非控制 MCPTT 功能收到发给该功能的 SIP INVITE，且聊天组呼尚未进行。",
+    "已通过步骤 1)–4) 的拒绝检查，继续处理该 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-initial-invite-priority-and-200-resource-priority",
+      "title": "须检查优先级头，可按规范给予优先处理",
+      "conditions": [],
+      "conclusion": "非控制 MCPTT 功能须检查入站 INVITE 是否携带 Resource-Priority 头；它可以按 TS 24.229 对该请求给予优先处理。检查是要求，实际给予优先处理不是必然结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-priority-and-200-generate",
+      "title": "先生成这条 INVITE 的 200，再继续其余步骤",
+      "conditions": [],
+      "conclusion": "非控制 MCPTT 功能须按 §6.3.4.2.2.2 生成给入站 INVITE 的 SIP 200 (OK)，之后才继续其余步骤。生成响应不等于已经发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-priority-and-200-sdp-answer",
+      "title": "200 的 SDP answer 回答哪份 offer",
+      "conditions": [
+        "已生成给入站 INVITE 的 200 (OK)。"
+      ],
+      "conclusion": "非控制 MCPTT 功能须按 §6.3.4.2.1，在 200 (OK) 中放入对这条入站 INVITE 的 SDP offer 的 SDP answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 6)、7)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-initial-invite-priority-and-200-media-before-send",
+      "title": "媒体面处理完成后才向控制功能发送 200",
+      "conditions": [
+        "200 (OK) 已纳入 SDP answer。"
+      ],
+      "conclusion": "非控制 MCPTT 功能须按 TS 24.380 §6.3.5 与媒体面交互。注 2 说明由此产生的媒体面处理在下一步前完成；下一步才是非控制功能按 TS 24.229 把 200 (OK) 发给控制 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.2"
+          ],
+          "items": [
+            "步骤 7)–9)、注 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-initial-invite-admission",
+    "r20-calls-chat-control-constituent-invite-200-and-floor-info"
+  ],
+  "limitations": [
+    "本条区分对优先级头的检查与是否实际给予优先处理；生成 200 不表示已结束媒体处理或已发出响应。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
