@@ -1,0 +1,158 @@
+{
+  "topic_id": "r20-calls-conference-ncf-subscribe-to-controlling-function",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3，§10.1.3.5.3，组的非控制 MCPTT 功能（NCF）作为会议事件包的订阅方。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-first-client-and-dialog",
+      "title": "客户端的哪份订阅触发 NCF 发起新的对话？",
+      "conditions": [],
+      "conclusion": "NCF 收到来自 MCPTT 客户端的首份会议事件包订阅时，须按 RFC 6665、RFC 4575 和 TS 24.229 生成 SIP SUBSCRIBE，请求使用新的 SIP 对话，按 TS 24.229 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "引句、步骤 1)、8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-session-identities",
+      "title": "向 CF 订阅与面向客户端分别使用哪一侧的会话标识？",
+      "conditions": [
+        "NCF 收到来自 MCPTT 客户端的首份会议事件包订阅。"
+      ],
+      "conclusion": "向 CF 发出的 SUBSCRIBE 须用临时 MCPTT 会话标识作 SIP Request-URI。这是 NCF 收到的、发给组的非控制功能的 SIP INVITE 中 Contact 头所带的 SIP URI；NCF 面向 MCPTT 客户端时使用自己在内部生成的 MCPTT 会话标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "步骤 2) 及其注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-service-headers",
+      "title": "NCF 的出站服务标识和特性标签分别放在哪个头字段？",
+      "conditions": [
+        "NCF 收到来自 MCPTT 客户端的首份会议事件包订阅。"
+      ],
+      "conclusion": "P-Asserted-Service 须按 RFC 6050 包含 ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt（按 TS 24.229 编码）。Accept-Contact 须按 RFC 3841 带 g.3gpp.icsi-ref，取同一 ICSI 值，且带 require 和 explicit 两个头字段参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "步骤 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-expiry-and-accept",
+      "title": "Expires 和 Accept 有什么要求？",
+      "conditions": [
+        "NCF 收到来自 MCPTT 客户端的首份会议事件包订阅。"
+      ],
+      "conclusion": "Expires 须按 RFC 6665 设为 4294967295；注 2 说明这是 RFC 3261 为该字段定义的最高值。Accept 须包含 application/conference-info+xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "步骤 5–6、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-group-identities",
+      "title": "请求正文怎样区分临时组与组成组？",
+      "conditions": [
+        "NCF 收到来自 MCPTT 客户端的首份会议事件包订阅。"
+      ],
+      "conclusion": "SUBSCRIBE 须带 application/vnd.3gpp.mcptt-info+xml 正文：<mcptt-request-uri> 取临时 MCPTT 组 ID，<mcptt-calling-group-id> 取组成组的 MCPTT 组 ID。正文中的组 ID 与 SIP Request-URI 中的临时会话标识分别填写。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "步骤 2)、7a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-successful-response",
+      "title": "NCF 怎样处理订阅请求的 2xx 响应？",
+      "conditions": [
+        "NCF 收到对上述 SIP SUBSCRIBE 的 2xx 响应。"
+      ],
+      "conclusion": "NCF 须按 RFC 6665、RFC 4575 和 TS 24.229 处理。该响应段指明 2xx，没有给非 2xx 响应规定相同的处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "步骤 8 后的 2xx 响应段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conference-ncf-subscribe-to-controlling-function-notified-clients",
+      "title": "收到这份订阅的 NOTIFY 后，NCF 保存什么、转发给谁？",
+      "conditions": [
+        "NCF 收到与此前发出的 SIP SUBSCRIBE 对应的 SIP NOTIFY 请求。"
+      ],
+      "conclusion": "按 RFC 6665、RFC 4575 处理请求，依据其内容保存会议信息，并按 §6.3.4.3 修改该 NOTIFY。按 TS 24.229 将修改后的请求转发给所有已订阅会议事件包的 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.3.5.3"
+          ],
+          "items": [
+            "收到 NOTIFY 的引句、步骤 1–4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-conference-ncf-subscribe-constituent-group",
+    "r20-calls-conference-control-subscription-admission",
+    "r20-calls-conference-control-subscribe-to-partner-groups",
+    "r20-calls-conference-ncf-end-last-subscription"
+  ],
+  "limitations": [
+    "本条指定 NCF 发出的 SUBSCRIBE、它的 2xx 响应，以及 NCF 收到对应 NOTIFY 后向已订阅客户端的转发；不把该方向的会话标识、正文元素或通知范围套到反方向。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "topic_id": "r20-calls-remote-group-selection-client-authorization",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改目标 MCPTT 用户的已选组。",
+    "区分 §10.1.4 的流程范围与发起客户端在发送前的本地检查。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-selection-client-authorization-scope",
+      "title": "流程有哪三类角色",
+      "conditions": [
+        "查本条规定的在网场景。"
+      ],
+      "conclusion": "远程更改 MCPTT 用户已选组的流程涉及 MCPTT 客户端、参与 MCPTT 功能和控制 MCPTT 功能的规程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.1"
+          ],
+          "items": [
+            "总述"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-client-authorization-user-list",
+      "title": "目标用户不在允许操作的名单中",
+      "conditions": [
+        "发起客户端收到本机 MCPTT 用户的请求，要把一名目标用户的已选组改为指定组。",
+        "发起方 MCPTT 用户配置档中没有含一个或多个 <entry> 的 <RemoteGroupSelectionURIList>，或有该名单但目标用户的 MCPTT ID 不匹配任何条目。"
+      ],
+      "conclusion": "客户端宜告知请求方无权更改该目标用户的已选组，并须跳过本条剩余步骤。名单比较的是目标用户，不是待选择的组；条款引用 TS 24.484 的用户配置档。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "引句、步骤 1 条件 a、b 及对应动作 a、b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-client-authorization-group-use",
+      "title": "目标组文档限制用途",
+      "conditions": [
+        "发起客户端收到改选指定组的请求，且步骤 1 的用户名单检查未终止流程。"
+      ],
+      "conclusion": "客户端须在指定组的组文档中检查 <list-service> 是否包含 <preconfigured-group-use-only>。若该元素存在且值为 true，客户端宜提示请求用户该组不允许呼叫，并须跳过余下流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "步骤 1A 及其 a、b 项"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-selection-client-request-and-outcome",
+    "r20-identity-mcptt-user-profile-group-affiliation-lists",
+    "r20-groups-on-network-mandatory-remote-group-change"
+  ],
+  "limitations": [
+    "名单检查与组用途检查都是发起侧的本地约束，通过检查并不等于已经发送请求或目标用户已换组。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "topic_id": "r20-calls-remote-selected-group-target-outcome-message",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，目标 MCPTT 客户端收到远程更改该用户选定组的 SIP MESSAGE 请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-selected-group-target-outcome-message-generate-and-identify-service",
+      "title": "MESSAGE 使用哪些服务和身份头字段",
+      "conditions": [],
+      "conclusion": "客户端须按 TS 24.229 和 RFC 3428 生成新的 SIP MESSAGE 请求。P-Preferred-Service 须按 RFC 6050 带按 TS 24.229 编码的 MCPTT ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt；Accept-Contact 须按 RFC 3841 带取同一值的 g.3gpp.icsi-ref 标签以及 require、explicit 参数。携带含公共用户身份的 P-Preferred-Identity 是可选的。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.2"
+          ],
+          "items": [
+            "步骤 3 及 3a–c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-target-outcome-message-address-user-and-group",
+      "title": "两种 MIME 正文各填谁",
+      "conditions": [],
+      "conclusion": "在 application/resource-lists+xml 正文的 resource-lists/list/entry 的 uri 属性中，须填入站 MCPTT 信息体内 <mcptt-calling-user-id> 所载的 MCPTT 用户 ID。另按附录 F.1 构造 application/vnd.3gpp.mcptt-info+xml 正文，把要选定的组 ID 写入 mcpttinfo/mcptt-Params 下的 <mcptt-request-uri>，并在同层 <anyExt> 下把 <response-type> 设为 group-selection-change-response。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.2"
+          ],
+          "items": [
+            "步骤 3d、3e(i)、3e(ii)A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-target-outcome-message-outcome-success",
+      "title": "何时报 success",
+      "conditions": [
+        "步骤 2b 已判定选定组切换成功。"
+      ],
+      "conclusion": "在 <anyExt> 内须把 <selected-group-change-outcome> 写为 success。不能只凭归属成功报换组成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.2"
+          ],
+          "items": [
+            "步骤 2b、3e(ii)B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-target-outcome-message-outcome-fail",
+      "title": "何时报 fail",
+      "conditions": [
+        "本次按要求向来件 <mcptt-calling-group-id> 指定的组归属，但步骤 1c 判定归属失败；或者步骤 2b 判定切换选定组失败。"
+      ],
+      "conclusion": "满足任一条件，须在 <anyExt> 内把 <selected-group-change-outcome> 写为 fail。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.2"
+          ],
+          "items": [
+            "步骤 3e(ii)C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-target-outcome-message-inform-user",
+      "title": "是否向目标端用户提示结果",
+      "conditions": [],
+      "conclusion": "目标客户端宜向本机 MCPTT 用户提示所请求的换组动作成功或失败；原文为 should。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.2"
+          ],
+          "items": [
+            "步骤 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-target-outcome-message-send-via-serving-pf",
+      "title": "SIP Request-URI 填谁",
+      "conditions": [],
+      "conclusion": "客户端须把 SIP Request-URI 设为服务本机 MCPTT 用户的参与 MCPTT 功能的公共服务标识（PSI），按 TS 24.229 发送这条 MESSAGE 请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.2"
+          ],
+          "items": [
+            "步骤 5–6"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-selected-group-target-affiliation-and-change",
+    "r20-calls-remote-group-selection-client-request-and-outcome"
+  ],
+  "limitations": [
+    "本条定义目标客户端发出的业务结果请求，未把 SIP 事务的状态码定义为换组的业务结果，也未在这些步骤中为显式 false 指定默认结果。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

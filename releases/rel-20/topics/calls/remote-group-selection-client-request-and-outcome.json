@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-calls-remote-group-selection-client-request-and-outcome",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改目标 MCPTT 用户的已选组。",
+    "发起用户请求将一名目标用户的已选组改为指定组；区分发起客户端构造的 SIP MESSAGE、对它的 SIP 响应和另一条携带改选结果的 MESSAGE 请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-selection-client-request-and-outcome-service-headers",
+      "title": "必需的业务标识、可选的身份头",
+      "conditions": [
+        "发起客户端已通过本地检查，开始构造改选请求。"
+      ],
+      "conclusion": "须按 TS 24.229 和 RFC 3428 生成 SIP MESSAGE。P-Preferred-Service 须按 RFC 6050 携带 ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt（按 TS 24.229 编码）；Accept-Contact 须按 RFC 3841 携带取该值的 g.3gpp.icsi-ref 及 require、explicit 参数。客户端可附 P-Preferred-Identity，内容是 TS 24.229 所述公共用户标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "步骤 2 及 2a–c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-client-request-and-outcome-group-and-target",
+      "title": "新组选在哪一项，目标用户写在哪一项",
+      "conditions": [
+        "发起客户端构造改选请求 MESSAGE。"
+      ],
+      "conclusion": "application/vnd.3gpp.mcptt-info+xml 正文按附录 F.1 编排，<mcpttinfo>/<mcptt-Params> 内的 <mcptt-request-uri> 须填目标用户要选用的 MCPTT 组标识，<request-type> 须填 group-selection-change-request。另须按 RFC 5366 在 application/resource-lists+xml 正文中放入目标用户的 MCPTT ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "步骤 2d(i–ii)、2e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-client-request-and-outcome-route-and-send",
+      "title": "SIP Request-URI 指向发起方的参与功能",
+      "conditions": [
+        "发起客户端已构造改选请求。"
+      ],
+      "conclusion": "须将 SIP Request-URI 设为服务发起用户的参与 MCPTT 功能的公共业务标识，按 TS 24.229 发出这条 MESSAGE。目标用户和指定组已分别写在两种正文中。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "步骤 2d–e、3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-client-request-and-outcome-sip-error",
+      "title": "原请求被 SIP 错误响应拒绝",
+      "conditions": [
+        "收到对发出 MESSAGE 的 SIP 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "客户端宜向发起用户提示已发出的改选请求失败，并不再继续余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "收到 SIP 4xx、5xx 或 6xx 响应的段落"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-client-request-and-outcome-outcome-message",
+      "title": "结果 MESSAGE 到达后如何判定成败",
+      "conditions": [
+        "发起客户端收到承载改选结果的 SIP MESSAGE 请求。"
+      ],
+      "conclusion": "须从收到的 application/vnd.3gpp.mcptt-info+xml 正文中读取 <mcpttinfo>/<mcptt-Params>/<anyExt>/<selected-group-change-outcome> 的值，据此判定此前请求成功或失败；宜将成败告知发起用户。这里判定的是换组操作的结果，不是最初 MESSAGE 的 SIP 成功响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "改选结果 MESSAGE 段步骤 1–2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-selection-client-authorization",
+    "r20-calls-remote-selected-group-target-affiliation-and-change",
+    "r20-calls-remote-selected-group-target-outcome-message"
+  ],
+  "limitations": [
+    "这里只覆盖发起客户端；仅凭初始 MESSAGE 的 SIP 成功响应，不能确认目标端已换组。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
