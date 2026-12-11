@@ -1,0 +1,120 @@
+{
+  "topic_id": "r20-calls-cf-rejoin-affiliation-and-capacity",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.5.1。控制 MCPTT 功能（CF）收到重入用的 SIP INVITE；其 Request-URI 含有一个进行中的 MCPTT 会话的标识。以下判断适用于请求已处理到相应步骤时。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-rejoin-affiliation-and-capacity-affiliation",
+      "title": "403 / 120：查的是会话标识关联的组",
+      "conditions": [
+        "若依 §6.3.6，MCPTT ID 所标识的用户未归属于该会话标识关联的 MCPTT 组，"
+      ],
+      "conclusion": "CF 须返回 SIP 403 (Forbidden)，按 §4.4 将 Warning 头的警告文本设为 `120 user is not affiliated to this group`。重入步骤 8) 没有另列隐式归属资格条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.5.1"
+          ],
+          "items": [
+            "步骤 8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-rejoin-affiliation-and-capacity-request-priority",
+      "title": "检查 Resource-Priority，不等于给予优待",
+      "conditions": [
+        "处理重入 INVITE 的步骤 9) 时，"
+      ],
+      "conclusion": "CF 须检查请求是否带有 `Resource-Priority` 头；是否按 TS 24.229 对该 SIP 请求给予优待，则由 CF 决定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.5.1"
+          ],
+          "items": [
+            "步骤 9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-rejoin-affiliation-and-capacity-removal",
+      "title": "满员时，能否让出一个名额？",
+      "conditions": [
+        "已达到 TS 24.481 规定的 `<on-network-max-participant-count>`，且本地策略认定 INVITE 中 MCPTT ID 所标识的用户比会话中某个现有用户优先级高。"
+      ],
+      "conclusion": "CF 可以按 §10.1.1.4.4.3 移出一名参与者，步骤 10)a) 随后指示跳过 10)b)。条款没有规定一定移出优先级最低的人。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.5.1"
+          ],
+          "items": [
+            "步骤 10) 和 10)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-rejoin-affiliation-and-capacity-inputs",
+      "title": "策略可以看哪些信息？",
+      "conditions": [
+        "决定是否让用户重入已满员的会话时，"
+      ],
+      "conclusion": "本地策略可参考 TS 24.481 组文档中该用户的 `<user-priority>`、`<participant-type>` 和其他用户信息，也可考虑 INVITE 是否带紧迫险情或紧急指示。注 2 没有指定这些输入的权重。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.5.1"
+          ],
+          "items": [
+            "步骤 10)a) 后的注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-rejoin-affiliation-and-capacity-rejection",
+      "title": "486 / 122：返回给始发网络",
+      "conditions": [
+        "处理重入 INVITE 的步骤 10) 时，"
+      ],
+      "conclusion": "若已达到 `<on-network-max-participant-count>` 且处理进入 10)b)（未被 10)a) 跳过），CF 须按 §4.4 向始发网络返回 SIP 486 (Busy Here)，警告文本为 `122 too many participants`。未达到上限时，继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.5.1"
+          ],
+          "items": [
+            "步骤 10) 和 10)b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-ongoing-call-admission-affiliation-and-authorization",
+    "r20-calls-cf-ongoing-call-admission-capacity-and-priority"
+  ],
+  "limitations": [
+    "不能从 Resource-Priority 头或紧急指示推断重入一定获准；本段不规定人数上限的具体值。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
