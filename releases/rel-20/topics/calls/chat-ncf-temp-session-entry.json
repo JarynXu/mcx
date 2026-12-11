@@ -1,0 +1,138 @@
+{
+  "topic_id": "r20-calls-chat-ncf-temp-session-entry",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.8：聊天组会话尚未进行，组的非控制 MCPTT 功能收到参与 MCPTT 功能发给它的 SIP INVITE，进入临时组会话发起流程。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-temp-session-entry-request-origin",
+      "title": "区分参与功能发来的请求和控制功能发来的请求",
+      "conditions": [],
+      "conclusion": "注 1 对比两种发给非控制功能的 INVITE：是控制功能发来的那一种在 Contact 中带 isfocus。此处处理的是参与功能发来的请求；注 1 没有规定检查 isfocus 失败就返回某个状态码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "引言、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temp-session-entry-optional-500",
+      "title": "可以拒绝，也可以在 500 中给出重试时间",
+      "conditions": [
+        "资源不足以处理请求，或有拥塞风险。"
+      ],
+      "conclusion": "非控制 MCPTT 功能可以用 SIP 500 (Server Internal Error) 拒绝该 INVITE；返回 500 时，它可以按 RFC 3261 加入 Retry-After。这两项都不是必须动作。未拒绝时继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temp-session-entry-media-488",
+      "title": "媒体条件不满足须回 488",
+      "conditions": [
+        "请求进入步骤 2)。"
+      ],
+      "conclusion": "须检查媒体参数是否可接受、SDP offer 是否提供 MCPTT 语音编解码器。任一项不满足就以 SIP 488 (Not Acceptable Here) 拒绝请求；两项均满足才继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temp-session-entry-accept-contact-403",
+      "title": "Accept-Contact 缺少规定标签须回 403",
+      "conditions": [
+        "请求进入步骤 3)。"
+      ],
+      "conclusion": "Accept-Contact 缺少 g.3gpp.mcptt，或缺少含指定值 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref，非控制功能须回 SIP 403 (Forbidden)，不再处理后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 3)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temp-session-entry-associated-group-document",
+      "title": "按 associated-group-id 取组文档",
+      "conditions": [
+        "请求进入步骤 4)。"
+      ],
+      "conclusion": "非控制功能须从 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文取 <associated-group-id> 中的 MCPTT 组 ID，向组管理服务器取该组的文档，并按 §6.3.5.2 初步处理。那些检查成功才继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temp-session-entry-failed-check-note",
+      "title": "注 2 说失败响应已发出，但所称请求指向控制功能",
+      "conditions": [
+        "§6.3.5.2 的检查没有通过。"
+      ],
+      "conclusion": "注 2 说 §6.3.5.2 已经发出 SIP 响应。注中请求名称写的是参与功能发给控制功能的 INVITE，引言写的则是参与功能发给非控制功能的 INVITE。本条不要求再发一个响应，也未在注 2 指定状态码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "引言、步骤 4)、注 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-temporary-session-authorization-and-forwarding",
+    "r20-calls-chat-ncf-initial-invite-admission",
+    "r20-calls-chat-ondemand-invite-regroup-constituent"
+  ],
+  "limitations": [
+    "这里只讲来自参与功能的请求到组文档初查为止。注 2 的请求名称指向控制功能，与引言不同；不据此补写消息转发、第二次失败响应或具体状态码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

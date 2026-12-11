@@ -1,0 +1,116 @@
+{
+  "topic_id": "r20-calls-chat-ncf-temporary-session-authorization-and-forwarding",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3，§10.1.2.5.1.8。聊天组呼尚未进行；组的非控制 MCPTT 功能（NCF）收到参与 MCPTT 功能（PF）发给本组 NCF 的 SIP INVITE，经前四步进入后续处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-temporary-session-authorization-and-forwarding-cache",
+      "title": "NCF 缓存什么？",
+      "conditions": [],
+      "conclusion": "NCF 须缓存该 SIP INVITE 的内容。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "接收条件、步骤 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-authorization-and-forwarding-resource-priority",
+      "title": "NCF 必须给请求优先待遇吗？",
+      "conditions": [],
+      "conclusion": "NCF 须检查入站 SIP INVITE 是否带 Resource-Priority 头；可以按 TS 24.229 对该请求给予优先处理，不要求一见该头就优待。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-authorization-and-forwarding-join-permission",
+      "title": "Warning 106 检查哪个用户、哪项权限？",
+      "conditions": [],
+      "conclusion": "NCF 须按 §6.3.5.2，检查 application/vnd.3gpp.mcptt-info+xml 正文中 <mcptt-calling-user-id> 标识的 MCPTT 用户。用户无权加入聊天组会话时，须返回 SIP 403 (Forbidden)，按 §4.4 将 Warning 头的文本设为 106 user not authorised to join chat group。步骤 7 所引请求名称的目的角色写作控制功能，与本条接收条件中的非控制功能不同；此处未规定再收到一条请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "接收条件、步骤 7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-authorization-and-forwarding-affiliation",
+      "title": "未归属关联组，本身就足以回 Warning 120 吗？",
+      "conditions": [
+        "按 §6.3.6 判定：INVITE 中 MCPTT ID 所指的用户未归属来件 application/vnd.3gpp.mcptt-info+xml 正文中 <associated-group-id> 所指的 MCPTT 组。"
+      ],
+      "conclusion": "NCF 须按 §9.2.2.3.6 检查该用户是否具备隐式归属这个聊天组的资格。若不具备，须以 SIP 403 (Forbidden) 拒绝 INVITE，按 §4.4 将 Warning 头的文本设为 120 user is not affiliated to this group，并跳过剩余步骤。查资格不等于已执行归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 8、8a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-authorization-and-forwarding-invite",
+      "title": "NCF 通过检查后向谁发邀请？",
+      "conditions": [
+        "流程已进入步骤 9。"
+      ],
+      "conclusion": "NCF 须按 §6.3.4.1.4 生成面向控制 MCPTT 功能的 SIP INVITE，再按 TS 24.229 将该 INVITE 发给控制功能。发出请求不表示控制功能已经接受。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "步骤 9–10"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-temp-session-entry",
+    "r20-calls-chat-ncf-temporary-session-2xx-response",
+    "r20-calls-chat-ncf-temporary-session-non2xx-and-invitees",
+    "r20-calls-ncf-temporary-group-call-authorization-and-routing"
+  ],
+  "limitations": [
+    "这里只核聊天组呼尚未进行时的步骤 5–10。校验隐式归属资格不等于已执行归属；发送 INVITE 不等于控制功能已接受。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

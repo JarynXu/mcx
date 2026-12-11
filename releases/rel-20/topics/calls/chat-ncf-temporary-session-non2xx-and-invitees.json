@@ -1,0 +1,83 @@
+{
+  "topic_id": "r20-calls-chat-ncf-temporary-session-non2xx-and-invitees",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.8：聊天组会话尚未开始，组的非控制 MCPTT 功能（NCF）收到参与功能发来的 INVITE，按本条向控制 MCPTT 功能发出了另一条 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-temporary-session-non2xx-and-invitees-ack",
+      "title": "收到非 2xx 最终响应后，ACK 发往控制功能",
+      "conditions": [
+        "控制 MCPTT 功能对这条 INVITE 返回了 2xx 以外的最终响应。"
+      ],
+      "conclusion": "NCF 须按 TS 24.229 向控制功能发送 ACK。本版在此处写 SIP ACK response，同条 2xx 分支写 SIP ACK request。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "其他最终响应段引句、步骤 1；2xx 段步骤 1（字样对照）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-non2xx-and-invitees-referenced-actions",
+      "title": "ACK 后执行 §10.1.1.5.2.4 所列动作",
+      "conditions": [
+        "控制 MCPTT 功能对这条 INVITE 返回了 2xx 以外的最终响应。"
+      ],
+      "conclusion": "NCF 随后执行 §10.1.1.5.2.4 所列动作。这里的交叉引用不是聊天组呼收到 BYE 的 §10.1.2.5.1.4。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "其他最终响应段步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-non2xx-and-invitees-invitee-scope",
+      "title": "控制功能接受或拒绝均不改变受邀范围",
+      "conditions": [
+        "控制 MCPTT 功能接受或拒绝这条 INVITE。"
+      ],
+      "conclusion": "按注 4，聊天组会话继续发起，邀请范围限于归属该 NCF 的那个组的成员。这是发起和邀请范围，不是成员已成功加入的结论。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "注 4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-temporary-session-authorization-and-forwarding",
+    "r20-calls-chat-ncf-temporary-session-2xx-response",
+    "r20-calls-ncf-split-ongoing-group-call"
+  ],
+  "limitations": [
+    "本节不把其他最终响应改写成某个特定状态码，也不据其 ACK 字样推导另一种 SIP 报文类型；注 4 不给出每个成员的归属网条件或实际加入结果。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

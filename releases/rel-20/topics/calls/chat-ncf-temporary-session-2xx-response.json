@@ -1,0 +1,159 @@
+{
+  "topic_id": "r20-calls-chat-ncf-temporary-session-2xx-response",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.5.1.8：聊天组会话原先未在进行，参与功能向非控制 MCPTT 功能（NCF）发来邀请；NCF 已向控制功能另发 INVITE，并收到控制功能对此 INVITE 的 SIP 2xx。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-ack",
+      "title": "向控制功能发送 ACK 请求",
+      "conditions": [
+        "NCF 收到控制功能对其出站 INVITE 的 SIP 2xx。"
+      ],
+      "conclusion": "NCF 须按 TS 24.229 向控制 MCPTT 功能发送 SIP ACK 请求，确认的是控制功能对该 INVITE 返回的 2xx 响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段引句、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-generate-200",
+      "title": "为参与功能的原始 INVITE 生成 200",
+      "conditions": [
+        "处理参与功能发给组的非控制功能的原始 INVITE。"
+      ],
+      "conclusion": "NCF 须按 TS 24.229 为这条来自参与功能的 INVITE 生成 SIP 200 (OK)。步骤 1 的 ACK 发给控制功能；步骤 2 的 200 回答参与功能的请求，本段没有另列发送该 200 的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段步骤 1、2 及其 a–c 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-sdp",
+      "title": "生成的 200 以收到的 200 中的 SDP answer 为依据",
+      "conditions": [
+        "填写为参与功能入站 INVITE 生成的 200。"
+      ],
+      "conclusion": "NCF 须按 §6.3.4.2.1 加入 SDP answer，依据是收到的 SIP 200 (OK) 中的 SDP answer。分支入口为 2xx；步骤 2a 指定来源时写的是 200 (OK)，没有另行规定其他成功码的 SDP 来源。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段引句、步骤 2a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-asserted-identity",
+      "title": "P-Asserted-Identity 填本非控制功能的公共服务标识",
+      "conditions": [
+        "填写为参与功能入站 INVITE 生成的 200。"
+      ],
+      "conclusion": "NCF 须将自身的公共服务标识放入 P-Asserted-Identity 头字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段步骤 2b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-regroup-warning",
+      "title": "Warning 报告组已重组",
+      "conditions": [
+        "填写为参与功能入站 INVITE 生成的 200。"
+      ],
+      "conclusion": "NCF 须按 §4.4 在 Warning 头字段填入警告文本 “148 group is regrouped”。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段步骤 2c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-floor-indication",
+      "title": "组仍处于重组状态时的话权控制指示",
+      "conditions": [
+        "MCPTT 组仍处于重组状态。"
+      ],
+      "conclusion": "注 3 说明，在此期间，媒体面的话权控制消息按 TS 24.380 携带组已重组的指示。这一指示不属于 SIP 头字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-ncf-temporary-session-2xx-response-role-media",
+      "title": "开始担任非控制功能并与媒体面交互",
+      "conditions": [
+        "处理控制功能返回的成功响应。"
+      ],
+      "conclusion": "NCF 须开始作为非控制 MCPTT 功能工作，并按 TS 24.380 §6.5 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.5.1.8"
+          ],
+          "items": [
+            "收到 2xx 段步骤 3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-ncf-temporary-session-authorization-and-forwarding",
+    "r20-calls-chat-ncf-temporary-session-non2xx-and-invitees",
+    "r20-calls-ncf-temporary-session-200-and-warning-148"
+  ],
+  "limitations": [
+    "本页限聊天组呼临时组会话的 2xx 分支；不从预安排组呼移入 200 发送步骤，也不把 200 中的 Warning 当作媒体面的话权指示。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
