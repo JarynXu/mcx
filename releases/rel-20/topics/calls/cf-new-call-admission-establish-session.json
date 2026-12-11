@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-calls-cf-new-call-admission-establish-session",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。控制 MCPTT 功能（CF）收到预安排组呼的 SIP INVITE，判定目标组当前没有正在进行的 MCPTT 组呼；此前步骤没有拒绝该请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-new-call-admission-establish-session-implicit-affiliation",
+      "title": "按资格判定执行隐式归属",
+      "conditions": [
+        "步骤 14)c) 原句的条件顺序是：来件含获准的紧急组呼请求（§6.3.3.1.13.2）或获准的紧迫险情组呼请求（§6.3.3.1.13.5），或 <remotely-initiated-call-request-ind> 为 true，且按步骤 14)a)iv) 所指的判定，该用户具备对此组的隐式归属资格。"
+      ],
+      "conclusion": "命中步骤 14)c) 时，CF 须按 §9.2.2.3.7 执行隐式归属。14)a)iv) 写的是“不具备资格”，14)c) 引用同一判定时要求看“具备资格”；这不是要求先命中拒绝分支。原句没有为这一串“或／且”加括号，本条不把它改写为带优先级的表达式。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)c) 对 14)a)iv) 的引用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-new-call-admission-establish-session-priority",
+      "title": "Resource-Priority：必须查头，不是必须给优待",
+      "conditions": [
+        "处理到 14)d) 时，"
+      ],
+      "conclusion": "CF 须检查来件是否带有 Resource-Priority 头。CF 可依 TS 24.229 对该 SIP 请求作优先处理；仅见到该头，不代表已获优先处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-new-call-admission-establish-session-create-and-timer",
+      "title": "创建组会话、分配会话标识、处理 TNG3",
+      "conditions": [
+        "处理到 14)e) 时，"
+      ],
+      "conclusion": "CF 须创建预安排组会话，为这次预安排组呼分配 MCPTT 会话标识，并按 §6.3.3.5 处理组呼定时器 TNG3。该步没有直接规定每次都启动或重启 TNG3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)e)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-new-call-admission-affiliation-and-authorization",
+    "r20-calls-trigger-implicit-affiliation-for-originating-on-demand-prearranged-group-call"
+  ],
+  "limitations": [
+    "这里的角色是控制功能。不要套用始发参与功能的隐式归属条件；创建会话并分配标识也不等于受邀成员已经接受邀请。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

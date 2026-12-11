@@ -1,0 +1,126 @@
+{
+  "topic_id": "r20-calls-cf-new-call-priority-user-and-group-state",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。控制 MCPTT 功能（CF）处理预安排组呼的 SIP INVITE：进入步骤 14) 时该组呼尚未进行，来件的组标识是 MCPTT 组 ID，且前面的步骤没有要求终止处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-new-call-priority-user-and-group-state-emergency-call",
+      "title": "紧急呼叫：记下是谁发起的",
+      "conditions": [
+        "收到的 INVITE 含 `application/vnd.3gpp.mcptt-info+xml` 正文，且其中的 `<emergency-ind>` 为 `true`。"
+      ],
+      "conclusion": "CF 须缓存“该 MCPTT 用户已发起紧急呼叫”这一事实。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)g)iii)A)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-new-call-priority-user-and-group-state-emergency-alert",
+      "title": "紧急告警：另看告警指示和授权",
+      "conditions": [
+        "收到的 INVITE 含 `application/vnd.3gpp.mcptt-info+xml` 正文，且其中的 `<emergency-ind>` 为 `true`。",
+        "同一 INVITE 的告警指示为 `true`，且该紧急告警请求满足 §6.3.3.1.13.1 的授权条件。"
+      ],
+      "conclusion": "CF 须另行缓存“该 MCPTT 用户已发起紧急告警”这一事实。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)g)iii)B)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-new-call-priority-user-and-group-state-emergency-state-tng2",
+      "title": "组紧急状态：从 false 变成 true 时启动 TNG2",
+      "conditions": [
+        "收到的 INVITE 含 `application/vnd.3gpp.mcptt-info+xml` 正文，且其中的 `<emergency-ind>` 为 `true`。",
+        "该组当前的紧急状态为 `false`。"
+      ],
+      "conclusion": "CF 须把该组的紧急状态设为 `true`，启动进行中紧急组呼定时器 TNG2，并按 §6.3.3.1.16 处理超时。 若组紧急状态已为 `true`，本项不要求重启 TNG2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)g)iii)C)I)、II)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-new-call-priority-user-and-group-state-peril-call",
+      "title": "紧迫险情呼叫：先看组是否已在紧急状态",
+      "conditions": [
+        "该组当前的紧急状态为 `false`。",
+        "收到的 INVITE 带有值为 `true` 的紧迫险情指示。"
+      ],
+      "conclusion": "CF 须缓存“该 MCPTT 用户已发起紧迫险情呼叫”这一事实。 这一项不以组的紧迫险情状态原来为 `false` 为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)g)iv)A)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-new-call-priority-user-and-group-state-peril-state",
+      "title": "组紧迫险情状态：仅在原值为 false 时改写",
+      "conditions": [
+        "该组当前的紧急状态为 `false`。",
+        "收到的 INVITE 带有值为 `true` 的紧迫险情指示。",
+        "该组当前的紧迫险情状态也为 `false`。"
+      ],
+      "conclusion": "CF 须把该组的紧迫险情状态设为 `true`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 14)g)iv)B)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-incoming-admission-priority-and-location",
+    "r20-calls-cf-new-call-priority-member-invite-and-media"
+  ],
+  "limitations": [
+    "步骤 14)g)iii) 与 iv) 分别检查条件；iv) 检查的是执行到它时的组紧急状态。两种来件指示不是两个无条件并行的开关。",
+    "用户发起紧急呼叫不等于用户发起紧急告警。TNG2 的启动属于 iii)C) 的组紧急状态变化；iv)B) 没有要求在紧迫险情状态变化时启动它。此处未核验定时器时长或实现行为。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
