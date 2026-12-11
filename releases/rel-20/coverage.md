@@ -7905,3 +7905,73 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本段仅把指定条件指向相应子条款，不能据此断定会话已经取得话权，也不能从 2xx 断定客户端已订阅会议事件。
 
 [按需聊天组呼中，客户端如何区分初始 INVITE 的应答和会话内的 INFO 请求？](topics/calls/chat-invite-responses-and-session-info.md)
+
+## 受限聊天组呼收到 re-INVITE：紧急或紧迫险情标志为 true 时，客户端怎样提示和改状态？
+
+能回答：受限聊天组呼收到 re-INVITE：紧急或紧迫险情标志为 true 时，客户端怎样提示和改状态？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.2；MCPTT 客户端在受限聊天组呼的按需或预建立会话中收到 SIP re-INVITE，所查标志位于请求的 application/vnd.3gpp.mcptt-info+xml 正文的 mcpttinfo/mcptt-Params 内。
+
+尚未建立：第 1、2 项没有规定两个标志同时为 true 时的优先级；第 2 项没有指定 MIGC 的目标状态。
+
+[受限聊天组呼收到 re-INVITE：紧急或紧迫险情标志为 true 时，客户端怎样提示和改状态？](topics/calls/chat-reinvite-emergency-and-imminent-peril-true.md)
+
+## 受限聊天组呼的 re-INVITE 撤销紧急状态时，哪些客户端须清除告警？
+
+能回答：受限聊天组呼的 re-INVITE 撤销紧急状态时，哪些客户端须清除告警？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.2。受限聊天组呼中，MCPTT 客户端在按需会话或预建立会话收到 SIP re-INVITE。请求的 application/vnd.3gpp.mcptt-info+xml 正文中，mcpttinfo → mcptt-Params 下的 emergency-ind 明确为 false（步骤 3）。
+
+尚未建立：步骤 3) 未规定缺少指示元素时的替代处理或 SIP 会话结束。
+
+[受限聊天组呼的 re-INVITE 撤销紧急状态时，哪些客户端须清除告警？](topics/calls/chat-reinvite-emergency-and-alert-cancellation.md)
+
+## 受限聊天组呼的 re-INVITE 把紧迫险情标志设为 false，客户端显示什么、更新哪些状态？
+
+能回答：受限聊天组呼的 re-INVITE 把紧迫险情标志设为 false，客户端显示什么、更新哪些状态？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.2。受限聊天组呼中，MCPTT 客户端在按需会话或预建立会话收到 SIP re-INVITE。请求的 application/vnd.3gpp.mcptt-info+xml 正文中，mcpttinfo → mcptt-Params 下的 imminentperil-ind 明确为 false（步骤 4）。
+
+尚未建立：步骤 4) 不规定释放会话，也没有指定 MIG 或 MIGC 的原值作为条件。
+
+[受限聊天组呼的 re-INVITE 把紧迫险情标志设为 false，客户端显示什么、更新哪些状态？](topics/calls/chat-reinvite-imminent-peril-cancellation.md)
+
+## 受限聊天组呼中，客户端怎样用 200 OK 回应 re-INVITE？
+
+能回答：受限聊天组呼中，客户端怎样用 200 OK 回应 re-INVITE？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.2。MCPTT 客户端在受限聊天组呼中收到 SIP re-INVITE；本条适用于按需会话和预建立会话。
+
+尚未建立：本条未规定如何落实收到的资源优先级，也未要求把整份预建立会话的 SDP 原样复制到响应中。
+
+[受限聊天组呼中，客户端怎样用 200 OK 回应 re-INVITE？](topics/calls/chat-reinvite-client-ok-contact-and-sdp.md)
+
+## 客户端如何请求撤销聊天组的紧急状态，并区分本人和他人的告警？
+
+能回答：客户端如何请求撤销聊天组的紧急状态，并区分本人和他人的告警？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.3。MCPTT 用户要求撤销聊天组正在进行的紧急状态。按需会话和预建立会话都在本条范围内。
+
+尚未建立：不能仅凭发出请求断定组状态已改变，也不能仅凭步骤 2、3 为不连带撤销告警指定唯一填写条款。
+
+[客户端如何请求撤销聊天组的紧急状态，并区分本人和他人的告警？](topics/calls/chat-emergency-cancel-permission-and-alert-body.md)
+
+## 撤销聊天组紧急状态时，re-INVITE 必须带哪些 SDP 和优先级信息？
+
+能回答：撤销聊天组紧急状态时，re-INVITE 必须带哪些 SDP 和优先级信息？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.3。MCPTT 用户要求撤销聊天组正在进行的紧急状态，客户端已通过权限检查，正在构造发出的 SIP re-INVITE。
+
+尚未建立：步骤 6 引用专门程序处理优先级，没有在本步骤给出固定的 Resource-Priority 取值。
+
+[撤销聊天组紧急状态时，re-INVITE 必须带哪些 SDP 和优先级信息？](topics/calls/chat-emergency-cancel-sdp-priority-and-send.md)
+
+## 聊天组呼中，客户端发出紧急状态撤销请求后，怎样按响应更新组、组呼和告警状态？
+
+能回答：聊天组呼中，客户端发出紧急状态撤销请求后，怎样按响应更新组、组呼和告警状态？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.3，按需或预建立会话内的 MCPTT 聊天组呼。应答段处理客户端为撤销进行中的紧急状态而发出的 SIP re-INVITE；末段另处理收到的 SIP INFO 请求。
+
+尚未建立：本条不为 3xx 指定状态变更，也不为 4xx、5xx 或 6xx 另指定 MEGC 值。
+
+[聊天组呼中，客户端发出紧急状态撤销请求后，怎样按响应更新组、组呼和告警状态？](topics/calls/chat-emergency-cancel-responses-and-session-info.md)

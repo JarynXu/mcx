@@ -1,0 +1,138 @@
+{
+  "topic_id": "r20-calls-chat-reinvite-emergency-and-alert-cancellation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.2。受限聊天组呼中，MCPTT 客户端在按需会话或预建立会话收到 SIP re-INVITE。请求的 application/vnd.3gpp.mcptt-info+xml 正文中，mcpttinfo → mcptt-Params 下的 emergency-ind 明确为 false（步骤 3）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-reinvite-emergency-and-alert-cancellation-call-canceller",
+      "title": "显示紧急组呼撤销人",
+      "conditions": [],
+      "conclusion": "客户端宜向接收用户显示撤销紧急组呼者的 MCPTT ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.2"
+          ],
+          "items": [
+            "步骤 3)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-reinvite-emergency-and-alert-cancellation-group-reset",
+      "title": "紧急组状态 MEG 无须再看告警标志",
+      "conditions": [],
+      "conclusion": "客户端须把紧急组状态设为 MEG 1: no-emergency。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.2"
+          ],
+          "items": [
+            "步骤 3)c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-reinvite-emergency-and-alert-cancellation-granted-call-reset",
+      "title": "紧急组呼状态 MEGC 的原值是条件",
+      "conditions": [
+        "该组的紧急组呼状态原为 MEGC 3: emergency-call-granted。"
+      ],
+      "conclusion": "客户端须把该组的紧急组呼状态设为 MEGC 1: emergency-gc-capable。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.2"
+          ],
+          "items": [
+            "步骤 3)d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-reinvite-emergency-and-alert-cancellation-alert-canceller",
+      "title": "显示告警撤销提示和撤销人",
+      "conditions": [
+        "同一 mcpttinfo → mcptt-Params 下的 alert-ind 明确为 false。"
+      ],
+      "conclusion": "客户端宜告知接收用户紧急告警已撤销，并显示撤销该告警者的 MCPTT ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.2"
+          ],
+          "items": [
+            "步骤 3)b)i)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-reinvite-emergency-and-alert-cancellation-alert-originator",
+      "title": "显示告警最初发起人",
+      "conditions": [
+        "同一 mcpttinfo → mcptt-Params 下的 alert-ind 明确为 false。",
+        "请求的 application/vnd.3gpp.mcptt-info+xml 正文中含 originated-by 元素。"
+      ],
+      "conclusion": "客户端宜向接收用户显示 originated-by 中的 MCPTT ID；此 ID 属于最初发起该告警的用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.2"
+          ],
+          "items": [
+            "步骤 3)b)ii)A)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-reinvite-emergency-and-alert-cancellation-own-alert-reset",
+      "title": "接收用户正是原发起人时须清除其告警状态",
+      "conditions": [
+        "同一 mcpttinfo → mcptt-Params 下的 alert-ind 明确为 false。",
+        "请求的 application/vnd.3gpp.mcptt-info+xml 正文中含 originated-by 元素。",
+        "originated-by 中的 MCPTT ID 与接收用户的 MCPTT ID 相同。"
+      ],
+      "conclusion": "客户端须将紧急告警状态设为 MEA 1: no-alert。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.2"
+          ],
+          "items": [
+            "步骤 3)b)ii)B)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-reinvite-imminent-peril-cancellation",
+    "r20-calls-chat-reinvite-client-ok-contact-and-sdp"
+  ],
+  "limitations": [
+    "未携带某个指示元素，不等于该元素明确为 false。步骤 3) 没有要求所有收到撤销通知的客户端都清除本机告警，也没有规定结束 SIP 会话。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
