@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-calls-ncf-first-18x-response-to-controlling-function",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.2.2。组的非控制 MCPTT 功能（NCF）收到控制 MCPTT 功能（CF）的 INVITE，此前没有正在进行的预安排组呼；NCF 已按 §10.1.1.5.1 向客户端发出 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-first-18x-response-to-controlling-function-no-answer-state",
+      "title": "没有 P-Answer-State 时生成上游 183",
+      "conditions": [
+        "收到受邀客户端对其 INVITE 的首个 18x，响应没有 P-Answer-State 头；NCF 尚未对 CF 的来向 INVITE 发送 183。"
+      ],
+      "conclusion": "NCF 须按 §6.3.4.2.2.1 生成 SIP 183 (Session Progress)，再按 TS 24.229 将这条 183 转给 CF。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "首个 18x 不含 P-Answer-State 的引导段及步骤 1)–2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-first-18x-response-to-controlling-function-buffered-200",
+      "title": "Unconfirmed 且支持媒体缓冲时生成上游 200",
+      "conditions": [
+        "收到受邀客户端对其 INVITE 的首个 18x，其中 P-Answer-State 按 RFC 4964 取 Unconfirmed；NCF 尚未对 CF 的来向 INVITE 发送 183，且 NCF 支持媒体缓冲。"
+      ],
+      "conclusion": "NCF 须先按 §6.3.4.2.2.2 为来向 INVITE 生成 200 (OK)，并按 §6.3.4.2.1 在其中携带对该 INVITE 的 SDP offer 的 answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "首个 18x 含 Unconfirmed 的引导段及步骤 1)–2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-first-18x-response-to-controlling-function-media-before-send",
+      "title": "媒体面处理完成后才发送这条 200",
+      "conditions": [
+        "收到受邀客户端对其 INVITE 的首个 18x，其中 P-Answer-State 按 RFC 4964 取 Unconfirmed；NCF 尚未对 CF 的来向 INVITE 发送 183，且 NCF 支持媒体缓冲。"
+      ],
+      "conclusion": "NCF 须按 TS 24.380 §6.3.5 与媒体面交互。注 2 明确，由此产生的媒体处理先完成，然后按 TS 24.229 将 200 发给 CF。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "首个 18x 含 Unconfirmed 的引导段、步骤 3)–4) 及注 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-required-members-before-group-200",
+    "r20-calls-ncf-handle-client-invite-responses"
+  ],
+  "limitations": [
+    "这两段没有规定其他 P-Answer-State 值的回包，也没有指示 NCF 在缺少媒体缓冲支持时把 Unconfirmed 当作无头字段处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

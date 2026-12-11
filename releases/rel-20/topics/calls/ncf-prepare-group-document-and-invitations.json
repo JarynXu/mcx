@@ -1,0 +1,121 @@
+{
+  "topic_id": "r20-calls-ncf-prepare-group-document-and-invitations",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.2.2：预安排组呼尚未进行，组的非控制 MCPTT 功能（NCF）收到控制 MCPTT 功能发给它的 SIP INVITE。本页从请求通过前面的接收检查、进入步骤 6) 说起。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-prepare-group-document-and-invitations-document",
+      "title": "组文档与初始检查",
+      "conditions": [
+        "NCF 处理入站 INVITE 的组信息。"
+      ],
+      "conclusion": "NCF 须用该 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <mcptt-request-uri> 所含的 MCPTT 组 ID，向组管理服务器取回组文档，按 §6.3.5.2 做初始处理；该节检查通过才继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-prepare-group-document-and-invitations-contact",
+      "title": "有条件的缓存",
+      "conditions": [
+        "§6.3.5.2 的检查已通过。",
+        "步骤 7) 同时限定在 Contact 头字段中收到、且支持相应的特性标签。"
+      ],
+      "conclusion": "在这两个条件下，NCF 须缓存收到的 SIP INVITE 的内容。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 7)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-prepare-group-document-and-invitations-priority",
+      "title": "检查头字段与采用优先处理的强度不同",
+      "conditions": [
+        "§6.3.5.2 的检查已通过。"
+      ],
+      "conclusion": "NCF 须检查来件是否含 Resource-Priority 头字段；可以按 TS 24.229 对请求作优先处理，但本步不要求一定采用优先处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-prepare-group-document-and-invitations-invite",
+      "title": "每个受邀者都来自步骤 9) 的名单",
+      "conditions": [
+        "§6.3.5.2 的检查已通过。"
+      ],
+      "conclusion": "NCF 按 §6.3.5.5 确定本次预安排组呼要邀请的成员；到步骤 12) 时，须按 §10.1.1.5.1 邀请每一名选中的组成员加入组会话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 9)、12)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-prepare-group-document-and-invitations-media",
+      "title": "与媒体面交互",
+      "conditions": [
+        "已到本流程步骤 13)。"
+      ],
+      "conclusion": "NCF 须按 TS 24.380 §6.3 与媒体面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 13)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-invite-clients-and-compose-offer",
+    "r20-calls-ncf-decide-early-183-and-wait"
+  ],
+  "limitations": [
+    "这些步骤没有列出步骤 7) 所指的各个特性标签或缓存时长，也不能据此把受邀名单等同于组中的全部成员。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

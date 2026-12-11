@@ -1,0 +1,99 @@
+{
+  "topic_id": "r20-calls-ncf-new-call-invite-screening",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3） §10.1.1.5.2.2。组的非控制 MCPTT 功能收到发给它的 SIP INVITE，且本组尚无进行中的预安排组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-new-call-invite-screening-contact",
+      "title": "Contact 中的 isfocus",
+      "conditions": [],
+      "conclusion": "注 1 说明来件 INVITE 的 Contact 含 isfocus 媒体特性标签。它在 Contact 中，与步骤 3 检查的 Accept-Contact 标签不是同一项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "入口及注 1、步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-invite-screening-resource",
+      "title": "资源或拥塞条件",
+      "conditions": [
+        "因资源不足而不能处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "非控制功能可以回 SIP 500 (Server Internal Error) 拒绝；该版步骤 1 把可按 RFC 3261 在 500 中带 Retry-After 的主体写作控制 MCPTT 功能。未在这里拒绝则继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-invite-screening-sdp",
+      "title": "媒体与语音编码检查",
+      "conditions": [
+        "流程到达步骤 2。"
+      ],
+      "conclusion": "须检查媒体参数是否可接受，以及 SDP offer 是否提供 MCPTT speech codec。两项中任一不满足就以 488 (Not Acceptable Here) 拒绝；均满足才继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-invite-screening-tags",
+      "title": "Accept-Contact 检查",
+      "conditions": [
+        "流程到达步骤 3。"
+      ],
+      "conclusion": "Accept-Contact 缺 g.3gpp.mcptt，或缺含指定值 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref 时，须以 403 (Forbidden) 拒绝并停止处理余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 3)a)、b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-terminating-mode-selection",
+    "r20-calls-ncf-new-call-mutual-aid-refusals"
+  ],
+  "limitations": [
+    "注 1 没有规定缺 isfocus 时应返回哪种状态码；步骤 1 也未要求每个 500 都含 Retry-After。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

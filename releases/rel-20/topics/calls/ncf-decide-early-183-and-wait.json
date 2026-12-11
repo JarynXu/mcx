@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-calls-ncf-decide-early-183-and-wait",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.1.5.2.2：预安排组呼尚未进行，组的非控制 MCPTT 功能（NCF）收到控制 MCPTT 功能发给它的 SIP INVITE。NCF 已从组管理服务器取回组文档并通过初始检查。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-decide-early-183-and-wait-required",
+      "title": "有必需成员时须发送 183",
+      "conditions": [
+        "取回的组文档中有 TS 24.481 所定义的 <on-network-required> 组成员。"
+      ],
+      "conclusion": "NCF 须按 §6.3.4.2.2.1 向控制 MCPTT 功能发送对该 INVITE 的 SIP 183（Session Progress）；在响应的 application/vnd.3gpp.mcptt-info+xml 正文中将 <required> 设为 true。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 10)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-decide-early-183-and-wait-local-policy",
+      "title": "没有必需成员时由本地策略决定",
+      "conditions": [
+        "取回的组文档中没有任何 TS 24.481 所定义的 <on-network-required> 组成员。"
+      ],
+      "conclusion": "NCF 可依本地策略按 §6.3.4.2.2.1 向控制 MCPTT 功能回复 183。此步未指定 <required> 取 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 11)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-decide-early-183-and-wait-wait",
+      "title": "尚未先回上游时等待下游首个响应",
+      "conditions": [
+        "NCF 未按步骤 10) 或 11) 向控制 MCPTT 功能发送响应。"
+      ],
+      "conclusion": "在回答来向 INVITE 前，NCF 须等待受邀客户端之一返回首个 SIP 临时响应或首个 SIP 200（OK）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 13) 后紧接的等待段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-prepare-group-document-and-invitations",
+    "r20-calls-ncf-handle-client-invite-responses"
+  ],
+  "limitations": [
+    "该等待段没有给出定时器、超时值或超时动作；不能用这个等待条件推导返回上游的具体状态码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

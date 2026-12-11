@@ -1,0 +1,119 @@
+{
+  "topic_id": "r20-calls-ncf-ongoing-join-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.2.3。预安排组呼已经在进行；MCPTT 组的非控制功能（NCF）收到发给该组非控制功能的 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-ongoing-join-admission-media",
+      "title": "何时拒绝媒体条件",
+      "conditions": [
+        "NCF 检查媒体参数是否可接受，并检查 SDP offer 是否提供 MCPTT 语音编解码器。"
+      ],
+      "conclusion": "两项不能同时满足就须回 SIP 488 (Not Acceptable Here)；均满足才继续。来件 Contact 带 isfocus 是注 1 对请求的说明，不是这项媒体判定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.3"
+          ],
+          "items": [
+            "引导段注 1、步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-ongoing-join-admission-tags",
+      "title": "哪些业务标签缺失会导致 403",
+      "conditions": [
+        "Accept-Contact 缺少 g.3gpp.mcptt，或未包含取值为 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref。"
+      ],
+      "conclusion": "任一条件成立，NCF 须回 SIP 403 (Forbidden)，不再处理其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.3"
+          ],
+          "items": [
+            "步骤 2)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-ongoing-join-admission-emergency",
+      "title": "哪两个紧急组呼状态会被拒绝",
+      "conditions": [
+        "组的紧急呼叫状态为 MEGC 2（emergency-call-requested）或 MEGC 3（emergency-call-granted）。"
+      ],
+      "conclusion": "NCF 须回 403，按 §4.4 在 Warning 头中写入 166 constituent group is in an emergency call state，然后停止后续处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.3"
+          ],
+          "items": [
+            "步骤 2A)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-ongoing-join-admission-state-scope",
+      "title": "本地策略是否意味着可以转移紧急状态",
+      "conditions": [
+        "按注 2 对 TS 23.280 与本版 TS 24.379 的区分来解释步骤 2A)。"
+      ],
+      "conclusion": "TS 23.280 考虑了本地策略允许紧急状态下的组成组加入重组的可能；本版 TS 24.379 不支持把该组成组的紧急状态转移给重组组。该注没有为步骤 2A) 给出另一条信令路径。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.3"
+          ],
+          "items": [
+            "步骤 2A) 后注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-ongoing-join-admission-aid",
+      "title": "何时返回 Warning 128",
+      "conditions": [
+        "伙伴 MCPTT 系统与 P-Asserted-Identity 所标识的主 MCPTT 系统之间，没有合并进行中预安排组呼所需的互助关系。"
+      ],
+      "conclusion": "NCF 须回 403，按 §4.4 在 Warning 头中写入 128 isfocus already assigned，并跳过其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.3"
+          ],
+          "items": [
+            "步骤 3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-ongoing-join-media-switch"
+  ],
+  "limitations": [
+    "不能只凭 SIP 403 判断是业务标签缺失、紧急状态还是互助关系问题；本节没有要求把 Warning 166 或 128 加在所有 403 上。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-ncf-required-members-before-group-200",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.2.2。组的非控制 MCPTT 功能（NCF）收到控制 MCPTT 功能（CF）的 INVITE，此前没有正在进行的预安排组呼；NCF 已按 §10.1.1.5.1 向客户端发出 INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-required-members-before-group-200-none-first-ok",
+      "title": "没有必需成员时以首个客户端 200 为触发条件",
+      "conditions": [
+        "从组管理服务器取得的组文档没有 TS 24.481 所述的 <on-network-required> 成员；NCF 收到受邀客户端对 INVITE 的首个 200 (OK)。"
+      ],
+      "conclusion": "NCF 须先按 §6.3.4.2.2.2 为来向 INVITE 生成 200，按 §6.3.4.2.1 在响应中携带对该 INVITE 的 SDP offer 的 answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "组文档无 on-network-required 成员的首个 200 引导段及步骤 1)–2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-required-members-before-group-200-none-media-order",
+      "title": "没有必需成员时媒体处理先于回包",
+      "conditions": [
+        "从组管理服务器取得的组文档没有 TS 24.481 所述的 <on-network-required> 成员；NCF 收到受邀客户端对 INVITE 的首个 200 (OK)。"
+      ],
+      "conclusion": "NCF 须按 TS 24.380 §6.3.5 与媒体面交互。注 3 指明这次媒体处理先完成，然后 NCF 按 TS 24.229 把 200 发给 CF。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "组文档无 on-network-required 成员的首个 200 引导段、步骤 3)–4) 及注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-required-members-before-group-200-required-all",
+      "title": "每个必需客户端都要有符合条件的 INVITE 响应",
+      "conditions": [
+        "组文档列有至少一个 TS 24.481 所述的 <on-network-required> 成员。"
+      ],
+      "conclusion": "NCF 在按前文向 CF 发 200 之前，须等到每一个必需 MCPTT 客户端的 INVITE 响应。各客户端可回 200，也可回 3xx、4xx、5xx 或 6xx，但后一类的 Warning 文本须为「196 user participates under another constituent group」。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "有 on-network-required 成员时等待全部必需客户端的段落"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-required-members-before-group-200-partial-policy",
+      "title": "注 4 对未全部肯定响应的情况保留实现空间",
+      "conditions": [
+        "组文档列有至少一个 TS 24.481 所述的 <on-network-required> 成员。并非所有必需客户端都对发出的 INVITE 作了肯定响应。"
+      ],
+      "conclusion": "注 4 将 NCF 对这种情形的行为留给实现，没有指定固定的处理结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "紧随必需成员等待规则的注 4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-first-18x-response-to-controlling-function",
+    "r20-calls-ncf-select-all-clients-reject-response"
+  ],
+  "limitations": [
+    "不能由一名必需客户端的 200 推断其他必需客户端也已响应；注 4 没有给出部分响应时的超时值、重试次数或统一拒绝码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

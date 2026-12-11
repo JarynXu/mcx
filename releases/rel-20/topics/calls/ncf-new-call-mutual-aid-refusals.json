@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-calls-ncf-new-call-mutual-aid-refusals",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3） §10.1.1.5.2.2。组的非控制 MCPTT 功能收到发给它的 SIP INVITE，且本组尚无进行中的预安排组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "ncf-new-call-mutual-aid-refusals-no-aid",
+      "title": "伙伴与主系统没有互助关系",
+      "conditions": [
+        "伙伴 MCPTT 系统与 P-Asserted-Identity 内容所标识的主 MCPTT 系统之间没有互助关系。"
+      ],
+      "conclusion": "须以 403 拒绝 INVITE，在 Warning 头按 §4.4 写入警告文本 128 isfocus already assigned，并停止处理余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-mutual-aid-refusals-trusted-aid",
+      "title": "在受信任互助分支查询哪一组",
+      "conditions": [
+        "伙伴 MCPTT 系统与主 MCPTT 系统存在受信任的互助关系，且支持 TS 23.379 §10.6.2.4.2 的过程。"
+      ],
+      "conclusion": "须按 TS 24.229 生成 403，再按 §6.3.5.2 查询预安排组成员。组由入站 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中的 <mcptt-request-uri> 标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 5)a)、b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-mutual-aid-refusals-list",
+      "title": "成员查询成功",
+      "conditions": [
+        "伙伴 MCPTT 系统与主 MCPTT 系统存在受信任的互助关系，且支持 TS 23.379 §10.6.2.4.2 的过程。",
+        "步骤 5)b) 所作成员查询成功。"
+      ],
+      "conclusion": "须在 403 的 P-Refused-URI-List 头按 RFC 5318 填入该预安排组的已附属成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 5)c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-mutual-aid-refusals-lookup-failed",
+      "title": "成员查询失败",
+      "conditions": [
+        "伙伴 MCPTT 系统与主 MCPTT 系统存在受信任的互助关系，且支持 TS 23.379 §10.6.2.4.2 的过程。",
+        "步骤 5)b) 所作成员查询未成功。"
+      ],
+      "conclusion": "须按 §4.4 在 403 的 Warning 头中写入 128 isfocus already assigned。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 5)d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncf-new-call-mutual-aid-refusals-send",
+      "title": "403 发往哪一侧",
+      "conditions": [
+        "伙伴 MCPTT 系统与主 MCPTT 系统存在受信任的互助关系，且支持 TS 23.379 §10.6.2.4.2 的过程。"
+      ],
+      "conclusion": "无论成员查询是否成功，均须按 TS 24.229 朝控制 MCPTT 功能发送 403，停止处理余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.5.2.2"
+          ],
+          "items": [
+            "步骤 5)e)、f)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-ncf-new-call-invite-screening",
+    "r20-calls-handle-partner-group-invite-response-and-floor-info-at-controlling-function"
+  ],
+  "limitations": [
+    "只看 Warning 头的 128 文本，不能断定伙伴与主系统之间没有互助关系。也不能把已附属成员清单等同于已加入通话的参与者清单。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
