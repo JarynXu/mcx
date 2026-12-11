@@ -1,0 +1,120 @@
+{
+  "topic_id": "r20-calls-chat-pf-terminating-invite-admission-and-session-reuse",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.3。被叫侧参与 MCPTT 功能收到给聊天组被邀客户端的 SIP INVITE。本条同时适用于按需会话和预建立会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-terminating-invite-admission-and-session-reuse-resources",
+      "title": "何时可回 500，以及是否带 Retry-After",
+      "conditions": [
+        "因资源不足无法处理来件，或存在拥塞风险。"
+      ],
+      "conclusion": "参与功能可以用 SIP 500 拒绝请求。若回 500，也可按 RFC 3261 加 Retry-After；若不在这一步拒绝，则继续处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.3"
+          ],
+          "items": [
+            "接收条件、步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-terminating-invite-admission-and-session-reuse-emergency",
+      "title": "紧急指示为 true 时仍可选择接受",
+      "conditions": [
+        "处于步骤 1 的资源或拥塞检查；来件的 application/vnd.3gpp.mcptt-info+xml 正文含 emergency-ind，值为 true。"
+      ],
+      "conclusion": "注 1 说明，参与功能可选择接受请求，选择手段不在本规范范围内。此处没有把仅置 imminentperil-ind 的情形列作条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.3"
+          ],
+          "items": [
+            "步骤 1) 后的注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-terminating-invite-admission-and-session-reuse-focus",
+      "title": "Contact 缺 isfocus 时须回 403",
+      "conditions": [
+        "请求进入步骤 2。"
+      ],
+      "conclusion": "参与功能须检查来件 Contact 头中的 isfocus 媒体特性标签。若缺失，须回 SIP 403，按 §4.4 在 Warning 头中写入 104 isfocus not assigned；若存在，继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.3"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-terminating-invite-admission-and-session-reuse-key-unicast",
+      "title": "收到 MKFC-GKTPs 时不把它转给被邀客户端",
+      "conditions": [
+        "收到的 SIP INVITE 中含 MKFC-GKTPs 元素。"
+      ],
+      "conclusion": "步骤 3 标作 void，没有规定动作。其后的注 2 说明，参与功能实际上忽略该元素，不予转发；对该被邀客户端，媒体面因而使用单播。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.3"
+          ],
+          "items": [
+            "步骤 3) 及注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-terminating-invite-admission-and-session-reuse-reuse",
+      "title": "两项媒体级描述都相同才可走预建立会话分支",
+      "conditions": [
+        "被邀客户端有一个尚未关联 MCPTT 呼叫的预建立会话。",
+        "本次 offer 中 MCPTT 话音流的媒体级描述与该会话中话音流的相同；同时，offer 中媒体话权控制实体的媒体级描述也与该会话中对应实体的相同。"
+      ],
+      "conclusion": "同时满足这些条件时，参与功能可以按本地策略执行 §10.1.2.3.2.2 并跳过当前过程的剩余步骤。匹配不要求一定复用；不走该分支则继续处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.3"
+          ],
+          "items": [
+            "步骤 4)a)i)、ii) 及其后对 §10.1.2.3.2.2 的引用"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-terminating-invite-addresses-and-offer"
+  ],
+  "limitations": [
+    "注 1 不是跳过 Contact 检查的许可；注 2 描述该客户端的单播，不是对整个聊天组的传输规定。步骤 4 比较两个对应的媒体级描述，不是只比较编解码器，也没有要求整份 SDP 相同。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

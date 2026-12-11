@@ -8215,3 +8215,63 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本段不为 3xx 指定处理，也没有把任一次 INVITE 失败规定为清除用户原有的全部组归属。
 
 [按需聊天组呼的 INVITE 成功或失败时，参与功能怎样回应客户端、处理隐式归属？](topics/calls/chat-pf-response-delivery-and-implicit-affiliation.md)
+
+## 聊天组客户端发来 re-INVITE，参与功能何时拒绝，转发时用哪份 SDP？
+
+能回答：聊天组客户端发来 re-INVITE，参与功能何时拒绝，转发时用哪份 SDP？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.2。参与 MCPTT 功能收到所服务的聊天组 MCPTT 客户端发来的 SIP re-INVITE。本条适用于按需会话和预建立会话。
+
+尚未建立：注 2 对两个媒体描述段给出预期，不要求入站、出站的整份 SDP 一致；步骤 1、4 的 INVITE 措辞差异不能用来补写其他流程。
+
+[聊天组客户端发来 re-INVITE，参与功能何时拒绝，转发时用哪份 SDP？](topics/calls/chat-pf-served-client-reinvite-request.md)
+
+## 聊天群组中，参与 MCPTT 功能如何把 re-INVITE 的结果回给发起请求的客户端？
+
+能回答：聊天群组中，参与 MCPTT 功能如何把 re-INVITE 的结果回给发起请求的客户端？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.2。聊天 MCPTT 群组的参与 MCPTT 功能已转发所服务客户端的 SIP re-INVITE，现在处理对该请求的响应。
+
+尚未建立：成功段引句虽指向第 7 步，但未把有无 Resource-Priority 写成成功处理的条件；本节未规定 403 以外的失败响应。
+
+[聊天群组中，参与 MCPTT 功能如何把 re-INVITE 的结果回给发起请求的客户端？](topics/calls/chat-pf-served-client-reinvite-responses.md)
+
+## 被叫侧参与功能收到聊天组 INVITE，何时拒绝，何时可复用预建立会话？
+
+能回答：被叫侧参与功能收到聊天组 INVITE，何时拒绝，何时可复用预建立会话？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.3。被叫侧参与 MCPTT 功能收到给聊天组被邀客户端的 SIP INVITE。本条同时适用于按需会话和预建立会话。
+
+尚未建立：注 1 不是跳过 Contact 检查的许可；注 2 描述该客户端的单播，不是对整个聊天组的传输规定。步骤 4 比较两个对应的媒体级描述，不是只比较编解码器，也没有要求整份 SDP 相同。
+
+[被叫侧参与功能收到聊天组 INVITE，何时拒绝，何时可复用预建立会话？](topics/calls/chat-pf-terminating-invite-admission-and-session-reuse.md)
+
+## 聊天组呼：终止侧参与功能给客户端发 INVITE 时，地址、身份和会话描述怎么填？
+
+能回答：聊天组呼：终止侧参与功能给客户端发 INVITE 时，地址、身份和会话描述怎么填？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.3。终止侧参与 MCPTT 功能收到发给本侧参与功能的聊天组呼 SIP INVITE。前序检查未拒绝请求，也未转入预建立会话的替代程序，继续本流程。
+
+尚未建立：步骤 10 引用 MIME 处理程序，不表示将所有内容逐字透传。具体的 SIP 发送规则见 3GPP TS 24.229。
+
+[聊天组呼：终止侧参与功能给客户端发 INVITE 时，地址、身份和会话描述怎么填？](topics/calls/chat-pf-terminating-invite-addresses-and-offer.md)
+
+## 聊天组呼：被邀客户端回 200 OK 后，终止侧参与功能怎么处理？
+
+能回答：聊天组呼：被邀客户端回 200 OK 后，终止侧参与功能怎么处理？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.3。终止侧参与 MCPTT 功能为聊天组呼向被邀 MCPTT 客户端发出 SIP INVITE，收到对该请求的 SIP 200 (OK)。
+
+尚未建立：触发条件专指对该 INVITE 的 200 (OK)，不是任意 2xx；本段未展开 TS 24.380 中的媒体操作。
+
+[聊天组呼：被邀客户端回 200 OK 后，终止侧参与功能怎么处理？](topics/calls/chat-pf-terminating-invite-200-and-media.md)
+
+## 聊天组呼中，终止侧参与功能怎样向客户端发出 re-INVITE、处理返回的 200 OK？
+
+能回答：聊天组呼中，终止侧参与功能怎样向客户端发出 re-INVITE、处理返回的 200 OK？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.4。参与 MCPTT 功能处理发往聊天组终止侧 MCPTT 客户端的 SIP re-INVITE；本条适用于按需会话和预建立会话。
+
+尚未建立：请求步骤 1) 没有要求照抄 Resource-Priority。响应段仅指上述 re-INVITE 的 200 (OK)，没有把步骤推广到所有 2xx，也未列出初始 INVITE 响应流程中的媒体面交互。
+
+[聊天组呼中，终止侧参与功能怎样向客户端发出 re-INVITE、处理返回的 200 OK？](topics/calls/chat-terminating-pf-reinvite-and-ok.md)

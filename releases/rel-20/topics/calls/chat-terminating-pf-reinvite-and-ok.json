@@ -1,0 +1,137 @@
+{
+  "topic_id": "r20-calls-chat-terminating-pf-reinvite-and-ok",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.4。参与 MCPTT 功能处理发往聊天组终止侧 MCPTT 客户端的 SIP re-INVITE；本条适用于按需会话和预建立会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-terminating-pf-reinvite-and-ok-priority",
+      "title": "须检查 Resource-Priority，进一步动作可选",
+      "conditions": [],
+      "conclusion": "参与 MCPTT 功能须检查来件是否带 Resource-Priority。若带有此头，可按 TS 24.229 据其采取进一步动作；TS 24.379 不规定这些动作的细节。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.4"
+          ],
+          "items": [
+            "接收 re-INVITE 段步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-terminating-pf-reinvite-and-ok-dialog",
+      "title": "发往预建立会话的对话时转入专用流程",
+      "conditions": [
+        "出站 re-INVITE 将在一个预建立会话的对话内发送。"
+      ],
+      "conclusion": "执行 §10.1.2.3.2.2，跳过当前流程其余步骤。分支取决于这条出站请求将使用哪个对话。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.4"
+          ],
+          "items": [
+            "接收 re-INVITE 段步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-terminating-pf-reinvite-and-ok-generate-offer",
+      "title": "生成出站 re-INVITE，按来件的 offer 填写 SDP",
+      "conditions": [
+        "发往终止侧客户端的 re-INVITE 不走预建立会话的对话；未在请求步骤 2) 转入专用流程。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.2.10 生成出站 re-INVITE，并按 §6.3.2.2.1 在其中写入 SDP offer，以收到的 re-INVITE 中的 SDP offer 为依据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.4"
+          ],
+          "items": [
+            "接收 re-INVITE 段步骤 3)–4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-terminating-pf-reinvite-and-ok-send",
+      "title": "将出站 re-INVITE 发往 MCPTT 客户端",
+      "conditions": [
+        "发往终止侧客户端的 re-INVITE 不走预建立会话的对话；未在请求步骤 2) 转入专用流程。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 将所生成的 re-INVITE 发往终止侧 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.4"
+          ],
+          "items": [
+            "接收 re-INVITE 段步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-terminating-pf-reinvite-and-ok-generate-answer",
+      "title": "依据客户端 200 中的 answer 填写新生成的 200",
+      "conditions": [
+        "参与功能收到对上述发往终止侧 MCPTT 客户端的 re-INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.2.4.2 生成 SIP 200 (OK)，并按 §6.3.2.2.2.1 在其中写入 SDP answer，以来件 200 中的 SDP answer 为依据。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.4"
+          ],
+          "items": [
+            "收到上述 re-INVITE 的 200 (OK) 段步骤 1)–2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-terminating-pf-reinvite-and-ok-forward",
+      "title": "按 TS 24.229 转发生成的 200",
+      "conditions": [
+        "参与功能收到对上述发往终止侧 MCPTT 客户端的 re-INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 转发生成的 SIP 200 (OK)。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.4"
+          ],
+          "items": [
+            "收到上述 re-INVITE 的 200 (OK) 段步骤 3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-terminating-invite-200-and-media",
+    "r20-calls-chat-reinvite-client-ok-contact-and-sdp"
+  ],
+  "limitations": [
+    "请求步骤 1) 没有要求照抄 Resource-Priority。响应段仅指上述 re-INVITE 的 200 (OK)，没有把步骤推广到所有 2xx，也未列出初始 INVITE 响应流程中的媒体面交互。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

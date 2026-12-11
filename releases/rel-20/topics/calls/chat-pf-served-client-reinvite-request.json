@@ -1,0 +1,217 @@
+{
+  "topic_id": "r20-calls-chat-pf-served-client-reinvite-request",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.2。参与 MCPTT 功能收到所服务的聊天组 MCPTT 客户端发来的 SIP re-INVITE。本条适用于按需会话和预建立会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-served-client-reinvite-request-resource",
+      "title": "资源不足或有拥塞风险时可回 500",
+      "conditions": [
+        "资源不足以处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "参与功能可拒绝请求并回 SIP 500，也可按 RFC 3261 在该 500 中携带 Retry-After；不在此拒绝则继续。步骤 1 把拒绝对象写成“SIP INVITE request for terminating participating MCPTT function”，与本条标题及接收条件中的所服务客户端 re-INVITE 用语不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "接收条件、请求步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-emergency",
+      "title": "紧急指示为 true 时的接受选项",
+      "conditions": [
+        "来件的 application/vnd.3gpp.mcptt-info+xml 正文含有取值为 true 的 emergency-ind。"
+      ],
+      "conclusion": "步骤 1 后的注 1 说明，参与功能可以选择接受请求；采用什么办法不在本规范范围内。这里不是必接要求，也未免除后续媒体检查。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 1) 后的注 1、步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-media",
+      "title": "媒体参数和话音编解码器须同时满足",
+      "conditions": [
+        "未在步骤 1 拒绝请求。"
+      ],
+      "conclusion": "参与功能须判断媒体参数是否可接受，以及 SDP offer 是否提供 MCPTT 话音编解码器。任一条件不满足须回 SIP 488 拒绝请求；两项均满足才继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-expected-media",
+      "title": "预建立组呼会话中预期保持哪两个媒体段",
+      "conditions": [
+        "在与 MCPTT 组呼关联的预建立会话内收到请求。"
+      ],
+      "conclusion": "注 2 预期来件 offer 中的 MCPTT 话音流和发言权控制实体这两个媒体层描述段与既有预建立会话已协商的相同。这个注释没有额外规定不一致时自动返回 488。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 2) 后的注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-generate",
+      "title": "生成出站 re-INVITE",
+      "conditions": [
+        "参与功能未在步骤 1 拒绝请求，且请求通过步骤 2 的媒体检查。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.1.9 生成出站 SIP re-INVITE；不是直接把入站请求原样转发。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-caller",
+      "title": "填写发起用户的 MCPTT ID",
+      "conditions": [
+        "参与功能未在步骤 1 拒绝请求，且请求通过步骤 2 的媒体检查。"
+      ],
+      "conclusion": "须在 application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-calling-user-id 元素中填写发起用户的 MCPTT ID。步骤 4 的请求名写作 SIP INVITE，前一步生成和最后转发的都是 SIP re-INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 3)、4)、8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-on-demand-offer",
+      "title": "按需会话以上一跳来件 offer 为基础",
+      "conditions": [
+        "参与功能未在步骤 1 拒绝请求，且请求通过步骤 2 的媒体检查。",
+        "在按需会话内收到 re-INVITE。"
+      ],
+      "conclusion": "出站 re-INVITE 须带 SDP offer，以本次入站 re-INVITE 中的 SDP offer 为基础，按 §6.3.2.1.1.1 构造。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-preest-offer",
+      "title": "预建立会话以此前协商的 SDP 为基础",
+      "conditions": [
+        "参与功能未在步骤 1 拒绝请求，且请求通过步骤 2 的媒体检查。",
+        "在预建立会话内收到 re-INVITE。"
+      ],
+      "conclusion": "出站 re-INVITE 须带 SDP offer，以该预建立会话先前协商的 SDP 为基础，按 §6.3.2.1.1.2 构造。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-resource-priority",
+      "title": "复制来件优先级头，由控制功能判断有效性",
+      "conditions": [
+        "参与功能未在步骤 1 拒绝请求，且请求通过步骤 2 的媒体检查。",
+        "入站 re-INVITE 含有 Resource-Priority 头。"
+      ],
+      "conclusion": "出站请求须携带 Resource-Priority，内容与来件该头相同。注 3 把该头的有效性判断交给控制 MCPTT 功能；参与功能复制它不等于确认优先级有效。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 7) 及注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-served-client-reinvite-request-forward",
+      "title": "按 TS 24.229 转发请求",
+      "conditions": [
+        "参与功能未在步骤 1 拒绝请求，且请求通过步骤 2 的媒体检查。"
+      ],
+      "conclusion": "完成请求构造后，参与功能须按 TS 24.229 转发出站 SIP re-INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.2"
+          ],
+          "items": [
+            "请求步骤 8)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-served-client-reinvite-responses"
+  ],
+  "limitations": [
+    "资源或拥塞检查的 500 是可选结果，媒体检查失败的 488 是规定结果。注 2 是对两个媒体描述段的预期，不要求入站、出站两份 SDP 文本逐字相同。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
