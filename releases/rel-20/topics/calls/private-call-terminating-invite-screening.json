@@ -1,0 +1,140 @@
+{
+  "topic_id": "r20-calls-private-call-terminating-invite-screening",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端为被叫，处理在网、带话权控制、按需建立的私呼（含先接先通）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "private-call-terminating-invite-screening-screen",
+      "title": "先按 IMS 终接程序处理；命中筛查条件可拒绝",
+      "conditions": [
+        "被叫收到按需建呼的初始 SIP INVITE。"
+      ],
+      "conclusion": "须依 TS 24.229 的 IM CN 多媒体会话终接程序并采用本条补充规则。已占另一会话且同时会话数超过私呼上限 <MaxCall>、资源不足或有本规范范围外的其他理由时，客户端可以拒绝；不满足这些条件则继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 引言及步骤 1a–1c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-invite-screening-reason",
+      "title": "一般拒绝和隐藏失败原因的 480 是不同响应",
+      "conditions": [
+        "客户端决定在初始 INVITE 步骤 1 拒绝。"
+      ],
+      "conclusion": "须向参与 MCPTT 功能回送 TS 24.229 规定的适当拒绝码及 §4.4.2 警告文本，然后停止本条其余步骤。若 <allow-failure-restriction> 授权用户限制披露原因，可改回不带警告文本的 480 Temporarily Unavailable，同样停止本条。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-invite-screening-display",
+      "title": "紧急私呼标志、主叫 ID 及有条件的告警提示均为 should",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中，<mcpttinfo>/<mcptt-Params>/<emergency-ind> 为 true；已通过步骤 1 的初步筛查。"
+      ],
+      "conclusion": "客户端宜显示紧急私呼来电，并显示 <mcptt-calling-user-id> 中的主叫 MCPTT ID；若 <alert-ind> 亦为 true，宜显示紧急告警及关联信息。注 1 中紧急请求可获接受的主体是参与 MCPTT 功能，并非要求被叫用户自动接听。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 3a(i)–(ii) 及注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-invite-screening-emergency-priority",
+      "title": "紧急私呼优先级进入 MEPP 2；先接先通先暂存旧值",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中，<mcpttinfo>/<mcptt-Params>/<emergency-ind> 为 true；已通过步骤 1 的初步筛查。"
+      ],
+      "conclusion": "若会话为 first-to-answer，客户端须先暂存当前 MEPP，供本端未被选中时恢复。客户端须将这通私呼的 MEPP 置为 MEPP 2: in-progress，这一步不以先接先通为条件，此步骤不规定组状态变化。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 3b–3c 及注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-invite-screening-priority-header",
+      "title": "检查 Resource-Priority 以及针对此字段采取后续动作均可选",
+      "conditions": [
+        "初始 INVITE 已处理到步骤 6。"
+      ],
+      "conclusion": "客户端可以检查是否带 Resource-Priority，也可以对已携带的字段采取进一步动作。此处将具体的进一步动作置于本规范范围以外。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-invite-screening-other-presentation",
+      "title": "邀请方、转接历史、远程发起来电的提示各有条件",
+      "conditions": [
+        "初始 INVITE 已处理到步骤 7–7C。"
+      ],
+      "conclusion": "可以显示邀请方 MCPTT ID；若提供了邀请方的功能别名，可显示别名。若有 <forwarding-immediate-list> 和 <forwarding-other-list> 中的信息，可据此显示转接历史。若 MCPTT XML 正文有 <remotely-initiated-call-request-ind> 元素，可向用户提示本次来电缘于远程发起的呼叫请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 7、7A、7B、7C"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-private-call-terminating-answer-mode",
+    "r20-calls-private-call-terminating-cancel-and-bye"
+  ],
+  "limitations": [
+    "步骤 1 的拒绝、步骤 3 的私呼 MEPP 以及用户是否接听分别判断；它们不证明组的紧急状态。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

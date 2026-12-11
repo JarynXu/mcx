@@ -1,0 +1,122 @@
+{
+  "topic_id": "r20-calls-private-call-terminating-key-handling",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端为被叫，处理在网、带话权控制、按需建立的私呼（含先接先通）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "private-call-terminating-key-handling-verify",
+      "title": "从收到的 IDRi 取出主叫 ID 并验证签名",
+      "conditions": [
+        "已进入初始 INVITE 步骤 4；SDP offer 的 a=key-mgmt 属性值为 mikey，含 MIKEY-SAKKE I_MESSAGE。"
+      ],
+      "conclusion": "须从 I_MESSAGE 的 IDRi 提取主叫用户 MCPTT ID，转为 UID，用该 UID 验证 I_MESSAGE 签名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 4a–4c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-key-handling-failure",
+      "title": "鉴别失败时以 488 和 Warning 拒绝",
+      "conditions": [
+        "已进入初始 INVITE 步骤 4；SDP offer 的 a=key-mgmt 属性值为 mikey，含 MIKEY-SAKKE I_MESSAGE。",
+        "MIKEY-SAKKE I_MESSAGE 鉴别失败。"
+      ],
+      "conclusion": "须以 488 Not Acceptable Here 拒绝 INVITE，且在 Warning 头字段中带上文本 136 authentication of the MIKEY-SAKE I_MESSAGE failed。本版警告文本的拼写为 SAKE，消息名称为 SAKKE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 4d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-key-handling-decrypt",
+      "title": "验签成功后用被叫的 UID 密钥解 PCK",
+      "conditions": [
+        "已进入初始 INVITE 步骤 4；SDP offer 的 a=key-mgmt 属性值为 mikey，含 MIKEY-SAKKE I_MESSAGE。",
+        "I_MESSAGE 签名验证成功。"
+      ],
+      "conclusion": "须用 KMS 配发给被叫用户的 UID 密钥提取并解密封装的 PCK，并从载荷提取 PCK-ID。双方成功共享 PCK 后可用 SRTP/SRTCP 建立端到端安全会话，不等于媒体已经加密传输。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 4e(i)–(ii) 及注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-key-handling-generate",
+      "title": "先接先通需要安全上下文时，由被叫生成 PCK 和 PCK-ID",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <session-type> 为 first-to-answer，且需要建立端到端安全上下文。"
+      ],
+      "conclusion": "必要时须指示密钥管理客户端向 KMS 请求密钥材料；须用材料生成 PCK，再用 PCK 生成 PCK-ID。高 4 位 0001 表示保护私呼，其余 28 位随机生成。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 5a–5c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-key-handling-encrypt-and-sign",
+      "title": "新密钥消息的目标是主叫，IDRi 和签名属于被叫",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <session-type> 为 first-to-answer，且需要建立端到端安全上下文。"
+      ],
+      "conclusion": "须使用 INVITE 发起方的 MCPTT ID、KMS URI 及时间相关参数面向相应客户端的 UID 加密 PCK，用封装的 PCK 和 PCK-ID 生成 I_MESSAGE。将被叫用户自己的 MCPTT ID 写入 IDRi，用密钥材料中的用户签名密钥及时间相关参数签名，并把签名加入 MIKEY-SAKKE 载荷。被叫是这份密钥消息的发起方。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 5d–5g 及注 4"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-private-call-terminating-answer-mode"
+  ],
+  "limitations": [
+    "MIKEY-SAKKE 验证和先接先通出站密钥生成各有条件；这里只解释 TS 24.379 的终接步骤，不展开 TS 33.180 算法。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

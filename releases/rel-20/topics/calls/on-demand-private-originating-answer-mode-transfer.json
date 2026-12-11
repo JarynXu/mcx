@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-calls-on-demand-private-originating-answer-mode-transfer",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网、按需建呼、有话权控制；角色为发起侧 MCPTT 客户端。",
+    "发起客户端构造按需带话权私呼的初始 SIP INVITE；不是已建立对话内的 re-INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "on-demand-private-originating-answer-mode-transfer-local-mode",
+      "title": "用户提出的开始方式",
+      "conditions": [
+        "MCPTT 用户发起私呼。"
+      ],
+      "conclusion": "用户要求强制被叫自动开始时，须发 Priv-Answer-Mode: Auto。没有要求强制时，用户要求自动则发 Answer-Mode: Auto，要求手动则发 Answer-Mode: Manual。本步骤没有为未提出方式的请求指定其中一个默认头。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-answer-mode-transfer-remote-mode",
+      "title": "远端发起请求指定的开始方式",
+      "conditions": [
+        "本次私呼由收到的远端发起请求触发，方式按 §11.1.7.2.2 读取。"
+      ],
+      "conclusion": "远端请求强制自动开始时，须发 Priv-Answer-Mode: Auto。未请求强制时，远端请求自动或手动，分别发 Answer-Mode: Auto 或 Answer-Mode: Manual；远端触发本身不等于强制自动。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14b2–b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-answer-mode-transfer-replaces",
+      "title": "转接 MESSAGE 中有替换值才复制到 SIP 头",
+      "conditions": [
+        "客户端接受执行私呼转接，且来信的 mcptt-info 消息体在 mcpttinfo/mcptt-Params/anyExt 中含 replaces-header-value。"
+      ],
+      "conclusion": "须把该元素的值原样放进新 INVITE 的 SIP Replaces 头。这里不是把 Replaces 当成 mcptt-info 的出站 XML 字段，也不是由本步骤自行构造对话标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14b1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-answer-mode-transfer-transfer-mode-and-marker",
+      "title": "接受转接后的专门字段",
+      "conditions": [
+        "客户端因接受私呼转接请求而发起私呼。"
+      ],
+      "conclusion": "须复制被转接通话的 Priv-Answer-Mode 值。另在 mcptt-info 的 mcpttinfo/mcptt-Params 设置 session-type=private，在 anyExt 写 call-transfer-ind=true；需要带活动功能别名时填写 functional-alias-URI，用户申请应用优先级时填写 user-requested-priority。若呼叫请求源自远端发起请求，还须带 remotely-initiated-call-request-ind=true。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14A"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-on-demand-private-originating-invite",
+    "r20-calls-on-demand-private-originating-forwarding"
+  ],
+  "limitations": [
+    "本页描述主叫在 INVITE 中请求或复制什么，不证明被叫实际以该方式开始。转接与转发是两个触发条件。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

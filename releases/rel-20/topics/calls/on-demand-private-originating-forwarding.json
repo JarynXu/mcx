@@ -1,0 +1,139 @@
+{
+  "topic_id": "r20-calls-on-demand-private-originating-forwarding",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网、按需建呼、有话权控制；角色为发起侧 MCPTT 客户端。",
+    "发起客户端处理用户初次发起的私呼，或接受转发私呼的 SIP MESSAGE 后再发起私呼；前者只用来说明计数起点。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "on-demand-private-originating-forwarding-number",
+      "title": "用户发起从 0 起，转发时递增",
+      "conditions": [],
+      "conclusion": "用户请求发起私呼时，客户端须把 forwarding-sequence-number 设为 0。接受转发再发起时须递增；第一次转发为 1，此后即时和其他转发共用总次数，不各自从 1 计数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14B、14C a1、b(i)、c(i)及注 4、5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-forwarding-target-mode",
+      "title": "新目标和继承的开始方式",
+      "conditions": [
+        "接受执行私呼转发。"
+      ],
+      "conclusion": "新 INVITE 的资源清单把来信 mcptt-info 的 mcpttinfo/mcptt-Params/anyExt/forwarding-target-id 用作被邀请用户的 MCPTT ID；Priv-Answer-Mode 沿用被转发通话的值。须将 call-to-functional-alias-ind 设为 false。这个指示描述本跳寻址，不抹去此前使用的别名。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 9 注 2、14C a、a2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-forwarding-choose-list",
+      "title": "按原因向一份清单追加一条记录",
+      "conditions": [
+        "收到用于终止侧私呼转发的 SIP MESSAGE，并按所带 forwarding-reason 分支。"
+      ],
+      "conclusion": "immediate：在 forwarding-immediate-list 追加条目；no-answer 或 manual-input：在 forwarding-other-list 追加条目。条目含被转发用户的 MCPTT ID，并在 anyExt 中记录本跳序号；后一类还须在入站消息有 forwarding-reason 时把该原因原值写入。不能把其他值自动划入后一类。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14C b、c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-forwarding-entry-fields",
+      "title": "每跳记录中哪些数据来自入站 MESSAGE",
+      "conditions": [
+        "转发原因命中 immediate、no-answer 或 manual-input，正在追加相应条目。"
+      ],
+      "conclusion": "来信提供哪项，就在新增条目的 anyExt 中保留哪项：forwarded-by-mcptt-id、forwarded-by-functional-alias、forwarding-target-orig-id（原目标）、forwarding-target-is-functional-alias（原目标是否为别名）、forwarding-target-id。不是把未给的标识补成本机身份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14C b(ii)–(vi)、c(ii)–(vi)；c(iv) 的原文排印为 forwarding-target- orig-id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-forwarding-cache",
+      "title": "两份清单随请求发送，暂存到最终响应",
+      "conditions": [
+        "接受转发后发起新私呼。"
+      ],
+      "conclusion": "发起客户端须将 forwarding-immediate-list 和 forwarding-other-list 都缓存到收到该 INVITE 的最终响应。新 INVITE 的 mcptt-info 内使用 session-type=private；anyExt 包含 call-forwarding-ind=true 和这两份清单。只有需要给出活动别名时才写 functional-alias-URI；只有用户申请应用优先级时才写 user-requested-priority。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 14C d–e(ii)E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-private-originating-forwarding-original-alias",
+      "title": "恢复原被叫别名，而不是拿新目标 ID 顶替",
+      "conditions": [
+        "接受转发；收到的 MESSAGE 的 anyExt 含 forwarding-target-is-functional-alias，且其值为 true。"
+      ],
+      "conclusion": "须在新 INVITE 的 mcptt-info 的 anyExt 中写 called-functional-alias-URI，其值取来信的 forwarding-target-orig-id。该值记录原别名；资源清单内本次被邀用户仍按 forwarding-target-id 取值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.1"
+          ],
+          "items": [
+            "初始 INVITE 步骤 9 注 2、14C a2、e(ii)F"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-on-demand-private-originating-invite",
+    "r20-calls-on-demand-private-originating-answer-mode-transfer",
+    "r20-calls-on-demand-private-originating-responses"
+  ],
+  "limitations": [
+    "这里只处理主叫接到转发请求后的建呼字段。不用 183 临时响应提前清空清单，也不从本条推断被叫是否接受转发。步骤 14C c(iv) 在 forwarding-target- orig-id 的连字符后多排一空格；并列的 b(iv) 和 e(ii)F 均写 forwarding-target-orig-id。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

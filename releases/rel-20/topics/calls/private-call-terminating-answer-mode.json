@@ -1,0 +1,123 @@
+{
+  "topic_id": "r20-calls-private-call-terminating-answer-mode",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端为被叫，处理在网、带话权控制、按需建立的私呼（含先接先通）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "private-call-terminating-answer-mode-notify",
+      "title": "先接先通必须通知用户且不得转接",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <session-type> 为 first-to-answer，客户端已处理到步骤 8。"
+      ],
+      "conclusion": "被叫客户端须通知用户有来电，不得转接这通先接先通私呼；通知不等于用户已经应答。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 8a–8b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-answer-mode-busy",
+      "title": "先接先通遇到用户正忙，回 486 并停止",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <session-type> 为 first-to-answer，客户端已处理到步骤 8。",
+        "用户正忙于另一通呼叫。"
+      ],
+      "conclusion": "须对 INVITE 回 486 Busy Here，不再执行本条后续步骤。这与步骤 1 的并发超过 <MaxCall> 时可以拒绝不是同一条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 8c；对照步骤 1a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-answer-mode-timeout",
+      "title": "先接先通超过客户端决定的应答时限，回 480 并停止",
+      "conditions": [
+        "初始 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <session-type> 为 first-to-answer，客户端已处理到步骤 8。",
+        "用户在客户端实现决定的时间内未应答。"
+      ],
+      "conclusion": "须对 INVITE 回 480 Temporarily Unavailable，不再执行本条后续步骤。本条没有给出固定秒数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 8d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-answer-mode-auto",
+      "title": "哪些头字段和本地设置要求走自动开始",
+      "conditions": [
+        "已进入初始 INVITE 的开始模式判断；本条注 5 假定 SIP 应答头与正文会话类型设置相符。"
+      ],
+      "conclusion": "以下任一条件满足，须执行 §6.2.3.1.1：Answer-Mode 为 Auto 且本地设置自动；Answer-Mode 为 Auto、本地设置手动但客户端愿意让本次自动应答；或 Priv-Answer-Mode 为 Auto。第三项未另列本地设置条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 9a–9c 及注 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-answer-mode-manual",
+      "title": "哪些头字段和本地设置要求走手动开始",
+      "conditions": [
+        "已进入初始 INVITE 的开始模式判断；本条注 5 假定 SIP 应答头与正文会话类型设置相符。"
+      ],
+      "conclusion": "以下任一条件满足，须执行 §6.2.3.2.1：Answer-Mode 为 Manual 且本地设置手动；Answer-Mode 为 Manual、本地设置自动但客户端允许本次手动应答；或 Priv-Answer-Mode 为 Manual。第三项未另列本地设置条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "初始 INVITE 步骤 10a–10c 及注 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-private-call-terminating-invite-screening",
+    "r20-calls-private-call-first-to-answer"
+  ],
+  "limitations": [
+    "条款以应答头与会话类型相符为前提；不能从此处补出缺头、冲突头或普通头与本地设置不一致且不接受切换时的兜底行为。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

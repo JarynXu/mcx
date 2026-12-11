@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-private-call-terminating-cancel-and-bye",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端为被叫，处理在网、带话权控制、按需建立的私呼（含先接先通）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "private-call-terminating-cancel-and-bye-cancel-state",
+      "title": "原 INVITE 尚未回 200：CANCEL 的提示可选，已存 MEPP 须恢复后丢弃",
+      "conditions": [
+        "收到取消原 INVITE 的 SIP CANCEL；本端存在该 INVITE 的对话，且尚未对该 INVITE 发出 200 OK。"
+      ],
+      "conclusion": "若会话类型为 first-to-answer，可以通知用户来电取消。若初始 INVITE 步骤 3b 暂存过 MEPP，须恢复该值，再丢弃临时值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "CANCEL 段步骤 1、2a–2b；初始 INVITE 步骤 3b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-cancel-and-bye-cancel-responses",
+      "title": "200 回 CANCEL，487 回原 INVITE",
+      "conditions": [
+        "收到取消原 INVITE 的 SIP CANCEL；本端存在该 INVITE 的对话，且尚未对该 INVITE 发出 200 OK。"
+      ],
+      "conclusion": "须对 CANCEL 回 200 OK，对被取消的原 INVITE 回 487 Request Terminated。这两项不以暂存过 MEPP 或会话类型为 first-to-answer 为条件；CANCEL 的 200 并非原 INVITE 被接受。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "CANCEL 段步骤 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-cancel-and-bye-bye-state",
+      "title": "先接先通的 BYE 还须核对 release-reason 才恢复 MEPP",
+      "conditions": [
+        "本端已建立对话，收到该对话的 SIP BYE。",
+        "会话为 first-to-answer；BYE 的 application/vnd.3gpp.mcptt-info+xml 正文中，<mcpttinfo>/<mcptt-Params>/<release-reason> 为 not selected for call 或 authentication of the MIKEY-SAKE I_MESSAGE failed。",
+        "曾在初始 INVITE 的步骤 3b 暂存 MEPP。"
+      ],
+      "conclusion": "须将紧急私呼优先级 MEPP 恢复至所存值。BYE 段没有像 CANCEL 段那样另外要求丢弃临时值；状态对象不是整个组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "BYE 段步骤 1a(i)；对照 CANCEL 段步骤 2b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-cancel-and-bye-bye-notification-and-release",
+      "title": "先接先通可通知释放，所有已建立对话上的 BYE 另走释放程序",
+      "conditions": [
+        "本端已建立对话，收到该对话的 SIP BYE。"
+      ],
+      "conclusion": "若会话为 first-to-answer，可以提醒用户呼叫已释放；该项不以两种特定 release-reason 为条件。处理到此处的客户端须执行 §11.1.4.2，后者不以 first-to-answer 为条件。注 6 说明其他客户端已接通是此类 CANCEL/BYE 要覆盖的一种场景，不说明每次释放的真实原因。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.2"
+          ],
+          "items": [
+            "BYE 段步骤 1b、2 及注 6"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-private-call-terminating-invite-screening"
+  ],
+  "limitations": [
+    "CANCEL 的 200 不是原 INVITE 的 200。先接先通其他候选已接通是示例，仅凭终端看到 CANCEL/BYE 不足以认定原因。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

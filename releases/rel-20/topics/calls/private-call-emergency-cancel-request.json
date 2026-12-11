@@ -1,0 +1,195 @@
+{
+  "topic_id": "r20-calls-private-call-emergency-cancel-request",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "在网、带话权的 MCPTT 私呼。按需会话和预建立会话均在本条范围内。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "private-call-emergency-cancel-request-authorization",
+      "title": "先按主叫用户配置判定撤销权限",
+      "conditions": [
+        "MCPTT 用户要求撤销一通紧急私呼中正在生效的紧急状态。"
+      ],
+      "conclusion": "客户端须依 TS 24.229 的 UE 会话程序及本条生成 SIP re-INVITE。按主叫用户 MCPTT ID 定位用户配置，ruleset 内 allow-cancel-private-emergency-call 为 true 才有权撤销，其余均无权。无权时宜告知用户，必须跳过本条余下步骤，不走到发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "首段及请求步骤 1a–b"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.2.8.3.1.2"
+          ],
+          "items": [
+            "撤销权限的判定及其他情形"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-emergency-cancel-request-which-body",
+      "title": "本人和他人的紧急告警分用两套正文规则",
+      "conditions": [
+        "客户端已通过紧急私呼的撤销权限检查，准备撤销进行中的紧急状态；可以连带撤销告警。"
+      ],
+      "conclusion": "请求必须带 application/vnd.3gpp.mcptt-info+xml；步骤 2 对本人发起的紧急告警引用 §6.2.8.3.6，步骤 3 对另一用户发起的紧急告警引用 §6.2.8.3.8。可选的是是否连带撤销告警，不是是否附这类正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "请求步骤 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-emergency-cancel-request-originator-call-only",
+      "title": "本人只撤销私呼紧急状态，要区分原来有没有告警",
+      "conditions": [
+        "依 §11.1.1.2.1.4 步骤 2 进入 §6.2.8.3.6；紧急私呼已获准，使用本人撤销流程。"
+      ],
+      "conclusion": "若 MPEA 1（无告警），须写 emergency-ind=false、清除 MCPTT 紧急状态并把私呼优先级设为 MEPP 3（等待取消）。若告警状态不是 MPEA 1，且用户只要求撤销这通私呼的紧急状态，同样写 emergency-ind=false、设 MEPP 3，但 MCPTT 紧急状态保持。后一分支的已获准状态原文拼作 MEPPC 3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "请求步骤 2"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.2.8.3.6"
+          ],
+          "items": [
+            "无告警分支步骤 1–3、注 2；只撤销私呼分支步骤 1–2、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-emergency-cancel-request-originator-also-alert",
+      "title": "本人要求连同告警一起撤销，还要单独判断告警权限",
+      "conditions": [
+        "依 §11.1.1.2.1.4 步骤 2 进入 §6.2.8.3.6；MEPC 3（紧急私呼已获准），告警状态不是 MPEA 1，用户要求同时撤销告警。"
+      ],
+      "conclusion": "须写 emergency-ind=false。若按 §6.2.8.3.1.3 有权撤销告警，还须写 alert-ind=false，并设 MPEA 4（等待撤销告警）；若无此权限，宜告知用户。此分支仍须把私呼优先级设为 MEPP 3，清除 MCPTT 紧急状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "请求步骤 2"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.2.8.3.6"
+          ],
+          "items": [
+            "同时撤销私呼和告警分支步骤 1–5、注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-emergency-cancel-request-third-party",
+      "title": "第三方连带撤销告警时，originated-by 取告警发起人",
+      "conditions": [
+        "依 §11.1.1.2.1.4 步骤 3 进入 §6.2.8.3.8；请求来自紧急私呼发起人以外的用户，调用本流程前已核撤销私呼紧急状态的权限。"
+      ],
+      "conclusion": "客户端须写 emergency-ind=false、设 MEPP 3。若该用户还要求撤销该私呼关联的、另一用户发起的告警，且按 §6.2.8.3.1.3 有权撤销该告警，则还须写 alert-ind=false 和 originated-by；后者取该告警发起者的 MCPTT ID，不是执行撤销者的 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "请求步骤 3"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.2.8.3.8"
+          ],
+          "items": [
+            "首段、步骤 1–3 及注 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-emergency-cancel-request-priority-offer",
+      "title": "撤销用当前媒体参数发 SDP offer",
+      "conditions": [
+        "撤销请求通过权限检查，客户端构造 re-INVITE。"
+      ],
+      "conclusion": "须带 Resource-Priority 并依 §6.2.8.3.3 填写；SDP offer 使用当前已建立的媒体参数。注 1 预期预建立会话所报的 MCPTT 语音流和媒体话权控制实体各自的媒体描述段与既有协商一致。注 1 对预建立会话的描述原文写的是与 MCPTT 组呼关联；不以该注改写本条的私呼对象，也不据此要求整份 SDP 相同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "请求步骤 4–5、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-emergency-cancel-request-floor-and-send",
+      "title": "需要隐式话权时才走本步的位置报告条件",
+      "conditions": [
+        "客户端构造撤销 re-INVITE。"
+      ],
+      "conclusion": "若需要隐式话权请求，须按 §6.4 指示；在这个分支中，若按主叫 MCPTT ID 找到的用户配置 ruleset 将 allow-location-info-when-talking 设为 true，须带 application/vnd.3gpp.mcptt-location-info+xml，在 location-info 根元素内放入 Report。本撤销步骤未另列“尚未含位置信息”条件。完成适用步骤后按 TS 24.229 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.4"
+          ],
+          "items": [
+            "请求步骤 6、6a 和 7"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-private-call-emergency-cancel-responses",
+    "r20-calls-private-call-emergency-upgrade"
+  ],
+  "limitations": [
+    "这是紧急私呼的撤销请求，未规定挂断。应答对优先级和告警的影响另查响应。注 1 的“组呼”以及 §6.2.8.3.6 的 MEPPC 3 均照该版原文。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

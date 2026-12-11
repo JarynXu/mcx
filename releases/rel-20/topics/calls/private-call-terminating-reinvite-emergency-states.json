@@ -1,0 +1,121 @@
+{
+  "topic_id": "r20-calls-private-call-terminating-reinvite-emergency-states",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "已有在网带话权 MCPTT 私呼会话。主体为收到 SIP re-INVITE 的 MCPTT 客户端；按需会话和预建立会话均适用。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "private-call-terminating-reinvite-emergency-states-upgrade",
+      "title": "升为紧急私呼：改 MEPP，给用户提示发起人",
+      "conditions": [
+        "请求的 application/vnd.3gpp.mcptt-info+xml 消息体中，mcpttinfo/mcptt-Params/emergency-ind 明确为 true。"
+      ],
+      "conclusion": "接收方须把这通私呼的紧急优先级置为 MEPP 2: in-progress；宜显示这是紧急升级请求，并显示 mcptt-calling-user-id 中的紧急私呼发起人 MCPTT ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.3"
+          ],
+          "items": [
+            "步骤 1a、1a i、1b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-reinvite-emergency-states-downgrade",
+      "title": "降为普通私呼：优先级必改，MEPC 看原状态",
+      "conditions": [
+        "请求的 application/vnd.3gpp.mcptt-info+xml 消息体中，mcpttinfo/mcptt-Params/emergency-ind 明确为 false。"
+      ],
+      "conclusion": "接收方须把这通私呼的紧急优先级置为 MEPP 1: no-emergency。若当前紧急私呼状态为 MEPC 3: emergency-call-granted，还须转为 MEPC 1: emergency-pc-capable。接收方宜提示降为普通优先级，并显示 mcptt-calling-user-id 中的此次请求发送人 ID。本分支以显式 false 为条件，不以缺少该元素为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.3"
+          ],
+          "items": [
+            "步骤 2a、2a i、2b、2c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-reinvite-emergency-states-alert-display",
+      "title": "告警提示和取消提示分别看哪两个标志？",
+      "conditions": [
+        "紧急升级或降级分支已成立。"
+      ],
+      "conclusion": "升级时 alert-ind=true，宜显示紧急告警及其相关信息；降级时 alert-ind=false，宜显示告警已取消。这两项规定的是用户提示，不是本机告警状态转换。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.3"
+          ],
+          "items": [
+            "步骤 1a ii、2a ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-reinvite-emergency-states-original-alert-user",
+      "title": "降级时清本机告警要核对原告警发起人",
+      "conditions": [
+        "请求的 application/vnd.3gpp.mcptt-info+xml 消息体中，mcpttinfo/mcptt-Params/emergency-ind 明确为 false；消息体含 originated-by。"
+      ],
+      "conclusion": "接收方宜显示 originated-by 中的告警发起人 ID。当它等于本机接收用户的 MCPTT ID 时，接收方须将紧急告警状态置为 MPEA 1: no-alert。判断身份和提示“告警已取消”是步骤 2a 下的并列分支：不能用此次请求发送人 ID 或仅凭 alert-ind=false 代替原告警发起人检查。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.3"
+          ],
+          "items": [
+            "步骤 2a i–iii，特别是 iii A、B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "private-call-terminating-reinvite-emergency-states-optional-identities",
+      "title": "邀请方的 ID 和功能别名还可在何时显示？",
+      "conditions": [
+        "接收方处理已有会话的 re-INVITE。"
+      ],
+      "conclusion": "若步骤 1、2 尚未显示邀请方的 MCPTT ID，可显示该 ID；若提供了邀请方的功能别名，也可显示该别名。两处都是可选显示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "11.1.1.2.1.3"
+          ],
+          "items": [
+            "步骤 4、4A"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-private-call-terminating-reinvite-answer-and-dialog",
+    "r20-calls-emergency-private-call-state"
+  ],
+  "limitations": [
+    "本页区分紧急私呼优先级、紧急私呼状态与告警状态，不从接收方处理推断服务器或其他用户的状态。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
