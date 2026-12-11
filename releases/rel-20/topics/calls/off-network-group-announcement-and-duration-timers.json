@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-calls-off-network-group-announcement-and-duration-timers",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-announcement-and-duration-timers-periodic-tfg2",
+      "title": "周期通告的 TFG2 随刷新间隔变化",
+      "conditions": [
+        "计算周期通告定时器；以 R 表示这通呼叫的刷新间隔。"
+      ],
+      "conclusion": "客户端须生成在 0 到 1 之间均匀分布的随机数 u，将 TFG2 设为 R × (2/3 + 2u/3) 秒。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.1.1.1"
+          ],
+          "items": [
+            "步骤 1–2 及公式"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-announcement-and-duration-timers-probe-tfg2",
+      "title": "探测后的 TFG2 使用另一条公式",
+      "conditions": [
+        "按探测后的通告规则设置 TFG2。"
+      ],
+      "conclusion": "客户端须生成在 0 到 1 之间均匀分布的随机数 u，将 TFG2 设为 u/12 秒；此公式不含刷新间隔。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.1.1.2"
+          ],
+          "items": [
+            "步骤 1–2 及公式"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-announcement-and-duration-timers-remaining-tfg6",
+      "title": "TFG6 从组配置最长时限中扣除已用时间",
+      "conditions": [
+        "客户端计算最长时限定时器 TFG6。"
+      ],
+      "conclusion": "TFG6 = X − (Y − Z) 秒。X 取组配置 /<x>/<x>/OffNetwork/MaxDuration 的值；Y 是自 1970 年 1 月 1 日 UTC 零时起、不计闰秒的当前 UTC 秒数。若收到的 GROUP CALL ANNOUNCEMENT 触发本次计算，Z 取其 Call start time 信息元素；否则取已保存的呼叫开始时间。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.1.2"
+          ],
+          "items": [
+            "公式及 X、Y、Z 的定义"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-probe"
+  ],
+  "limitations": [
+    "这三个条款规定定时器取值，不规定 TFG6 算出负值时如何处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

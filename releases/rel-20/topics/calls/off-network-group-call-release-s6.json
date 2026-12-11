@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-release-s6",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-release-s6-refresh",
+      "title": "收到同组通告就刷新五项信息并重启 TFG5",
+      "conditions": [
+        "客户端在 S6，收到 GROUP CALL ANNOUNCEMENT，消息的 MCPTT 组 ID 与本呼叫保存的组 ID 相同。"
+      ],
+      "conclusion": "客户端须用消息中的值更新已存 SDP、呼叫标识、发起用户 MCPTT ID、刷新间隔和呼叫开始时间，再停止、启动 TFG5，留在 S6。此处的入站匹配条件没有另列呼叫标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.5.2"
+          ],
+          "items": [
+            "步骤 1–8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-release-s6-user-rejoins",
+      "title": "用户再次发起同组呼叫时按终止侧话权角色加入",
+      "conditions": [
+        "客户端在 S6，用户要求发起的 MCPTT 组 ID 与本呼叫保存的组 ID 相同。"
+      ],
+      "conclusion": "停止 TFG5，客户端须按保存的 SDP 建立媒体会话，以终止侧话权参与者身份按 TS 24.380 §7.2 启动话权控制。用保存的呼叫开始时间按 §10.2.2.4.1.2 启动 TFG6，按 §10.2.2.4.1.1.1 启动 TFG2，转到 S3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.5.3"
+          ],
+          "items": [
+            "步骤 1–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-release-s6-timeout",
+      "title": "TFG5 到期时清六项数据并返回 S1",
+      "conditions": [
+        "客户端在 S6，TFG5 到期。"
+      ],
+      "conclusion": "客户端须释放保存的 SDP、呼叫标识、发起用户 MCPTT ID、刷新间隔、MCPTT 组 ID 和呼叫开始时间，按 §10.2.3.4.10 或 §10.2.3.4.11 销毁呼叫类型控制状态机，基本呼叫控制状态机转到 S1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.5.4"
+          ],
+          "items": [
+            "步骤 1–8"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-release-by-state",
+    "r20-calls-off-network-group-call-release-s7",
+    "r20-calls-off-network-basic-group-call-states"
+  ],
+  "limitations": [
+    "通告处理和用户重新发起均要求组 ID 匹配。本主题不展开所引的定时器取值及呼叫类型状态机销毁程序。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "topic_id": "r20-calls-off-network-group-setup-incoming-announcement",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 基本组呼；客户端在 S1 收到 GROUP CALL ANNOUNCEMENT，通告的组 ID 与其他状态机为其呼叫保存的组 ID 均不匹配。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-setup-incoming-announcement-scope-and-context",
+      "title": "入站组 ID 不与其他状态机已存组 ID 相同",
+      "conditions": [],
+      "conclusion": "客户端须从通告保存 SDP、呼叫标识、发起用户的 MCPTT ID、刷新间隔、组 ID 和呼叫开始时间，并创建呼叫类型控制状态机。本条与 S2 收到匹配本机已存组 ID 的通告条件不同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.3"
+          ],
+          "items": [
+            "触发条件、步骤 1–7"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.2"
+          ],
+          "items": [
+            "S2 匹配条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-incoming-announcement-wait",
+      "title": "需要本地用户应答，才启动 TFG4 等待",
+      "conditions": [
+        "终止 UE 配置为接到来呼时需要用户应答。"
+      ],
+      "conclusion": "客户端须启动 TFG4；通告带确认模式指示则进 S5，否则进 S4。确认模式决定进入哪个等待状态，不决定是否需要等用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.3"
+          ],
+          "items": [
+            "步骤 8a–c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-incoming-announcement-automatic",
+      "title": "无需用户应答，自动建立媒体和话权",
+      "conditions": [
+        "终止 UE 配置为接到来呼时无需用户应答。"
+      ],
+      "conclusion": "客户端须按保存的 SDP 建立媒体，以终止方话权参与者启动话权控制。若通告带确认模式指示，还须生成并发送 GROUP CALL ACCEPT；无该指示时本分支不要求发送。随后须按 §10.2.2.4.1.2、§10.2.2.4.1.1.1 分别启动 TFG6、TFG2，进入 S3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.3"
+          ],
+          "items": [
+            "步骤 9a–f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-incoming-announcement-accept-values",
+      "title": "自动入呼时发出的 ACCEPT 使用谁的身份",
+      "conditions": [
+        "无需用户应答，且收到的通告携带确认模式指示。"
+      ],
+      "conclusion": "客户端按 §15.1.4 生成 ACCEPT：呼叫标识和组 ID 取已存值，发送者是本客户端自己的 MCPTT 用户 ID，呼叫类型取呼叫类型状态机已存当前值，并按 §10.2.1.1.1 发送。不要把通告里的发起者 ID 写成接受方的身份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.3"
+          ],
+          "items": [
+            "步骤 9c i(A–D)、ii"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-setup-probe-answer",
+    "r20-calls-off-network-group-setup-user-decisions",
+    "r20-calls-off-network-basic-group-call-context"
+  ],
+  "limitations": [
+    "本地用户应答配置和通告的确认模式指示是两个条件；不能只看其中之一推断用户已经接受或终端已经回执。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

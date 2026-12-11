@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-calls-off-network-group-merge-competing-calls",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 组呼的客户端已处于 S3（已参与呼叫），收到 GROUP CALL ANNOUNCEMENT。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-merge-competing-calls-entry",
+      "title": "同组且有一项呼叫身份不同，才进入合并比较",
+      "conditions": [],
+      "conclusion": "先要求通告的 MCPTT 组 ID 与保存值相同；再检查通告的发起用户 MCPTT ID 或呼叫标识是否不同于相应保存值，满足任一项即可进入比较。发起用户 ID 在这里用于识别差异，不按其大小选呼叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.6.1"
+          ],
+          "items": [
+            "入口及入口条件 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-merge-competing-calls-different-types",
+      "title": "类型不同时可采用通告的三种组合",
+      "conditions": [
+        "组 ID 相同，且发起用户的 MCPTT ID 或呼叫标识至少一项与本地记录不同。",
+        "通告的呼叫类型与本地呼叫类型状态机保存的当前类型不同。"
+      ],
+      "conclusion": "本地是基本组呼、通告是紧迫险情或紧急组呼，或者本地是紧迫险情组呼、通告是紧急组呼时，客户端须采用通告所述呼叫。这些分支不比较开始时间或呼叫标识大小。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.6.1"
+          ],
+          "items": [
+            "合并判据 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-merge-competing-calls-same-type-tie-break",
+      "title": "同类型先比较开始时间；时间相同才比较呼叫标识",
+      "conditions": [
+        "组 ID 相同，且发起用户的 MCPTT ID 或呼叫标识至少一项与本地记录不同。",
+        "通告的呼叫类型等于呼叫类型状态机保存的当前类型。"
+      ],
+      "conclusion": "通告中的开始时间小于本地保存值时，采用通告所述呼叫；开始时间相同，须通告中的呼叫标识小于保存的标识才满足这里的合并判据。原文没有再按发起用户 ID 大小决定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.6.1"
+          ],
+          "items": [
+            "合并判据 3–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-merge-competing-calls-stored-fields-and-floor",
+      "title": "采用选中呼叫的五项信息，再以终止侧身份重启话权控制",
+      "conditions": [
+        "组 ID 相同，且发起用户的 MCPTT ID 或呼叫标识至少一项与本地记录不同。",
+        "通告所述呼叫已满足本条合并判据。"
+      ],
+      "conclusion": "客户端须从通告依次保存 SDP、呼叫标识、发起用户的 MCPTT ID、刷新间隔、呼叫开始时间，再按新保存的 SDP 调整媒体会话，依 TS 24.380 §7.2 以终止侧话权参与者的身份重新启动话权控制。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.6.1"
+          ],
+          "items": [
+            "客户端步骤 1–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-merge-competing-calls-restart-timers-stay-s3",
+      "title": "先重启 TFG6，再重启 TFG2，基本状态仍为 S3",
+      "conditions": [
+        "组 ID 相同，且发起用户的 MCPTT ID 或呼叫标识至少一项与本地记录不同。",
+        "通告所述呼叫已满足本条合并判据。",
+        "已按选中的呼叫调整媒体会话并重新启动话权控制。"
+      ],
+      "conclusion": "客户端须先停 TFG6（最长时长），再按 §10.2.2.4.1.2 的取值启动；接着停 TFG2（呼叫通告），按 §10.2.2.4.1.1.1 的取值启动，仍处于 S3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.6.1"
+          ],
+          "items": [
+            "客户端步骤 7–11"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-basic-group-call-context",
+    "r20-calls-off-network-group-unexpected-events"
+  ],
+  "limitations": [
+    "只说明满足 §10.2.2.4.6.1 判据后采用另一通呼叫的处理；不把未触发合并理解为必须丢弃通告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

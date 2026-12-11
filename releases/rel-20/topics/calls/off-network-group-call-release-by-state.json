@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-release-by-state",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-release-by-state-manual-after-announcement",
+      "title": "已收发过通告时，用户释放进入 S6",
+      "conditions": [
+        "客户端在 S3、S4 或 S5，收到用户释放组呼的指示；此前发过或收过组呼通告。"
+      ],
+      "conclusion": "客户端须释放已建立的媒体会话并停止话权控制；TFG4、TFG2 如在运行则停止，启动 TFG5，并停止仍在运行的 TFG6，转到 S6。停止话权控制按 TS 24.380 §7.2.3.9.2 办理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.5.1"
+          ],
+          "items": [
+            "步骤 1–7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-release-by-state-manual-after-probe",
+      "title": "已发探测但仍在 S2，用户释放进入 S7",
+      "conditions": [
+        "客户端在 S2 等组呼通告，收到用户释放组呼的指示。"
+      ],
+      "conclusion": "客户端须停止探测重传定时器 TFG3，转到 S7。本步骤没有要求停止等待通告的 TFG1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.5.5"
+          ],
+          "items": [
+            "步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-release-by-state-duration-expiry",
+      "title": "S3 下 TFG6 到期也进入 S6",
+      "conditions": [
+        "客户端已参加呼叫（S3），最长时长定时器 TFG6 到期。"
+      ],
+      "conclusion": "客户端须释放媒体会话，按 TS 24.380 §7.2.3.9.2 停止话权控制；TFG2 如在运行则停止。随后启动 TFG5，转到 S6。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.5.9"
+          ],
+          "items": [
+            "步骤 1–5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-release-s6",
+    "r20-calls-off-network-group-call-release-s7",
+    "r20-calls-off-network-basic-group-call-states"
+  ],
+  "limitations": [
+    "这是本端离网基本组呼的退出流程，不表示全组呼叫终止；不为 S2 的释放步骤补上停止 TFG1 的动作。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

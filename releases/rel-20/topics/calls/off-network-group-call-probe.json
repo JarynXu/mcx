@@ -1,0 +1,104 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-probe",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处理离网组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-probe-s1-first-probe",
+      "title": "初发探测前先保存组 ID、创建呼叫类型状态机",
+      "conditions": [
+        "客户端处于 S1，用户要求向指定 MCPTT 组发起组呼。"
+      ],
+      "conclusion": "客户端须保存目标组的 MCPTT 组 ID，创建呼叫类型控制状态机，再按 §15.1.2 生成 GROUP CALL PROBE，将其组 ID 信息元素设为已保存的组 ID，并按 §10.2.1.1.1 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.2.1"
+          ],
+          "items": [
+            "引句及步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-probe-s1-start-timers",
+      "title": "发出首次探测后启动两个定时器，进入 S2",
+      "conditions": [
+        "客户端在 S1 按用户的发呼指示发送初次组呼探测。"
+      ],
+      "conclusion": "客户端须先启动 TFG3（探测重传），再启动 TFG1（等待通告），进入 S2（等待呼叫通告）。这一步没有宣布客户端已加入呼叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.2.1"
+          ],
+          "items": [
+            "引句及步骤 4–7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-probe-s2-retransmission",
+      "title": "TFG3 到期重发仍用原组 ID，仅重启 TFG3",
+      "conditions": [
+        "客户端处于 S2，探测重传定时器 TFG3 到期。"
+      ],
+      "conclusion": "客户端须按 §15.1.2 重新生成 GROUP CALL PROBE，填已保存的组 ID，按 §10.2.1.1.1 发送，再启动 TFG3，留在 S2。这个重传步骤没有要求重启 TFG1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.2.2"
+          ],
+          "items": [
+            "引句及步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-probe-s3-receive",
+      "title": "S3 只在本组探测且响应标志为 false 时重设通告定时器",
+      "conditions": [
+        "客户端已在 S3，收到 GROUP CALL PROBE；消息的组 ID 匹配本呼叫保存的组 ID。"
+      ],
+      "conclusion": "若已保存的探测响应标志为 false，客户端须停止 TFG2、按探测后的短随机间隔重启 TFG2，并把标志置为 true。原值若已是 true，不执行这三项动作。客户端须留在 S3；该流程没有要求在收到探测的当下发出通告。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.2.3",
+            "10.2.2.4.1.1.2"
+          ],
+          "items": [
+            "匹配条件、步骤 1a–c 和步骤 2；步骤 1b 引用的定时公式"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-announcement-and-duration-timers",
+    "r20-calls-off-network-basic-group-call-states",
+    "r20-calls-off-network-group-monp-transport"
+  ],
+  "limitations": [
+    "这里只说明初发、TFG3 重传和 S3 收到本组探测时的分支，不据此推断 TFG1 超时或收到其他组探测时的处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

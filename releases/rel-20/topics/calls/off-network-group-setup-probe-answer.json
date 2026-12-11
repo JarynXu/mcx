@@ -1,0 +1,78 @@
+{
+  "topic_id": "r20-calls-off-network-group-setup-probe-answer",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 基本组呼；客户端在 S2 收到 GROUP CALL ANNOUNCEMENT，其 MCPTT 组 ID 与本机为这通呼叫保存的组 ID 相同。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-setup-probe-answer-stop-wait",
+      "title": "收到匹配通告即停止探测与等待",
+      "conditions": [],
+      "conclusion": "客户端须停止探测重传计时器 TFG3 和等待通告计时器 TFG1；这里匹配的是组 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.2"
+          ],
+          "items": [
+            "触发条件、步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-probe-answer-adopt",
+      "title": "沿用收到的呼叫信息",
+      "conditions": [],
+      "conclusion": "客户端须从通告保存五项：SDP、呼叫标识、发起者的 MCPTT 用户 ID、刷新间隔和呼叫开始时间。本分支不重新选呼叫标识，也不把收到通告的时刻改作开始时间。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.2"
+          ],
+          "items": [
+            "步骤 3–7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-probe-answer-join",
+      "title": "以终止方话权角色加入",
+      "conditions": [],
+      "conclusion": "用已存 SDP 建立媒体会话，以终止方话权参与者启动话权控制，按 §10.2.2.4.1.2 启动 TFG6、按 §10.2.2.4.1.1.1 启动 TFG2，进入 S3。本分支未列等待用户确认或发 GROUP CALL ACCEPT 的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.2"
+          ],
+          "items": [
+            "步骤 8–12"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-setup-probe-timeout",
+    "r20-calls-off-network-group-setup-incoming-announcement",
+    "r20-calls-off-network-basic-group-call-states"
+  ],
+  "limitations": [
+    "此分支只写 S2 且组 ID 匹配的通告；不能把 S1 收到新来呼时的用户确认流程直接套过来。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

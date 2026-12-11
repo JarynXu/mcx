@@ -1,0 +1,95 @@
+{
+  "topic_id": "r20-calls-off-network-group-setup-probe-timeout",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 基本组呼；客户端处于 S2（等待通告），等待通告的 TFG1 到期。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-setup-probe-timeout-timeout",
+      "title": "决定自行发起呼叫的是 TFG1 到期",
+      "conditions": [],
+      "conclusion": "若负责重传探测的 TFG3 仍在运行，客户端须停止它。本条的进入条件是等待通告的 TFG1 到期，不是 TFG3 到期。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.1"
+          ],
+          "items": [
+            "触发条件、步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-probe-timeout-local-context",
+      "title": "先形成本次呼叫的本地数据",
+      "conditions": [],
+      "conclusion": "客户端须按 §10.2.1.1.2 生成并保存 SDP；在 0 到 65535 之间均匀随机选取并保存呼叫标识；选取并保存刷新间隔，以自己的 MCPTT 用户 ID 和当前 UTC 时间分别记录发起者与开始时刻。本版注说明刷新间隔固定为 10 秒。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.1"
+          ],
+          "items": [
+            "步骤 2–6、末注"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-probe-timeout-announcement-contents",
+      "title": "通告的业务数据与呼叫类型从哪里取",
+      "conditions": [],
+      "conclusion": "客户端须生成 GROUP CALL ANNOUNCEMENT：呼叫标识、刷新间隔、SDP、发起者的 MCPTT ID、组 ID 和开始时刻均取已保存的值；当前呼叫类型、上次改变类型的时刻及变更者来自呼叫类型控制状态机。确认模式指示（Confirm mode indication）可以携带，不是必填项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.1"
+          ],
+          "items": [
+            "步骤 7a–j"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-setup-probe-timeout-originate-and-enter",
+      "title": "发送通告后，以发起方角色入呼",
+      "conditions": [],
+      "conclusion": "客户端须按 §10.2.1.1.1 发送通告，依已存 SDP 建立媒体会话，按 TS 24.380 §7.2 以发起方话权参与者启动话权控制；按 §10.2.2.4.1.2 用已存开始时间启动 TFG6，按 §10.2.2.4.1.1.1 启动 TFG2，再进入 S3。该流程没有等待对端 ACCEPT 的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.4.3.1"
+          ],
+          "items": [
+            "步骤 8–13"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-setup-probe-answer",
+    "r20-calls-off-network-group-session-description",
+    "r20-calls-off-network-group-monp-transport"
+  ],
+  "limitations": [
+    "10 秒是本版的刷新间隔，不是 TFG1 的超时时长，也不是本条给 TFG2 指定的定值。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
