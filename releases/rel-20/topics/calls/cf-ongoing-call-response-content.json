@@ -1,0 +1,79 @@
+{
+  "topic_id": "r20-calls-cf-ongoing-call-response-content",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。预安排 MCPTT 组呼已在进行，控制 MCPTT 功能（CF）处理加入请求，未在前面的步骤拒绝请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-ongoing-call-response-content-sdp-existing",
+      "title": "用 SDP answer 回答来件里的 offer，并标明会话已存在",
+      "conditions": [],
+      "conclusion": "CF 须按 §6.3.3.2.3.2 生成 SIP 200 (OK)，按 §6.3.3.2.1 在响应里放入对入站 SIP INVITE 中 SDP offer 的 SDP answer。响应还须按 §4.4 带上警告文本 `123 MCPTT session already exists`。123 是警告码，响应状态仍是 200。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 15)h)–j)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-ongoing-call-response-content-alert-pending",
+      "title": "紧急告警请求未获授权时附加 149",
+      "conditions": [
+        "收到的 SIP re-INVITE 带有值为 true 的 alert indication，且按 §6.3.3.1.13.1 判定，该 MCPTT 紧急告警请求未获授权。"
+      ],
+      "conclusion": "CF 须按 §4.4 在同一个 200 OK 的 Warning 头中写入 `149 SIP INFO request pending`。此处判定的是紧急告警请求的授权。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 15)k)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-ongoing-call-response-content-peril-pending",
+      "title": "请求紧迫险情，但组内已有紧急呼叫时也附加 149",
+      "conditions": [
+        "收到的 SIP re-INVITE 中，`application/vnd.3gpp.mcptt-info+xml` 消息体的 `<imminentperil-ind>` 为 true，同时该组的 in-progress emergency state 为 true。"
+      ],
+      "conclusion": "CF 须按 §4.4 在同一个 200 OK 的 Warning 头中写入 `149 SIP INFO request pending`。注 8 解释：组里正在进行优先级更高的紧急呼叫，拒绝的是请求中的紧迫险情呼叫诉求；请求本身按紧急级别的优先级获准。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 15)l)、注 8"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-ongoing-call-response-delivery"
+  ],
+  "limitations": [
+    "15)i) 的原文写的是收到的 INVITE，15)k)、l) 写的是收到的 re-INVITE。不能据这两项把 149 作为所有首次 INVITE 的 200 响应必带的警告。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
