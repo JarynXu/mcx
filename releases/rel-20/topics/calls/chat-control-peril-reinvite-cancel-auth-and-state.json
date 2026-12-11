@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-chat-control-peril-reinvite-cancel-auth-and-state",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.3。控制 MCPTT 功能处理聊天组会话的 SIP re-INVITE；来件的 application/vnd.3gpp.mcptt-info+xml 正文中 imminentperil-ind 明确为 false。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-peril-reinvite-cancel-auth-and-state-deny",
+      "title": "未授权的撤销在 403 中也返回 false",
+      "conditions": [
+        "按 §6.3.3.1.13.6，撤销紧迫险情组呼的请求未获授权。"
+      ],
+      "conclusion": "控制功能须以 SIP 403 (Forbidden) 拒绝 re-INVITE，按附录 F.1 在该响应的 MCPTT 信息正文中将 mcpttinfo/mcptt-Params/imminentperil-ind 设为 false，按 TS 24.229 发送 403 并跳过余下步骤。此分支不要求组状态为 true。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 3 引句、3a)、3b)i)–iii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-peril-reinvite-cancel-auth-and-state-priority",
+      "title": "核对普通组呼的优先级",
+      "conditions": [
+        "按 §6.3.3.1.13.6 获准撤销紧迫险情组呼，且进入步骤 4 时，组的进行中紧迫险情状态为 true。"
+      ],
+      "conclusion": "须检查来件含 Resource-Priority，命名空间为 RFC 8101 的 MCPTT 专用命名空间，优先级为普通优先级 MCPTT 组呼指定的级别。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 4 引句、4a) 引句、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-peril-reinvite-cancel-auth-and-state-update",
+      "title": "不符合优先级条件时等待 UPDATE 的 200",
+      "conditions": [
+        "按 §6.3.3.1.13.6 获准撤销紧迫险情组呼，且进入步骤 4 时，组的进行中紧迫险情状态为 true。",
+        "来件缺少 Resource-Priority，或其命名空间或优先级不符。"
+      ],
+      "conclusion": "须执行 §6.3.3.1.8，收到对该过程所发 SIP UPDATE 的 200 (OK) 响应后才继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 4 引句、4a)i)–ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-peril-reinvite-cancel-auth-and-state-state-cache",
+      "title": "更新组状态，并记录该用户的组呼状态",
+      "conditions": [
+        "按 §6.3.3.1.13.6 获准撤销紧迫险情组呼，且进入步骤 4 时，组的进行中紧迫险情状态为 true。",
+        "已通过步骤 4a 的优先级检查；若不符合，已收到对 §6.3.3.1.8 所发 UPDATE 的 200 (OK)。"
+      ],
+      "conclusion": "须将组的进行中紧迫险情状态置为 false，并在缓存中记录该 MCPTT 用户已无尚未结束的紧迫险情组呼。不是清空该用户、该组或告警的缓存。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 4 引句、4a)–c)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-peril-reinvite-cancel-member-signalling",
+    "r20-calls-chat-control-reinvite-emergency-cancel-auth-and-cache"
+  ],
+  "limitations": [
+    "拒绝分支的 403 正文虽为 false，不能据此判为撤销成功或断言组当前状态。注 3 使用 emergency group state cancellation；4b、4c 的动作对象仍是 imminent peril。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-chat-control-peril-reinvite-cancel-member-signalling",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.3。控制 MCPTT 功能处理聊天组会话的 SIP re-INVITE；来件的 application/vnd.3gpp.mcptt-info+xml 正文中 imminentperil-ind 明确为 false。",
+    "按 §6.3.3.1.13.6 获准撤销紧迫险情组呼，且进入步骤 4 时，组的进行中紧迫险情状态为 true。",
+    "已通过步骤 4a 的优先级检查；若不符合，已收到对 §6.3.3.1.8 所发 UPDATE 的 200 (OK)。",
+    "步骤 4b 已将组的进行中紧迫险情状态置为 false，4c 已缓存该用户不再有未结束的紧迫险情组呼。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-peril-reinvite-cancel-member-signalling-joined",
+      "title": "向其他已归属且已加入的成员逐一发送 re-INVITE",
+      "conditions": [
+        "接收者为该组其他已归属（affiliated）且已加入（joined）的成员。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.15 生成 SIP re-INVITE，并按 TS 24.229 逐一发往这些成员的 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 4d) 引句、4d)i)、注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-peril-reinvite-cancel-member-signalling-media",
+      "title": "该成员 re-INVITE 的 200 才触发对应媒体交互",
+      "conditions": [
+        "上述已归属且已加入成员的 re-INVITE 已发出；收到对该 re-INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "控制功能须按 TS 24.380 与媒体面交互。触发的是对发往该成员的 re-INVITE 的响应，不是 4a 的 UPDATE 响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 4a)ii)、4d)i)–ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-peril-reinvite-cancel-member-signalling-message",
+      "title": "向已归属但未加入的成员逐一发送 MESSAGE",
+      "conditions": [
+        "接收者已归属于该组，但尚未加入该组会话。"
+      ],
+      "conclusion": "须为每个这样的成员按 §6.3.3.1.11 生成 SIP MESSAGE，通知该 MCPTT 用户的紧迫险情呼叫已撤销；在 application/vnd.3gpp.mcptt-info+xml 正文中将 imminentperil-ind 置为 false，按 TS 24.229 发出。这里没有以 MESSAGE 响应触发媒体交互的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 4e) 引句、4e)i)–iii)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-peril-reinvite-cancel-auth-and-state"
+  ],
+  "limitations": [
+    "注 4 说 emergency group state 和 MCPTT emergency alert if applicable；步骤 4d–e 没有据此指令变更紧急状态或清除紧急告警。此处不推断未归属成员的处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

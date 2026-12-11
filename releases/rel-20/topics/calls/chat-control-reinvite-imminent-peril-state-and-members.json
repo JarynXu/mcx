@@ -1,0 +1,140 @@
+{
+  "topic_id": "r20-calls-chat-control-reinvite-imminent-peril-state-and-members",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.3。控制 MCPTT 功能处理带紧迫险情指示的聊天组呼 re-INVITE；已进入步骤 2 并完成步骤 2a 的优先级检查。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-reinvite-imminent-peril-state-and-members-notify-other-affiliates",
+      "title": "用户给出新指示时，按归属向其他成员发 MESSAGE",
+      "conditions": [
+        "组的进行中紧迫险情状态已为 true，且本 MCPTT 用户给出新的紧迫险情指示。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.11 为其他每个已归属成员生成 SIP MESSAGE，在 application/vnd.3gpp.mcptt-info+xml 正文中把 imminentperil-ind 置为 true，再按 TS 24.229 发送。收件人不限于已加入通话的成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 2b 引句、2b i A–B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-imminent-peril-state-and-members-enter-peril",
+      "title": "将原为 false 的组紧迫险情状态设为 true",
+      "conditions": [
+        "组的进行中紧迫险情状态原为 false。"
+      ],
+      "conclusion": "控制功能须将组的进行中紧迫险情状态置为 true。这里改变的是组状态，与缓存某个用户发起呼叫的事实是两个动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 2c 引句、2c i 和 iv"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-imminent-peril-state-and-members-reinvite-joined",
+      "title": "为其他已归属且已加入的参与者生成 re-INVITE",
+      "conditions": [
+        "组的进行中紧迫险情状态原为 false，本次转为 true。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.15 为其他已归属且已加入聊天组呼的参与者生成紧迫险情组呼的 SIP re-INVITE。步骤 2c ii 规定生成，未在此项另列逐人发送和应答处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 2c 引句、2c i–ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-imminent-peril-state-and-members-invite-not-joined",
+      "title": "为已归属但未加入的成员逐人发送 INVITE",
+      "conditions": [
+        "组的进行中紧迫险情状态原为 false，本次转为 true。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.7 为已归属但未加入的成员生成紧迫险情组呼的 SIP INVITE，按 TS 24.229 发往每个此类成员的 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 2c 引句、2c i、2c iii A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-imminent-peril-state-and-members-initial-invite-ok-media",
+      "title": "发给未加入成员的 INVITE 收到 200 后与媒体面交互",
+      "conditions": [
+        "组的进行中紧迫险情状态原为 false，本次转为 true。",
+        "控制功能收到对上述发给已归属但未加入成员的 SIP INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "控制功能须按 TS 24.380 与媒体面交互。这里的 200 是对该 INVITE 的响应，不是对已加入参与者的 re-INVITE 或优先级修正 UPDATE 的响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 2c 引句、2c iii A–B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-reinvite-imminent-peril-state-and-members-cache-originator",
+      "title": "在两个分支分别记下发起人",
+      "conditions": [
+        "组已处于紧迫险情状态且该用户给出新的紧迫险情指示，或组的进行中紧迫险情状态原为 false 并在本次转为 true。"
+      ],
+      "conclusion": "控制功能须缓存该 MCPTT 用户已发起紧迫险情呼叫的信息。步骤 2b ii 和 2c iv 分别规定这一动作；没有指定缓存的数据结构。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.3"
+          ],
+          "items": [
+            "步骤 2b 引句、2b ii；2c 引句、2c i、2c iv"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-peril-reinvite-admission-and-priority",
+    "r20-calls-chat-control-invite-imminent-peril-state-and-members"
+  ],
+  "limitations": [
+    "步骤 2c iii 的媒体处理只指发给未加入成员的 INVITE 所获的 200 (OK)；步骤 2b–c 未要求启动紧急组呼定时器 TNG2。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
