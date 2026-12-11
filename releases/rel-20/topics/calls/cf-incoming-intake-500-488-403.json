@@ -1,0 +1,120 @@
+{
+  "topic_id": "r20-calls-cf-incoming-intake-500-488-403",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2：MCPTT 组的控制功能收到发给自己的 SIP INVITE。以下是受理预安排组呼时的前三项检查，以及紧急或紧迫险情指示何时触发请求验证。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-incoming-intake-500-488-403-500",
+      "title": "资源或拥塞：500 是可选拒绝",
+      "conditions": [
+        "资源不足导致控制功能无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "控制功能可以用 SIP 500（Server Internal Error）拒绝 INVITE。选择拒绝时，500 可以携带 `Retry-After`；拒绝分支可跳过余下步骤。该条件不要求每次都拒绝，也不要求每个 500 都给出重试时间。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-500-488-403-policy",
+      "title": "获准的紧急或紧迫险情组呼：本地策略可以选择接受",
+      "conditions": [
+        "在步骤 1) 的场景下，来件的紧急或紧迫险情指示为 true，且始发相应组呼的请求已经获准。"
+      ],
+      "conclusion": "注 1 说明控制功能可按本地策略选择接受。紧急组呼始发授权按 §6.3.3.1.13.2 判定，紧迫险情组呼始发授权按 §6.3.3.1.13.5 判定。指示为 true 不等于已经授权，已授权也不等于必须接受。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 1) 注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-500-488-403-488",
+      "title": "媒体检查：须同时满足两个条件",
+      "conditions": [
+        "该 INVITE 继续到步骤 2)。"
+      ],
+      "conclusion": "控制功能须检查媒体参数是否可接受，以及 SDP offer 中是否提供 MCPTT 语音编解码器。任何一项不满足，就须用 SIP 488（Not Acceptable Here）拒绝，并跳过余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-500-488-403-403",
+      "title": "Accept-Contact：缺任一指定特征就回 403",
+      "conditions": [
+        "该 INVITE 继续到步骤 3)。"
+      ],
+      "conclusion": "若 Accept-Contact 不含 `g.3gpp.mcptt` 媒体特征标签，或不含带指定值 `urn:urn-7:3gpp-service.ims.icsi.mcptt` 的 `g.3gpp.icsi-ref` 标签，控制功能须回 SIP 403（Forbidden）并停止后续处理。不是两项都缺才拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 3)a)、3)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-500-488-403-validate",
+      "title": "紧急或紧迫险情元素存在：须验证请求",
+      "conditions": [
+        "INVITE 的 `application/vnd.3gpp.mcptt-info+xml` 正文中含有 `<emergency-ind>` 或 `<imminentperil-ind>` 元素。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.17 验证请求。步骤 4) 看的是元素有没有出现，并未要求它的值为 true；这一点不同于步骤 1) 注 1 的策略条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-incoming-intake-users-group-and-progress",
+    "r20-calls-check-incoming-prearranged-group-invite-at-terminating-participating-function"
+  ],
+  "limitations": [
+    "本页到步骤 4) 为止。通过这些检查不等于组呼已获准建立。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

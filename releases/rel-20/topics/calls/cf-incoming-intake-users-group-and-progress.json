@@ -1,0 +1,101 @@
+{
+  "topic_id": "r20-calls-cf-incoming-intake-users-group-and-progress",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2 定义了控制 MCPTT 功能（CF）处理预安排组呼时所用的术语。以下标识和指示都来自 `application/vnd.3gpp.mcptt-info+xml` 正文。读字段前先看消息方向。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-incoming-intake-users-group-and-progress-incoming",
+      "title": "入站 INVITE：谁发起、呼叫哪个组",
+      "conditions": [
+        "CF 收到发给该组控制功能的 SIP INVITE。"
+      ],
+      "conclusion": "条文说的“入站 INVITE 中的 MCPTT ID”是主叫用户的 MCPTT ID，取自 `<mcptt-calling-user-id>`；“入站 INVITE 中的组标识”取自 `<mcptt-request-uri>`。后者是 XML 元素，不是 SIP 请求行。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "段首定义 1)、2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-users-group-and-progress-outgoing",
+      "title": "出站 INVITE：被叫用户的标识",
+      "conditions": [
+        "条文提到“出站 SIP INVITE 中的 MCPTT ID”。"
+      ],
+      "conclusion": "这里指被叫用户的 MCPTT ID，取自出站正文的 `<mcptt-request-uri>`。同名元素在入站消息里给出组标识，不能按字段名把两端都解释成组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "段首定义 2)、3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-users-group-and-progress-required",
+      "title": "183 中的必需组成员指示",
+      "conditions": [
+        "某 MCPTT 组的非控制 MCPTT 功能发出 SIP 183（Session Progress）。"
+      ],
+      "conclusion": "条文所说的“必需组成员指示”是该 183 正文的 `<required>` 值为 true。仅看到响应码 183 还不能判断有此指示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "段首定义 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-incoming-intake-users-group-and-progress-emergency-peril",
+      "title": "紧急与紧迫险情是两个元素",
+      "conditions": [
+        "CF 读取入站 INVITE 中的紧急或紧迫险情指示。"
+      ],
+      "conclusion": "紧急指示取自 `<emergency-ind>`；紧迫险情指示取自 `<imminentperil-ind>`。这里定义的是指示指哪个元素，没有为省略元素规定默认值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "段首定义 5)、6)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-incoming-intake-500-488-403",
+    "r20-calls-address-prearranged-group-invite-to-user-at-controlling-function"
+  ],
+  "limitations": [
+    "这些定义限定在本条中，不是对所有 SIP 消息作字段映射；“必需组成员”也不是对收到任意 183 的笼统解释。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
