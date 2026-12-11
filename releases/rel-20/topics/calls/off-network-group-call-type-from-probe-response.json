@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-type-from-probe-response",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 客户端的呼叫类型控制状态机在 T0，且收到的 GROUP CALL ANNOUNCEMENT 是对 GROUP CALL PROBE 的响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-type-from-probe-response-emergency",
+      "title": "紧急通告：写入紧急类型、启动 TFG13、进入 T1",
+      "conditions": [
+        "通告的 Call type IE 为 EMERGENCY GROUP CALL；步骤 1 没有额外的已存类型条件。"
+      ],
+      "conclusion": "客户端须保存紧急组呼类型及对应的 ProSe 逐包优先级，取通告携带的上次类型变更时间、上次变更类型的用户存入本地，按 §10.2.3.4.1.1 规定的取值启动隐式紧急降级定时器 TFG13，然后进入 T1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.3"
+          ],
+          "items": [
+            "步骤 1a–f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-from-probe-response-imminent-peril",
+      "title": "紧迫险情通告：本地非紧急才启动 TFG14、进入 T3",
+      "conditions": [
+        "通告的 Call type IE 为 IMMINENT PERIL GROUP CALL，且客户端已存类型不是 EMERGENCY GROUP CALL。"
+      ],
+      "conclusion": "客户端须保存紧迫险情组呼类型及对应的 ProSe 逐包优先级，取通告携带的上次类型变更时间、上次变更类型的用户存入本地，按 §10.2.3.4.1.2 规定的取值启动隐式紧迫险情降级定时器 TFG14，然后进入 T3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.3"
+          ],
+          "items": [
+            "步骤 2a–f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-from-probe-response-basic",
+      "title": "基本通告：本地也为基本，才按本条进入 T2",
+      "conditions": [
+        "通告的 Call type IE 与客户端已存类型均为 BASIC GROUP CALL。"
+      ],
+      "conclusion": "客户端须保存通告携带的上次类型变更时间、上次变更类型的用户，并进入 T2。本分支不要求重设类型、逐包优先级或启动降级定时器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.3"
+          ],
+          "items": [
+            "步骤 3a–c"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-type-at-probe",
+    "r20-calls-off-network-group-setup-probe-answer"
+  ],
+  "limitations": [
+    "不适用于未作为探测响应的通告。",
+    "不为未匹配本条分支的类型组合推断拒接、清除状态或降级；这里的 T 状态不等同于基本呼叫控制的 S 状态。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

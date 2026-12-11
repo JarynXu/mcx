@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-type-at-probe",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 客户端的呼叫类型控制状态机在 T0；用户要求发起对指定 MCPTT 组的呼叫探测。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-type-at-probe-stored-emergency",
+      "title": "已存紧急状态为真：看组是否允许紧急呼叫",
+      "conditions": [
+        "§12.2.2.2 紧急告警状态机的已存紧急状态为真，且组配置 /<x>/<x>/Common/AllowedEmergencyCall 为真。"
+      ],
+      "conclusion": "客户端须保存紧急组呼类型和 TS 24.483 所规定的离网紧急组呼对应的 ProSe 逐包优先级。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.2"
+          ],
+          "items": [
+            "步骤 1a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-at-probe-requested-emergency",
+      "title": "已存紧急状态为假：请求紧急呼叫须满足用户和组两项条件",
+      "conditions": [
+        "已存紧急状态为假，用户发起紧急呼叫。",
+        "用户档 /<x>/<x>/Common/MCPTTGroupCall/EmergencyCall/Enabled 和组配置 /<x>/<x>/Common/AllowedEmergencyCall 均为真。"
+      ],
+      "conclusion": "客户端须保存紧急组呼类型和 TS 24.483 所规定的离网紧急组呼对应的 ProSe 逐包优先级。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.2"
+          ],
+          "items": [
+            "步骤 2a i–ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-at-probe-requested-imminent-peril",
+      "title": "已存紧急状态为假：请求紧迫险情组呼须满足它自己的两项条件",
+      "conditions": [
+        "已存紧急状态为假，用户发起紧迫险情（imminent peril）组呼。",
+        "用户档 /<x>/<x>/Common/MCPTTGroupCall/ImminentPerilCall/Authorised 和组配置 /<x>/<x>/Common/AllowedImminentPerilCall 均为真。"
+      ],
+      "conclusion": "客户端须保存紧迫险情组呼类型和 TS 24.483 所规定的离网紧迫险情组呼对应的 ProSe 逐包优先级。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.2"
+          ],
+          "items": [
+            "步骤 2b i–ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-at-probe-requested-basic",
+      "title": "只有请求本身不是这两种特殊呼叫，才走这里的基本组呼分支",
+      "conditions": [
+        "已存紧急状态为假，且用户发起的组呼既非紧急呼叫，也非紧迫险情组呼。"
+      ],
+      "conclusion": "客户端须保存基本组呼类型和 TS 24.483 所规定的离网基本组呼对应的 ProSe 逐包优先级。这不是特殊呼叫授权检查失败后的兜底。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.2"
+          ],
+          "items": [
+            "步骤 2c i–ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-at-probe-stamp-and-stay",
+      "title": "时间用当前 UTC，用户用自己，状态仍是 T0",
+      "conditions": [
+        "步骤 3–5 在类型条件分支之外。"
+      ],
+      "conclusion": "客户端须把已存的上次类型变更时间设为当前 UTC，把上次变更类型的用户设为自己的 MCPTT 用户 ID，并留在 T0。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.2"
+          ],
+          "items": [
+            "步骤 3–5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-type-from-probe-response",
+    "r20-calls-off-network-group-call-probe"
+  ],
+  "limitations": [
+    "本条没有为请求的特殊类型缺少授权或组能力的组合规定基本类型兜底。",
+    "T0 是呼叫类型控制状态；消息发送和 S1/S2 的变化属于基本呼叫控制。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

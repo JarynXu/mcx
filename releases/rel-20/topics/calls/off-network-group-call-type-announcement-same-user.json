@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-type-announcement-same-user",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端处于 T1（紧急）、T2（基本）或 T3（紧迫险情）并已参与离网组呼；收到 GROUP CALL ANNOUNCEMENT，其中 MCPTT group ID 和 Call identifier 均匹配当前呼叫。",
+    "通告里的 Last user to change call type 与本地保存的上次变更人相同，通告的 Last call type change time 严格晚于本地记录。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-type-announcement-same-user-record-newer-time",
+      "title": "同一变更人的较新通告须刷新时间，即使类型相同",
+      "conditions": [
+        "已满足相同变更人及时间严格较新的共同条件；无需类型发生变化。"
+      ],
+      "conclusion": "客户端须把已保存的上次类型变更时间设为通告给出的时间。时间相等不满足本分支；比较的是上次类型变更时间，不是呼叫开始时间。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.7.2"
+          ],
+          "items": [
+            "引句、步骤 1 及 1a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-announcement-same-user-emergency",
+      "title": "通告要求紧急，本机尚非紧急",
+      "conditions": [
+        "通告的 Call type 为紧急，本机保存的类型不是紧急。"
+      ],
+      "conclusion": "除更新上次变更时间外，客户端须把类型设为紧急，按 TS 24.483 选对应离网组呼的 ProSe 逐包优先级；停止运行中的 TFG14，按 §10.2.3.4.1.1 启动 TFG13，进入 T1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.7.2"
+          ],
+          "items": [
+            "引句、步骤 1、1a、1b(i–v)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-announcement-same-user-imminent-peril",
+      "title": "通告要求紧迫险情，本机当前可以是基本或紧急",
+      "conditions": [
+        "通告的 Call type 为紧迫险情，本机保存的类型不是紧迫险情。"
+      ],
+      "conclusion": "除更新上次变更时间外，客户端须把类型设为紧迫险情，按 TS 24.483 选对应离网组呼的 ProSe 逐包优先级；停止运行中的 TFG13，按 §10.2.3.4.1.2 启动 TFG14，进入 T3。条件不是仅限由基本升级。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.7.2"
+          ],
+          "items": [
+            "引句、步骤 1、1a、1c(i–v)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-announcement-same-user-basic",
+      "title": "通告要求基本，本机尚非基本",
+      "conditions": [
+        "通告的 Call type 为基本，本机保存的类型不是基本。"
+      ],
+      "conclusion": "除更新上次变更时间外，客户端须把类型设为基本，按 TS 24.483 选对应离网基本组呼的 ProSe 逐包优先级；分别停止运行中的 TFG13、TFG14，进入 T2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.7.2"
+          ],
+          "items": [
+            "引句、步骤 1、1a、1d(i–v)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-type-upgrade-request",
+    "r20-calls-off-network-group-call-type-announcement-other-user"
+  ],
+  "limitations": [
+    "这是收到通告的处理，不是本机用户发起升级。时间相等或更早不满足步骤 1。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

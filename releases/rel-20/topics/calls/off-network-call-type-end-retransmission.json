@@ -1,0 +1,80 @@
+{
+  "topic_id": "r20-calls-off-network-call-type-end-retransmission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 组呼的客户端处于 T2（基本组呼进行中）；TFG11（紧急 END 重传）或 TFG12（紧迫险情 END 重传）到期。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-call-type-end-retransmission-rebuild",
+      "title": "由到期定时器决定重传哪条 END；五个字段取保存值",
+      "conditions": [],
+      "conclusion": "TFG11 到期须重新生成 GROUP CALL EMERGENCY END（§15.1.15）；TFG12 到期须重新生成 GROUP CALL IMMINENT PERIL END（§15.1.14）。呼叫标识、发起用户的 MCPTT ID、MCPTT 组 ID 取自基本呼叫控制状态机所关联呼叫的保存值；最后类型变更时间和最后变更用户取自保存的变更记录，而不是在重传时重新赋当前时间。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.2",
+            "10.2.3.4.8.5"
+          ],
+          "items": [
+            "两条各自的入口及步骤 1、1a–e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-end-retransmission-send-then-count",
+      "title": "先发送 END，再将相应计数器加 1",
+      "conditions": [],
+      "conclusion": "客户端须先按 §10.2.1.1.1 发送所生成的 END，再将相应计数器加 1：TFG11 对应 CFG11，TFG12 对应 CFG12。上限判断不控制已经执行的这次发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.2",
+            "10.2.3.4.8.5"
+          ],
+          "items": [
+            "两条各自的入口及步骤 2–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-end-retransmission-restart-threshold",
+      "title": "加 1 后仍严格小于上限才再次启表，终端仍在 T2",
+      "conditions": [],
+      "conclusion": "在发送并将 CFG11 或 CFG12 加 1 后，只有对应计数仍小于上限，才再启动原定时器 TFG11 或 TFG12；等于上限时不再启动。处理完仍在 T2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.2",
+            "10.2.3.4.8.5"
+          ],
+          "items": [
+            "两条各自的入口及步骤 2–5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-call-type-downgrade-by-user",
+    "r20-calls-off-network-call-type-end-receive-or-timeout"
+  ],
+  "limitations": [
+    "这两个重传分条未给出计数器上限的具体数值；不把“按保存字段生成”解释成原始字节完全相同。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

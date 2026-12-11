@@ -1,0 +1,82 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-type-on-start",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 组呼的呼叫类型状态机处于 T0（等待呼叫建立）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-type-on-start-accept-or-send",
+      "title": "用户接受或 TFG1 到期时本机发送通告，二者择一",
+      "conditions": [],
+      "conclusion": "若本次呼叫需 MCPTT 用户应答且用户已接受，或基本呼叫控制状态机的 TFG1 到期且客户端因此发送 GROUP CALL ANNOUNCEMENT，客户端须按已存当前类型处理。第二个触发指本机发送，不是本机接收通告。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.6"
+          ],
+          "items": [
+            "入口与条件 a、b；步骤 1–3 的类型判断"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-on-start-emergency-or-peril",
+      "title": "已存类型为紧急或紧迫险情：启动各自的隐式降级计时器",
+      "conditions": [
+        "已出现上述两个开始事件之一。"
+      ],
+      "conclusion": "已存类型为紧急组呼时，须按 §10.2.3.4.1.1 的值启动 TFG13，进入 T1；已存类型为紧迫险情组呼（IMMINENT PERIL GROUP CALL）时，须按 §10.2.3.4.1.2 的值启动 TFG14，进入 T3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.6"
+          ],
+          "items": [
+            "步骤 1a–b、2a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-on-start-basic",
+      "title": "已存类型为基本组呼：进入 T2",
+      "conditions": [
+        "已出现上述两个开始事件之一。",
+        "已存当前呼叫类型为 BASIC GROUP CALL。"
+      ],
+      "conclusion": "客户端须进入 T2。本分支没有要求启动 TFG13 或 TFG14。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.6"
+          ],
+          "items": [
+            "步骤 3a，与步骤 1、2 对照"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-setup-probe-timeout",
+    "r20-calls-off-network-group-call-type-incoming-announcement"
+  ],
+  "limitations": [
+    "本条的判断依据是已存当前呼叫类型；不得把用户接受与 TFG1 到期发通告误作必须同时满足。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "topic_id": "r20-calls-off-network-call-type-end-receive-or-timeout",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 组呼的客户端处理收到 END 或隐式降级定时器到期。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-call-type-end-receive-or-timeout-received-history",
+      "title": "收到 END，从收到的两个信息元素抄录变更记录",
+      "conditions": [
+        "T1（紧急组呼）收到 GROUP CALL EMERGENCY END，或 T3（紧迫险情组呼）收到 GROUP CALL IMMINENT PERIL END。"
+      ],
+      "conclusion": "客户端须从收到的 END 分别保存 Last call type change time 及 Last user to change call type 信息元素的值；不能用接收时刻或报文里的发起用户 ID 替换。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.3",
+            "10.2.3.4.8.6"
+          ],
+          "items": [
+            "两条各自的入口及步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-end-receive-or-timeout-received-timers",
+      "title": "收到对应 END 后降为基本组呼，停对应的隐式降级定时器",
+      "conditions": [
+        "T1（紧急组呼）收到 GROUP CALL EMERGENCY END，或 T3（紧迫险情组呼）收到 GROUP CALL IMMINENT PERIL END。"
+      ],
+      "conclusion": "更新变更记录后，客户端须保存 BASIC GROUP CALL 及 TS 24.483 对应的离网基本组呼 ProSe 逐包优先级；紧急分支停 TFG13，紧迫险情分支停 TFG14，然后进入 T2（基本组呼进行中）。接收分支未要求另发 END 或启动 END 重传。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.3",
+            "10.2.3.4.8.6"
+          ],
+          "items": [
+            "两条各自的入口及步骤 1–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-end-receive-or-timeout-implicit-history",
+      "title": "隐式降级记当前 UTC 和呼叫发起用户",
+      "conditions": [
+        "T1 的隐式紧急降级定时器 TFG13 到期，或 T3 的隐式紧迫险情降级定时器 TFG14 到期。"
+      ],
+      "conclusion": "定时器到期就是触发条件，无须先收到 END。客户端须把当前 UTC 保存为最后类型变更时间，把呼叫发起用户的 MCPTT ID 保存为最后变更用户；原文没有指定使用本机 ID 或原升级者的 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.8",
+            "10.2.3.4.8.9"
+          ],
+          "items": [
+            "两条各自的入口及步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-end-receive-or-timeout-implicit-basic",
+      "title": "隐式降级也直接进入基本组呼 T2",
+      "conditions": [
+        "T1 的隐式紧急降级定时器 TFG13 到期，或 T3 的隐式紧迫险情降级定时器 TFG14 到期。"
+      ],
+      "conclusion": "更新变更记录后，客户端须把当前类型置为 BASIC GROUP CALL，保存 TS 24.483 对应的离网基本组呼 ProSe 逐包优先级，并进入 T2。到期处理没有要求另发 END 或启动 END 重传。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.8",
+            "10.2.3.4.8.9"
+          ],
+          "items": [
+            "两条各自的入口及步骤 1–5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-call-type-downgrade-by-user",
+    "r20-calls-off-network-call-type-end-retransmission"
+  ],
+  "limitations": [
+    "只适用于列出的状态与触发事件。§10.2.3.4.8.7 标为 Void，没有另列可执行步骤；这里不规定其他状态收到 END 时的处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

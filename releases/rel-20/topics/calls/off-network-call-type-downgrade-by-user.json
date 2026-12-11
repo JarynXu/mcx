@@ -1,0 +1,124 @@
+{
+  "topic_id": "r20-calls-off-network-call-type-downgrade-by-user",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "离网 MCPTT 组呼的客户端收到用户提出的类型降级指示。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-call-type-downgrade-by-user-emergency-user",
+      "title": "T1 的两种有权发出指示的用户",
+      "conditions": [
+        "当前是进行中的紧急组呼（T1），指示要求降级紧急组呼。"
+      ],
+      "conclusion": "升级这通组呼的 MCPTT 用户可以发出指示；另一路是授权 MCPTT 用户，其 TS 24.483 配置档中的 /<x>/<x>/Common/MCPTTGroupCall/EmergencyCall/CancelMCPTTGroup 节点须存在且值为 true。原文没有把这项节点条件加在升级者身上。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.1"
+          ],
+          "items": [
+            "降级入口，来源 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-downgrade-by-user-peril-user",
+      "title": "T3 的取消权限节点与 T1 不同",
+      "conditions": [
+        "当前是进行中的紧迫险情组呼（T3），指示要求降级紧迫险情组呼。"
+      ],
+      "conclusion": "指示可以来自升级这通呼叫的 MCPTT 用户，也可以来自授权用户，后者的 TS 24.483 配置档中 /<x>/<x>/Common/MCPTTGroupCall/ImminentPerilCall/Cancel 节点须存在且值为 true。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.4"
+          ],
+          "items": [
+            "降级入口，来源 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-downgrade-by-user-local-type-change",
+      "title": "本地保存基本组呼类型、逐包优先级、当前时间和自己的 ID",
+      "conditions": [
+        "客户端处于 T1（紧急组呼）或 T3（紧迫险情组呼），收到升级者的降级指示，或收到配置档相应取消权限存在且为 true 的授权用户的降级指示。"
+      ],
+      "conclusion": "客户端须把保存的当前类型置为 BASIC GROUP CALL，把保存的 ProSe 逐包优先级置为 TS 24.483 对应的离网基本组呼值；以当前 UTC 时间和自己的 MCPTT 用户 ID 更新最后类型变更时间和变更用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.1",
+            "10.2.3.4.8.4"
+          ],
+          "items": [
+            "两条各自的入口及步骤 1–4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-downgrade-by-user-end-fields",
+      "title": "END 分别携带呼叫身份和变更记录",
+      "conditions": [
+        "客户端处于 T1（紧急组呼）或 T3（紧迫险情组呼），收到升级者的降级指示，或收到配置档相应取消权限存在且为 true 的授权用户的降级指示。"
+      ],
+      "conclusion": "T1 生成 GROUP CALL EMERGENCY END（§15.1.15），T3 生成 GROUP CALL IMMINENT PERIL END（§15.1.14）。两种消息的呼叫标识、发起用户的 MCPTT ID、MCPTT 组 ID 均取自基本呼叫控制状态机所关联呼叫的保存值；最后类型变更时间和最后变更用户取自保存的变更记录。后者不是从发起用户字段派生的。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.1",
+            "10.2.3.4.8.4"
+          ],
+          "items": [
+            "两条各自的步骤 5、5a–e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-call-type-downgrade-by-user-start-retransmit",
+      "title": "首次发送后停隐式降级表，初始化 END 重传，并直接进入 T2",
+      "conditions": [
+        "客户端处于 T1（紧急组呼）或 T3（紧迫险情组呼），收到升级者的降级指示，或收到配置档相应取消权限存在且为 true 的授权用户的降级指示。"
+      ],
+      "conclusion": "客户端须按 §10.2.1.1.1 发送相应 END。紧急组呼：停 TFG13，将 CFG11 置为 1，启动 TFG11；紧迫险情组呼：停 TFG14，将 CFG12 置为 1，启动 TFG12。两者均直接进入基本组呼进行中（T2），这次降级不释放组呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.8.1",
+            "10.2.3.4.8.4"
+          ],
+          "items": [
+            "两条各自的步骤 6–10"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-call-type-end-retransmission",
+    "r20-calls-off-network-call-type-end-receive-or-timeout"
+  ],
+  "limitations": [
+    "不把曾经升级呼叫的用户等同于呼叫发起用户；TS 24.483 配置节点条件只属于授权用户分支。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

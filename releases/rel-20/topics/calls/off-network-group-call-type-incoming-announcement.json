@@ -1,0 +1,117 @@
+{
+  "topic_id": "r20-calls-off-network-group-call-type-incoming-announcement",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "空闲 MCPTT 客户端的离网组呼类型状态机处于 T0，并收到 GROUP CALL ANNOUNCEMENT。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-call-type-incoming-announcement-current-type-and-priority",
+      "title": "从通告设置当前类型和对应优先级",
+      "conditions": [],
+      "conclusion": "不论是否需要用户应答，客户端都须按通告的 Call type IE 设置已存当前呼叫类型；这里分别列出紧急组呼、紧迫险情组呼（IMMINENT PERIL GROUP CALL）和基本组呼。已存当前 ProSe 逐包优先级也须设为 TS 24.483 中该离网类型的对应值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.4"
+          ],
+          "items": [
+            "步骤 1a–b、2a–b、3a–b"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.5"
+          ],
+          "items": [
+            "步骤 3a–b、4a–b、5a–b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-incoming-announcement-last-change",
+      "title": "上次改类型的时间和用户从哪里取",
+      "conditions": [],
+      "conclusion": "客户端须按通告的 Last call type change time IE 设置上次类型变更时间，按 Last user to change call type IE 设置上次改变类型的用户。第二个值不应由通告发送者身份推断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.4"
+          ],
+          "items": [
+            "步骤 4、5"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.5"
+          ],
+          "items": [
+            "步骤 1、2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-incoming-announcement-wait-for-user",
+      "title": "需要应答就继续等待",
+      "conditions": [
+        "这次呼叫需要 MCPTT 用户应答。"
+      ],
+      "conclusion": "客户端须留在 T0。设置已存当前呼叫类型不等于进入该类型的进行中状态；本分支没有启动 TFG13 或 TFG14 的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.4"
+          ],
+          "items": [
+            "触发条件、步骤 1–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-call-type-incoming-announcement-without-user-ack",
+      "title": "无需应答时，按类型转态",
+      "conditions": [
+        "这次呼叫不需要 MCPTT 用户应答。"
+      ],
+      "conclusion": "紧急组呼须按 §10.2.3.4.1.1 的值启动 TFG13 并进入 T1；紧迫险情组呼须按 §10.2.3.4.1.2 的值启动 TFG14 并进入 T3；基本组呼须进入 T2，其分支不列启动这两个隐式降级计时器的步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.3.4.5"
+          ],
+          "items": [
+            "步骤 3c–d、4c–d、5c"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-call-type-on-start",
+    "r20-calls-off-network-group-setup-incoming-announcement"
+  ],
+  "limitations": [
+    "这里核对的是呼叫类型状态机。基本呼叫控制是否发送 GROUP CALL ACCEPT 是另一项判断。",
+    "不从 TS 24.379 的引用反推 TS 24.483 所规定的优先级数值。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
