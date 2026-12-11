@@ -1,0 +1,112 @@
+{
+  "topic_id": "r20-calls-remote-group-call-originating-pf-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "在网远程发起组呼。发起侧参与 MCPTT 功能收到本程序所定义的 SIP MESSAGE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-originating-pf-admission-message-kinds",
+      "title": "请求型和结果型都可能进入本流程",
+      "conditions": [
+        "MESSAGE 路由至发起侧 PF，SIP Request-URI 是参与功能的公共业务标识；Content-Type 为 application/vnd.3gpp.mcptt-info+xml。"
+      ],
+      "conclusion": "请求方 A 要求远端用户 B 发起组呼。MCPTT 信息正文 <mcpttinfo>/<mcptt-Params>/<anyExt> 内，<request-type> 为 remotely-initiated-group-call-request 表示组呼请求；<response-type> 为 remotely-initiated-group-call-response 表示业务结果。两者在 SIP 层都是 MESSAGE 请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "角色定义、入口及步骤 3"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.3.1.3"
+          ],
+          "items": [
+            "发起侧参与功能对远程组呼 MESSAGE 的识别项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-admission-resource-pressure",
+      "title": "资源压力可触发 SIP 500",
+      "conditions": [
+        "发起侧 PF 不能处理消息是因为资源不足，或存在拥塞风险。"
+      ],
+      "conclusion": "参与功能可用 SIP 500 拒绝；可按 RFC 3261 附 Retry-After 并跳过余下步骤。是否拒绝、是否附该头均不是强制项。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-admission-user-binding",
+      "title": "发送用户绑定无效必须回 404/141",
+      "conditions": [
+        "参与功能继续处理请求型或结果型 MESSAGE。"
+      ],
+      "conclusion": "PF 须从入站 P-Asserted-Identity 的公共用户标识确定本次发送用户的 MCPTT ID；绑定在业务授权时建立。查无绑定或已有绑定过期，须回 SIP 404，在 Warning 头含 141 user unknown to the participating function（§4.4），并停止。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 2、2a 及注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-admission-request-permission",
+      "title": "只对组呼请求查发起权限，缺失或 false 时回 403/157",
+      "conditions": [
+        "<request-type> 为 remotely-initiated-group-call-request，且先前步骤未拒绝。"
+      ],
+      "conclusion": "若请求用户的 MCPTT 用户配置档 <ruleset> 内 <allow-request-remote-init-group-call> 缺失或为 false，须回 SIP 403，在 Warning 头含 157 user not authorised to request a remotely initiated group call（§4.4），并停止。这一权限拒绝分支不用于结果型 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 3、3a"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-call-request-permission-and-roles",
+    "r20-calls-remote-group-call-originating-pf-forward-and-reply",
+    "r20-calls-remote-group-call-target-outcome-message"
+  ],
+  "limitations": [
+    "本节描述 PF 的处理，不把客户端发包前的权限判断等同于服务器拒绝响应。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

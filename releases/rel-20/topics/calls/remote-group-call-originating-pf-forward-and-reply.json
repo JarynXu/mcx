@@ -1,0 +1,143 @@
+{
+  "topic_id": "r20-calls-remote-group-call-originating-pf-forward-and-reply",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "在网远程发起组呼。发起侧参与 MCPTT 功能处理请求型或结果型 MESSAGE，前置检查没有终止处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-originating-pf-forward-and-reply-group-service-address",
+      "title": "按组 G 的标识寻址控制功能",
+      "conditions": [
+        "参与功能继续处理；入站 MCPTT 信息正文含 <mcptt-request-uri>。"
+      ],
+      "conclusion": "须按该元素中的组标识确定关联的控制 MCPTT 功能的公共业务标识（PSI），按 TS 24.229 和 RFC 3428 新建 MESSAGE，并把确定的 PSI 用作外层 SIP Request-URI。这里不按资源列表中的用户标识寻址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 4、5、6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-forward-and-reply-partner-route",
+      "title": "不同信任域可使用入口或出口网关",
+      "conditions": [
+        "确定组对应的控制功能及其 PSI，特别是伙伴系统与主系统不属同一信任域时。"
+      ],
+      "conclusion": "PSI 可标识主系统或伙伴系统的控制功能。在不同信任域的伙伴系统场景，PSI 可标识伙伴入口网关，主系统也可经本方出口网关路由。PF 如何确定控制功能或入口网关的 PSI、主系统如何经出口网关路由，不在本文档范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 4 的注 2–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-forward-and-reply-mime-and-identities",
+      "title": "复制正文，但用户身份与出站主张身份须分别填入",
+      "conditions": [
+        "PF 构造出站 MESSAGE；步骤 2 已从入站 P-Asserted-Identity 确定发送用户 MCPTT ID。"
+      ],
+      "conclusion": "须复制入站 application/vnd.3gpp.mcptt-info+xml 的内容至按附录 F.1 构造的同类型正文，并复制 application/resource-lists+xml 正文。出站 <mcpttinfo>/<mcptt-Params>/<mcptt-calling-user-id> 须填步骤 2 确定的用户 MCPTT ID；出站 P-Asserted-Identity 须填该参与功能自己的 PSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 2、7–10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-forward-and-reply-service-and-send",
+      "title": "两项 Accept-Contact、P-Asserted-Service 和发送规则",
+      "conditions": [
+        "PF 构造出站 MESSAGE。"
+      ],
+      "conclusion": "须分别在 Accept-Contact 带 g.3gpp.mcptt 和 g.3gpp.icsi-ref（值为 urn:urn-7:3gpp-service.ims.icsi.mcptt）特征标签，每项均带 require、explicit（RFC 3841）。在 P-Asserted-Service 须带按 TS 24.229 编码的该 MCPTT ICSI，再按 TS 24.229 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "步骤 11–14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-originating-pf-forward-and-reply-sip-success-or-error",
+      "title": "下游 2xx 回生成的 200，错误响应则转发",
+      "conditions": [
+        "PF 收到针对它所发 SIP MESSAGE 的 SIP 响应。"
+      ],
+      "conclusion": "收到任一 SIP 2xx，PF 须生成 SIP 200 OK 回给客户端；收到 SIP 4xx、5xx 或 6xx，须转发所收错误响应。200 不是业务成败：远端客户端另发结果 MESSAGE，请求方从其结果元素判断本次组呼请求是否成功。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.1"
+          ],
+          "items": [
+            "末两段"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "末段步骤 1：读取结果 MESSAGE"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "发起流程完成后的步骤 1e(ii)A–C：结果类型及成功或失败"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-call-originating-pf-admission",
+    "r20-calls-remote-group-call-request-addressing-and-result",
+    "r20-calls-remote-group-call-target-outcome-message",
+    "r20-calls-remote-group-call-controlling-function-admission",
+    "r20-calls-remote-group-call-controlling-function-route-and-reply",
+    "r20-calls-remote-group-call-terminating-pf-delivery"
+  ],
+  "limitations": [
+    "本页的 Request-URI 是 PF 生成为控制功能发送的出站 MESSAGE 的地址，不是客户端第一条 MESSAGE 的地址。所述网关为可能的路由，非固定拓扑。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

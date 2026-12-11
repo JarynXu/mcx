@@ -1,0 +1,170 @@
+{
+  "topic_id": "r20-calls-remote-group-call-controlling-function-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3，在网远程发起 MCPTT 组呼，由请求方 A 请远端用户 B 呼叫组 G。",
+    "控制 MCPTT 功能收到发给它、承载远程发起组呼请求或结果的 SIP MESSAGE 请求。",
+    "按 §10.1.5.4 引句和步骤 1–3 检查入站 MESSAGE；只在步骤 3 所列条件成立时因未归属而拒绝。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-controlling-function-admission-kinds",
+      "title": "控制功能收到的是 SIP 响应还是两种 SIP 请求？",
+      "conditions": [
+        "SIP MESSAGE 已路由到控制功能的 PSI，Content-Type 为 application/vnd.3gpp.mcptt-info+xml，含相应 MCPTT 信息体。"
+      ],
+      "conclusion": "承载发起请求及承载结果的是两种 SIP MESSAGE 请求。前者在 mcpttinfo/mcptt-Params/anyExt 的 <request-type> 中标 remotely-initiated-group-call-request，后者在同一路径的 <response-type> 中标 remotely-initiated-group-call-response。步骤 1、2、2A 在区分归属检查的请求类型之前。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.4"
+          ],
+          "items": [
+            "引句、步骤 1–3"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.3.1.3"
+          ],
+          "items": [
+            "两项致控制功能的远程组呼 MESSAGE 定义"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-controlling-function-admission-resource",
+      "title": "资源不足或有拥塞风险时是否必须回 500？",
+      "conditions": [
+        "因资源不足无法处理，或存在拥塞风险。"
+      ],
+      "conclusion": "控制功能可以回 SIP 500 拒绝并停止；回 500 时可以按 RFC 3261 带 Retry-After。不据此拒绝则继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.4"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-controlling-function-admission-service",
+      "title": "哪种 Accept-Contact 缺项必须回 403？",
+      "conditions": [
+        "步骤 1 未拒绝，且入站 Accept-Contact 没有取值为 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref 标签。"
+      ],
+      "conclusion": "控制功能须回 SIP 403 并停止余下步骤。此处查的是入站的 ICSI 标签和值；出站消息的两个标签及其参数另见步骤 5–6。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.4"
+          ],
+          "items": [
+            "步骤 2；另见出站步骤 5–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-controlling-function-admission-group-use",
+      "title": "组用途限制何时触发 Warning 167？",
+      "conditions": [
+        "此前未拒绝请求，且组文档的 <list-service> 含 <preconfigured-group-use-only>，值为 true。"
+      ],
+      "conclusion": "控制功能须回 SIP 403，按 §4.4 带 Warning 文本 167 call is not allowed on the preconfigured group，跳过余下步骤。此检查适用于引句所列的两类 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.4"
+          ],
+          "items": [
+            "引句及步骤 2A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-controlling-function-admission-affiliation",
+      "title": "控制功能检查谁归属哪个组，什么情况下回 403/120？",
+      "conditions": [
+        "前序检查通过；入站 MCPTT 信息体 mcpttinfo/mcptt-Params/anyExt 的 <request-type> 为 remotely-initiated-group-call-request。"
+      ],
+      "conclusion": "按 §6.3.6 判断入站 application/resource-lists+xml 正文 resource-lists/list/entry 的 uri 属性所标的 MCPTT 用户，是否已归属入站 MCPTT 信息体 <mcptt-request-uri> 所标的组。若未归属，控制功能须回 SIP 403，按 §4.4 带 Warning 文本 120 user is not affiliated to this group 并停止。归属对象是 B 和 G，不是 A 和 G；仅承载结果的 MESSAGE 不触发此检查。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.4"
+          ],
+          "items": [
+            "引句及步骤 3a、3b 和 then a"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 3d–e，发起方构造用户和组字段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-controlling-function-admission-selection-contrast",
+      "title": "远程发起组呼与远程改选组的未归属处理能否互用？",
+      "conditions": [
+        "目标未归属入站 MCPTT 信息体所标的组；比较两种业务请求。"
+      ],
+      "conclusion": "远程发起组呼步骤 3 在未归属时即须拒绝，不再判断以后是否有资格归属。§10.1.4.4 的远程改选组另有核对归属资格、在有资格时标记需要先归属的分支，不是远程发起组呼的放行条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.4"
+          ],
+          "items": [
+            "步骤 3"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 3、8a，远程改选组的对照"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-selection-controlling-function-admission",
+    "r20-calls-remote-group-call-request-addressing-and-result",
+    "r20-calls-remote-group-call-originating-pf-admission",
+    "r20-calls-remote-group-call-controlling-function-route-and-reply"
+  ],
+  "limitations": [
+    "仅涉及控制功能对当前两类 MESSAGE 的准入；SIP 拒绝与组呼业务结果分别判断。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

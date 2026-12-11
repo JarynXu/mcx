@@ -1,0 +1,161 @@
+{
+  "topic_id": "r20-calls-remote-group-call-terminating-pf-delivery",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，在网远程发起组呼，终止侧参与 MCPTT 功能收到发给该功能的远程发起组呼 SIP MESSAGE 请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-terminating-pf-delivery-resource-rejection",
+      "title": "资源不足或有拥塞风险时可以怎样处理",
+      "conditions": [
+        "终止侧 PF 因资源不足无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "可以用 SIP 500（Server Internal Error）拒绝这条 MESSAGE 并结束处理；500 中可以按 RFC 3261 携带 Retry-After。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-terminating-pf-delivery-recipient-binding",
+      "title": "查绑定时取用户 ID 还是组 ID",
+      "conditions": [
+        "未在步骤 1 提前拒绝。"
+      ],
+      "conclusion": "须用入站 SIP MESSAGE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <mcptt-request-uri> 所载的 MCPTT ID，查询当前收件用户的 MCPTT ID 与公共用户身份（PUI）的绑定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-terminating-pf-delivery-missing-binding",
+      "title": "什么条件下必须回 404",
+      "conditions": [
+        "收件用户的 MCPTT ID 与公共用户身份之间不存在绑定。"
+      ],
+      "conclusion": "终止侧 PF 须用 SIP 404（Not Found）拒绝该 MESSAGE，并跳过余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "步骤 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-terminating-pf-delivery-client-message",
+      "title": "找到绑定后往客户端发送什么",
+      "conditions": [
+        "查到绑定，继续投递。"
+      ],
+      "conclusion": "终止侧 PF 须按 §6.3.2.2.11 生成出站 SIP MESSAGE，按 TS 24.229 发送这条 MESSAGE。出站 SIP Request-URI 的取值见所引通用过程的步骤 2：收件人的 PUI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "步骤 4、6；步骤 4 引用的 §6.3.2.2.11 步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-terminating-pf-delivery-invite-wording",
+      "title": "P-Asserted-Service 这一项原文指向哪种方法",
+      "conditions": [
+        "查到绑定并执行出站步骤。"
+      ],
+      "conclusion": "步骤 5 把义务写在出站 SIP INVITE 请求上：P-Asserted-Service 须含按 TS 24.229 编码的 MCPTT ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt。步骤 4、6 的方法为 MESSAGE。三步未要求另发 INVITE，也不能将步骤 5 当作对 MESSAGE 头字段的无歧义规定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "步骤 4–6（步骤 5 与相邻两步的方法名不同）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-terminating-pf-delivery-relay-success",
+      "title": "终止侧收到 2xx 后，向谁回复什么",
+      "conditions": [
+        "收到对出站 SIP MESSAGE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "终止侧 PF 须向控制 MCPTT 功能转发收到的 2xx；本跳不另生成 200。这不是远端用户是否已发起组呼的业务结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "步骤 6 后的 2xx 响应段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-terminating-pf-delivery-relay-error",
+      "title": "终止侧收到 4xx、5xx 或 6xx 时交给谁",
+      "conditions": [
+        "收到对出站 SIP MESSAGE 的 SIP 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "终止侧 PF 须把收到的响应转发给控制 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.3.2"
+          ],
+          "items": [
+            "本节末尾的 4xx、5xx 或 6xx 响应段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-call-target-outcome-message",
+    "r20-calls-remote-group-call-controlling-function-route-and-reply",
+    "r20-calls-remote-group-call-originating-pf-forward-and-reply",
+    "r20-calls-remote-group-call-request-addressing-and-result"
+  ],
+  "limitations": [
+    "该流程按当前 MESSAGE 的收件人查身份。初始指令送给远端用户；回送发起结果的另一条 MESSAGE 则送给原请求用户。",
+    "步骤 5 保留本版文字上的 INVITE/MESSAGE 差异，未判定勘误或实现行为。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "topic_id": "r20-calls-group-imminent-peril-cancel-client-state",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3；在网 MCPTT，预安排组的紧迫险情状态正在生效，该组没有正在进行的通话。",
+    "MCPTT 用户请求自己的客户端撤销该组的紧迫险情状态。",
+    "发起客户端未因缺乏授权而停止，已构造该取消请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "group-imminent-peril-cancel-client-state-before-send",
+      "title": "先设为待撤销，再发送 MESSAGE",
+      "conditions": [
+        "即将发送撤销 MESSAGE。"
+      ],
+      "conclusion": "发起客户端须先将 MCPTT 紧迫险情组状态设为 MIG 3: cancel-pending，再按 TS 24.229 发送 SIP MESSAGE。送出请求还不是 MIG 1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.1"
+          ],
+          "items": [
+            "适用范围"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.1"
+          ],
+          "items": [
+            "步骤 7)–8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-client-state-success",
+      "title": "本次 MESSAGE 收到 2xx",
+      "conditions": [
+        "收到对本次撤销 MESSAGE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "发起客户端须将组状态设为 MIG 1: no-imminent peril。触发条件是本次请求的 2xx；这不能证明其他客户端已收到撤销通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.1"
+          ],
+          "items": [
+            "步骤 8) 后的 SIP 2xx 响应段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-client-state-failure",
+      "title": "本次 MESSAGE 收到 4xx、5xx 或 6xx",
+      "conditions": [
+        "收到对本次撤销 MESSAGE 的 SIP 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "发起客户端须将组状态设为 MIG 2: in-progress。本响应段未要求先检查错误响应正文的险情指示，也未定义 3xx、无响应或 MIGC 组呼状态的变化。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.1"
+          ],
+          "items": [
+            "步骤 8) 后的两段响应处理，尤其 4xx/5xx/6xx 段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-group-imminent-peril-cancel-client-request",
+    "r20-calls-cancel-in-progress-imminent-peril-at-prearranged-group-client",
+    "r20-calls-group-imminent-peril-cancel-client-notification"
+  ],
+  "limitations": [
+    "这里跟踪发起客户端自己的 MIG 组状态。该条不规定响应超时或 3xx 的去向，也没有在此变更 MIGC 组呼状态；正在通话的 re-INVITE 和终端接收撤销通知各有自己的分支。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

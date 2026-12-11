@@ -1,0 +1,83 @@
+{
+  "topic_id": "r20-calls-group-imminent-peril-cancel-client-notification",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "终止侧 MCPTT 客户端收到 SIP MESSAGE，业务类型为紧迫险情状态变更通知，内容是撤销该 MCPTT 组正在生效的紧迫险情状态。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "group-imminent-peril-cancel-client-notification-display-identities",
+      "title": "客户端宜向用户显示哪些身份？",
+      "conditions": [
+        "通知含 application/vnd.3gpp.mcptt-info+xml 正文，且其中 <imminentperil-ind> 的值为 false。"
+      ],
+      "conclusion": "客户端宜提示 MCPTT 用户该组的紧迫险情状态已撤销，并显示正文中 <mcptt-calling-group-id> 的组标识和 <mcptt-calling-user-id> 的用户标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.2"
+          ],
+          "items": [
+            "步骤 1)a)i)–ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-client-notification-set-group-state",
+      "title": "接收端必须更新哪个状态？",
+      "conditions": [
+        "通知含 application/vnd.3gpp.mcptt-info+xml 正文，且其中 <imminentperil-ind> 的值为 false。"
+      ],
+      "conclusion": "客户端须将该组的紧迫险情组状态设为 MIG 1: no-imminent-peril。此步操作的是组状态 MIG，不是组呼状态 MIGC。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.2"
+          ],
+          "items": [
+            "步骤 1)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-client-notification-reply-to-participating-function",
+      "title": "回送 200 是否以险情指示为 false 为条件？",
+      "conditions": [],
+      "conclusion": "客户端须按 TS 24.229 生成 SIP 200 (OK)，并按该规范朝参与 MCPTT 功能发送。生成和发送属于与步骤 1) 并列的步骤 2)、3)，不附加步骤 1) 的正文条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.2"
+          ],
+          "items": [
+            "步骤 1) 与步骤 2)–3) 的层级",
+            "步骤 2)–3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-group-imminent-peril-cancel-client-request",
+    "r20-calls-group-imminent-peril-cancel-client-state",
+    "r20-calls-cancel-in-progress-imminent-peril-at-prearranged-group-client"
+  ],
+  "limitations": [
+    "本节只处理已识别的组紧迫险情撤销通知，不能将响应规则套到任意 SIP MESSAGE。仅看到 SIP 200，不能确定终端显示过提示或已进入 MIG 1。",
+    "本节不规定紧迫险情组呼状态 MIGC 的变化，也不规定释放组呼。不要套用发起端收到取消请求响应时的状态处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
