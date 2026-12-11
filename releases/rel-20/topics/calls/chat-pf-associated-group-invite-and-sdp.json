@@ -1,0 +1,96 @@
+{
+  "topic_id": "r20-calls-chat-pf-associated-group-invite-and-sdp",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 SIP INVITE：组标识指向聊天组，application/vnd.3gpp.mcptt-info+xml 正文中 session-type 为 chat。 来件含 associated-group-id。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-associated-group-invite-and-sdp-target",
+      "title": "判定的是目标组标识",
+      "conditions": [
+        "检查来件中的 mcptt-request-uri。"
+      ],
+      "conclusion": "参与功能将 mcptt-request-uri 中的组标识判为 TGI 或基于预配置组的重组组标识。associated-group-id 的存在用于选择分支。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "有 associated-group-id 分支开头"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-associated-group-invite-and-sdp-generate",
+      "title": "用重组分支引用的规则生成 INVITE",
+      "conditions": [],
+      "conclusion": "参与功能须按 §6.3.2.1.10 生成 SIP INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "有 associated-group-id 分支步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-associated-group-invite-and-sdp-sdp",
+      "title": "发出的 SDP offer 以来件为依据",
+      "conditions": [],
+      "conclusion": "参与功能须按 §6.3.2.1.1.1，在发出的 INVITE 中加入基于客户端来件 SDP offer 的 SDP offer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "有 associated-group-id 分支步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-associated-group-invite-and-sdp-forward",
+      "title": "转发请求",
+      "conditions": [],
+      "conclusion": "参与功能须按 TS 24.229 转发 SIP INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "有 associated-group-id 分支步骤 3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-outgoing-invite-identities-media-and-priority",
+    "r20-calls-chat-pf-implicit-floor-location-and-forward",
+    "r20-calls-chat-pf-response-delivery-and-implicit-affiliation"
+  ],
+  "limitations": [
+    "本分支未指定 SDP offer 逐字复制，也未据 associated-group-id 单独确定两种重组情形中的哪一种。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

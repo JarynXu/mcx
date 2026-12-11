@@ -1,0 +1,118 @@
+{
+  "topic_id": "r20-calls-chat-pf-orig-invite-call-and-affiliation-limits",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。主叫侧参与 MCPTT 功能收到按需组呼 SIP INVITE；请求中的组标识指向聊天组，且 application/vnd.3gpp.mcptt-info+xml 正文的 session-type 为 chat。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-orig-invite-call-and-affiliation-limits-n6",
+      "title": "同时组呼数超过 N6 时回 486／103",
+      "conditions": [],
+      "conclusion": "须检查该用户同时进行的 MCPTT 组呼数是否超过用户配置档 MCPTT-group-call 下 MaxSimultaneousCallsN6 指定的上限（配置档见 TS 24.484）。超过须回 SIP 486，按 §4.4 携带 Warning 文本 103 maximum simultaneous MCPTT group calls reached；否则继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-call-and-affiliation-limits-n6-priority",
+      "title": "参与功能可按本地策略对同时会话数上限作例外处理",
+      "conditions": [
+        "来件的紧急指示或紧迫险情指示为 true，且按 §6.3.2.1.8.1 判定该请求获准发起优先呼叫。"
+      ],
+      "conclusion": "注 3 说明参与功能可以按本地策略允许该用户的同时 MCPTT 会话数上限有例外。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 5) 后的注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-call-and-affiliation-limits-implicit-affiliation",
+      "title": "未归属请求所指的组时执行隐式归属",
+      "conditions": [
+        "按 §9.2.2.2.11 确定该 MCPTT ID 对应用户未归属来件的 mcptt-request-uri 或 associated-group-id 元素标识的组。"
+      ],
+      "conclusion": "须执行 §9.2.2.2.12 的隐式归属流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-call-and-affiliation-limits-n2",
+      "title": "已尝试隐式归属，因已有 N2 个归属而失败",
+      "conditions": [
+        "已在步骤 6 执行隐式归属，且失败原因是用户已有 N2 个同时归属。"
+      ],
+      "conclusion": "须回 SIP 486，按 §4.4 携带 Warning 文本 102 too many simultaneous affiliations，跳过本条余下步骤。N2 取自相应用户配置档 Common 下的 MaxAffiliationsN2；按注 4，它是用户可以同时归属的 MCPTT 组总数（引用 TS 23.379）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 7) 及注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-call-and-affiliation-limits-n2-priority",
+      "title": "优先呼叫的 N2 例外和较低优先级归属",
+      "conditions": [
+        "来件的紧急指示或紧迫险情指示为 true，且按 §6.3.2.1.8.1 判定该请求获准发起优先呼叫。"
+      ],
+      "conclusion": "注 5 说明，参与功能可按本地策略对所服务用户的 N2 上限作例外处理；另一种可能是撤销用户一项较低优先级的归属，以便建立新的归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 7) 后的注 5"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-orig-invite-admission-and-identity",
+    "r20-calls-chat-pf-controlling-psi-and-trust-boundary"
+  ],
+  "limitations": [
+    "步骤 7 没有把所有隐式归属失败都映射为 486／102。注 3、5 没有要求优先呼叫一律突破 N6、N2 或撤销既有归属。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "topic_id": "r20-calls-chat-pf-response-delivery-and-implicit-affiliation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能为按需聊天组呼转发了 SIP INVITE，现收到对该请求的响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-response-delivery-and-implicit-affiliation-affiliation-success",
+      "title": "成功时完成本次隐式归属",
+      "conditions": [
+        "收到 SIP 2xx，且在本条流程中已执行 §9.2.2.2.12 隐式归属程序。"
+      ],
+      "conclusion": "参与功能须执行 §9.2.2.2.13，完成这次隐式归属。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 7)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-response-delivery-and-implicit-affiliation-deliver-ok",
+      "title": "将生成的成功响应发送给客户端",
+      "conditions": [
+        "收到 SIP 2xx。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 将生成的 SIP 200 (OK) 发给 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 8)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-response-delivery-and-implicit-affiliation-media-and-timer",
+      "title": "媒体面与会话定时器",
+      "conditions": [
+        "收到 SIP 2xx。"
+      ],
+      "conclusion": "参与功能须按 TS 24.380 与媒体面交互，并按 RFC 4028 启动 SIP 会话定时器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 9)–10)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-response-delivery-and-implicit-affiliation-error-forward",
+      "title": "错误响应带回收到的 Warning",
+      "conditions": [
+        "收到 SIP 4xx、5xx 或 6xx。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 生成 SIP 响应，带上来件中的 Warning 头字段，再按 TS 24.229 把响应转发给 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 4xx、5xx 或 6xx 段步骤 1)–3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-response-delivery-and-implicit-affiliation-affiliation-cancel",
+      "title": "失败时处理本次隐式归属变更",
+      "conditions": [
+        "收到 SIP 4xx、5xx 或 6xx，且本次流程调用过 §9.2.2.2.12。"
+      ],
+      "conclusion": "参与功能须执行 §9.2.2.2.14，即取消隐式归属状态变更的程序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 4xx、5xx 或 6xx 段步骤 4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-success-response-fields",
+    "r20-calls-chat-pf-implicit-floor-location-and-forward",
+    "r20-calls-chat-pf-associated-group-invite-and-sdp"
+  ],
+  "limitations": [
+    "本段不为 3xx 指定处理，也没有把任一次 INVITE 失败规定为清除用户原有的全部组归属。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

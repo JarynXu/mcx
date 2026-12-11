@@ -1,0 +1,88 @@
+{
+  "topic_id": "r20-calls-chat-pf-implicit-floor-location-and-forward",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 SIP INVITE：组标识指向聊天组，application/vnd.3gpp.mcptt-info+xml 正文中 session-type 为 chat。 来件没有 associated-group-id。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-implicit-floor-location-and-forward-copy",
+      "title": "来件的位置报告满足条件时复制正文",
+      "conditions": [
+        "按 §6.4，收到的 INVITE 被视为隐式请求将话权授予始发 MCPTT 客户端。",
+        "收到的 INVITE 有 application/vnd.3gpp.mcptt-location-info+xml 正文，其 location-info 根元素内含 Report。",
+        "按主叫用户的 MCPTT ID 标识的用户配置档中，ruleset 下的 allow-location-info-when-talking 为 true。"
+      ],
+      "conclusion": "参与功能须将收到的这份位置 MIME 正文复制到发出的 SIP INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支步骤 8)，首个 if 的 a)、b) 及 then 段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-implicit-floor-location-and-forward-available",
+      "title": "第一组条件不满足时检查已有位置",
+      "conditions": [
+        "按 §6.4，收到的 INVITE 被视为隐式请求将话权授予始发 MCPTT 客户端。",
+        "步骤 8 第一组并列条件未满足，进入 otherwise。",
+        "参与功能已有始发 MCPTT 客户端的位置。",
+        "按主叫用户的 MCPTT ID 标识的用户配置档中，ruleset 下的 allow-location-info-when-talking 为 true。"
+      ],
+      "conclusion": "参与功能须在发出的 INVITE 中加入 application/vnd.3gpp.mcptt-location-info+xml 正文，location-info 根元素内含 Report。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支步骤 8)，otherwise 下的 a)、b) 及 then 段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-implicit-floor-location-and-forward-forward",
+      "title": "转发是单列步骤",
+      "conditions": [
+        "处理到无 associated-group-id 分支的步骤 9)。"
+      ],
+      "conclusion": "参与功能须按 TS 24.229 转发 SIP INVITE；本项未以步骤 8 是否携带位置报告为条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支步骤 9)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-outgoing-invite-identities-media-and-priority",
+    "r20-calls-chat-pf-associated-group-invite-and-sdp",
+    "r20-calls-chat-pf-response-delivery-and-implicit-affiliation"
+  ],
+  "limitations": [
+    "步骤 8 不规定主动定位或校验报告的真实性，也不能据此排除同一分支步骤 6 的正文处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "topic_id": "r20-calls-chat-pf-success-response-fields",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能为按需聊天组呼转发了 SIP INVITE，现收到对该请求的 SIP 2xx 响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-success-response-fields-generate",
+      "title": "用 2xx 生成给客户端的 200",
+      "conditions": [],
+      "conclusion": "参与功能须按 §6.3.2.1.5.2 生成 SIP 200 (OK)。成功响应段的步骤 1 为 void。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段开头、步骤 1)–2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-success-response-fields-omit-mkfc",
+      "title": "收到的 MKFC-GKTPs 不进入客户端的响应",
+      "conditions": [
+        "收到的 2xx 含 MKFC-GKTPs 元素。"
+      ],
+      "conclusion": "生成的 200 不得包含该元素。注 14 说明参与功能不转发该元素，始发客户端因此使用单播媒体传输。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 2)、注 14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-success-response-fields-sdp",
+      "title": "向客户端提供 SDP answer",
+      "conditions": [],
+      "conclusion": "生成的 200 须包含按 §6.3.2.1.2.1 填写的 SDP answer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-success-response-fields-warnings",
+      "title": "携带来件 200 中的 Warning",
+      "conditions": [
+        "收到的 SIP 200 (OK) 中带有一个或多个 Warning 头字段。"
+      ],
+      "conclusion": "参与功能须把所收到的 Warning 头字段带入生成的 200。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-success-response-fields-pai",
+      "title": "PAI 标识参与功能",
+      "conditions": [],
+      "conclusion": "发给客户端的 200 须带 P-Asserted-Identity，取值为参与 MCPTT 功能的公共服务标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-success-response-fields-mapped-session",
+      "title": "返回映射后的会话标识",
+      "conditions": [],
+      "conclusion": "参与功能须在生成的 200 中加入一个 MCPTT 会话标识；它与收到的 SIP 200 (OK) 的 Contact 头所给会话标识存在映射关系。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "收到 2xx 段步骤 6)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-response-delivery-and-implicit-affiliation"
+  ],
+  "limitations": [
+    "本段没有规定会话标识的映射算法，也没有把注 14 对始发客户端的单播说明扩展到全组。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "topic_id": "r20-calls-chat-pf-controlling-psi-and-trust-boundary",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 INVITE，来件的 MCPTT 信息正文中 session-type 为 chat，且不含 associated-group-id。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-controlling-psi-and-trust-boundary-branch",
+      "title": "组标识的含义",
+      "conditions": [],
+      "conclusion": "没有 associated-group-id 时，本分支将 mcptt-request-uri 中的组标识判为既非 TGI，也非基于预配置组重组产生的组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "无 associated-group-id 分支引言"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-controlling-psi-and-trust-boundary-resolve",
+      "title": "由组确定控制功能的 PSI",
+      "conditions": [],
+      "conclusion": "始发侧参与功能须确定与来件组标识关联的控制 MCPTT 功能的公共服务标识（PSI）。注 6 说明，该 PSI 可以标识主系统或伙伴系统内的控制功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 1)、注 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-controlling-psi-and-trust-boundary-lookup-failure",
+      "title": "失败句指定 404 与告警 142",
+      "conditions": [
+        "按步骤 1) 失败句的字面条件：参与功能无法识别按需预安排组呼的控制功能；本条标题与入口指的是聊天组呼。"
+      ],
+      "conclusion": "须用 SIP 404 (Not Found) 拒绝 INVITE，按 §4.4 在 Warning 头携带文本“142 unable to determine the controlling function”，并停止本条后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 1) 的失败句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-controlling-psi-and-trust-boundary-partner-entry",
+      "title": "伙伴系统的入口",
+      "conditions": [
+        "控制功能位于不同信任域的伙伴 MCPTT 系统。"
+      ],
+      "conclusion": "注 7 说明，PSI 可以标识伙伴系统中供主系统进入的 MCPTT 网关服务器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "注 7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-controlling-psi-and-trust-boundary-primary-exit",
+      "title": "主系统的出口与选路边界",
+      "conditions": [
+        "控制功能位于不同信任域的伙伴 MCPTT 系统。"
+      ],
+      "conclusion": "主系统可把 SIP 请求经本系统的出口 MCPTT 网关服务器路由到伙伴系统。如何确定控制功能或伙伴入口网关的 PSI，以及主系统如何经出口网关路由请求，不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "注 8–10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-controlling-psi-and-trust-boundary-target",
+      "title": "外发 INVITE 的 Request-URI",
+      "conditions": [
+        "步骤 1 已确定 PSI，流程继续。"
+      ],
+      "conclusion": "参与功能须按 §6.3.2.1.3 生成 SIP INVITE，并将其 Request-URI 设为步骤 1 确定的 PSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 2)、3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-orig-invite-call-and-affiliation-limits",
+    "r20-calls-chat-pf-outgoing-invite-identities-media-and-priority",
+    "r20-calls-chat-pf-associated-group-invite-and-sdp"
+  ],
+  "limitations": [
+    "步骤 1 的失败句沿用“按需预安排组呼”的称谓，本条未说明与聊天组呼标题的差异。注 9、10 未指定 PSI 的发现机制或主系统出口选路方法。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

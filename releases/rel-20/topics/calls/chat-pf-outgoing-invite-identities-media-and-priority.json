@@ -1,0 +1,153 @@
+{
+  "topic_id": "r20-calls-chat-pf-outgoing-invite-identities-media-and-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 INVITE，来件的 MCPTT 信息正文中 session-type 为 chat，且不含 associated-group-id。",
+    "该分支已通过前序检查，正在生成外发 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-caller",
+      "title": "主叫用户身份",
+      "conditions": [],
+      "conclusion": "参与功能须在外发 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-calling-user-id 元素中填写主叫用户的 MCPTT ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-alias",
+      "title": "按主叫 ID 的别名激活状态决定是否携带",
+      "conditions": [
+        "收到的 SIP 请求的 application/vnd.3gpp.mcptt-info+xml 正文含 functional-alias-URI。"
+      ],
+      "conclusion": "检查该功能别名对该 MCPTT ID 的激活状态。已激活则在外发信息正文同名元素中使用接收值；不是已激活则不包含该元素。注 11 将参与服务器获知此状态的流程指向 §9A.2.2.2.7。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 11a)（位于 4、5 之间）、注 11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-sdp",
+      "title": "根据收到的 offer 生成外发 offer",
+      "conditions": [],
+      "conclusion": "参与功能须按 §6.3.2.1.1.1，基于收到的 INVITE 中的 SDP offer，在外发 INVITE 中包含 SDP offer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-location-content-type",
+      "title": "补位置的 Content-Type 头",
+      "conditions": [
+        "来件含附录 F.3 所述的 application/vnd.3gpp.mcptt-location-info+xml 正文；相应头尚未加入。"
+      ],
+      "conclusion": "须加入 Content-Type 头；本版步骤 6)a) 的头值写作 application/vnd.3gpp.location-info+xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 6)、6)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-location-body",
+      "title": "复制位置正文内容",
+      "conditions": [
+        "来件含附录 F.3 所述的 application/vnd.3gpp.mcptt-location-info+xml 正文，且其内容尚未复制。"
+      ],
+      "conclusion": "须将收到的位置正文内容复制进外发 SIP 请求的 application/vnd.3gpp.mcptt-location-info+xml 正文中。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 6)、6)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-info-copy",
+      "title": "已由构造过程复制的是信息正文",
+      "conditions": [],
+      "conclusion": "注 12 说明，§6.3.2.1.3 已将 application/vnd.3gpp.mcptt-info+xml 信息正文复制进外发 INVITE；该说明的对象不是步骤 6)b) 的位置正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "注 12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-outgoing-invite-identities-media-and-priority-priority",
+      "title": "携带收到的优先级，验证留给控制功能",
+      "conditions": [
+        "客户端的 SIP INVITE 带有 Resource-Priority 头。"
+      ],
+      "conclusion": "参与功能须按 RFC 4412 加入 Resource-Priority 头，取值为客户端请求中指示的值。注 13 说明该头留给控制 MCPTT 功能验证。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "该分支步骤 7)、注 13"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-controlling-psi-and-trust-boundary",
+    "r20-calls-chat-pf-implicit-floor-location-and-forward"
+  ],
+  "limitations": [
+    "步骤 6)a) 的头值与 6)b) 所列 MIME 类型拼写不同，本段未给出改写规则；收到优先级头不是控制侧已经验证其值的证据。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

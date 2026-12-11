@@ -1,0 +1,151 @@
+{
+  "topic_id": "r20-calls-chat-pf-orig-invite-admission-and-identity",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。主叫侧参与 MCPTT 功能收到按需组呼 SIP INVITE；请求中的组标识指向聊天组，且 application/vnd.3gpp.mcptt-info+xml 正文的 session-type 为 chat。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-input",
+      "title": "来件中的组标识和两种优先指示",
+      "conditions": [],
+      "conclusion": "本条的组标识取自来件业务正文的 mcptt-request-uri，紧急指示和紧迫险情指示分别取自该类型正文的 emergency-ind 和 imminentperil-ind。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "术语 1)–3) 和接收 INVITE 的条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-resource",
+      "title": "资源不足或拥塞风险时可回 500",
+      "conditions": [
+        "资源不足以处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "可以回 SIP 500；在这个 500 中按 RFC 3261 携带 Retry-After 也是可选的。若不在这一步拒绝，则继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-resource-priority",
+      "title": "资源检查中的优先请求选项",
+      "conditions": [
+        "来件的紧急指示或紧迫险情指示为 true，且按 §6.3.2.1.8.1 判定该请求获准发起优先呼叫。"
+      ],
+      "conclusion": "注 1 说明，在步骤 1 的资源或拥塞检查中，参与功能可按本地策略选择接受。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 1) 后的注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-caller",
+      "title": "用 P-Asserted-Identity 确定主叫 MCPTT ID",
+      "conditions": [],
+      "conclusion": "须从来件 P-Asserted-Identity 头中的公共用户身份确定主叫 MCPTT ID。注 2 说明该绑定在服务授权时建立，详见 §7.3。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 2) 及注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-no-binding",
+      "title": "未找到绑定或绑定过期时回 404",
+      "conditions": [
+        "没有找到该公共用户身份与 MCPTT ID 的绑定，或已有绑定过期。"
+      ],
+      "conclusion": "须回 SIP 404，在 §4.4 所述 Warning 头中填入 141 user unknown to the participating function，并停止执行本条余下步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 2a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-no-chat-permission",
+      "title": "用户未获准发起聊天组呼时回 403",
+      "conditions": [
+        "按主叫侧参与功能的本地策略，该 MCPTT ID 对应用户无权发起聊天组呼。"
+      ],
+      "conclusion": "须回 SIP 403，在 §4.4 所述 Warning 头中填入 108 user not authorised to make chat group calls。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-pf-orig-invite-admission-and-identity-sdp",
+      "title": "媒体参数和 MCPTT 话音编解码器必须同时符合",
+      "conditions": [],
+      "conclusion": "须检查媒体参数是否可接受且 SDP offer 是否包含 MCPTT 话音编解码器。任一条件不满足就拒绝请求并回 SIP 488，两者均满足则继续。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.3.1.1"
+          ],
+          "items": [
+            "步骤 4)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-pf-orig-invite-call-and-affiliation-limits"
+  ],
+  "limitations": [
+    "注 1 没有规定优先呼叫可跳过主叫身份、发起权限或媒体检查；通过这些入口检查也不等于组呼已经建立。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

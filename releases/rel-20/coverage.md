@@ -8125,3 +8125,93 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本段不为 3xx 或未命中列举组呼状态的 4xx、5xx、6xx 指定同一后续动作，也不把 REFER 的最终 2xx 等同于媒体已接通。
 
 [预建立聊天组呼发出 REFER 后，客户端如何区分 REFER 响应、会话内重邀和释放？](topics/calls/chat-preest-refer-result-reinvite-and-release.md)
+
+## 退出聊天组呼：客户端主动离开和收到 SIP BYE，各该走哪条流程？
+
+能回答：退出聊天组呼：客户端主动离开和收到 SIP BYE，各该走哪条流程？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.3.1–§10.1.2.2.3.3。处理对象是 MCPTT 聊天组呼，执行方是 MCPTT 客户端。
+
+尚未建立：这三小节没有单独规定退出后预建立会话本身的寿命，也不能据此判断其他成员的组呼是否结束。
+
+[退出聊天组呼：客户端主动离开和收到 SIP BYE，各该走哪条流程？](topics/calls/chat-client-leave-or-receive-bye.md)
+
+## 主叫侧参与功能收到聊天组的按需 INVITE，哪些情况回 500、404、403 或 488？
+
+能回答：主叫侧参与功能收到聊天组的按需 INVITE，哪些情况回 500、404、403 或 488？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。主叫侧参与 MCPTT 功能收到按需组呼 SIP INVITE；请求中的组标识指向聊天组，且 application/vnd.3gpp.mcptt-info+xml 正文的 session-type 为 chat。
+
+尚未建立：注 1 没有规定优先呼叫可跳过主叫身份、发起权限或媒体检查；通过这些入口检查也不等于组呼已经建立。
+
+[主叫侧参与功能收到聊天组的按需 INVITE，哪些情况回 500、404、403 或 488？](topics/calls/chat-pf-orig-invite-admission-and-identity.md)
+
+## 主叫侧参与功能拒绝按需聊天组呼时，怎样区分 486 中的 103 和 102？
+
+能回答：主叫侧参与功能拒绝按需聊天组呼时，怎样区分 486 中的 103 和 102？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。主叫侧参与 MCPTT 功能收到按需组呼 SIP INVITE；请求中的组标识指向聊天组，且 application/vnd.3gpp.mcptt-info+xml 正文的 session-type 为 chat。
+
+尚未建立：步骤 7 没有把所有隐式归属失败都映射为 486／102。注 3、5 没有要求优先呼叫一律突破 N6、N2 或撤销既有归属。
+
+[主叫侧参与功能拒绝按需聊天组呼时，怎样区分 486 中的 103 和 102？](topics/calls/chat-pf-orig-invite-call-and-affiliation-limits.md)
+
+## 按需聊天组呼未携带 associated-group-id 时，参与功能怎样确定下一条 INVITE 的 Request-URI？
+
+能回答：按需聊天组呼未携带 associated-group-id 时，参与功能怎样确定下一条 INVITE 的 Request-URI？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 INVITE，来件的 MCPTT 信息正文中 session-type 为 chat，且不含 associated-group-id。
+
+尚未建立：本条未解释步骤 1 失败句为何写作按需预安排组呼；注 9、10 未规定 PSI 的发现机制或主系统出口选路。
+
+[按需聊天组呼未携带 associated-group-id 时，参与功能怎样确定下一条 INVITE 的 Request-URI？](topics/calls/chat-pf-controlling-psi-and-trust-boundary.md)
+
+## 按需聊天组呼没有 associated-group-id 时，参与功能怎样填写主叫、媒体和资源优先级？
+
+能回答：按需聊天组呼没有 associated-group-id 时，参与功能怎样填写主叫、媒体和资源优先级？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 INVITE，来件的 MCPTT 信息正文中 session-type 为 chat，且不含 associated-group-id。 该分支已通过前序检查，正在生成外发 SIP INVITE。
+
+尚未建立：本条未规定如何协调步骤 6)a) 的头值与 6)b) 所列 MIME 类型，也不能由收到优先级头推定其值已核验。
+
+[按需聊天组呼没有 associated-group-id 时，参与功能怎样填写主叫、媒体和资源优先级？](topics/calls/chat-pf-outgoing-invite-identities-media-and-priority.md)
+
+## 始发侧参与功能转发聊天组呼 INVITE 时，何时复制位置报告，何时用已有位置？
+
+能回答：始发侧参与功能转发聊天组呼 INVITE 时，何时复制位置报告，何时用已有位置？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 SIP INVITE：组标识指向聊天组，application/vnd.3gpp.mcptt-info+xml 正文中 session-type 为 chat。 来件没有 associated-group-id。
+
+尚未建立：步骤 8 不规定主动定位或校验报告的真实性，也不能据此排除同一分支步骤 6 的正文处理。
+
+[始发侧参与功能转发聊天组呼 INVITE 时，何时复制位置报告，何时用已有位置？](topics/calls/chat-pf-implicit-floor-location-and-forward.md)
+
+## 聊天组呼的 INVITE 已带关联组标识，始发侧参与功能按哪条流程转发？
+
+能回答：聊天组呼的 INVITE 已带关联组标识，始发侧参与功能按哪条流程转发？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能处理按需聊天组呼的 SIP INVITE：组标识指向聊天组，application/vnd.3gpp.mcptt-info+xml 正文中 session-type 为 chat。 来件含 associated-group-id。
+
+尚未建立：本分支未指定 SDP offer 逐字复制，也未据 associated-group-id 单独确定两种重组情形中的哪一种。
+
+[聊天组呼的 INVITE 已带关联组标识，始发侧参与功能按哪条流程转发？](topics/calls/chat-pf-associated-group-invite-and-sdp.md)
+
+## 按需聊天组呼收到 2xx 后，参与功能给客户端的 200 OK 要带哪些内容？
+
+能回答：按需聊天组呼收到 2xx 后，参与功能给客户端的 200 OK 要带哪些内容？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能为按需聊天组呼转发了 SIP INVITE，现收到对该请求的 SIP 2xx 响应。
+
+尚未建立：本段没有规定会话标识的映射算法，也没有把注 14 对始发客户端的单播说明扩展到全组。
+
+[按需聊天组呼收到 2xx 后，参与功能给客户端的 200 OK 要带哪些内容？](topics/calls/chat-pf-success-response-fields.md)
+
+## 按需聊天组呼的 INVITE 成功或失败时，参与功能怎样回应客户端、处理隐式归属？
+
+能回答：按需聊天组呼的 INVITE 成功或失败时，参与功能怎样回应客户端、处理隐式归属？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.3.1.1。始发侧参与 MCPTT 功能为按需聊天组呼转发了 SIP INVITE，现收到对该请求的响应。
+
+尚未建立：本段不为 3xx 指定处理，也没有把任一次 INVITE 失败规定为清除用户原有的全部组归属。
+
+[按需聊天组呼的 INVITE 成功或失败时，参与功能怎样回应客户端、处理隐式归属？](topics/calls/chat-pf-response-delivery-and-implicit-affiliation.md)
