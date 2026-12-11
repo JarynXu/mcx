@@ -7555,3 +7555,73 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：原文没有把收到的 200 和发出的 200 指定为同一条消息，未要求同一消息触发两次媒体处理。
 
 [按需预安排组呼中，控制功能怎样处理 re-INVITE 的 200、后续 ACK 和 MESSAGE 的应答？](topics/calls/cf-reinvite-ok-media-and-follow-up.md)
+
+## 主控处理紧迫险情 re-INVITE：还需再查发起权限吗，缓存的是谁的状态？
+
+能回答：主控处理紧迫险情 re-INVITE：还需再查发起权限吗，缓存的是谁的状态？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8。控制 MCPTT 功能（CF）依 §10.1.1.4.7 的处理结果进入紧迫险情会话流程。这里讨论发起紧迫险情呼叫，不讨论撤销。
+
+尚未建立：不能单凭组的进行中紧迫险情状态为 `true` 就推断是谁发起了呼叫，也不能从步骤 1) 的“或”推断可以省略来件指示。开头针对发起的表述不能代替步骤 2)、3) 对撤销请求的判断。
+
+[主控处理紧迫险情 re-INVITE：还需再查发起权限吗，缓存的是谁的状态？](topics/calls/cf-peril-reinvite-initiation-and-cache.md)
+
+## 紧迫险情 re-INVITE 到达主控后，主控分别向谁发 re-INVITE 和 MESSAGE？
+
+能回答：紧迫险情 re-INVITE 到达主控后，主控分别向谁发 re-INVITE 和 MESSAGE？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8 步骤 1)。控制 MCPTT 功能（CF）处理发起紧迫险情的 SIP re-INVITE。来件的紧迫险情指示为 `true`，组的进行中紧急状态为 `false`，调用流程已做发起权限检查。以下比较的是组的进行中**紧迫险情**状态。
+
+尚未建立：本节没有说明每个终端都已收到、接受或显示通知。
+
+[紧迫险情 re-INVITE 到达主控后，主控分别向谁发 re-INVITE 和 MESSAGE？](topics/calls/cf-peril-reinvite-recipient-sets.md)
+
+## 取消组呼的紧迫险情：CF 何时回 403，何时更新组状态和用户缓存？
+
+能回答：取消组呼的紧迫险情：CF 何时回 403，何时更新组状态和用户缓存？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8。控制 MCPTT 功能（CF）处理预安排组呼的 SIP re-INVITE；收到的 `application/vnd.3gpp.mcptt-info+xml` 消息体把 `<imminentperil-ind>` 设为 `false`。
+
+尚未建立：撤销已获授权但组内紧迫险情状态不是 `true` 时，不能由步骤 3) 推定返回哪个状态码。
+
+[取消组呼的紧迫险情：CF 何时回 403，何时更新组状态和用户缓存？](topics/calls/cf-imminent-peril-cancel-authorization-and-state.md)
+
+## 紧迫险情获准撤销后，哪些成员收 re-INVITE，哪些成员收 MESSAGE？
+
+能回答：紧迫险情获准撤销后，哪些成员收 re-INVITE，哪些成员收 MESSAGE？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8。控制 MCPTT 功能（CF）处理预安排组呼的 SIP re-INVITE；收到的 `application/vnd.3gpp.mcptt-info+xml` 消息体把 `<imminentperil-ind>` 设为 `false`。 按 §6.3.3.1.13.6 判定，撤销紧迫险情呼叫的请求已获授权，且该组进行中的紧迫险情状态为 `true`。
+
+尚未建立：这些步骤没有证明对端已经收到通知或完成状态转换，也没有要求在发给未参话成员的 MESSAGE 中写入告警撤销字段。
+
+[紧迫险情获准撤销后，哪些成员收 re-INVITE，哪些成员收 MESSAGE？](topics/calls/cf-imminent-peril-cancel-notifications.md)
+
+## 紧迫险情组呼的 re-INVITE 怎么回 200？外发 MESSAGE 的 2xx 怎么处理？
+
+能回答：紧迫险情组呼的 re-INVITE 怎么回 200？外发 MESSAGE 的 2xx 怎么处理？
+
+只到条件或接口：Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8，适用于控制 MCPTT 功能（CF）处理紧迫险情组会话的 re-INVITE。
+
+尚未建立：本段没有规定具体媒体资源如何调整，也没有把收到 MESSAGE 的 2xx 作为发送 re-INVITE 的 200 的前置条件。
+
+[紧迫险情组呼的 re-INVITE 怎么回 200？外发 MESSAGE 的 2xx 怎么处理？](topics/calls/cf-imminent-peril-reinvite-ok-and-message-response.md)
+
+## 组呼中，非控制 MCPTT 功能何时发起客户端邀请，SDP offer 来自哪一侧？
+
+能回答：组呼中，非控制 MCPTT 功能何时发起客户端邀请，SDP offer 来自哪一侧？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.1。本页的发送方是 MCPTT 组的非控制功能（NCF），受邀方是 MCPTT 客户端。
+
+尚未建立：本节没有规定将控制功能来件的 SDP 逐字复制到各条出站 INVITE，也未在这三步中列出每个客户端的具体地址。
+
+[组呼中，非控制 MCPTT 功能何时发起客户端邀请，SDP offer 来自哪一侧？](topics/calls/ncf-invite-clients-and-compose-offer.md)
+
+## 客户端对组呼 INVITE 返回 183、200 或 3xx–6xx，非控制 MCPTT 功能分别怎样应答和缓存？
+
+能回答：客户端对组呼 INVITE 返回 183、200 或 3xx–6xx，非控制 MCPTT 功能分别怎样应答和缓存？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.1.5.1。本页处理组的非控制 MCPTT 功能（NCF）邀请 MCPTT 客户端后，来自受邀客户端的响应。
+
+尚未建立：本节没有规定各类响应的缓存时长，也没有在 3xx–6xx 分支规定停止或重置会话定时器。
+
+[客户端对组呼 INVITE 返回 183、200 或 3xx–6xx，非控制 MCPTT 功能分别怎样应答和缓存？](topics/calls/ncf-handle-client-invite-responses.md)

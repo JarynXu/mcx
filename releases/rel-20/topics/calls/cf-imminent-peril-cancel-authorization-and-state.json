@@ -1,0 +1,84 @@
+{
+  "topic_id": "r20-calls-cf-imminent-peril-cancel-authorization-and-state",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8。控制 MCPTT 功能（CF）处理预安排组呼的 SIP re-INVITE；收到的 `application/vnd.3gpp.mcptt-info+xml` 消息体把 `<imminentperil-ind>` 设为 `false`。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-imminent-peril-cancel-authorization-and-state-unauthorized",
+      "title": "无撤销权限：回 403 并结束本流程",
+      "conditions": [
+        "按 §6.3.3.1.13.6 判定，该紧迫险情组呼撤销请求未获授权。"
+      ],
+      "conclusion": "CF 须以 SIP 403 (Forbidden) 拒绝收到的 re-INVITE。响应按附录 F.1 携带 `application/vnd.3gpp.mcptt-info+xml` 正文，`<mcpttinfo>` 内的 `<mcptt-Params>` 包含值为 `false` 的 `<imminentperil-ind>`。CF 按 TS 24.229 发送 403，跳过本节剩余步骤。这个 `false` 随拒绝响应发出，不表示组状态已经清除。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.8"
+          ],
+          "items": [
+            "步骤 2)a)–d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-imminent-peril-cancel-authorization-and-state-group-state",
+      "title": "获准撤销且组内险情正在进行：清除组状态",
+      "conditions": [
+        "按 §6.3.3.1.13.6 判定，撤销紧迫险情呼叫的请求已获授权，且该组进行中的紧迫险情状态为 `true`。"
+      ],
+      "conclusion": "CF 须把该组进行中的紧迫险情状态设为 `false`。撤销的对象是险情状态；这一步没有要求释放组呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.8"
+          ],
+          "items": [
+            "步骤 3) 及 3)a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-imminent-peril-cancel-authorization-and-state-user-cache",
+      "title": "用户缓存记录的对象是这名用户",
+      "conditions": [
+        "按 §6.3.3.1.13.6 判定，撤销紧迫险情呼叫的请求已获授权，且该组进行中的紧迫险情状态为 `true`。"
+      ],
+      "conclusion": "CF 须在缓存中记录：该 MCPTT 用户不再有尚未撤销的紧迫险情组呼。这里没有要求清空该组其他用户的缓存。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.8"
+          ],
+          "items": [
+            "步骤 3) 及 3)b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-imminent-peril-cancel-notifications",
+    "r20-calls-cf-reinvite-imminent-peril-routing-and-warning-149",
+    "r20-calls-cancel-in-progress-imminent-peril-at-prearranged-group-client"
+  ],
+  "limitations": [
+    "本节开头以 `<imminentperil-ind>=true` 引出流程，但步骤 2) 和 3) 明文检查 `false`；这里保留这两个撤销分支各自的条件。",
+    "撤销已获授权但组内紧迫险情状态不是 `true` 时，不能由步骤 3) 推定返回哪个状态码。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

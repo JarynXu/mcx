@@ -1,0 +1,78 @@
+{
+  "topic_id": "r20-calls-cf-peril-reinvite-initiation-and-cache",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.8。控制 MCPTT 功能（CF）依 §10.1.1.4.7 的处理结果进入紧迫险情会话流程。这里讨论发起紧迫险情呼叫，不讨论撤销。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-peril-reinvite-initiation-and-cache-incoming-indication",
+      "title": "发起指示在入站请求的 XML 正文中",
+      "conditions": [],
+      "conclusion": "入站 SIP re-INVITE 的紧迫险情指示是 `application/vnd.3gpp.mcptt-info+xml` 正文内的 `<imminentperil-ind>`。发起流程的引导句说，CF 收到该指示为 `true` 的 re-INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.8"
+          ],
+          "items": [
+            "条款开头、指示定义 1) 及进入步骤 1) 前的引导句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-peril-reinvite-initiation-and-cache-authorization",
+      "title": "调用流程已判断发起请求的权限",
+      "conditions": [],
+      "conclusion": "注 1 说明，调用流程已判定这不是未经授权的 MCPTT 紧迫险情呼叫请求；CF 不需要在这里重做这项检查。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.8"
+          ],
+          "items": [
+            "步骤 1) 注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-peril-reinvite-initiation-and-cache-initiator-cache",
+      "title": "缓存记录的是发起人，不只是组的状态",
+      "conditions": [
+        "在组的进行中紧急状态为 `false` 的这条发起路径中，步骤 1) 写明来件紧迫险情指示为 `true`，或组的进行中紧迫险情状态为 `true`。"
+      ],
+      "conclusion": "进入步骤 1) 后，CF 须缓存该 MCPTT 用户已发起紧迫险情呼叫这一事实。步骤 1)c) 与 1)a)、1)b) 同级，不限于本次将组状态从 `false` 改为 `true` 的情况。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.8"
+          ],
+          "items": [
+            "步骤 1)、1)c)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-reinvite-imminent-peril-routing-and-warning-149",
+    "r20-calls-cf-peril-reinvite-recipient-sets"
+  ],
+  "limitations": [
+    "不能单凭组的进行中紧迫险情状态为 `true` 就推断是谁发起了呼叫，也不能从步骤 1) 的“或”推断可以省略来件指示。开头针对发起的表述不能代替步骤 2)、3) 对撤销请求的判断。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
