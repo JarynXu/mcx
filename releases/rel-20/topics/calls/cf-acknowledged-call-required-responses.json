@@ -1,0 +1,61 @@
+{
+  "topic_id": "r20-calls-cf-acknowledged-call-required-responses",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。控制 MCPTT 功能（CF）收到一个 SIP 200 (OK)：对应的 INVITE 是 CF 按 §10.1.1.4.1 发给组内某个已附属、且由 TS 24.481 的 `<on-network-required>` 指定的成员的。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-acknowledged-call-required-responses-conditions",
+      "title": "当前响应要对上身份，还有两类邀请不能有 200 待收",
+      "conditions": [],
+      "conclusion": "CF 要核对三件事：本次 200 中的 MCPTT ID 与相应 INVITE 中的 MCPTT ID 匹配；发给已附属且由 `<on-network-required>` 指定的组成员的邀请均无 200 待收；按 §10.1.1.4.1.2 发出的邀请中，那些已在 183 响应里指明有必需组成员的邀请，也无 200 待收。这三项是并列的前提。只收到一个成员的 200，不能据此判定该停 TNG1。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "收到必需组成员的 200 OK 后：触发条件 1)–3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-acknowledged-call-required-responses-stop-before-generating",
+      "title": "条件满足后，先停 TNG1，再生成给邀请方的 200",
+      "conditions": [
+        "本次 200 中的 MCPTT ID 与相应 INVITE 中的 MCPTT ID 匹配；发给已附属且由 `<on-network-required>` 指定的组成员的邀请均无 200 待收；按 §10.1.1.4.1.2 发出的邀请中，那些已在 183 响应里指明有必需组成员的邀请，也无 200 待收。"
+      ],
+      "conclusion": "CF 须按 §6.3.3.3 停止确认式呼叫建立定时器 TNG1，再按 §6.3.3.2.3.2 为入站 INVITE 生成 200 OK，然后执行本分支的后续步骤。这里区分了收到被邀成员的 200 和为邀请方生成的 200；生成响应不等于已经发出。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "收到必需组成员的 200 OK 后：触发条件 1)–3)、处理步骤 1)–2)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-acknowledged-call-answer-and-notify",
+    "r20-calls-cf-new-call-regroup-member-admission-and-tng1"
+  ],
+  "limitations": [
+    "这两个待收条件不等于全组所有成员都必须应答。本段没有规定 TNG1 的时长。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

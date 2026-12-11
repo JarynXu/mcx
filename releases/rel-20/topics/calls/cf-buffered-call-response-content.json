@@ -1,0 +1,98 @@
+{
+  "topic_id": "r20-calls-cf-buffered-call-response-content",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。控制 MCPTT 功能（CF）收到对 §10.1.1.4.1 所述 SIP INVITE 的 200 OK。此时 TNG1 未运行；CF 本地统计的、从受邀成员收到的 200 OK 数量等于组文档的 `<on-network-minimum-number-to-start>`；CF 支持媒体缓冲，且尚未向发起邀请的 MCPTT 客户端发送 SIP 最终响应。五项条件同时成立，CF 按本地策略处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-buffered-call-response-content-generate-and-answer",
+      "title": "生成最终响应，回答发起邀请方的 SDP offer",
+      "conditions": [],
+      "conclusion": "CF 须按 §6.3.3.2.3 为来件 INVITE 生成 200 OK，按 §6.3.3.2.1 在这个响应里放入对来件 SDP offer 的 SDP answer。触发本分支的是受邀侧回来的 200；这里新生成的 200 回答的是发起方的 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，触发条件 1)–5)、本地策略动作 1)、3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-buffered-call-response-content-capacity-warning",
+      "title": "组超过人数上限以致未能邀请全部成员时，200 带 122",
+      "conditions": [
+        "预安排 MCPTT 组超过 TS 24.481 所述的 `<max-participant-count>`，因此未能邀请全部成员。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 200 OK 中加入警告文本 `122 too many participants`。这里报告的是邀请范围受限，SIP 最终响应仍为 200。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，本地策略动作 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-buffered-call-response-content-unauthorized-alert",
+      "title": "请求紧急告警但未获授权时，200 带 149",
+      "conditions": [
+        "SIP INVITE 的告警指示为 `true`，且按 §6.3.3.1.13.1 判定，这次 MCPTT 紧急告警请求未获授权。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 200 OK 的 Warning 头中加入 `149 SIP INFO request pending`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，本地策略动作 4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-buffered-call-response-content-peril-during-emergency",
+      "title": "请求紧迫险情呼叫而组紧急状态已为真时，200 也带 149",
+      "conditions": [
+        "收到的 SIP INVITE 带有 `application/vnd.3gpp.mcptt-info+xml` 消息体，其中 `<imminentperil-ind>` 为 `true`，且该组的进行中紧急状态为 `true`。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 200 OK 的 Warning 头中加入 `149 SIP INFO request pending`。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，本地策略动作 5)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-buffered-call-response-delivery"
+  ],
+  "limitations": [
+    "本段没有把计数条件写成“大于或等于”，也没有要求所有受邀成员都应答。它不说明 TNG1 为何未运行，亦未要求据此确认当前已有媒体被缓存。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "topic_id": "r20-calls-cf-buffered-call-response-delivery",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。控制 MCPTT 功能（CF）收到对 §10.1.1.4.1 所述 SIP INVITE 的 200 OK。此时 TNG1 未运行；CF 本地统计的、从受邀成员收到的 200 OK 数量等于组文档的 `<on-network-minimum-number-to-start>`；CF 支持媒体缓冲，且尚未向发起邀请的 MCPTT 客户端发送 SIP 最终响应。五项条件同时成立，CF 按本地策略处理。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-buffered-call-response-delivery-media-before-200",
+      "title": "先完成媒体面处理，再给邀请方发 200",
+      "conditions": [],
+      "conclusion": "CF 须按 TS 24.380 §6.3 与媒体面交互。注 15 说明，由此产生的媒体面处理完成后才执行下一步：按 TS 24.229 向发起邀请的 MCPTT 客户端发送 200 OK。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，本地策略动作 6)–7)、注 15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-buffered-call-response-delivery-conference-subscribers",
+      "title": "通知已订阅会议事件包的客户端：发起方用户已加入组呼",
+      "conditions": [],
+      "conclusion": "向邀请方发送 200 后，CF 须按 §6.3.3.4 为已订阅会议事件包的 MCPTT 客户端生成通知，告知发起邀请的 MCPTT 用户已加入组呼，再按 TS 24.229 向这些客户端发送 SIP NOTIFY。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，本地策略动作 7)–9)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-buffered-call-response-delivery-content-indirection",
+      "title": "组文档可能很大，通知可使用间接内容引用",
+      "conditions": [],
+      "conclusion": "注 16 给出 RFC 4483 的 content-indirection 作为可选通知方式，不要求每份 NOTIFY 都用间接引用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "TNG1 未运行且支持媒体缓冲段，本地策略动作 8)与 9)之间的注 16"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-buffered-call-response-content"
+  ],
+  "limitations": [
+    "本段没有给出缓冲深度、时长或释放条件；也没有要求把加入通知广播给未订阅会议事件包的组成员。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

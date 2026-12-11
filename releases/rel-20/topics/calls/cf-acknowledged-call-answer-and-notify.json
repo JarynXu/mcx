@@ -1,0 +1,95 @@
+{
+  "topic_id": "r20-calls-cf-acknowledged-call-answer-and-notify",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0（Stage 3）§10.1.1.4.2。控制 MCPTT 功能（CF）收到一个 SIP 200 (OK)：对应的 INVITE 是 CF 按 §10.1.1.4.1 发给组内某个已附属、且由 TS 24.481 的 `<on-network-required>` 指定的成员的。",
+    "本次 200 中的 MCPTT ID 与相应 INVITE 中的 MCPTT ID 匹配；发给已附属且由 `<on-network-required>` 指定的组成员的邀请均无 200 待收；按 §10.1.1.4.1.2 发出的邀请中，那些已在 183 响应里指明有必需组成员的邀请，也无 200 待收。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "cf-acknowledged-call-answer-and-notify-sdp",
+      "title": "给邀请方的 200 回答入站 INVITE 的 SDP offer",
+      "conditions": [],
+      "conclusion": "CF 须按 §6.3.3.2.1，在给邀请方的 200 OK 中放入 SDP answer。它回答的是入站 INVITE 中的 SDP offer。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "收到必需组成员的 200 OK 后：处理步骤 2)、4)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-acknowledged-call-answer-and-notify-capacity",
+      "title": "因人数上限未邀请全部成员时，200 中带警告 122",
+      "conditions": [
+        "预安排组的成员数超过 TS 24.481 所述的 `<on-network-max-participant-count>`，因此未能邀请全部成员。"
+      ],
+      "conclusion": "CF 须按 §4.4 在 200 OK 中加入警告文本 `122 too many participants`。122 是这份成功响应中的警告，不是发送给邀请方的 SIP 拒绝状态码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "收到必需组成员的 200 OK 后：处理步骤 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-acknowledged-call-answer-and-notify-media-before-send",
+      "title": "媒体面处理完成后，才向发起邀请的客户端发 200",
+      "conditions": [],
+      "conclusion": "CF 须先按 TS 24.380 §6.3 与媒体面交互。注 13 说明，这次交互引起的媒体面处理完成后才进行下一步：CF 按 TS 24.229 将 200 OK 发给发起邀请的 MCPTT 客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "收到必需组成员的 200 OK 后：处理步骤 5)–6)、注 13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf-acknowledged-call-answer-and-notify-notify",
+      "title": "会议事件订阅者收到的是邀请方已加入的通知",
+      "conditions": [],
+      "conclusion": "CF 须按 §6.3.3.4 为已订阅会议事件包的 MCPTT 客户端生成通知，说明发起邀请的 MCPTT 用户已加入组呼，再按 TS 24.229 发送 SIP NOTIFY。注 14 说明，组文档可能很大，CF 可以采用 RFC 4483 的内容间接引用（content-indirection）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.1.4.2"
+          ],
+          "items": [
+            "收到必需组成员的 200 OK 后：处理步骤 7)–8)、注 14"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-cf-acknowledged-call-required-responses"
+  ],
+  "limitations": [
+    "不能把邀请方收到的 200 当作向全组通知，也不能从未出现 122 推断全体成员已经加入。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
