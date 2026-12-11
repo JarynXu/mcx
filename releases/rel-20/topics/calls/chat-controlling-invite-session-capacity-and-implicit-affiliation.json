@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-chat-controlling-invite-session-capacity-and-implicit-affiliation",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能收到针对聊天 MCPTT 组的按需初始 INVITE；流程已通过前序检查，走到所列步骤。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-controlling-invite-session-capacity-and-implicit-affiliation-new-session",
+      "title": "未有进行中的会话时创建会话并分配标识",
+      "conditions": [
+        "聊天组会话尚未进行。"
+      ],
+      "conclusion": "控制功能须创建聊天组会话并为该会话分配 MCPTT 会话标识。它可以按 §6.3.3.5 处理组呼定时器 TNG3，处理该定时器不是本步的必选动作。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 11) a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-session-capacity-and-implicit-affiliation-regroup-invites",
+      "title": "新建重组会话时为主叫组以外的组成组生成邀请",
+      "conditions": [
+        "聊天组会话尚未进行。",
+        "来件目标组标识是临时组标识（TGI）或基于预配置组的重组标识。"
+      ],
+      "conclusion": "除来件 mcptt-calling-group-id 标识的主叫 MCPTT 组外，控制功能须按 §10.1.2.4.1.1A 为每个组成组生成 SIP INVITE，目的方是拥有该组成组标识的非控制 MCPTT 功能。本步规定生成请求，不证明对方已收到或接通。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 11) b) i)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-session-capacity-and-implicit-affiliation-priority-removal",
+      "title": "已满时移除一人是本地策略允许的选项",
+      "conditions": [
+        "聊天组会话已在进行，且达到 TS 24.481 规定的 on-network-max-participant-count。",
+        "本地策略判定 INVITE 中 MCPTT ID 所指用户的优先级高于一名现有用户。"
+      ],
+      "conclusion": "控制功能可按 §10.1.1.4.4.3 从会话移除一名参与者，并跳过步骤 12)b) 的 486。本步既未要求遇到高优先级就必须移除，也未指定被移除者。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 12) a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-session-capacity-and-implicit-affiliation-priority-inputs",
+      "title": "本地策略可以参考用户资料和来件的优先指示",
+      "conditions": [
+        "本地策略决定是否接纳新用户进入已满的组呼。"
+      ],
+      "conclusion": "可参考 TS 24.481 所述组文档中的 user-priority、participant-type 和其他用户信息，也可考虑收到的 INVITE 是否带紧迫险情指示或紧急指示。注 5 未规定固定排序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "注 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-session-capacity-and-implicit-affiliation-capacity-rejection",
+      "title": "已满且未走移除分支时向始发网络回 486",
+      "conditions": [
+        "聊天组会话已在进行，且达到 TS 24.481 规定的 on-network-max-participant-count。",
+        "没有按 12)a) 移除参与者并跳过 12)b)。"
+      ],
+      "conclusion": "控制功能须向始发网络返回 SIP 486 (Busy Here)，按 §4.4 在 Warning 中填入 122 too many participants。不满足步骤 12 的会话及人数条件时，继续其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 12) a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-session-capacity-and-implicit-affiliation-conditional-implicit-affiliation",
+      "title": "隐式归属要同时满足资格条件和此前未调用",
+      "conditions": [
+        "来件按该步字面回指的“步骤 5)”已被判定具备隐式归属资格。",
+        "本条此前没有调用 §9.2.2.3.7。"
+      ],
+      "conclusion": "控制功能须按 §9.2.2.3.7 执行隐式归属。步骤 6 也有资格判断，但这不改变步骤 13 原有的步骤 5) 引用。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 13)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-controlling-invite-affiliation-priority-and-media-checks"
+  ],
+  "limitations": [
+    "不能从组呼上限推出必须抢占或固定的淘汰排序；不改写步骤 13 的交叉引用，也不把执行归属程序当作归属已经成功。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

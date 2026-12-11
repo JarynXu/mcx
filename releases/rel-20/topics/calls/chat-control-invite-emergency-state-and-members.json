@@ -1,0 +1,196 @@
+{
+  "topic_id": "r20-calls-chat-control-invite-emergency-state-and-members",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能处理用于建立或加入按需聊天组呼的 SIP INVITE。",
+    "第 14 步：INVITE 中的紧急指示为 true，或组的进行中紧急状态为 true。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-invite-emergency-state-and-members-validate-priority",
+      "title": "无论紧急状态新旧都要检查请求的优先级",
+      "conditions": [],
+      "conclusion": "控制功能须核对 SIP INVITE 带有 Resource-Priority，且值符合 §6.3.3.1.19 的紧急组呼要求。注 6 指明该项检查既适用于已有状态，也适用于新进入的紧急状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14 引句、14a、注 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-repair-priority",
+      "title": "优先级不符合时，向原发起方发 UPDATE 并等其 200",
+      "conditions": [
+        "INVITE 缺少紧急组呼要求的 Resource-Priority 头或取值不符合 §6.3.3.1.19。"
+      ],
+      "conclusion": "控制功能须执行 §6.3.3.1.8，将据此生成的 SIP UPDATE 按 TS 24.229 发给 INVITE 发起方；收到对该 UPDATE 的 SIP 200 (OK) 后继续其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14a i–iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-notify-emergency",
+      "title": "组已处于紧急状态时，向其他已归属成员通知新指示",
+      "conditions": [
+        "组的进行中紧急状态为 true，且本 MCPTT 用户给出新的紧急指示。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.11 为每个其他已归属成员生成 SIP MESSAGE，通知该用户的紧急指示，把 application/vnd.3gpp.mcptt-info+xml 消息体的 emergency-ind 设为 true，按 TS 24.229 发送。收件人不另限于已加入通话的成员。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14b i、i A、i C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-cache-and-alert",
+      "title": "缓存紧急呼叫发起事实；告警另看指示和授权",
+      "conditions": [
+        "组的进行中紧急状态为 true，且本 MCPTT 用户给出新的紧急指示。"
+      ],
+      "conclusion": "控制功能须缓存该用户发起紧急呼叫的事实。如果 INVITE 的告警指示为 true 且按 §6.3.3.1.13.1 是获准的紧急告警，须执行 §6.3.3.1.12，并另行缓存该用户发起紧急告警的事实。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14b i B、ii–iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-enter-and-time",
+      "title": "组刚进入紧急状态时启动 TNG2",
+      "conditions": [
+        "组的进行中紧急状态为 false。"
+      ],
+      "conclusion": "控制功能须将组的进行中紧急状态置为 true，启动进行中紧急组呼定时器 TNG2，按 §6.3.3.1.16 处理其到期。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14c i–ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-generate-dialogs",
+      "title": "已归属成员是否加入通话，决定生成哪一种邀请",
+      "conditions": [
+        "组的进行中紧急状态为 false。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.6 为其他已归属且已加入的参与者生成紧急组呼 re-INVITE；按 §6.3.3.1.7 为已归属但未加入的成员生成紧急组呼 INVITE，依 TS 24.229 逐人发往客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14c iii、iv、iv A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-media",
+      "title": "未加入成员对应的 INVITE 收到 200 后与媒体面交互",
+      "conditions": [
+        "组的进行中紧急状态为 false。",
+        "收到了对发给一名已归属但未加入成员的紧急组呼 INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "控制功能须按 TS 24.380 与媒体面交互。本项说的是该 INVITE 的 200，不是 UPDATE 或 re-INVITE 的响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14c iv A–B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-cache-on-transition",
+      "title": "新进入紧急状态时，呼叫与告警分开记",
+      "conditions": [
+        "组的进行中紧急状态为 false。"
+      ],
+      "conclusion": "控制功能须缓存该用户发起紧急呼叫的事实。若 application/vnd.3gpp.mcptt-info+xml 中的 alert-ind 为 true 且按 §6.3.3.1.13.1 获准发起紧急告警，还须缓存该用户发起紧急告警的事实。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14c v–vi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-emergency-state-and-members-clear-imminent-peril",
+      "title": "转入紧急状态时清除仍有效的组紧迫险情状态",
+      "conditions": [
+        "组的进行中紧急状态为 false。",
+        "组的进行中紧迫险情状态为 true。"
+      ],
+      "conclusion": "控制功能须将组的进行中紧迫险情状态置为 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 14c vii"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-invite-imminent-peril-state-and-members"
+  ],
+  "limitations": [
+    "第 14b 的 MESSAGE 收件人不限于已经加入会话的人。第 14c 规定生成 re-INVITE，并单列向未加入成员发送 INVITE；不从这两句推断额外的应答、媒体操作或定时器数值。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

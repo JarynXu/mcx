@@ -1,0 +1,138 @@
+{
+  "topic_id": "r20-calls-chat-control-invite-imminent-peril-state-and-members",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能处理用于建立或加入按需聊天组呼的 SIP INVITE。",
+    "以下动作为第 15 步内部行为，以已满足该步入口为前提。原文的复合条件依次是：组的紧急状态为 false，且 INVITE 的紧迫险情指示为 true，或组的紧迫险情状态为 true；原句没有标示括号。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-invite-imminent-peril-state-and-members-validate-priority",
+      "title": "核紧迫险情组呼的 Resource-Priority",
+      "conditions": [],
+      "conclusion": "控制功能须核对 SIP INVITE 带有 Resource-Priority，且取值符合 §6.3.3.1.19 的紧迫险情组呼要求。注 7 说明新进入和已有的紧迫险情状态均须核对。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 15 引句、15a、注 7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-imminent-peril-state-and-members-repair-priority",
+      "title": "优先级不符时，等针对 UPDATE 的 200 再继续",
+      "conditions": [
+        "INVITE 缺少要求的 Resource-Priority 或其取值不符合紧迫险情组呼要求。"
+      ],
+      "conclusion": "控制功能须执行 §6.3.3.1.8，把该过程生成的 SIP UPDATE 依 TS 24.229 发给原 INVITE 的发起方；收到该 UPDATE 的 SIP 200 (OK) 后继续后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 15a i–iii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-imminent-peril-state-and-members-notify-and-cache",
+      "title": "组已经处于紧迫险情状态时，通知新指示并记下发起人",
+      "conditions": [
+        "组的进行中紧迫险情状态为 true，且本 MCPTT 用户给出新的紧迫险情指示。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.11 为每个其他已归属成员生成 SIP MESSAGE，通知本用户的新紧迫险情指示。它须将 application/vnd.3gpp.mcptt-info+xml 消息体中的 imminentperil-ind 设为 true，按 TS 24.229 发送，并缓存本用户发起紧迫险情呼叫的事实。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 15b i、i A–B、ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-imminent-peril-state-and-members-enter-and-invite",
+      "title": "组转入紧迫险情状态时，按成员是否已加入选择邀请",
+      "conditions": [
+        "组的进行中紧迫险情状态为 false。"
+      ],
+      "conclusion": "控制功能须将组的进行中紧迫险情状态置为 true，按 §6.3.3.1.15 为其他已归属且已加入的参与者生成紧迫险情组呼 re-INVITE；按 §6.3.3.1.7 为已归属但未加入的成员生成 INVITE，依 TS 24.229 逐人发往客户端。步骤 15c 没有规定启动 TNG2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 15c i–iii、iii A；TNG2 对照步骤 14c ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-imminent-peril-state-and-members-media",
+      "title": "新发给未加入成员的 INVITE 收到 200 后与媒体面交互",
+      "conditions": [
+        "组的进行中紧迫险情状态为 false。",
+        "收到对发给一名已归属但未加入成员的紧迫险情组呼 INVITE 的 SIP 200 (OK)。"
+      ],
+      "conclusion": "控制功能须按 TS 24.380 与媒体面交互。该步骤没有把其他响应或其他请求的应答列作这里的触发条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 15c iii A–B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-imminent-peril-state-and-members-cache-on-transition",
+      "title": "转入紧迫险情状态须缓存该用户发起紧迫险情呼叫的事实",
+      "conditions": [
+        "组的进行中紧迫险情状态为 false。"
+      ],
+      "conclusion": "控制功能须缓存该 MCPTT 用户发起了紧迫险情呼叫的信息。此处不要求仿照紧急状态分支再缓存一次紧急告警。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 15c iv"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-invite-emergency-state-and-members"
+  ],
+  "limitations": [
+    "第 15 步未用括号标出入口条件的结合方式，不能据此制定所有状态组合的执行真值表。第 15c 未要求启动第 14c 的 TNG2，也未规定媒体层内部动作。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

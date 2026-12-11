@@ -1,0 +1,135 @@
+{
+  "topic_id": "r20-calls-chat-control-invite-identities-and-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能处理建立按需聊天组呼或加入已有聊天组呼的流程；入站请求是面向组控制功能、以聊天 MCPTT 组为目标的 SIP INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-invite-identities-and-admission-user-group",
+      "title": "入站主叫与目标组的取值位置",
+      "conditions": [],
+      "conclusion": "在 application/vnd.3gpp.mcptt-info+xml 正文中，入站 INVITE 所称 MCPTT ID 是 mcptt-calling-user-id 中的始发用户 MCPTT ID；入站组标识是 mcptt-request-uri 中的组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "术语定义 1)、2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-identities-and-admission-called-user",
+      "title": "出站 INVITE 所称的被叫用户",
+      "conditions": [
+        "本条描述控制功能发出的 INVITE 中的 MCPTT ID。"
+      ],
+      "conclusion": "它是被叫用户的 MCPTT ID，取自该出站 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文的 mcptt-request-uri 元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "术语定义 3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-identities-and-admission-indicators",
+      "title": "紧急指示与告警指示不是同一个字段",
+      "conditions": [],
+      "conclusion": "本条所指的入站紧急指示是 application/vnd.3gpp.mcptt-info+xml 正文的 emergency-ind；入站告警指示是其中的 alert-ind。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "术语定义 4)、5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-identities-and-admission-congestion",
+      "title": "500 与 Retry-After 都是可选项",
+      "conditions": [
+        "控制功能因资源不足不能处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "控制功能可用 SIP 500 拒绝该 INVITE 并停止其余步骤；可按 RFC 3261 在 500 里加 Retry-After。注 1 说明，若 INVITE 的紧急指示为 true，控制功能可选择接受，所用手段不在本规范范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "接收条件、步骤 1)、注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-identities-and-admission-tags",
+      "title": "特性标签检查失败必须回 403",
+      "conditions": [
+        "已到步骤 2；下列三种情况至少一种成立：Accept-Contact 未包含 g.3gpp.mcptt；Accept-Contact 未包含取值为 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref；Contact 含 isfocus。"
+      ],
+      "conclusion": "须拒绝请求、返回 SIP 403，不再执行剩余步骤。前两项检查 Accept-Contact，第三项检查 Contact。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 2)a)–c)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-identities-and-admission-indicator-presence",
+      "title": "有紧急或紧迫险情元素即验证",
+      "conditions": [
+        "入站 INVITE 含 application/vnd.3gpp.mcptt-info+xml 正文，其中含 emergency-ind 或 imminentperil-ind。"
+      ],
+      "conclusion": "须按 §6.3.3.1.17 验证请求；本步不要求元素值为 true，亦未将仅含 alert-ind 列为此处的触发条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 3)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-invite-group-document-and-regroup",
+    "r20-calls-chat-pf-orig-invite-admission-and-identity"
+  ],
+  "limitations": [
+    "这里的地址元素位于业务正文，不是 SIP 请求行。注 1 不保证紧急请求被接受，也不据此免除后续报文检查。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

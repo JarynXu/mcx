@@ -1,0 +1,158 @@
+{
+  "topic_id": "r20-calls-chat-control-invite-group-document-and-regroup",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能处理建立或加入按需聊天组呼的入站 INVITE，已到组资料检查步骤。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-invite-group-document-and-regroup-gms",
+      "title": "按入站组标识取 GMS 文档",
+      "conditions": [
+        "组标识关联到 GMS 维护的组文档。"
+      ],
+      "conclusion": "控制功能须针对入站 INVITE 中的组标识，从组管理服务器取所需组文档，并按 §6.3.5.2 作初步处理。服务器如何判定此组有文档存于 GMS，由实现决定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 4)引句、4)a)、注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-group-document-and-regroup-reserved",
+      "title": "预配置组禁止呼叫时回 403/167",
+      "conditions": [
+        "步骤 4 的 GMS 文档分支；文档中步骤 4)b) 字面写作 <list -service> 的父元素含 preconfigured-group-use-only，且后者为 true。"
+      ],
+      "conclusion": "须拒绝 INVITE，回 SIP 403，按 §4.4 设置 Warning 文本 167 call is not allowed on the preconfigured group，并停止剩余步骤。父元素的字面差异不足以定义 XML 编码规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 4)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-group-document-and-regroup-regrouped",
+      "title": "组已被重组时回 403/148",
+      "conditions": [
+        "步骤 4 的 GMS 文档分支；组标识所指的组已被重组。"
+      ],
+      "conclusion": "须拒绝 INVITE，回 SIP 403，按 §4.4 设置 Warning 文本 148 group is regrouped；处理适用的通知副本后，不再继续剩余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 4)c)i)–iii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-group-document-and-regroup-notification",
+      "title": "何时还要转送既有通知副本",
+      "conditions": [
+        "步骤 4)c) 所述已重组的组是基于预配置组重组的。"
+      ],
+      "conclusion": "控制功能须将按 §16.2.4.1 已生成并发出的通知 SIP MESSAGE 的副本，发给与入站 INVITE 所带 MCPTT ID（始发用户 ID）对应的参与功能。不是要求每次 403/148 都另发新的重组通知。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 4)c)ii)；术语定义 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-group-document-and-regroup-initial-result",
+      "title": "初步处理已发失败响应时停止",
+      "conditions": [
+        "GMS 文档分支中，§6.3.5.2 初步处理的结果是已针对这条面向组控制功能的 INVITE 发出 SIP 4xx、5xx 或 6xx。"
+      ],
+      "conclusion": "不再执行本条剩余步骤；这里没有要求发第二份错误响应。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 4)d)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-group-document-and-regroup-missing-record",
+      "title": "基于预配置组的重组资料缺失时回 404/163",
+      "conditions": [
+        "组标识关联到基于预配置组的用户重组或组重组。"
+      ],
+      "conclusion": "须按组标识取已存资料；若不存在对应资料，须回 SIP 404，按 §4.4 设置 Warning 文本 163 the group identity indicated in the request does not exist，并停止。注 3 说明重组刚被移除、客户端尚未收到通知便发出请求是一种可能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 5)a)、5)b)i)、注 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-group-document-and-regroup-calling-group",
+      "title": "指定重组情形缺始发组标识时回 403",
+      "conditions": [
+        "组标识关联到 TGI 或基于预配置组的组重组标识，且入站 INVITE 的 application/vnd.3gpp.mcptt-info+xml 正文没有 mcptt-calling-group-id 元素。"
+      ],
+      "conclusion": "须对这条面向组控制功能的 INVITE 回 SIP 403。本步未指定 Warning 文本，不同于已存重组资料缺失时的 404/163。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 5a)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-invite-identities-and-admission",
+    "r20-calls-chat-ondemand-invite-regroup-constituent"
+  ],
+  "limitations": [
+    "本条把组标识与 GMS 文档的关联判定留给实现，不给统一查找算法。404/163 不足以推断重组被移除的时间。步骤 5a 没有指定 Warning 文本。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

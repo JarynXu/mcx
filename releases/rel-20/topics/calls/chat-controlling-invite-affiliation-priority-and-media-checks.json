@@ -1,0 +1,161 @@
+{
+  "topic_id": "r20-calls-chat-controlling-invite-affiliation-priority-and-media-checks",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能收到针对聊天 MCPTT 组的按需初始 INVITE；流程已通过前序检查，走到所列步骤。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-affiliation-403",
+      "title": "403/120 同时取决于目标组归属、隐式归属资格和主叫组标识",
+      "conditions": [
+        "按 §6.3.6 判定，来件 MCPTT ID 标识的用户未归属来件组标识所指的目标组。",
+        "按 §9.2.2.3.6 判定，用户具备隐式归属该聊天组的资格（原文为 eligible）。",
+        "来件 mcptt-calling-group-id 元素中的组标识不是组成组的 MCPTT 组 ID。"
+      ],
+      "conclusion": "三项同时满足，控制功能须用 SIP 403 拒绝 INVITE，按 §4.4 在 Warning 中填入 120 user is not affiliated to this group，并跳过其余步骤。不能把资格条件改成不具备资格。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 6) a)、b) 及拒绝段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-constituent-affiliation",
+      "title": "临时组或预配置组重组场景另有对组成组归属的确认",
+      "conditions": [
+        "INVITE 针对临时组或基于预配置组的重组。"
+      ],
+      "conclusion": "注 4 说明，组成组的非控制 MCPTT 功能向重组的控制功能转发该 INVITE 之前，已经确认主叫用户归属于该组成组。这不等于主叫已归属请求中的目标重组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "注 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-unauthorized-emergency",
+      "title": "未获授权的紧急组呼：引用紧急拒绝程序",
+      "conditions": [
+        "按 §6.3.3.1.13.2 判定，INVITE 含未获授权的 MCPTT 紧急组呼请求。"
+      ],
+      "conclusion": "控制功能须按 §6.3.3.1.14 以 SIP 403 拒绝，按 TS 24.229 发出此响应，跳过后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 7) a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-unauthorized-peril",
+      "title": "未获授权的紧迫险情组呼：403 正文把指示设为 false",
+      "conditions": [
+        "按 §6.3.3.1.13.6 判定，INVITE 含未获授权的 MCPTT 紧迫险情组呼请求。"
+      ],
+      "conclusion": "控制功能须以 SIP 403 拒绝，按附录 F.1 在响应中携带 application/vnd.3gpp.mcptt-info+xml 正文，mcpttinfo/mcptt-Params 下的 imminentperil-ind 为 false；按 TS 24.229 发出并跳过后续步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 8) a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-emergency-priority-mismatch",
+      "title": "紧急优先级头缺少对应的请求指示和进行中状态",
+      "conditions": [
+        "INVITE 含 Resource-Priority，其值为紧急呼叫优先级。",
+        "来件没有紧急指示。",
+        "目标组的进行中紧急状态为 false。"
+      ],
+      "conclusion": "控制功能须用 SIP 403 拒绝并跳过其余步骤。这里检查是否缺少紧急指示，不能替换成检查其值是否为 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 9) a)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-peril-priority-mismatch",
+      "title": "紧迫险情优先级头缺少对应的请求指示和进行中状态",
+      "conditions": [
+        "INVITE 含 Resource-Priority，其值为紧迫险情呼叫优先级。",
+        "来件没有紧迫险情指示。",
+        "目标组的进行中紧迫险情状态为 false。"
+      ],
+      "conclusion": "控制功能须用 SIP 403 拒绝并跳过其余步骤。来件缺少指示与带有指示且值为 false 不能互换。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 9) b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-controlling-invite-affiliation-priority-and-media-checks-unacceptable-offer",
+      "title": "媒体参数和 MCPTT 话音编解码器必须同时满足",
+      "conditions": [],
+      "conclusion": "控制功能须检查媒体参数可接受且 SDP offer 提供 MCPTT 话音编解码器。任一条件不成立，须回 SIP 488 (Not Acceptable Here) 并跳过其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 10)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-controlling-invite-session-capacity-and-implicit-affiliation"
+  ],
+  "limitations": [
+    "仅据步骤 6 的三个合取条件判断 403/120，不能把它推广成所有未归属用户的统一拒绝码，也不从步骤 9 反推某个头值足以授权。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

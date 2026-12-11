@@ -1,0 +1,105 @@
+{
+  "topic_id": "r20-calls-chat-control-invite-warning-149-ack-and-notify",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.4.1.1。控制 MCPTT 功能处理建立按需聊天组呼或加入已有聊天组呼的 SIP INVITE，已进入接受请求的分支。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-control-invite-warning-149-ack-and-notify-unauthorised-alert",
+      "title": "告警请求未经授权",
+      "conditions": [
+        "收到的 INVITE 带值为 true 的告警指示。",
+        "按 §6.3.3.1.13.1 判断，这次 MCPTT 紧急告警请求未经授权。"
+      ],
+      "conclusion": "控制功能须在给 INVITE 的 200 (OK) 的 Warning 头中按 §4.4 写入 149 SIP INFO request pending。该告警未获授权，不表示拒绝整个组呼 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 22)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-warning-149-ack-and-notify-peril-during-emergency",
+      "title": "已处于紧急状态的组收到紧迫险情请求",
+      "conditions": [
+        "收到的 INVITE 的 application/vnd.3gpp.mcptt-info+xml 消息体内，imminentperil-ind 为 true。",
+        "该组的进行中紧急状态为 true。"
+      ],
+      "conclusion": "控制功能须在 200 的 Warning 头中按 §4.4 写入 149 SIP INFO request pending。注 8 说明，紧迫险情这一请求未获准，但呼叫按组中已经生效的更高紧急优先级获准。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 23) 与注 8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-warning-149-ack-and-notify-conference-notify",
+      "title": "只通知已经订阅会议事件包的参与者",
+      "conditions": [
+        "该聊天组会话此前已经进行。",
+        "至少一名参与者订阅了会议事件包。"
+      ],
+      "conclusion": "控制功能须按 §10.1.3.4.2 给所有订阅了会议事件包的参与者发送 SIP NOTIFY。这里没有把收到 ACK 或带 149 作为触发条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 26)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-control-invite-warning-149-ack-and-notify-ack",
+      "title": "实际收到带 149 的 200 对应的 ACK",
+      "conditions": [
+        "控制功能已向发起邀请的 MCPTT 客户端或非控制 MCPTT 功能送出 SIP 200 (OK)。",
+        "该 200 含 §4.4 所述的 Warning 头，文本为 149 SIP INFO request pending。",
+        "控制功能收到对该 200 的 SIP ACK。"
+      ],
+      "conclusion": "控制功能须执行 §6.3.3.1.18 的流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.4.1.1"
+          ],
+          "items": [
+            "步骤 26) 后的 ACK 段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-control-invite-200-answer-and-headers"
+  ],
+  "limitations": [
+    "只看到 200 中的 149，不能判定对应的 ACK 已到或 INFO 已发出。步骤 26 不表示整个聊天组都订阅了会议事件包。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
