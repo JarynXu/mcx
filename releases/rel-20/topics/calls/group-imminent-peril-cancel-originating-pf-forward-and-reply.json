@@ -1,0 +1,121 @@
+{
+  "topic_id": "r20-calls-group-imminent-peril-cancel-originating-pf-forward-and-reply",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "在网预安排组仍处于紧迫险情状态，组内没有正在进行的 MCPTT 会话。处理者是收到发起客户端撤销 MESSAGE 的参与 MCPTT 功能（PF）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-forward-and-reply-group-destination",
+      "title": "正文组标识用于选出控制功能的 PSI",
+      "conditions": [
+        "发起侧 PF 已通过入站身份和归属检查。"
+      ],
+      "conclusion": "PF 须按收到的 MCPTT 信息正文 <mcptt-request-uri> 中的组标识确定控制功能 PSI，按 TS 24.229 和 RFC 3428 新建 SIP MESSAGE，并将出站 Request-URI 设为查得的 PSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 5–7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-forward-and-reply-partner-gateways",
+      "title": "伙伴系统跨信任域时，入口、出口的用法不同",
+      "conditions": [
+        "按组确定控制功能的公开业务地址并路由消息。"
+      ],
+      "conclusion": "PSI 可标识主系统或伙伴系统的控制功能。若控制功能在不同信任域的伙伴系统，PSI 可标识该伙伴系统的入口网关，主系统也可经本系统的出口网关转发。如何求出控制功能或伙伴入口的 PSI，以及主系统如何经出口网关路由，不在该规范的范围内。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 5，注 2–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-forward-and-reply-asserted-identities",
+      "title": "出站正文写用户 MCPTT ID，身份头写 PF 的 PSI",
+      "conditions": [
+        "PF 构造送向控制功能的 MESSAGE。"
+      ],
+      "conclusion": "PF 须复制收到的 application/vnd.3gpp.mcptt-info+xml 正文内容到按 F.1 构造的同类型正文，将 <mcptt-Params>/<mcptt-calling-user-id> 设为从入站 P-Asserted-Identity 的公共用户标识确定的用户 MCPTT ID。出站 P-Asserted-Identity 则须设为本 PF 的 PSI。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 2、8–10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-forward-and-reply-service-headers",
+      "title": "两项 Accept-Contact 各带 require 和 explicit",
+      "conditions": [
+        "PF 生成出站 MESSAGE。"
+      ],
+      "conclusion": "PF 须在 Accept-Contact 中分别给出 g.3gpp.mcptt 和带 MCPTT ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref，均带 require 和 explicit。P-Asserted-Service 须携带同一 ICSI（按 TS 24.229 编码）；PF 须向控制功能方向发出该 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 11–14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-forward-and-reply-sip-reply",
+      "title": "下游 2xx 触发 PF 生成 200；4xx、5xx、6xx 原错误转交",
+      "conditions": [
+        "收到对上述出站 MESSAGE 的 SIP 响应。"
+      ],
+      "conclusion": "若下游回 2xx，PF 须生成 SIP 200 OK，在 P-Asserted-Identity 填自身 PSI，向发起客户端发送该 200。若下游回 4xx、5xx 或 6xx，PF 须将所收的错误响应转交客户端。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "末尾 2xx 分支步骤 1、1a、2；4xx/5xx/6xx 分支"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-group-imminent-peril-cancel-originating-pf-admission",
+    "r20-calls-group-imminent-peril-cancel-client-notification"
+  ],
+  "limitations": [
+    "这里是请求从发起侧 PF 到控制功能及给发起客户端的响应，不说明其他客户端收到通知的结果。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

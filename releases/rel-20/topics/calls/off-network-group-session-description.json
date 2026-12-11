@@ -1,0 +1,139 @@
+{
+  "topic_id": "r20-calls-off-network-group-session-description",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "MCPTT 客户端为离网 MCPTT 组呼生成 SDP。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-group-session-description-session",
+      "title": "语音与话权控制各有自己的描述",
+      "conditions": [
+        "确定离网会话用途及 SDP 结构。"
+      ],
+      "conclusion": "离网 MCPTT 会话只用 MCPTT 语音，每个会话包含一个媒体话权控制实体。客户端须按 RFC 4566 生成组呼 SDP；分别为语音和该控制实体描述媒体。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.1.1.2"
+          ],
+          "items": [
+            "本条首三段、项 2 和 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-session-description-session-fields",
+      "title": "会话层填入本组组播地址",
+      "conditions": [
+        "填写 SDP 会话层。"
+      ],
+      "conclusion": "o= 的 username 和 s= 的 session name 均填 -。c= 的 nettype 填 IN，addrtype 按本组组播地址的 IP 版本填写，connection-address 填该组播 IP 地址。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.1.1.2"
+          ],
+          "items": [
+            "项 1a–1c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-session-description-speech",
+      "title": "语音媒体行描述语音端口和 RTP 载荷",
+      "conditions": [
+        "填写语音媒体段。"
+      ],
+      "conclusion": "m= 的 media 为 audio，port 为该组语音端口，proto 为 RTP/AVP，fmt 给出 RTP 载荷类型号；i= 填 speech。须用 a=fmtp:、a=rtpmap: 或二者指明语音编解码器及媒体参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.1.1.2"
+          ],
+          "items": [
+            "项 2a–2c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-session-description-preferred-codec",
+      "title": "组配置中的首选编解码器并非无条件写入",
+      "conditions": [
+        "组管理客户端已配置的组文档含 /<x>/<x>/Common/PreferredVoiceCodec，节点值是 RFC 4566 的 RTP 载荷格式名，且 MCPTT 客户端支持 name 属性值指明的编码名。"
+      ],
+      "conclusion": "此时须把该节点值填入 a=rtpmap 的 encoding name。这里给的是采用首选值的条件，没有为不满足条件的情形指定后备编解码器。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.1.1.2"
+          ],
+          "items": [
+            "项 2c 的条件 i、ii 和随后动作 i"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-session-description-rtcp",
+      "title": "语音流不用默认 IP 地址时须标出 RTCP 端口",
+      "conditions": [
+        "语音媒体流使用的不是默认 IP 地址。"
+      ],
+      "conclusion": "客户端须用 a=rtcp: 标出本端用于 RTCP 的端口，按 RFC 3605 的规则选择。条款所列条件比较的是 IP 地址，不是 RTCP 端口。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.1.1.2"
+          ],
+          "items": [
+            "项 2d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-group-session-description-floor",
+      "title": "话权控制使用 application 媒体行",
+      "conditions": [
+        "填写媒体话权控制段。"
+      ],
+      "conclusion": "m= 的 media 为 application，port 为该组媒体话权控制实体的端口，proto 为 udp，fmt 为 MCPTT。须用 a=fmtp:MCPTT 指明 TS 24.380 规定的控制实体参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.1.1.2"
+          ],
+          "items": [
+            "项 3a、3b"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-group-monp-transport"
+  ],
+  "limitations": [
+    "本条规定 SDP 要填的字段和条件，不给出该组语音与话权控制的具体端口号、固定编解码器或话权控制参数值。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

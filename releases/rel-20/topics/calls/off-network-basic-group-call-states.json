@@ -1,0 +1,176 @@
+{
+  "topic_id": "r20-calls-off-network-basic-group-call-states",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "终端（UE）处理离网 MCPTT 组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-basic-group-call-states-start-stop",
+      "title": "S1 是起点也是终点",
+      "conditions": [
+        "UE 没有参加该组的进行中呼叫。"
+      ],
+      "conclusion": "S1（start-stop）是这套状态机的起始和停止状态。未参与描述的是本机，不代表其他成员没有通话，也不宜仅凭未参与就排除其他等待状态。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.1"
+          ],
+          "items": [
+            "状态定义"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-states-wait-announcement",
+      "title": "S2 在探测后等通告",
+      "conditions": [
+        "UE 已发送 GROUP CALL PROBE，正在等 GROUP CALL ANNOUNCEMENT。"
+      ],
+      "conclusion": "这是 S2 的等待条件，不等于已入呼。仅凭已发探测并在等通告，不能排除 S7：若组呼刚释放且此前未收发过通告，见 S7。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.2"
+          ],
+          "items": [
+            "S2 的等待条件"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.7"
+          ],
+          "items": [
+            "释放后的 S7 等待条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-states-participating",
+      "title": "S3 已加入正在进行的组呼",
+      "conditions": [
+        "UE 本身是该组进行中呼叫的一方。"
+      ],
+      "conclusion": "这对应 S3；不同于收到通告但仍在等用户答复。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.3"
+          ],
+          "items": [
+            "状态定义"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-states-pending-confirm",
+      "title": "S4 与 S5 都等用户答复，以是否预期发送确认指示区分",
+      "conditions": [
+        "UE 已将收到的 GROUP CALL ANNOUNCEMENT 通知 MCPTT 用户，正在等其答复。"
+      ],
+      "conclusion": "S4 不预期 UE 发送确认指示；S5 预期发送确认指示。两者都不表示用户已接受、终端已发送确认或已经入呼。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.4"
+          ],
+          "items": [
+            "S4 的等待条件"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.5"
+          ],
+          "items": [
+            "S5 的等待条件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-states-pending-transitions",
+      "title": "从 S1 收到需用户确认的通告后，S4/S5 怎样离开等待",
+      "conditions": [
+        "图 10.2.2.2-1 的 S1 入站分支；收到的 GROUP CALL ANNOUNCEMENT 要求 MCPTT 用户确认。"
+      ],
+      "conclusion": "通告不带确认指示，图中从 S1 进入 S4；带确认指示则进入 S5。从 S4 或 S5，用户接受呼叫进入 S3；用户拒绝、用户释放呼叫或 TFG4 到期进入 S6。这些是图中的状态转换，不是发送确认报文的完整程序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.2"
+          ],
+          "items": [
+            "图 10.2.2.2-1：S1 到 S4/S5；S4/S5 到 S3/S6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-states-ignore-announcements",
+      "title": "S6 忽略仍在到达的通告",
+      "conditions": [
+        "组呼已被拒绝或释放；UE 此前发送过或接收过 GROUP CALL ANNOUNCEMENT，且仍在接收这种通告。"
+      ],
+      "conclusion": "这是 S6：UE 忽略后续呼叫通告。仅凭呼叫已释放，不能确定为 S6。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.6"
+          ],
+          "items": [
+            "状态定义"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-states-wait-after-release",
+      "title": "S7 是释放后、此前未收发通告时的等待",
+      "conditions": [
+        "组呼已释放，UE 既未发送也未收到 GROUP CALL ANNOUNCEMENT，但已经发送 GROUP CALL PROBE。"
+      ],
+      "conclusion": "这是 S7：释放后等待通告。与 S6 的区别是此前没有收发过通告；与 S2 的区别是呼叫已经释放。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.3.7"
+          ],
+          "items": [
+            "状态定义"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-basic-group-call-context"
+  ],
+  "limitations": [
+    "所引图是主要状态与转换的概览；本页不列全部箭头、计时器时长或报文发送步骤。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

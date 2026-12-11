@@ -1,0 +1,102 @@
+{
+  "topic_id": "r20-calls-off-network-basic-group-call-context",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "终端（UE）处理离网 MCPTT 组呼的基本呼叫控制。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "off-network-basic-group-call-context-fixed-media",
+      "title": "媒体流和 SDP 在这通呼叫期间不变",
+      "conditions": [
+        "离网组呼已经建立。"
+      ],
+      "conclusion": "本版本不支持修改离网组呼的媒体流；同一通呼叫从开始到结束使用相同的 SDP。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.1"
+          ],
+          "items": [
+            "第 1 段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-context-concurrency-limit",
+      "title": "并发呼叫数上限取自 UE 配置",
+      "conditions": [
+        "判断一台 UE 最多可同时进行多少通离网组呼。"
+      ],
+      "conclusion": "上限由 UE 配置中的 /<x>/Common/MCPTTGroupCall/MaxCallN4 节点值限定。该处引用 TS 24.483，没有在本条给出一个通用数值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.1"
+          ],
+          "items": [
+            "第 2 段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-context-per-group-context",
+      "title": "每个 MCPTT 组 ID 对应一套呼叫控制状态机",
+      "conditions": [
+        "区分终端上不同组的呼叫控制状态。"
+      ],
+      "conclusion": "状态机按 MCPTT 组 ID 区分。与每套基本状态机关联的有：保存的呼叫标识、该呼叫的探测响应值，以及保存的刷新间隔、SDP 正文、发起用户的 MCPTT ID、MCPTT 组 ID 和呼叫开始时间。按组 ID 区分状态机，不是以呼叫标识代替组 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.2"
+          ],
+          "items": [
+            "图 10.2.2.2-1 前的分组规则、图后 a–g 项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "off-network-basic-group-call-context-call-type-priority",
+      "title": "发消息时向下层指示的逐包优先级来自关联的呼叫类型状态机",
+      "conditions": [
+        "MCPTT 客户端发送消息。"
+      ],
+      "conclusion": "基本呼叫控制状态机关联一套呼叫类型控制状态机。发送时，客户端向下层指示与呼叫类型控制状态机关联、已保存的当前 ProSe 逐包优先级。此处没有给出其数值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.2.2.2"
+          ],
+          "items": [
+            "图后 a–g 项之后的两段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-off-network-basic-group-call-states",
+    "r20-calls-find-mcptt-group-call-procedures-by-network-and-call-type"
+  ],
+  "limitations": [
+    "不从并发上限推断同时加入的实际呼叫数；此处不定义超限处理或呼叫类型状态机的内部转换。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

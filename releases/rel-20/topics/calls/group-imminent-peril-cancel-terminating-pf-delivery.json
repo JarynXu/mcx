@@ -1,0 +1,129 @@
+{
+  "topic_id": "r20-calls-group-imminent-peril-cancel-terminating-pf-delivery",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，§10.1.6.1：在网撤销组紧迫险情状态时，该组没有正在进行的 MCPTT 会话。终止侧参与 MCPTT 功能收到给其投递的组紧迫险情撤销通知（SIP MESSAGE）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "group-imminent-peril-cancel-terminating-pf-delivery-resource-rejection",
+      "title": "资源不足或有拥塞风险时必须拒绝吗",
+      "conditions": [
+        "终止侧 PF 因资源不足无法处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "PF 可以用 SIP 500 拒绝这条 MESSAGE 并停止处理；500 中可以按 RFC 3261 携带 Retry-After。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.2.1"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-terminating-pf-delivery-member-binding",
+      "title": "用哪个标识查绑定，查不到怎么办",
+      "conditions": [
+        "未在资源或拥塞分支提前拒绝。"
+      ],
+      "conclusion": "PF 须用入站 MESSAGE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <mcptt-request-uri> 的 MCPTT ID 查它与公共用户身份（PUI）的绑定。若绑定不存在，须用 SIP 404 拒绝；存在则继续投递。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.2.1"
+          ],
+          "items": [
+            "步骤 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-terminating-pf-delivery-client-delivery",
+      "title": "出站 MESSAGE 的 Request-URI 和 P-Asserted-Service 分别填什么",
+      "conditions": [
+        "查到终止侧用户 MCPTT ID 与 PUI 的绑定。"
+      ],
+      "conclusion": "PF 须按 §6.3.2.2.11 生成出站 SIP MESSAGE，以该用户的 PUI 为 SIP Request-URI。P-Asserted-Service 须包含按 TS 24.229 编码的 MCPTT ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt。PF 须按 TS 24.229 向 MCPTT 客户端发送这条 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.2.1"
+          ],
+          "items": [
+            "步骤 4–6"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.3.2.2.11"
+          ],
+          "items": [
+            "步骤 2（出站 Request-URI）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-terminating-pf-delivery-generate-success",
+      "title": "收到客户端 2xx 后把哪个响应给谁",
+      "conditions": [
+        "终止侧 PF 收到对上述出站 SIP MESSAGE 的 SIP 2xx。"
+      ],
+      "conclusion": "PF 须按 TS 24.229 生成 SIP 200 (OK)，并按 TS 24.229 将这个 200 发给控制 MCPTT 功能；对这一跳，原文要求生成 200，而非转发收到的 2xx。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.2.1"
+          ],
+          "items": [
+            "2xx 响应段步骤 1–2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-terminating-pf-delivery-forward-error",
+      "title": "收到客户端错误响应后交给谁",
+      "conditions": [
+        "终止侧 PF 收到对上述出站 SIP MESSAGE 的 SIP 4xx、5xx 或 6xx。"
+      ],
+      "conclusion": "PF 须将收到的响应转发给控制 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.2.1"
+          ],
+          "items": [
+            "末尾 4xx、5xx 或 6xx 响应段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-group-imminent-peril-cancel-client-request",
+    "r20-calls-group-imminent-peril-cancel-client-notification"
+  ],
+  "limitations": [
+    "本节描述发给成员的通知，不是控制功能处理原始取消请求，也不是进行中组呼内的 re-INVITE。响应段列出 2xx 和 4xx 至 6xx，未给 3xx 另定本流程的处理规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

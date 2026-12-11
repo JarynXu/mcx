@@ -1,0 +1,120 @@
+{
+  "topic_id": "r20-calls-group-imminent-peril-cancel-controller-delivery-and-reply",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20 TS 24.379 V20.1.0，Stage 3，在网 MCPTT 组没有正在进行的 MCPTT 会话。控制 MCPTT 功能收到一条发给控制功能、请求撤销该组进行中紧迫险情状态的 SIP MESSAGE。",
+    "该入站撤销请求已通过检查，控制功能已按步骤 4–5 更新该组状态及相关缓存。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "group-imminent-peril-cancel-controller-delivery-and-reply-recipients",
+      "title": "控制功能为谁生成撤销通知？",
+      "conditions": [
+        "组紧迫险情状态已按撤销请求更新。"
+      ],
+      "conclusion": "CF 为每一名其他已归属该组的成员分别按 §6.3.3.1.11 生成撤销通知 SIP MESSAGE，向终止侧参与 MCPTT 功能按 TS 24.229 发送。收件人不是仅限先前触发过该险情状态的用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.4.1.1"
+          ],
+          "items": [
+            "步骤 5、6a、6d"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.1"
+          ],
+          "items": [
+            "组内无 MCPTT 会话的范围"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-controller-delivery-and-reply-identities",
+      "title": "一条出站通知里的目的地、组、撤销者和状态分别取什么？",
+      "conditions": [
+        "正在为一名其他已归属成员生成并填写状态变更通知。"
+      ],
+      "conclusion": "SIP Request-URI 指向与目标用户 MCPTT ID 关联的终止侧参与功能的 PSI。MCPTT 信息正文中，<mcptt-request-uri> 填目标用户的 MCPTT ID，<mcptt-calling-group-id> 填状态发生变化的组的 MCPTT 组标识；<mcptt-calling-user-id> 取自入站撤销 MESSAGE 正文的同名字段，<imminentperil-ind> 填 false。正文类型为 application/vnd.3gpp.mcptt-info+xml。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.4.1.1"
+          ],
+          "items": [
+            "步骤 6a–d"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.3.3.1.11"
+          ],
+          "items": [
+            "步骤 4、7、8：SIP 请求行、目标用户和组标识"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-controller-delivery-and-reply-incoming-response",
+      "title": "发起侧参与功能收到的 200 是哪一笔事务的响应？",
+      "conditions": [
+        "控制功能已按步骤 6 发出撤销通知，处理的是原来的撤销 MESSAGE。"
+      ],
+      "conclusion": "CF 须按 TS 24.229 针对收到的撤销 MESSAGE 生成 SIP 200 OK，朝发起侧参与 MCPTT 功能发出。步骤 7、8 没有把先收到各终止侧的回执列为前提，因此该 200 不能证明每名成员的终端均已收到通知或提示用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.4.1.1"
+          ],
+          "items": [
+            "步骤 6d、7、8 及末段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-controller-delivery-and-reply-outgoing-responses",
+      "title": "控制功能收到各通知 MESSAGE 的响应后怎样处理？",
+      "conditions": [
+        "CF 针对某条已发送的通知 MESSAGE 收到 SIP 2xx、4xx、5xx 或 6xx。"
+      ],
+      "conclusion": "CF 须按 TS 24.229 处理。这是通知事务的响应，不是针对原入站撤销请求生成的 SIP 200。本条末段未列 3xx，也未自行规定转发或重试规则。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.4.1.1"
+          ],
+          "items": [
+            "步骤 7、8 及其后末段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-group-imminent-peril-cancel-controller-admission-and-state",
+    "r20-calls-group-imminent-peril-cancel-client-notification"
+  ],
+  "limitations": [
+    "通知事务和原撤销事务分别处理；本条不能证明任一终端完成更新，也没有在此重述 TS 24.229 的响应处理规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

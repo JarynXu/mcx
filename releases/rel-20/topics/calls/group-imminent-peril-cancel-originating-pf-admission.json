@@ -1,0 +1,147 @@
+{
+  "topic_id": "r20-calls-group-imminent-peril-cancel-originating-pf-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。",
+    "在网预安排组仍处于紧迫险情状态，组内没有正在进行的 MCPTT 会话。处理者是收到发起客户端撤销 MESSAGE 的参与 MCPTT 功能（PF）。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-admission-recognise",
+      "title": "识别状态变更请求时看元素是否存在；撤销时客户端把它填为 false",
+      "conditions": [
+        "收到路由至发起侧 PF 的 SIP MESSAGE。"
+      ],
+      "conclusion": "入站 Request-URI 为参与功能 PSI，Content-Type 为 application/vnd.3gpp.mcptt-info+xml，且正文 <mcpttinfo>/<mcptt-Params> 下含 <imminentperil-ind>，符合本流程命名的状态变更请求。消息类别的识别项只要求存在该元素；发起客户端构造撤销请求时须把它置为 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "收包条件"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.3.1.3"
+          ],
+          "items": [
+            "发起侧参与功能的紧迫险情状态变更 MESSAGE 识别项"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.1"
+          ],
+          "items": [
+            "在网而组内没有正在进行的会话"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.1"
+          ],
+          "items": [
+            "发起客户端引句、步骤 5b 和 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-admission-resource-pressure",
+      "title": "资源或拥塞问题允许 PF 拒绝",
+      "conditions": [
+        "PF 因资源不足不能处理请求，或存在拥塞风险。"
+      ],
+      "conclusion": "PF 可回 SIP 500 拒绝并跳过余下步骤；回复时可按 RFC 3261 附 Retry-After。该条件不要求一定拒绝或一定附这个头。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-admission-user-binding",
+      "title": "找不到发送用户的身份绑定或绑定已过期，须回 404/141",
+      "conditions": [
+        "PF 继续处理入站 MESSAGE。"
+      ],
+      "conclusion": "PF 须以 P-Asserted-Identity 中的公共用户标识确定发送用户的 MCPTT ID。该绑定在业务授权时建立。无绑定或绑定已过期时须回 SIP 404，Warning 带 141 user unknown to the participating function，并停止。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 2、3 和注 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-imminent-peril-cancel-originating-pf-admission-group-affiliation",
+      "title": "发送用户在该客户端未归属目标组，须回 403",
+      "conditions": [
+        "PF 已识别发送用户，按 §9.2.2.2.11 判定该用户在该客户端上的目标组归属。"
+      ],
+      "conclusion": "找到对应组记录时，affiliating 和 affiliated 按已归属处理；deaffiliating 和 deaffiliated 按未归属处理。若判定未归属，发起侧 PF 须用 SIP 403 拒绝；本步骤没有指定 Warning 文本。这项检查不同于发送端先行判断用户是否有权撤销。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.3.1.1"
+          ],
+          "items": [
+            "步骤 4"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "9.2.2.2.11"
+          ],
+          "items": [
+            "用户、客户端、目标组的匹配及步骤 3a–3c"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.6.2.1"
+          ],
+          "items": [
+            "发起客户端步骤 1、1a–1b"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-group-imminent-peril-cancel-client-request",
+    "r20-calls-group-imminent-peril-cancel-originating-pf-forward-and-reply"
+  ],
+  "limitations": [
+    "本页处理发起侧 PF 收到的 MESSAGE，不是有通话时以 re-INVITE 改变状态的程序。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
