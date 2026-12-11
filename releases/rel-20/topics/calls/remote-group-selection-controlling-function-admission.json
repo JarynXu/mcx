@@ -1,0 +1,174 @@
+{
+  "topic_id": "r20-calls-remote-group-selection-controlling-function-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。",
+    "控制 MCPTT 功能收到发给它、承载改选请求或承载改选结果的 SIP MESSAGE 请求。",
+    "按 §10.1.4.4 的顺序区分两种 MESSAGE 都适用的检查与仅改选请求适用的归属判断。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-selection-controlling-function-admission-resource",
+      "title": "资源不足或有拥塞风险时是否必须返回 500",
+      "conditions": [
+        "资源不足导致无法处理，或有拥塞风险。"
+      ],
+      "conclusion": "控制功能可以用 SIP 500 拒绝；若发 500，可以按 RFC 3261 带 Retry-After。没有据此拒绝则继续，不是所有此类请求必须发 500 或携带 Retry-After。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "引句及步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-admission-service",
+      "title": "入站请求缺少指定 MCPTT 业务标识",
+      "conditions": [
+        "此前未拒绝请求。",
+        "入站 Accept-Contact 中没有带指定 MCPTT ICSI 值 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref 标签。"
+      ],
+      "conclusion": "控制功能须回 SIP 403 并停止余下步骤。该步骤未把出站头字段的 require、explicit 参数另列为入站拒绝条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 2；与出站步骤 5、6 对照"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-admission-group-use",
+      "title": "组用途受限时的 403 与 Warning 167",
+      "conditions": [
+        "此前未拒绝请求。",
+        "组文档的 <list-service> 含 <preconfigured-group-use-only> 且值为 true。"
+      ],
+      "conclusion": "控制功能须回 SIP 403，附 §4.4 的 Warning 文本 167 call is not allowed on the preconfigured group，跳过余下步骤。该检查在业务请求类型分支之前。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 2A，随后为步骤 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-admission-request-scope",
+      "title": "哪些请求走归属资格判断，判断的是谁和哪个组",
+      "conditions": [
+        "前序检查通过。",
+        "入站 MCPTT 信息体 mcpttinfo/mcptt-Params/anyExt 中的 <request-type> 为 group-selection-change-request。"
+      ],
+      "conclusion": "步骤 3 依 §6.3.6 判断资源列表 resource-lists/list/entry 的 uri 属性内的用户 ID 是否已归属入站 MCPTT 信息体 <mcptt-request-uri> 指定的组。仅在未归属时须再按 §9.2.2.3.8 核对归属资格；业务结果 MESSAGE 不因同为 SIP MESSAGE 而触发此判断。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "引句，步骤 3、3a、3ai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-admission-ineligible",
+      "title": "未归属且不具备资格时须拒绝",
+      "conditions": [
+        "入站正文的 <request-type> 符合改选请求条件；目标用户未归属所指组，且核对后认定其没有归属资格。"
+      ],
+      "conclusion": "控制功能须回 SIP 403，在 Warning 中带 §4.4 的文本 120 user is not affiliated to this group，跳过余下步骤。仅知道尚未归属，不足以作此拒绝。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 3a i、ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-admission-affiliation-required",
+      "title": "有资格但未归属时谁收到先归属标记",
+      "conditions": [
+        "收到的是给控制功能的改选请求，目标用户未归属指定组，且步骤 3ai 已认定其有归属资格。"
+      ],
+      "conclusion": "控制功能须在出站 MCPTT 信息体的 mcpttinfo/mcptt-Params/anyExt 下写入值为 true 的 <affiliation-required>。这是目标侧需要先执行归属，不是已完成归属。步骤 8a 没有要求其余情况写 false。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 3a、8、8a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-admission-request-type-path",
+      "title": "发起与接收条款对 request-type 的定位措辞不同",
+      "conditions": [
+        "核对改选请求的 XML 字段层次。"
+      ],
+      "conclusion": "控制侧步骤 3 明写 <request-type> 位于 <anyExt> 内；发起客户端步骤 2d 只在 <mcptt-Params> 下列出 <request-type>，未写这层。不能由此推定控制功能须接受两种编码。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 3"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "步骤 2d i、ii，客户端发送侧对照"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-selection-client-request-and-outcome",
+    "r20-calls-remote-group-selection-originating-pf-admission",
+    "r20-calls-remote-group-selection-controlling-function-route-and-reply",
+    "r20-calls-remote-selected-group-target-affiliation-and-change"
+  ],
+  "limitations": [
+    "服务、组用途和归属资格的 403 条件不同。本文不以 403 或归属资格推断用户已经换组，也不为源文的字段层次差异规定兼容处理。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

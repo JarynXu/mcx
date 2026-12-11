@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-remote-group-selection-originating-pf-admission",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。",
+    "参与 MCPTT 功能处理本端客户端发出的改选组 MESSAGE；“发起侧”按这条 MESSAGE 的发出端确定。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-selection-originating-pf-admission-request-and-result",
+      "title": "改选请求和改选结果都可以是本端发出的 MESSAGE",
+      "conditions": [
+        "入站 SIP Request-URI 是参与功能的公共业务标识；Content-Type 为 application/vnd.3gpp.mcptt-info+xml。"
+      ],
+      "conclusion": "MCPTT 信息正文 <mcpttinfo>/<mcptt-Params>/<anyExt> 中，<request-type> 取 group-selection-change-request 或 <response-type> 取 group-selection-change-response，均可识别为本流程的 SIP MESSAGE 请求。步骤 3 的名单检查仅对前一种生效。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.1"
+          ],
+          "items": [
+            "引句、步骤 3"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "6.3.1.3"
+          ],
+          "items": [
+            "发起侧参与功能接收 group-selection-change 的 MESSAGE 识别项"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-originating-pf-admission-resource-pressure",
+      "title": "资源不足或拥塞风险下可回 500",
+      "conditions": [
+        "资源不足以处理该请求，或存在拥塞风险。"
+      ],
+      "conclusion": "参与功能可用 SIP 500 拒绝；在该拒绝分支可按 RFC 3261 附 Retry-After 并跳过余下步骤。这里没有要求每次都拒绝，也没有要求每个 500 都带 Retry-After。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.1"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-originating-pf-admission-calling-identity-and-binding",
+      "title": "发送用户没有有效绑定时回 404/141",
+      "conditions": [
+        "参与功能继续处理入站 MESSAGE。"
+      ],
+      "conclusion": "参与功能须从入站 P-Asserted-Identity 中的公共用户标识确定发送用户的 MCPTT ID；该绑定在业务授权时建立。找不到绑定或其有效期已过，须回 SIP 404，Warning 头含 141 user unknown to the participating function（§4.4），到此停止。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.1"
+          ],
+          "items": [
+            "步骤 2、注 1 及步骤 2a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-originating-pf-admission-request-only-list",
+      "title": "请求型 MESSAGE 的名单拒绝条件",
+      "conditions": [
+        "<request-type> 为 group-selection-change-request，且已通过发送用户绑定检查。"
+      ],
+      "conclusion": "若用户配置档没有含至少一个 <entry> 的 <RemoteGroupSelectionURIList>，或步骤 3a(ii) 所指的入站 MCPTT 信息正文 <mcptt-request-uri> 中的 MCPTT ID 不匹配名单中任何 <entry>，须回 SIP 403，Warning 头含 155 user not authorised to change user's selected group（§4.4），并停止。不能把这里的比对来源改写成资源列表中的目标用户。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.1"
+          ],
+          "items": [
+            "步骤 3、3a(i–ii) 及拒绝分支"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-originating-pf-admission-field-reading",
+      "title": "同一正文元素在本版前后步骤中的角色并不一致",
+      "conditions": [
+        "核对步骤 3a(ii) 的名单比对字段。"
+      ],
+      "conclusion": "步骤 3a(ii) 写的是 <mcptt-request-uri> 中的 MCPTT ID；步骤 4 却把同一正文元素作为组标识。发起客户端的规定也把要选的组标识放进该元素、把目标用户 MCPTT ID 放进另一份资源列表正文。这些步骤没有说明如何调和这一差异。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.1"
+          ],
+          "items": [
+            "步骤 3a(ii)、4"
+          ]
+        },
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.2.1"
+          ],
+          "items": [
+            "步骤 2d(i)、2e"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-selection-client-authorization",
+    "r20-calls-remote-group-selection-client-request-and-outcome",
+    "r20-calls-remote-selected-group-target-outcome-message",
+    "r20-calls-remote-group-selection-originating-pf-forward-and-reply",
+    "r20-calls-remote-group-selection-controlling-function-admission"
+  ],
+  "limitations": [
+    "步骤 3 的名单检查是参与功能收到请求后的检查，不是发起客户端尚未发包时的本地检查。条文对字段的不同表述不等于已证实的实现行为。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

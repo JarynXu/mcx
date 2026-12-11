@@ -1,0 +1,162 @@
+{
+  "topic_id": "r20-calls-remote-group-selection-controlling-function-route-and-reply",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。",
+    "控制 MCPTT 功能收到发给它、承载改选请求或承载改选结果的 SIP MESSAGE 请求。",
+    "已通过适用于本条 MESSAGE 的准入检查，按 §10.1.4.4 构造出站请求或处理其 SIP 响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-generate-and-negotiate",
+      "title": "怎样生成请求和填写两种 Accept-Contact 标签",
+      "conditions": [
+        "步骤 1–3 未使流程终止，正在生成出站 MESSAGE。"
+      ],
+      "conclusion": "控制功能须按 TS 24.229 与 RFC 3428 生成 SIP MESSAGE。按 RFC 3841，在 Accept-Contact 中携带 g.3gpp.mcptt 以及值为 urn:urn-7:3gpp-service.ims.icsi.mcptt 的 g.3gpp.icsi-ref 两项标签；两项各带 require、explicit 参数。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 4–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-body-rewrite",
+      "title": "为什么 MCPTT 信息体的目的标识从组变成用户",
+      "conditions": [
+        "控制功能构造传改选请求或传改选结果的出站 MESSAGE。"
+      ],
+      "conclusion": "须复制入站 application/vnd.3gpp.mcptt-info+xml 正文，将 <mcptt-calling-group-id> 设为入站 <mcptt-request-uri> 中的组 ID，把出站 <mcptt-request-uri> 改为入站 application/resource-lists+xml 正文 resource-lists/list/entry 的 uri 属性中的目标用户 MCPTT ID。步骤 7 要从资源列表取值，并未要求复制整份资源列表。步骤 8a 另有仅限改选请求、未归属且有资格时的补充标记。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "引句，步骤 7a、7b、8a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-destination",
+      "title": "下一跳服务的 PSI 与报文内的用户 ID 有何区别",
+      "conditions": [
+        "已按本条识别这条 MESSAGE 所指的目标用户。"
+      ],
+      "conclusion": "控制功能须把 SIP Request-URI 设为与目标用户关联的终止侧参与 MCPTT 功能的 PSI。它标识服务；正文中的 <mcptt-request-uri> 标识用户，<mcptt-calling-group-id> 标识组。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 7a、7b、9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-partner",
+      "title": "跨系统时 PSI 能否标识网关，选路如何确定",
+      "conditions": [
+        "确认终止侧参与功能的位置及对端信任域。"
+      ],
+      "conclusion": "终止侧参与功能可在主系统或伙伴系统。若伙伴系统属于不同信任域，PSI 可标识伙伴系统的入口 MCPTT 网关，主系统也可经自己的出口 MCPTT 网关转送。本规范不规定如何确定终止侧参与功能或伙伴入口网关的 PSI，也不规定主系统怎样经出口网关路由。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 9 注 1–5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-assertions-and-send",
+      "title": "谁为出站 MESSAGE 声明身份与业务",
+      "conditions": [
+        "出站 MESSAGE 已按本条构造并确定目标服务。"
+      ],
+      "conclusion": "控制功能须将 P-Asserted-Service 设为 urn:urn-7:3gpp-service.ims.icsi.mcptt，将 P-Asserted-Identity 设为控制功能自身的 PSI，按 TS 24.229 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 10–12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-success-response",
+      "title": "下游回复 2xx 时上游收到什么",
+      "conditions": [
+        "控制功能收到其出站 SIP MESSAGE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "控制功能须生成 SIP 200 OK 并将该 200 发给发起侧参与 MCPTT 功能。此为 MESSAGE 的 SIP 响应，不是目标用户的换组结果；后者由承载业务结果的另一个 MESSAGE 传递。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "引句及步骤 12 后第 1 段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-selection-controlling-function-route-and-reply-error-response",
+      "title": "下游回复 4xx、5xx、6xx 时转给谁",
+      "conditions": [
+        "控制功能收到其 SIP MESSAGE 的 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "控制功能须把收到的错误响应转给发起侧参与 MCPTT 功能；这一分支不生成 200 OK。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.4"
+          ],
+          "items": [
+            "步骤 12 后第 2 段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-selection-controlling-function-admission",
+    "r20-calls-remote-selected-group-target-outcome-message",
+    "r20-calls-remote-group-selection-originating-pf-forward-and-reply",
+    "r20-calls-remote-selected-group-terminating-pf-delivery"
+  ],
+  "limitations": [
+    "步骤 7 不规定为多个资源列表条目复制整份列表、逐个广播或合并结果。步骤 12 后两段只写 2xx 和 4xx/5xx/6xx；不推断 3xx 的处理或业务结果。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

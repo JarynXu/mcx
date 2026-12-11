@@ -1,0 +1,144 @@
+{
+  "topic_id": "r20-calls-remote-group-call-target-session-and-notification",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，远端 MCPTT 客户端收到面向终端的在网远程发起组呼请求（SIP MESSAGE），要呼叫其中指定的 MCPTT 组。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-target-session-and-notification-notify-receipt",
+      "title": "何时可以提示已收到远程组呼请求",
+      "conditions": [
+        "来件 application/vnd.3gpp.mcptt-info+xml 正文内 <notify-remote-user> 是 true。"
+      ],
+      "conclusion": "客户端可以告知本机 MCPTT 用户收到了要求呼叫指定组的请求。这里是 may，不是必须提示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "收到请求后的步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-session-and-notification-originate-on-demand",
+      "title": "本地策略指定按需会话",
+      "conditions": [
+        "本地策略要求远程发起组呼使用按需会话。"
+      ],
+      "conclusion": "收到请求的客户端须调用 §10.1.1.2.1.1 向目标组发起 MCPTT 组呼；该路径的初始 SIP 请求是 INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "收到请求后的步骤 2 及 2b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-session-and-notification-originate-pre-established",
+      "title": "什么时候走预建立会话",
+      "conditions": [
+        "本地策略要求远程发起组呼使用预建立会话，并且存在可用的预建立会话。"
+      ],
+      "conclusion": "客户端须调用 §10.1.1.2.2.1 向目标组发起 MCPTT 组呼；该路径的初始 SIP 请求是 REFER。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "收到请求后的步骤 3 及 3b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-session-and-notification-suppress-two-indications",
+      "title": "哪些提示不得显示",
+      "conditions": [
+        "按本地策略走按需会话，或按本地策略走预建立会话且存在可用会话。",
+        "来件 MCPTT 信息体的 <notify-remote-user> 是 false。"
+      ],
+      "conclusion": "两种发起路径都不得向远端（本机）用户提示已收到呼叫指定组的请求，也不得提示正在发起该呼叫。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "收到请求后的步骤 2a(i)–(ii)、3a(i)–(ii)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-session-and-notification-forward-application-priority",
+      "title": "初始请求可用哪个优先级",
+      "conditions": [
+        "按本地策略走按需会话，或按本地策略走预建立会话且存在可用会话。",
+        "来件 application/vnd.3gpp.mcptt-info+xml 的 mcpttinfo/mcptt-Params/anyExt 下，<ric-app-level-priority> 给出了命名空间和优先级值。"
+      ],
+      "conclusion": "客户端可以在初始请求中携带 Resource-Priority 头字段并使用收到的值：按需为初始 SIP INVITE，预建立为初始 SIP REFER。仅就本项而言不是必带字段。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "收到请求后的步骤 2b、3b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-session-and-notification-no-pre-established-session",
+      "title": "没有可用预建立会话的处理是否已定",
+      "conditions": [
+        "本地策略指定使用预建立会话，但没有可用的预建立会话。"
+      ],
+      "conclusion": "该版本的编辑注将此时客户端如何处理列为待研究（FFS），没有指定退回按需、拒绝或某种业务结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "收到请求后的步骤 3 之后的编辑注"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-selected-group-target-affiliation-and-change",
+    "r20-calls-remote-group-call-request-permission-and-roles",
+    "r20-calls-start-on-demand-prearranged-group-invite-at-originating-mcptt-client",
+    "r20-calls-originate-prearranged-group-call-over-pre-established-session-at-client",
+    "r20-calls-remote-group-call-target-outcome-message"
+  ],
+  "limitations": [
+    "本主题是收到远程发起组呼请求的客户端，不是远程更改选定组。编辑注不是规范要求，不为未覆盖的会话状态补处理规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

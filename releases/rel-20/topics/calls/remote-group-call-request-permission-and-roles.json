@@ -1,0 +1,86 @@
+{
+  "topic_id": "r20-calls-remote-group-call-request-permission-and-roles",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程发起 MCPTT 组呼。",
+    "A 表示请求用户，B 表示远端用户，G 表示被叫的目标组。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-request-permission-and-roles-actors",
+      "title": "请求方、远端用户和目标组各指谁",
+      "conditions": [
+        "辨认 §10.1.5.2 客户端规程所用的三个称谓。"
+      ],
+      "conclusion": "A 送出让 B 发起组呼的请求，B 收到请求后要呼叫的组是 G；不是 A 在此步骤直接呼叫 G。§10.1.5 的在网流程涉及 MCPTT 客户端、参与 MCPTT 功能和控制 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.1"
+          ],
+          "items": [
+            "总述与客户端三项称谓定义"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-permission-and-roles-permission",
+      "title": "请求用户配置档缺许可或许可为 false",
+      "conditions": [
+        "A 要求自己的客户端通知 B 发起一次到 G 的组呼。",
+        "A 的 MCPTT 用户配置档的 <ruleset> 中没有 <allow-request-remote-init-group-call>，或者它为 false。"
+      ],
+      "conclusion": "客户端宜告诉 A 无权向 B 提出这次远程发起组呼请求，并须跳过本条余下步骤。缺项与显式 false 在这里触发相同的处理，并非给配置档补写默认值。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "引句及步骤 1（条件 a，处理 a、b；所引用户配置档见 TS 24.484）"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-permission-and-roles-restricted-group",
+      "title": "组文档禁止在 G 呼叫",
+      "conditions": [
+        "A 要求其客户端让 B 呼叫 G，步骤 1 的许可检查未终止流程。"
+      ],
+      "conclusion": "客户端须检查 G 的组文档中 <list-service> 下是否有 <preconfigured-group-use-only>。若存在且值为 true，客户端宜提示 A 该组不允许呼叫，并须跳过余下流程。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 1A 及其 a、b 项"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-call-target-session-and-notification",
+    "r20-calls-remote-group-selection-client-authorization",
+    "r20-identity-remote-mcptt-request-permissions",
+    "r20-calls-remote-group-call-request-addressing-and-result"
+  ],
+  "limitations": [
+    "通过这两项本地检查只使请求方进入构造请求的步骤，不能推定呼叫成功。§10.1.4 的远程更改已选组不是本流程。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

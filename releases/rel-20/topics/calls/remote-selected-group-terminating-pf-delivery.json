@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-remote-selected-group-terminating-pf-delivery",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，在网远程更改用户选定组时，终止侧参与 MCPTT 功能收到该功能负责的换组 SIP MESSAGE 请求。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-selected-group-terminating-pf-delivery-resource-rejection",
+      "title": "资源不足或存在拥塞风险时能否先拒绝",
+      "conditions": [
+        "因资源不足无法处理该请求，或存在拥塞风险。"
+      ],
+      "conclusion": "终止侧参与 MCPTT 功能可以用 SIP 500 拒绝请求，不再走后续投递步骤。该 500 可以按 RFC 3261 带 Retry-After。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-terminating-pf-delivery-lookup-recipient",
+      "title": "用哪个标识查收件人的绑定",
+      "conditions": [
+        "未在步骤 1 提前拒绝。"
+      ],
+      "conclusion": "终止侧参与 MCPTT 功能须取入站 MESSAGE 的 application/vnd.3gpp.mcptt-info+xml 正文中 <mcptt-request-uri> 元素的 MCPTT ID，查询它与公共用户身份（PUI）的绑定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-terminating-pf-delivery-missing-binding",
+      "title": "什么条件下必须返回 404",
+      "conditions": [
+        "步骤 2 所查的 MCPTT ID 与公共用户身份之间没有绑定。"
+      ],
+      "conclusion": "终止侧参与 MCPTT 功能须以 SIP 404（Not Found）拒绝该 MESSAGE。若有绑定则继续处理。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-terminating-pf-delivery-generate-and-send",
+      "title": "终止侧 PF 如何发出 MESSAGE",
+      "conditions": [
+        "步骤 2 查到 MCPTT ID 与公共用户身份的绑定，并走后续投递路径。"
+      ],
+      "conclusion": "终止侧参与 MCPTT 功能须按 §6.3.2.2.11 生成出站 SIP MESSAGE；将按 TS 24.229 编码的 MCPTT ICSI（urn:urn-7:3gpp-service.ims.icsi.mcptt）写入其 P-Asserted-Service 头字段，并按 TS 24.229 发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 3–6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-terminating-pf-delivery-relay-success",
+      "title": "2xx 要转发，还是重新生成 200",
+      "conditions": [
+        "终止侧参与 MCPTT 功能收到对出站 SIP MESSAGE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "该功能须把收到的 SIP 2xx 响应转发给控制 MCPTT 功能。这里规定的是转发，不是另生成 SIP 200。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "步骤 6 后的 2xx 响应段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-selected-group-terminating-pf-delivery-relay-error",
+      "title": "4xx、5xx 或 6xx 应回给哪个功能",
+      "conditions": [
+        "终止侧参与 MCPTT 功能收到对出站 SIP MESSAGE 的 SIP 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "该功能须把收到的响应转发给控制 MCPTT 功能。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.4.3.2"
+          ],
+          "items": [
+            "本节末尾的 4xx、5xx 或 6xx 响应段"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-selected-group-target-outcome-message",
+    "r20-calls-remote-group-selection-controlling-function-route-and-reply",
+    "r20-calls-remote-group-selection-originating-pf-forward-and-reply",
+    "r20-calls-remote-group-selection-client-request-and-outcome"
+  ],
+  "limitations": [
+    "“终止侧”随当前业务 MESSAGE 的收件人而定：换组指令发给要换组的用户，业务结果发回原请求用户。转发 2xx 本身不能证明换组成功。",
+    "步骤 4 引用的通用过程 §6.3.2.2.11 步骤 2 将收件人的 PUI 用作出站 SIP Request-URI；入站正文的 <mcptt-request-uri> 则提供查绑定的 MCPTT ID。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

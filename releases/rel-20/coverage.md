@@ -8855,3 +8855,93 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本条定义目标客户端发出的业务结果请求，未把 SIP 事务的状态码定义为换组的业务结果，也未在这些步骤中为显式 false 指定默认结果。
 
 [目标客户端怎样回报远程换组结果，MESSAGE 发给谁？](topics/calls/remote-selected-group-target-outcome-message.md)
+
+## 远程改选组时，发起侧参与功能何时回 500、404 或 403？
+
+能回答：远程改选组时，发起侧参与功能何时回 500、404 或 403？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。 参与 MCPTT 功能处理本端客户端发出的改选组 MESSAGE；“发起侧”按这条 MESSAGE 的发出端确定。
+
+尚未建立：步骤 3 的名单检查是参与功能收到请求后的检查，不是发起客户端尚未发包时的本地检查。条文对字段的不同表述不等于已证实的实现行为。
+
+[远程改选组时，发起侧参与功能何时回 500、404 或 403？](topics/calls/remote-group-selection-originating-pf-admission.md)
+
+## 远程改选组时，发起侧参与功能把 MESSAGE 转给谁，怎样回复客户端？
+
+能回答：远程改选组时，发起侧参与功能把 MESSAGE 转给谁，怎样回复客户端？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。 参与 MCPTT 功能在每条本端发出 MESSAGE 的发起侧工作：向控制功能发送新请求，处理该请求的 SIP 响应。
+
+尚未建立：“发起侧”针对当前 MESSAGE。最初提出换组的用户与发出结果 MESSAGE 的用户不同；SIP 事务的 200 和业务结果不能混用。
+
+[远程改选组时，发起侧参与功能把 MESSAGE 转给谁，怎样回复客户端？](topics/calls/remote-group-selection-originating-pf-forward-and-reply.md)
+
+## 远程换组时，终止侧参与功能把 MESSAGE 送给谁？SIP 响应回给谁？
+
+能回答：远程换组时，终止侧参与功能把 MESSAGE 送给谁？SIP 响应回给谁？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，在网远程更改用户选定组时，终止侧参与 MCPTT 功能收到该功能负责的换组 SIP MESSAGE 请求。
+
+尚未建立：“终止侧”随当前业务 MESSAGE 的收件人而定：换组指令发给要换组的用户，业务结果发回原请求用户。转发 2xx 本身不能证明换组成功。 步骤 4 引用的通用过程 §6.3.2.2.11 步骤 2 将收件人的 PUI 用作出站 SIP Request-URI；入站正文的 <mcptt-request-uri> 则提供查绑定的 MCPTT ID。
+
+[远程换组时，终止侧参与功能把 MESSAGE 送给谁？SIP 响应回给谁？](topics/calls/remote-selected-group-terminating-pf-delivery.md)
+
+## 远程改选 MCPTT 组时，控制功能什么时候拒绝，什么时候要求目标用户先归属？
+
+能回答：远程改选 MCPTT 组时，控制功能什么时候拒绝，什么时候要求目标用户先归属？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。 控制 MCPTT 功能收到发给它、承载改选请求或承载改选结果的 SIP MESSAGE 请求。 按 §10.1.4.4 的顺序区分两种 MESSAGE 都适用的检查与仅改选请求适用的归属判断。
+
+尚未建立：服务、组用途和归属资格的 403 条件不同。本文不以 403 或归属资格推断用户已经换组，也不为源文的字段层次差异规定兼容处理。
+
+[远程改选 MCPTT 组时，控制功能什么时候拒绝，什么时候要求目标用户先归属？](topics/calls/remote-group-selection-controlling-function-admission.md)
+
+## 控制 MCPTT 功能怎样把远程改选 MESSAGE 发到目标侧？收到 2xx 后给谁回什么？
+
+能回答：控制 MCPTT 功能怎样把远程改选 MESSAGE 发到目标侧？收到 2xx 后给谁回什么？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程更改 MCPTT 用户的已选组。 控制 MCPTT 功能收到发给它、承载改选请求或承载改选结果的 SIP MESSAGE 请求。 已通过适用于本条 MESSAGE 的准入检查，按 §10.1.4.4 构造出站请求或处理其 SIP 响应。
+
+尚未建立：步骤 7 不规定为多个资源列表条目复制整份列表、逐个广播或合并结果。步骤 12 后两段只写 2xx 和 4xx/5xx/6xx；不推断 3xx 的处理或业务结果。
+
+[控制 MCPTT 功能怎样把远程改选 MESSAGE 发到目标侧？收到 2xx 后给谁回什么？](topics/calls/remote-group-selection-controlling-function-route-and-reply.md)
+
+## A 想让 B 发起一次 MCPTT 组呼，A 的客户端先查什么？
+
+能回答：A 想让 B 发起一次 MCPTT 组呼，A 的客户端先查什么？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程发起 MCPTT 组呼。 A 表示请求用户，B 表示远端用户，G 表示被叫的目标组。
+
+尚未建立：通过这两项本地检查只使请求方进入构造请求的步骤，不能推定呼叫成功。§10.1.4 的远程更改已选组不是本流程。
+
+[A 想让 B 发起一次 MCPTT 组呼，A 的客户端先查什么？](topics/calls/remote-group-call-request-permission-and-roles.md)
+
+## A 让 B 发起 MCPTT 组呼时，MESSAGE 发给谁？A 怎么知道这次请求的结果？
+
+能回答：A 让 B 发起 MCPTT 组呼时，MESSAGE 发给谁？A 怎么知道这次请求的结果？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程发起 MCPTT 组呼。 A 表示请求用户，B 表示远端用户，G 表示要让 B 呼叫的组；A 的客户端没有因 §10.1.5.2.1 步骤 1 或 1A 停止。
+
+尚未建立：这里是 A 请求 B 发起组呼的 SIP MESSAGE，未规定 A 用 INVITE 直接呼叫 G。 §10.1.5.2.1 的结果读取句在 call 后留有一个排版空格（remotely-initiated-call -outcome）。对应写回步骤的字段拼作 remotely-initiated-call-outcome，见关联的远端结果主题。
+
+[A 让 B 发起 MCPTT 组呼时，MESSAGE 发给谁？A 怎么知道这次请求的结果？](topics/calls/remote-group-call-request-addressing-and-result.md)
+
+## 收到远程组呼请求后，谁呼叫目标组？本机用户会收到提示吗？
+
+能回答：收到远程组呼请求后，谁呼叫目标组？本机用户会收到提示吗？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，远端 MCPTT 客户端收到面向终端的在网远程发起组呼请求（SIP MESSAGE），要呼叫其中指定的 MCPTT 组。
+
+尚未建立：本主题是收到远程发起组呼请求的客户端，不是远程更改选定组。编辑注不是规范要求，不为未覆盖的会话状态补处理规则。
+
+[收到远程组呼请求后，谁呼叫目标组？本机用户会收到提示吗？](topics/calls/remote-group-call-target-session-and-notification.md)
+
+## 远程发起组呼后，目标客户端把什么结果发给谁？
+
+能回答：远程发起组呼后，目标客户端把什么结果发给谁？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0，远端 MCPTT 客户端收到面向终端的在网远程发起组呼请求（SIP MESSAGE），要呼叫其中指定的 MCPTT 组。 客户端已完成 §10.1.1.2.1.1 或 §10.1.1.2.2.1 规定的组呼发起流程；完成不等于发起成功。
+
+尚未建立：结果区分是否成功发起目标组呼，不把原请求的 SIP 事务成功当成本次业务成功，也不为未调用这两种发起流程的情形补造结果。
+
+[远程发起组呼后，目标客户端把什么结果发给谁？](topics/calls/remote-group-call-target-outcome-message.md)

@@ -1,0 +1,142 @@
+{
+  "topic_id": "r20-calls-remote-group-call-request-addressing-and-result",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，Stage 3。在网远程发起 MCPTT 组呼。",
+    "A 表示请求用户，B 表示远端用户，G 表示要让 B 呼叫的组；A 的客户端没有因 §10.1.5.2.1 步骤 1 或 1A 停止。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-request-addressing-and-result-service-headers",
+      "title": "SIP 方法与服务标识",
+      "conditions": [
+        "A 的客户端构造发给 B 的远程组呼发起请求。"
+      ],
+      "conclusion": "须按 TS 24.229、RFC 3428 构造 SIP MESSAGE。P-Preferred-Service 须按 RFC 6050 带 TS 24.229 编码的 MCPTT ICSI（urn:urn-7:3gpp-service.ims.icsi.mcptt）；Accept-Contact 须按 RFC 3841 带相同值的 g.3gpp.icsi-ref 和 require、explicit 参数。P-Preferred-Identity 可带；若带，放 TS 24.229 的公共用户标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 2（Void）及步骤 3 引句、a–c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-addressing-and-result-address-and-type",
+      "title": "路由目标、远端用户、被叫组及请求类型",
+      "conditions": [
+        "A 的客户端正在填本次请求的首行和正文，并发送请求。"
+      ],
+      "conclusion": "Request-URI 须设为服务 B 的参与 MCPTT 功能的公共业务标识；按 B 的服务关系取值，不要求 A、B 分属不同参与功能。application/resource-lists+xml 按 RFC 5366 放 B 的 MCPTT ID；按附录 F.1 的 application/vnd.3gpp.mcptt-info+xml 正文在 <mcpttinfo>/<mcptt-Params>/<mcptt-request-uri> 放 G 的 MCPTT 组标识，在 <mcptt-Params>/<anyExt>/<request-type> 放 remotely-initiated-group-call-request。客户端须按 TS 24.229 向 MCPTT 服务器发送这条 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 3d(i)、3d(ii)(A)、3e、3f 及步骤 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-addressing-and-result-notify",
+      "title": "A 明确要通知或不通知 B",
+      "conditions": [
+        "A 已指明 B 应获知或者不应获知这次远程发起组呼请求。"
+      ],
+      "conclusion": "A 的客户端在 MCPTT 信息正文的 <mcptt-Params>/<anyExt> 中写 <notify-remote-user>；A 要通知 B 时值为 true，要求不通知时为 false。这两项未给“未表态”指定默认值，也不证明远端用户已经看到提示。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 3d(ii)(B)、(C)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-addressing-and-result-priority",
+      "title": "B 可据此请求的应用层优先级",
+      "conditions": [
+        "A 的客户端构造请求；此项可选。"
+      ],
+      "conclusion": "<mcptt-Params>/<anyExt> 可带 <ric-app-level-priority>，按 RFC 8101 以及 TS 24.484 的 MCPTT 业务配置文档填写命名空间与优先级值，供 B 因该请求发起呼叫时请求应用层优先级，不是已授予优先级。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 3d(ii)(D)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-addressing-and-result-sip-error",
+      "title": "最初 MESSAGE 收到错误响应",
+      "conditions": [
+        "A 的客户端发出的这条请求收到了 SIP 4xx、5xx 或 6xx 响应。"
+      ],
+      "conclusion": "原文用 should：宜告知 A 请求失败，并不再继续余下步骤。这是原 MESSAGE 的 SIP 响应，不是远端发回的业务结果 MESSAGE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "步骤 4 之后的 SIP 错误响应段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-request-addressing-and-result-outcome",
+      "title": "业务结果随另一条 MESSAGE 请求到达",
+      "conditions": [
+        "A 的客户端收到承载此次远程组呼结果的 SIP MESSAGE 请求。"
+      ],
+      "conclusion": "客户端须从该请求的 application/vnd.3gpp.mcptt-info+xml 正文 <mcpttinfo>/<mcptt-Params>/<anyExt> 中的呼叫结果元素（remotely-initiated-call-outcome）判定成功或失败，宜将结果告知 A。不能用最初 MESSAGE 的 SIP 成功响应代替结果。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.1"
+          ],
+          "items": [
+            "结果 MESSAGE 请求段、处理步骤 1、2；读取句的字段拼写排版见 limitations"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-call-request-permission-and-roles",
+    "r20-calls-remote-group-call-target-session-and-notification",
+    "r20-calls-remote-group-call-target-outcome-message"
+  ],
+  "limitations": [
+    "这里是 A 请求 B 发起组呼的 SIP MESSAGE，未规定 A 用 INVITE 直接呼叫 G。",
+    "§10.1.5.2.1 的结果读取句在 call 后留有一个排版空格（remotely-initiated-call -outcome）。对应写回步骤的字段拼作 remotely-initiated-call-outcome，见关联的远端结果主题。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "topic_id": "r20-calls-remote-group-call-target-outcome-message",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0，远端 MCPTT 客户端收到面向终端的在网远程发起组呼请求（SIP MESSAGE），要呼叫其中指定的 MCPTT 组。",
+    "客户端已完成 §10.1.1.2.1.1 或 §10.1.1.2.2.1 规定的组呼发起流程；完成不等于发起成功。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "remote-group-call-target-outcome-message-generate-and-identify-service",
+      "title": "何时生成结果，服务头字段怎么写",
+      "conditions": [],
+      "conclusion": "须按 TS 24.229 和 RFC 3428 生成一条新的 SIP MESSAGE 请求。P-Preferred-Service 须按 RFC 6050 携带按 TS 24.229 编码的 MCPTT ICSI urn:urn-7:3gpp-service.ims.icsi.mcptt。Accept-Contact 须按 RFC 3841 携带取同一值的 g.3gpp.icsi-ref 以及 require、explicit 参数。P-Preferred-Identity 可携带 TS 24.229 规定的公共用户身份。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "发起流程完成后的步骤 1、1a–c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-outcome-message-identify-user-in-resource-list",
+      "title": "资源清单里的用户从哪里取",
+      "conditions": [],
+      "conclusion": "须在 application/resource-lists+xml 正文的 resource-lists/list/entry 的 uri 属性中，填写从收到的 SIP MESSAGE 的 MCPTT 信息体 <mcptt-calling-user-id> 中读出的 MCPTT 用户 ID。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "发起流程完成后的步骤 1d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-outcome-message-identify-called-group-and-response",
+      "title": "哪个字段填组标识，哪个字段填业务响应类型",
+      "conditions": [],
+      "conclusion": "须按附录 F.1 加入 application/vnd.3gpp.mcptt-info+xml 正文，在 mcpttinfo/mcptt-Params 下把 <mcptt-request-uri> 设为远端用户呼叫的 MCPTT 组标识；在同层的 <anyExt> 内将 <response-type> 设为 remotely-initiated-group-call-response。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "发起流程完成后的步骤 1e(i)、1e(ii)A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-outcome-message-report-origination-outcome",
+      "title": "success 和 fail 分别证明什么",
+      "conditions": [],
+      "conclusion": "在该信息体的 mcpttinfo/mcptt-Params/anyExt 下，若所调用的流程成功向指定组发起 MCPTT 组呼，须将 <remotely-initiated-call-outcome> 设为 success；若未能成功发起，须设为 fail。这不是原 MESSAGE 的 SIP 状态码，也不表示所有成员接听。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "发起流程完成后的步骤 1e(ii)B–C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote-group-call-target-outcome-message-route-to-requesting-user-pf",
+      "title": "结果请求的 SIP Request-URI 指向哪一侧",
+      "conditions": [],
+      "conclusion": "须将 SIP Request-URI 设为服务请求方 MCPTT 用户的参与 MCPTT 功能的公共服务标识（PSI），再按 TS 24.229 发送 SIP MESSAGE 请求。此处不是组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.5.2.2"
+          ],
+          "items": [
+            "发起流程完成后的步骤 2–3"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-remote-group-call-target-session-and-notification",
+    "r20-calls-remote-selected-group-target-outcome-message",
+    "r20-calls-remote-group-call-request-addressing-and-result"
+  ],
+  "limitations": [
+    "结果区分是否成功发起目标组呼，不把原请求的 SIP 事务成功当成本次业务成功，也不为未调用这两种发起流程的情形补造结果。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
