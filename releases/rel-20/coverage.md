@@ -7975,3 +7975,63 @@ TS 22.280 V20.2.0 §6.8.1 R010–015（印刷页 41）和 R016（页 42），在
 尚未建立：本条不为 3xx 指定状态变更，也不为 4xx、5xx 或 6xx 另指定 MEGC 值。
 
 [聊天组呼中，客户端发出紧急状态撤销请求后，怎样按响应更新组、组呼和告警状态？](topics/calls/chat-emergency-cancel-responses-and-session-info.md)
+
+## 受限聊天组呼要升级为紧急或紧迫险情，客户端怎样判权限、填 re-INVITE？
+
+能回答：受限聊天组呼要升级为紧急或紧迫险情，客户端怎样判权限、填 re-INVITE？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.4。MCPTT 用户请求把受限聊天组的组呼升级为紧急或紧迫险情组呼；按需会话和预建立会话均适用。
+
+尚未建立：不能由步骤 3、4 推断实际的优先级值、头字段数量，或认定紧迫险情分支免于执行后续通用步骤 8。
+
+[受限聊天组呼要升级为紧急或紧迫险情，客户端怎样判权限、填 re-INVITE？](topics/calls/chat-group-upgrade-permission-body-and-priority.md)
+
+## 升级聊天组呼时，客户端的 re-INVITE 怎么写 SDP，什么时候要带位置？
+
+能回答：升级聊天组呼时，客户端的 re-INVITE 怎么写 SDP，什么时候要带位置？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.4。MCPTT 用户要求将受限聊天组呼升级为紧急组呼或紧迫险情组呼；用户具备相应权限，客户端在按需或预建立会话中构造 SIP re-INVITE。
+
+尚未建立：本条没有要求预建立会话的整份 SDP 与原协商结果逐字相同，也没有规定步骤 4)b) 和步骤 8 的不同引用谁覆盖谁，或要求构造两个 Resource-Priority 头字段。
+
+[升级聊天组呼时，客户端的 re-INVITE 怎么写 SDP，什么时候要带位置？](topics/calls/chat-upgrade-reinvite-sdp-floor-location-and-send.md)
+
+## 客户端请求把聊天组呼升级为紧急或紧迫险情后，怎样处理 re-INVITE 的响应和会话内 INFO？
+
+能回答：客户端请求把聊天组呼升级为紧急或紧迫险情后，怎样处理 re-INVITE 的响应和会话内 INFO？
+
+只到条件或接口：Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.4；MCPTT 受限聊天组呼的升级流程，按需会话和预建立会话均适用。响应针对客户端发出的紧急或紧迫险情升级 re-INVITE；INFO 单独判断。
+
+尚未建立：这些响应段未规定 3xx 的处理，也未在本段列出用户面消息或状态机的具体赋值。
+
+[客户端请求把聊天组呼升级为紧急或紧迫险情后，怎样处理 re-INVITE 的响应和会话内 INFO？](topics/calls/chat-upgrade-reinvite-responses-and-session-info.md)
+
+## 聊天组呼撤销紧迫险情时，客户端怎样判断权限，组标识和发起人标识由谁填写？
+
+能回答：聊天组呼撤销紧迫险情时，客户端怎样判断权限，组标识和发起人标识由谁填写？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.5。MCPTT 用户要求撤销聊天组正在进行的紧迫险情；本条适用于按需会话与预建立会话。
+
+尚未建立：步骤 4 没有用 XML 的 mcptt-request-uri 规定 SIP 请求行的 Request-URI，也没有在本条列出撤销权限的全部判定规则。
+
+[聊天组呼撤销紧迫险情时，客户端怎样判断权限，组标识和发起人标识由谁填写？](topics/calls/chat-imminent-peril-cancel-permission-and-identity.md)
+
+## 聊天组呼撤销紧迫险情的 re-INVITE，要带什么优先级、Contact 标签和 SDP？
+
+能回答：聊天组呼撤销紧迫险情的 re-INVITE，要带什么优先级、Contact 标签和 SDP？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.5。MCPTT 用户要求撤销聊天组正在进行的紧迫险情，已通过本组的撤销权限检查；客户端正在构造发出的 SIP re-INVITE。
+
+尚未建立：步骤 3 没有在此指定固定优先级值；步骤 7 后的注 2 没有要求整份 SDP 逐字相同。仅凭发送请求不能判定紧迫险情已撤销。
+
+[聊天组呼撤销紧迫险情的 re-INVITE，要带什么优先级、Contact 标签和 SDP？](topics/calls/chat-imminent-peril-cancel-priority-contact-and-sdp.md)
+
+## 聊天组呼的紧迫险情撤销请求成功或被拒后，客户端怎样更新 MIG 和 MIGC？
+
+能回答：聊天组呼的紧迫险情撤销请求成功或被拒后，客户端怎样更新 MIG 和 MIGC？
+
+只到条件或接口：Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.5。MCPTT 客户端在按需或预建立会话中发出 SIP re-INVITE，要求撤销聊天组正在进行的紧迫险情；以下处理针对这条请求的响应。
+
+尚未建立：本条不为 3xx 指定状态变化。拒绝响应段不为仅给出 false 的紧迫险情指示指定 MIG 值，也不为拒绝响应指定 MIGC 值。2xx 段未要求结束组呼。
+
+[聊天组呼的紧迫险情撤销请求成功或被拒后，客户端怎样更新 MIG 和 MIGC？](topics/calls/chat-imminent-peril-cancel-response-at-client.md)

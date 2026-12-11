@@ -1,0 +1,118 @@
+{
+  "topic_id": "r20-calls-chat-imminent-peril-cancel-permission-and-identity",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.5。MCPTT 用户要求撤销聊天组正在进行的紧迫险情；本条适用于按需会话与预建立会话。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-imminent-peril-cancel-permission-and-identity-trigger",
+      "title": "用户发起撤销",
+      "conditions": [],
+      "conclusion": "客户端须按 TS 24.229 及本条补充规定生成 SIP re-INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "条首范围和触发段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-permission-and-identity-no-permission",
+      "title": "无权撤销时不继续发送",
+      "conditions": [
+        "按 §6.2.8.1.10 判定，用户无权撤销该组正在进行的紧迫险情状态。"
+      ],
+      "conclusion": "客户端宜向用户说明没有权限，且必须跳过本条其余步骤。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "步骤 1)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-permission-and-identity-mime",
+      "title": "请求须携带的 MCPTT 信息正文",
+      "conditions": [
+        "按 §6.2.8.1.10 判定，用户有权撤销该组正在进行的紧迫险情状态。"
+      ],
+      "conclusion": "客户端须携带 application/vnd.3gpp.mcptt-info+xml 正文，按 §6.2.8.1.11 填写。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "步骤 2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-permission-and-identity-group",
+      "title": "会话类型与组标识分别写入 XML 元素",
+      "conditions": [
+        "按 §6.2.8.1.10 判定，用户有权撤销该组正在进行的紧迫险情状态。"
+      ],
+      "conclusion": "客户端须在 application/vnd.3gpp.mcptt-info+xml 正文的 mcpttinfo → mcptt-Params 中，将 session-type 设为 chat、mcptt-request-uri 设为组标识。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "步骤 4)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-permission-and-identity-originating-id",
+      "title": "发起人 MCPTT ID 由发起侧参与功能插入",
+      "conditions": [
+        "按 §6.2.8.1.10 判定，用户有权撤销该组正在进行的紧迫险情状态。"
+      ],
+      "conclusion": "注 1 说明，发起用户的 MCPTT ID 不在客户端的这份正文中；发起侧参与 MCPTT 功能将它插入该功能发出的 SIP re-INVITE 正文。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "步骤 4) 后的注 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-imminent-peril-cancel-priority-contact-and-sdp",
+    "r20-calls-chat-reinvite-imminent-peril-cancellation"
+  ],
+  "limitations": [
+    "步骤 4 没有用 XML 的 mcptt-request-uri 规定 SIP 请求行的 Request-URI，也没有在本条列出撤销权限的全部判定规则。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

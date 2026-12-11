@@ -1,0 +1,118 @@
+{
+  "topic_id": "r20-calls-chat-group-upgrade-permission-body-and-priority",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.4。MCPTT 用户请求把受限聊天组的组呼升级为紧急或紧迫险情组呼；按需会话和预建立会话均适用。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-group-upgrade-permission-body-and-priority-request",
+      "title": "用户的升级请求触发 re-INVITE",
+      "conditions": [],
+      "conclusion": "MCPTT 客户端须按 TS 24.229 和本条补充规定生成 SIP re-INVITE。生成请求不表示可以跳过授权判断或已经向服务器发送。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "条首适用范围与用户请求触发段"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-group-upgrade-permission-body-and-priority-emergency-permission",
+      "title": "无权把组呼升级为紧急状态",
+      "conditions": [
+        "用户要求升级到进行中的紧急组状态，并按 §6.2.8.1.8 判断为无权进行该升级。"
+      ],
+      "conclusion": "客户端宜提示用户没有这项权限，且须跳过本条余下步骤，包括发送请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 1)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-group-upgrade-permission-body-and-priority-peril-permission",
+      "title": "无权把组呼升级为紧迫险情状态",
+      "conditions": [
+        "用户要求升级到进行中的紧迫险情组状态，并按 §6.2.8.1.8 判断为无权进行该升级。"
+      ],
+      "conclusion": "客户端宜提示用户没有这项权限，且须跳过本条余下步骤，包括发送请求。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 2)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-group-upgrade-permission-body-and-priority-emergency-fields",
+      "title": "紧急升级分支的正文和优先级头",
+      "conditions": [
+        "用户要求升级为紧急组呼，且流程未因无权升级而终止。"
+      ],
+      "conclusion": "客户端须按 §6.2.8.1.1 携带 application/vnd.3gpp.mcptt-info+xml 正文，并须携带 Resource-Priority 头、遵循 §6.2.8.1.2。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 3)a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-group-upgrade-permission-body-and-priority-peril-fields",
+      "title": "紧迫险情升级分支的正文和优先级头",
+      "conditions": [
+        "用户要求升级为紧迫险情组呼，且流程未因无权升级而终止。"
+      ],
+      "conclusion": "客户端须按 §6.2.8.1.9 携带 application/vnd.3gpp.mcptt-info+xml 正文，并须携带 Resource-Priority 头、遵循 §6.2.8.1.12。该引用属于步骤 4)b)。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 4)a)–b)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-upgrade-reinvite-sdp-floor-location-and-send",
+    "r20-calls-upgrade-ongoing-prearranged-mcptt-group-call-to-emergency-or-imminent-peril"
+  ],
+  "limitations": [
+    "不能由步骤 3、4 推断实际的优先级值、头字段数量，或认定紧迫险情分支免于执行后续通用步骤 8。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

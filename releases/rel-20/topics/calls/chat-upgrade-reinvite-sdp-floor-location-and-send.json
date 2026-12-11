@@ -1,0 +1,139 @@
+{
+  "topic_id": "r20-calls-chat-upgrade-reinvite-sdp-floor-location-and-send",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.4。MCPTT 用户要求将受限聊天组呼升级为紧急组呼或紧迫险情组呼；用户具备相应权限，客户端在按需或预建立会话中构造 SIP re-INVITE。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-upgrade-reinvite-sdp-floor-location-and-send-on-demand-offer",
+      "title": "按需会话须带 SDP offer",
+      "conditions": [
+        "re-INVITE 将在按需会话中发送。"
+      ],
+      "conclusion": "客户端须携带符合 TS 24.229 的 SDP offer，并遵守 §6.2.1 的补充规定。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-upgrade-reinvite-sdp-floor-location-and-send-pre-established-offer",
+      "title": "预建立会话里的 offer 以已协商的参数为基础",
+      "conditions": [
+        "re-INVITE 将在预建立会话中发送。"
+      ],
+      "conclusion": "客户端须按 TS 24.229 携带 SDP offer，以该会话已协商的参数为基础。步骤 6 后的注释说，offer 中 MCPTT 语音流与媒体话权控制实体的两个媒体级描述段，预期分别与此前协商的对应段相同。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 6)",
+            "步骤 6) 后的注释"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-upgrade-reinvite-sdp-floor-location-and-send-implicit-floor-indication",
+      "title": "指示隐式话权请求",
+      "conditions": [
+        "需要隐式申请话权。"
+      ],
+      "conclusion": "客户端须按 §6.4 指示隐式话权请求。步骤 7)a)、b) 的配置和位置条件限定的是另加位置报告，不是作出话权指示的前提。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 7) 首句及 a)–b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-upgrade-reinvite-sdp-floor-location-and-send-location-report",
+      "title": "在需要隐式话权时，满足哪些条件须加入位置报告",
+      "conditions": [
+        "需要隐式申请话权。",
+        "按主叫用户 MCPTT ID 识别的 MCPTT 用户配置档（见 TS 24.484）中，ruleset 下的 allow-location-info-when-talking 明确为 true。",
+        "该 SIP re-INVITE 尚未包含位置信息。"
+      ],
+      "conclusion": "客户端须加入 application/vnd.3gpp.mcptt-location-info+xml MIME 正文，其 location-info 根元素内须包含 Report 元素。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 7)a)、b) 及 then 从句"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-upgrade-reinvite-sdp-floor-location-and-send-priority-before-send",
+      "title": "发送前的通用优先级要求及紧迫险情分支的不同引用",
+      "conditions": [],
+      "conclusion": "步骤 8 要求加入 Resource-Priority 头字段，并遵守 §6.2.8.1.2。对于紧迫险情升级，步骤 4)b) 针对这个头字段另引 §6.2.8.1.12；本条未指定两处引用的优先顺序。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 8)",
+            "对照步骤 4)b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-upgrade-reinvite-sdp-floor-location-and-send-send-upgrade-reinvite",
+      "title": "发出组呼升级请求",
+      "conditions": [],
+      "conclusion": "客户端须按 TS 24.229 发送该 SIP re-INVITE。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.4"
+          ],
+          "items": [
+            "步骤 9)"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-group-upgrade-permission-body-and-priority",
+    "r20-calls-chat-upgrade-reinvite-responses-and-session-info"
+  ],
+  "limitations": [
+    "本条没有要求预建立会话的整份 SDP 与原协商结果逐字相同，也没有规定步骤 4)b) 和步骤 8 的不同引用谁覆盖谁，或要求构造两个 Resource-Priority 头字段。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}

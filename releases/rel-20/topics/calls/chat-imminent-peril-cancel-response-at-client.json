@@ -1,0 +1,103 @@
+{
+  "topic_id": "r20-calls-chat-imminent-peril-cancel-response-at-client",
+  "release": 20,
+  "state": "clause-checked",
+  "standard_stage": 3,
+  "common_conditions": [
+    "Rel‑20，3GPP TS 24.379 V20.1.0（Stage 3）§10.1.2.2.1.5。MCPTT 客户端在按需或预建立会话中发出 SIP re-INVITE，要求撤销聊天组正在进行的紧迫险情；以下处理针对这条请求的响应。"
+  ],
+  "condition_rule": "Inherit common_conditions and add claim conditions.",
+  "source_catalog": "../../sources.json",
+  "source_id": "3gpp-ts-24.379-v20.1.0",
+  "claims": [
+    {
+      "id": "chat-imminent-peril-cancel-response-at-client-success-user-plane",
+      "title": "2xx：用户面交互",
+      "conditions": [
+        "客户端收到对该撤销 re-INVITE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "客户端须按 TS 24.380 与用户面交互。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "2xx 响应段，步骤 1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-response-at-client-success-states",
+      "title": "2xx：组和组呼的状态",
+      "conditions": [
+        "客户端收到对该撤销 re-INVITE 的 SIP 2xx 响应。"
+      ],
+      "conclusion": "客户端须把该组的紧迫险情组状态设为 MIG 1（no-imminent-peril），把该组的紧迫险情组呼状态设为 MIGC 1（imminent-peril-gc-capable）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "2xx 响应段，步骤 2)、3)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-response-at-client-reject-indicator-true",
+      "title": "拒绝响应明确携带 true",
+      "conditions": [
+        "客户端收到对该撤销 re-INVITE 的 SIP 4xx、5xx 或 6xx 响应。",
+        "响应的 application/vnd.3gpp.mcptt-info+xml 正文里，<imminentperil-ind> 的值为 true。"
+      ],
+      "conclusion": "客户端须把该组的紧迫险情状态设为 MIG 2（in-progress）。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "4xx、5xx 或 6xx 响应段，步骤 1)a) 与其结果；该段末注 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat-imminent-peril-cancel-response-at-client-reject-indicator-absent",
+      "title": "拒绝响应没有带该指示的指定正文",
+      "conditions": [
+        "客户端收到对该撤销 re-INVITE 的 SIP 4xx、5xx 或 6xx 响应。",
+        "响应中不存在含 <imminentperil-ind> 元素的 application/vnd.3gpp.mcptt-info+xml 正文。"
+      ],
+      "conclusion": "客户端须把该组的紧迫险情状态设为 MIG 2（in-progress）。指定正文中已有该元素、但值为 false，不符合本项的缺失条件。",
+      "source_references": [
+        {
+          "source_id": "3gpp-ts-24.379-v20.1.0",
+          "clauses": [
+            "10.1.2.2.1.5"
+          ],
+          "items": [
+            "4xx、5xx 或 6xx 响应段，步骤 1)b) 与其结果；该段末注 2"
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "r20-calls-chat-imminent-peril-cancel-priority-contact-and-sdp",
+    "r20-calls-chat-reinvite-imminent-peril-cancellation"
+  ],
+  "limitations": [
+    "本条不为 3xx 指定状态变化。拒绝响应段不为仅给出 false 的紧迫险情指示指定 MIG 值，也不为拒绝响应指定 MIGC 值。2xx 段未要求结束组呼。"
+  ],
+  "verification": {
+    "original_clauses_checked": true,
+    "implementation_validated": false
+  }
+}
